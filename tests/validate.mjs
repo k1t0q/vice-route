@@ -64,3 +64,13 @@ assert(G.missions.find(m=>m.id==='m137').earlySafety.jobs.includes('m120'));asse
 
 for(const m of G.missions){assert(typeof m.goal==='string'&&m.goal.trim().length>=12&&m.goal.length<=220,'Missing or oversized mission goal: '+m.id)}
 console.log('Passed: '+G.missions.length+' mission goals (main and optional).');
+
+for(const w of G.safetyWindows){assert(G.missions.some(m=>m.id===w.after));assert(G.missions.some(m=>m.id===w.until));for(const id of w.items||[])assert(G.finds.some(f=>f.id===id));for(const id of w.jobs||[])assert(G.missions.some(m=>m.id===id))}
+const route=C.storyRoute(G),at=id=>({items:{},missions:Object.fromEntries(route.slice(0,route.findIndex(m=>m.id===id)+1).map(m=>[m.id,true]))});
+const afterDay=at('day'),ad=C.upcomingSafety(afterDay,G);assert(ad.active.some(w=>w.todo.includes('clock')));afterDay.missions.clock=true;assert(!C.upcomingSafety(afterDay,G).active.some(w=>w.todo.includes('clock')));
+const beforeHome=at('m21'),bh=C.upcomingSafety(beforeHome,G);assert.equal(bh.next.id,'m27');assert(bh.before.includes('audit-house-repairs'));assert(bh.jobs.includes('m22'));beforeHome.items['audit-house-repairs']='done';assert(!C.upcomingSafety(beforeHome,G).before.includes('audit-house-repairs'));
+const beforeDon=at('swamped'),bd=C.upcomingSafety(beforeDon,G);assert.equal(bd.next.id,'don');assert(bd.during.includes('revolver'));assert(!bd.before.includes('revolver'));
+const beforePower=at('m135'),bp=C.upcomingSafety(beforePower,G);assert.equal(bp.next.id,'m137');assert(bp.jobs.includes('m120'));assert(!bp.before.includes('felipe'));
+const beforeCheckout=at('m70'),bc=C.upcomingSafety(beforeCheckout,G);assert.equal(bc.next.id,'checkout');assert(bc.before.includes('vicki'));
+const markState=at('m21');const nextMark=C.changeMarks(markState,[['missions','m27',true]]);assert.equal(C.upcomingSafety(markState,G).last.id,'m27');C.revertMarks(markState,nextMark);assert.equal(C.upcomingSafety(markState,G).next.id,'m27');
+console.log('Passed: next-mission safety, active windows, separate in-mission finds, undo and persistent progress.');
