@@ -1,0 +1,40 @@
+name: Cache guide photos
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/finds-1.js'
+      - 'data/gangs-1.js'
+      - 'data/missions-1.js'
+      - 'data/transport.js'
+      - 'scripts/cache-photos.*'
+      - '.github/workflows/cache-photos.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: vice-photo-cache
+  cancel-in-progress: true
+jobs:
+  cache:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow
+      - run: node scripts/cache-photos.mjs
+      - run: python scripts/cache-photos.py
+      - run: |
+          git config user.name "vice-route photo cache"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/photo-cache.js assets/photos
+          if ! git diff --cached --quiet; then
+            git commit -m "Cache available guide photos locally"
+            git push origin HEAD:main
+          fi

@@ -1,0 +1,1 @@
+window.VICE_PHOTOS={};
