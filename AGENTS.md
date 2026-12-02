@@ -1,0 +1,5 @@
+# VICE ROUTE — mandatory saved-progress compatibility
+
+The user's existing progress must survive site updates. Do not change the localStorage key `vice-route-v1`, existing mission/find/secret/collection/stage IDs, or the order of existing gang loot entries. Do not clear saved progress during startup or deployment. Add new content using new stable IDs. If a data correction absolutely requires renaming or merging an ID, implement an explicit backward-compatible migration and extend the regression tests before release. Never use a fresh progress state as a substitute for an existing valid save.
+
+Before publishing changes, run `node tests/validate.mjs` and `node tests/progress-compat.mjs` (full Git history required). The compatibility test checks against the published baseline 7b74e4f2bec76760787485f4b24676873b742224 and the preceding push revision in CI. Keep the baseline; never change it just to make a failing test pass. Keep export/import available. User progress remains local to the browser or installed web app; do not claim cross-device sync exists.
