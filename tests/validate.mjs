@@ -49,3 +49,5 @@ assert(Math.abs((a.y-h/2-initialView.y)/initialView.scale-(b.y-h/2-finalView.y)/
 assert.equal(C.mapPinch(pm,pb,w,h,6,{x:0,y:0},a,a,100).zoom,7);
 assert.equal(C.mapPinch(pm,pb,w,h,6,{x:0,y:0},a,a,0.001).zoom,5);
 console.log('Passed: pinch zoom, focal-point anchoring and limits.');
+
+const staged=G.missions.filter(m=>m.stages?.length);assert(staged.length>=7);for(const m of staged){assert.equal(new Set(m.stages.map(s=>s.id)).size,m.stages.length);for(const s of m.stages){const k='stage:'+m.id+':'+s.id;const round=C.cleanState({items:{},missions:{[k]:true}},G);assert.equal(round.missions[k],true,k)}}console.log('Passed: '+staged.reduce((n,m)=>n+m.stages.length,0)+' quest stages and progress round trip.');
