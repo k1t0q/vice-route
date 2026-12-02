@@ -2,14 +2,16 @@ import {readFileSync} from 'node:fs';
 import {strict as assert} from 'node:assert';
 import vm from 'node:vm';
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
-const scripts=[...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map(x=>x[1]);
+const scripts=[...html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)].map(x=>{const src=x[1].match(/\bsrc="([^"]+)"/);return src?readFileSync(new URL('../'+src[1],import.meta.url),'utf8'):x[2]});
 for(const source of scripts)new vm.Script(source);
 const context=vm.createContext({window:{}});
-vm.runInContext(scripts[0],context);vm.runInContext(scripts[1],context);
+for(const script of scripts){vm.runInContext(script,context);if(context.window.GuideCore)break;}
 const G=context.window.GUIDE,C=context.window.GuideCore;
 const owners=['finds','gangs','missions','secretIndex'].flatMap(k=>G[k]);
 for(const group of ['finds','gangs','missions','secretIndex'])assert.equal(new Set(G[group].map(x=>x.id)).size,G[group].length,`${group}: duplicate IDs`);
 assert.equal(G.secretIndex.length,50);
+assert(G.finds.filter(f=>f.cat==='Транспорт').length>=100,'transport catalog incomplete');
+for(const f of G.finds.filter(f=>f.onlineMap))assert(Number.isFinite(f.onlineMap.x)&&Number.isFinite(f.onlineMap.y)&&f.mapurl,f.id);
 assert(G.secretIndex.every(x=>x.map),'every Easter egg needs an internal map');
 let scenarios=0;
 for(const o of owners.filter(x=>x.map)){
