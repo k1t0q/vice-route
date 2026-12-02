@@ -1,0 +1,36 @@
+import {readFileSync} from 'node:fs';
+import {strict as assert} from 'node:assert';
+import vm from 'node:vm';
+const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+const scripts=[...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map(x=>x[1]);
+for(const source of scripts)new vm.Script(source);
+const context=vm.createContext({window:{}});
+vm.runInContext(scripts[0],context);vm.runInContext(scripts[1],context);
+const G=context.window.GUIDE,C=context.window.GuideCore;
+const owners=['finds','gangs','missions','secretIndex'].flatMap(k=>G[k]);
+for(const group of ['finds','gangs','missions','secretIndex'])assert.equal(new Set(G[group].map(x=>x.id)).size,G[group].length,`${group}: duplicate IDs`);
+assert.equal(G.secretIndex.length,50);
+assert(G.secretIndex.every(x=>x.map),'every Easter egg needs an internal map');
+let scenarios=0;
+for(const o of owners.filter(x=>x.map)){
+ const m=o.map;assert(Number.isFinite(m.x)&&Number.isFinite(m.y),o.id);
+ const bounds=C.mapBounds(m,G.modalMapTiles);assert(bounds,o.id);
+ for(let x=bounds.left;x<bounds.right;x++)for(let y=bounds.top;y<bounds.bottom;y++)assert(G.modalMapTiles[`5/${x}/${y}`],`${o.id}: hole in saved map`);
+ if(o.mapTileKey)assert(G.mapThumbTiles[o.mapTileKey],`${o.id}: missing thumbnail`);
+ for(const [w,h] of [[280,340],[390,340],[814,420],[1200,420]])for(const zoom of [5,6,7])for(const pan of [{x:0,y:0},{x:-1e5,y:-1e5},{x:1e5,y:1e5}]){
+  const v=C.mapViewport(m,bounds,w,h,zoom,pan),tx=(m.x+16384)/1024,ty=(16384-m.y)/1024;
+  const left=w/2+v.x+(bounds.left-tx)*256*v.scale,right=w/2+v.x+(bounds.right-tx)*256*v.scale;
+  const top=h/2+v.y+(bounds.top-ty)*256*v.scale,bottom=h/2+v.y+(bounds.bottom-ty)*256*v.scale;
+  assert(left<=1e-6&&right>=w-1e-6&&top<=1e-6&&bottom>=h-1e-6,`${o.id}: empty edge at ${w}px, zoom ${zoom}`);
+  if(pan.x===0&&pan.y===0)assert(w/2+v.x>=0&&w/2+v.x<=w&&h/2+v.y>=0&&h/2+v.y<=h,`${o.id}: reset hides marker`);
+  scenarios++;
+ }
+}
+for(const m of G.missions)for(const id of [...m.before,...m.items])assert(G.finds.some(f=>f.id===id),`${m.id}: missing find ${id}`);
+const initial={items:Object.fromEntries(G.finds.map(f=>[f.id,'done'])),missions:Object.fromEntries([...G.missions.map(m=>m.id),...G.secrets.map(s=>s.id),...G.secretIndex.map(s=>'secret-'+s.id)].map(id=>[id,true])),queue:owners.filter(x=>G.finds.includes(x)).map(x=>'find:'+x.id),counters:{},notes:{}};
+const clean=C.cleanState(JSON.parse(JSON.stringify(initial)),G);
+assert.equal(Object.keys(clean.items).length,G.finds.length);
+for(const id of Object.keys(initial.missions))assert.equal(clean.missions[id],true,`lost progress: ${id}`);
+assert.equal(clean.queue.length,G.finds.length);
+for(const [k,v] of Object.entries(G.modalMapTiles))assert(v.startsWith('data:image/'),`external tile ${k}`);
+console.log(`Passed: ${owners.filter(x=>x.map).length} internal maps, ${scenarios} viewport checks, all 50 Easter eggs, progress round trip, item links and script syntax.`);
