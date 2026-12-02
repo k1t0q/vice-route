@@ -19,7 +19,7 @@ for(const o of owners.filter(x=>x.map)){
  const bounds=C.mapBounds(m,G.modalMapTiles);assert(bounds,o.id);
  for(let x=bounds.left;x<bounds.right;x++)for(let y=bounds.top;y<bounds.bottom;y++)assert(G.modalMapTiles[`5/${x}/${y}`],`${o.id}: hole in saved map`);
  if(o.mapTileKey)assert(G.mapThumbTiles[o.mapTileKey],`${o.id}: missing thumbnail`);
- for(const [w,h] of [[280,340],[390,340],[814,420],[1200,420]])for(const zoom of [5,6,7])for(const pan of [{x:0,y:0},{x:-1e5,y:-1e5},{x:1e5,y:1e5}]){
+ for(const [w,h] of [[280,340],[390,340],[814,420],[1200,420]])for(const zoom of [5,5.25,5.5,6,6.5,7])for(const pan of [{x:0,y:0},{x:-1e5,y:-1e5},{x:1e5,y:1e5}]){
   const v=C.mapViewport(m,bounds,w,h,zoom,pan),tx=(m.x+16384)/1024,ty=(16384-m.y)/1024;
   const left=w/2+v.x+(bounds.left-tx)*256*v.scale,right=w/2+v.x+(bounds.right-tx)*256*v.scale;
   const top=h/2+v.y+(bounds.top-ty)*256*v.scale,bottom=h/2+v.y+(bounds.bottom-ty)*256*v.scale;
@@ -36,3 +36,16 @@ for(const id of Object.keys(initial.missions))assert.equal(clean.missions[id],tr
 assert.equal(clean.queue.length,G.finds.length);
 for(const [k,v] of Object.entries(G.modalMapTiles))assert(v.startsWith('data:image/'),`external tile ${k}`);
 console.log(`Passed: ${owners.filter(x=>x.map).length} internal maps, ${scenarios} viewport checks, all 50 Easter eggs, progress round trip, item links and script syntax.`);
+
+// Pinch: continuous zoom, focal-point anchoring, and upper/lower limits.
+const pm={x:0,y:0},pb={left:10,right:22,top:10,bottom:22},w=390,h=340;
+const a={x:120,y:100},b={x:160,y:150};
+const initialView=C.mapViewport(pm,pb,w,h,5.5,{x:0,y:0});
+const pinch=C.mapPinch(pm,pb,w,h,5.5,{x:0,y:0},a,b,1.4);
+const finalView=C.mapViewport(pm,pb,w,h,pinch.zoom,pinch.pan);
+assert(pinch.zoom>5.5&&pinch.zoom<7);
+assert(Math.abs((a.x-w/2-initialView.x)/initialView.scale-(b.x-w/2-finalView.x)/finalView.scale)<1e-6);
+assert(Math.abs((a.y-h/2-initialView.y)/initialView.scale-(b.y-h/2-finalView.y)/finalView.scale)<1e-6);
+assert.equal(C.mapPinch(pm,pb,w,h,6,{x:0,y:0},a,a,100).zoom,7);
+assert.equal(C.mapPinch(pm,pb,w,h,6,{x:0,y:0},a,a,0.001).zoom,5);
+console.log('Passed: pinch zoom, focal-point anchoring and limits.');
