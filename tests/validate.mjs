@@ -58,3 +58,6 @@ const previous=C.changeMarks(undoState,[['items','a','done'],['missions','new',t
 assert.equal(undoState.items.a,'done');assert.equal(undoState.missions.new,true);C.revertMarks(undoState,previous);assert.equal(JSON.stringify(undoState),'{"items":{"a":"skip"},"missions":{"old":true},"counters":{}}');
 for(const m of G.missions)for(const stage of m.stages||[])if(stage.findId){assert(G.finds.some(f=>f.id===stage.findId));const migrated=C.cleanState({items:{},missions:{['stage:'+m.id+':'+stage.id]:true}},G);assert.equal(migrated.items[stage.findId],'done');}
 console.log('Passed: deduplicated mission finds, reversible marking and linked quest-stage migration.');
+
+for(const m of G.missions)if(m.earlySafety){for(const id of m.earlySafety.items)assert(G.finds.some(f=>f.id===id),m.id+' missing audit item '+id);for(const id of m.earlySafety.jobs)assert(G.missions.some(x=>x.id===id),m.id+' missing audit job '+id)}
+assert(G.missions.find(m=>m.id==='m137').earlySafety.jobs.includes('m120'));assert(G.missions.find(m=>m.id==='swamped').earlySafety.jobs.includes('bell'));assert(G.safety[5].cutoffs.includes('m158'));console.log('Passed: mission-specific missable deadlines.');
