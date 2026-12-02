@@ -61,3 +61,6 @@ console.log('Passed: deduplicated mission finds, reversible marking and linked q
 
 for(const m of G.missions)if(m.earlySafety){for(const id of m.earlySafety.items)assert(G.finds.some(f=>f.id===id),m.id+' missing audit item '+id);for(const id of m.earlySafety.jobs)assert(G.missions.some(x=>x.id===id),m.id+' missing audit job '+id)}
 assert(G.missions.find(m=>m.id==='m137').earlySafety.jobs.includes('m120'));assert(G.missions.find(m=>m.id==='swamped').earlySafety.jobs.includes('bell'));assert(G.safety[5].cutoffs.includes('m158'));console.log('Passed: mission-specific missable deadlines.');
+
+for(const m of G.missions){assert(typeof m.goal==='string'&&m.goal.trim().length>=12&&m.goal.length<=220,'Missing or oversized mission goal: '+m.id)}
+console.log('Passed: '+G.missions.length+' mission goals (main and optional).');
