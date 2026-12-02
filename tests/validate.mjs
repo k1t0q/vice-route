@@ -51,3 +51,10 @@ assert.equal(C.mapPinch(pm,pb,w,h,6,{x:0,y:0},a,a,0.001).zoom,5);
 console.log('Passed: pinch zoom, focal-point anchoring and limits.');
 
 const staged=G.missions.filter(m=>m.stages?.length);assert(staged.length>=7);for(const m of staged){assert.equal(new Set(m.stages.map(s=>s.id)).size,m.stages.length);for(const s of m.stages){const k='stage:'+m.id+':'+s.id;const round=C.cleanState({items:{},missions:{[k]:true}},G);assert.equal(round.missions[k],true,k)}}console.log('Passed: '+staged.reduce((n,m)=>n+m.stages.length,0)+' quest stages and progress round trip.');
+
+const split=C.uniqueMissionFinds({before:['a','a','b'],items:['b','c','c']});assert.equal(JSON.stringify(split),'{"before":["a","b"],"items":["c"]}');
+const undoState={items:{a:'skip'},missions:{old:true},counters:{}};
+const previous=C.changeMarks(undoState,[['items','a','done'],['missions','new',true],['missions','old',false],['counters','x',2]]);
+assert.equal(undoState.items.a,'done');assert.equal(undoState.missions.new,true);C.revertMarks(undoState,previous);assert.equal(JSON.stringify(undoState),'{"items":{"a":"skip"},"missions":{"old":true},"counters":{}}');
+for(const m of G.missions)for(const stage of m.stages||[])if(stage.findId){assert(G.finds.some(f=>f.id===stage.findId));const migrated=C.cleanState({items:{},missions:{['stage:'+m.id+':'+stage.id]:true}},G);assert.equal(migrated.items[stage.findId],'done');}
+console.log('Passed: deduplicated mission finds, reversible marking and linked quest-stage migration.');

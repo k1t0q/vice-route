@@ -47,5 +47,6 @@ set('side212','Финал Dodos Rising.', ['После Twin Flames дождис�
 if(M('kyle1'))M('kyle1').items=M('kyle1').items.filter(id=>id!=='strawberry');
 const berry=g.finds.find(f=>f.id==='strawberry');if(berry){berry.deadline='Во время Collect Chemicals for Kyle — попробовать';berry.missRisk='check';berry.note='Временная прибавка характеристик. PowerPyx не считает отказ необратимой потерей.';berry.source='kyleChem'}
 
+for(const [mid,sid,fid] of [['kyle2','berry','strawberry'],['side207','reward','flush']]){const m=M(mid),stage=m?.stages?.find(s=>s.id===sid);if(stage&&g.finds.some(f=>f.id===fid))stage.findId=fid}
 g.coverage.missionDetailed=g.missions.filter(m=>m.verified==='detail').length;
 })(window.GUIDE);
