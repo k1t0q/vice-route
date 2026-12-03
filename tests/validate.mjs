@@ -2,7 +2,7 @@ import {readFileSync} from 'node:fs';
 import {strict as assert} from 'node:assert';
 import vm from 'node:vm';
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
-const scripts=[...html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)].map(x=>{const src=x[1].match(/\bsrc="([^"]+)"/);return src?readFileSync(new URL('../'+src[1],import.meta.url),'utf8'):x[2]});
+const scripts=[...html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)].map(x=>{const src=x[1].match(/\bsrc="([^"]+)"/);return src?readFileSync(new URL('../'+src[1].split('?')[0],import.meta.url),'utf8'):x[2]});
 for(const source of scripts)new vm.Script(source);
 const context=vm.createContext({window:{}});
 for(const script of scripts){vm.runInContext(script,context);if(context.window.GuideCore)break;}
@@ -74,3 +74,5 @@ const beforePower=at('m135'),bp=C.upcomingSafety(beforePower,G);assert.equal(bp.
 const beforeCheckout=at('m70'),bc=C.upcomingSafety(beforeCheckout,G);assert.equal(bc.next.id,'checkout');assert(bc.before.includes('vicki'));
 const markState=at('m21');const nextMark=C.changeMarks(markState,[['missions','m27',true]]);assert.equal(C.upcomingSafety(markState,G).last.id,'m27');C.revertMarks(markState,nextMark);assert.equal(C.upcomingSafety(markState,G).next.id,'m27');
 console.log('Passed: next-mission safety, active windows, separate in-mission finds, undo and persistent progress.');
+
+const cowboy=G.finds.find(f=>f.id==='cowboy');assert(cowboy?.onlineMap||cowboy?.map,'cowboy map missing');assert(cowboy.mapurl,'cowboy map link missing');

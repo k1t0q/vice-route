@@ -8,7 +8,7 @@ function load(rev){
  const html=read('index.html',rev),context=vm.createContext({window:{}});
  for(const script of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)){
   const src=script[1].match(/\bsrc="([^"]+)"/);
-  vm.runInContext(src?read(src[1],rev):script[2],context);
+  vm.runInContext(src?read(src[1].split('?')[0],rev):script[2],context);
   if(context.window.GuideCore)break;
  }
  return {html,G:context.window.GUIDE,C:context.window.GuideCore};
