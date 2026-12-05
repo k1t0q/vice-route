@@ -76,3 +76,24 @@ const markState=at('m21');const nextMark=C.changeMarks(markState,[['missions','m
 console.log('Passed: next-mission safety, active windows, separate in-mission finds, undo and persistent progress.');
 
 const cowboy=G.finds.find(f=>f.id==='cowboy');assert(cowboy?.onlineMap||cowboy?.map,'cowboy map missing');assert(cowboy.mapurl,'cowboy map link missing');
+
+// Release regression: all gallery photographs ship locally; every salon has both heroes.
+const ink=context.window.VICE_TATTOOS;
+assert(ink&&ink.items.length>=490,'tattoo catalogue missing');
+assert.equal(new Set(ink.items.map(t=>t.id)).size,ink.items.length,'duplicate tattoo IDs');
+for(const f of G.finds.filter(f=>f.cat==='Тату-салоны')){
+ const rows=ink.items.filter(t=>t.salons.includes(ink.salons[f.id]));
+ assert(rows.some(t=>t.who.includes('jason')),`${f.id}: Jason gallery missing`);
+ assert(rows.some(t=>t.who.includes('lucia')),`${f.id}: Lucia gallery missing`);
+}
+for(const t of ink.items){const bytes=readFileSync(new URL('../'+t.image,import.meta.url));assert.equal(bytes.subarray(0,4).toString(),'RIFF',t.id);assert.equal(bytes.subarray(8,12).toString(),'WEBP',t.id)}
+for(const key of ink.mapTiles)assert(readFileSync(new URL('../assets/map/3-'+key+'.webp',import.meta.url)).length>0,key);
+assert(ink.mapTiles.includes('3-3'),'central map tile must not be dropped');
+const atlasScope=vm.createContext({G,state:{items:{}},category:'Все',findOnly:'Все',query:''});
+vm.runInContext(html.match(/function atlasRows\(\)\{[\s\S]*?(?=\nfunction renderAtlas)/)[0],atlasScope);
+assert(vm.runInContext("atlasRows().every(r=>r.kind!=='mission'&&r.cat!=='Задание')",atlasScope),'missions on atlas');
+vm.runInContext("category='Тату-салоны'",atlasScope);
+assert.equal(vm.runInContext('atlasRows().length',atlasScope),11);
+vm.runInContext("query='Blood Sugar'",atlasScope);
+assert.equal(vm.runInContext('atlasRows().length',atlasScope),1);
+console.log('Passed: 11 character galleries, 490 local images, map tiles, atlas categories and search.');
