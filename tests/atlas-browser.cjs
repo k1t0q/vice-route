@@ -44,6 +44,7 @@ const root=path.resolve(__dirname,'..');
  await page.locator('[data-atlas-close]').tap();
  await page.locator('#search').fill('FR36');
  assert.equal(await page.locator('.atlas-results [data-atlas-select]').count(),7,'all sourced FR36 parking spots');
+ assert.equal(await page.locator('.atlas-results').textContent().then(t=>t.includes('координаты не подтверждены')),false,'sourced parking coordinates must not be marked missing');
  await page.locator('#search').fill('Feroci');
  assert.equal(await page.locator('.atlas-results [data-atlas-select]').count(),7,'all sourced Feroci parking spots');
  await page.locator('#search').fill('');
