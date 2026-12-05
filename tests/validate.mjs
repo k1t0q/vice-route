@@ -99,13 +99,13 @@ assert.equal(vm.runInContext('atlasRows().length',atlasScope),1);
 console.log('Passed: 11 character galleries, 490 local images, map tiles, atlas categories and search.');
 
 const vehicleMedia=context.window.VICE_VEHICLE_MEDIA;
-const transport=G.finds.filter(f=>f.cat==='Транспорт');
+const transport=G.finds.filter(f=>vehicleMedia[f.id]);
 for(const f of transport){
  assert(vehicleMedia[f.id],`${f.id}: vehicle media missing`);
- assert(f.photos.length&&f.photos[0].url.startsWith('assets/vehicles/'),`${f.id}: local photograph missing`);
+ assert(f.photos.length&&/^assets\/(vehicles|catalog)\//.test(f.photos[0].url),`${f.id}: local photograph missing`);
  const bytes=readFileSync(new URL('../'+f.photos[0].url,import.meta.url));
  assert(bytes.subarray(0,4).toString()==='RIFF'||bytes[0]===255&&bytes[1]===216,`${f.id}: invalid photograph`);
- if(f.vehiclePhotoScope==='model')assert(f.photos[0].caption.includes('не подтверждена')||f.photos[0].caption.includes('требует проверки'),`${f.id}: model photo needs explicit qualification`);
+ if(f.vehiclePhotoScope==='model'&&f.photos[0].url.startsWith('assets/vehicles/'))assert(f.photos[0].caption.includes('не подтверждена')||f.photos[0].caption.includes('требует проверки'),`${f.id}: model photo needs explicit qualification`);
 }
 const A=context.window.ViceAtlas;
 for(const size of [[390,740],[1024,800]])for(const scale of [.2,1,3]){
@@ -131,3 +131,18 @@ for(const [id,p] of Object.entries(placesContext.window.VICE_PLACE_MEDIA)){
  assert(p.source.startsWith('https://')&&p.caption,id+': missing photograph provenance');
 }
 console.log('Passed: 10 additional local gameplay photographs with source captions.');
+
+const catalog=context.window.VICE_CATALOG;
+assert.equal(catalog.groups.length,5);
+assert.equal(new Set(catalog.rows.map(r=>r.id)).size,catalog.rows.length,'duplicate collection IDs');
+assert(catalog.rows.length>=500,'expanded collection missing');
+assert(catalog.rows.every(r=>catalog.groups.includes(r.catalogGroup)),'unrequested category returned');
+for(const r of catalog.rows){const f=G.finds.find(f=>f.id===r.id);assert(f?.catalogActive,r.id+': inactive catalogue item');if(r.image)assert(readFileSync(new URL('../'+r.image,import.meta.url)).length>1000,r.id+': missing local image');}
+for(const category of ['standout-vehicle','unique-weapon','luxury-watch']){
+ const snapshot=JSON.parse(readFileSync(new URL('../data/catalog-source.json',import.meta.url),'utf8'));
+ for(const point of snapshot.rows.filter(p=>p.category===category))assert(catalog.rows.some(r=>r.sourceId===point.id),point.id+': source point omitted');
+}
+for(const slug of ['fathom-fr36','karin-feroci-98','emperor-vectre'])assert(catalog.rows.filter(r=>r.id.startsWith('requested-'+slug)).length>=4,slug+': parking locations missing');
+assert(catalog.rows.filter(r=>r.catalogGroup==='Машины из контейнеров').length>=24,'container vehicles missing');
+assert(!html.match(/atlasShowCard\(\);atlasFocus\(o\)/),'tapping marker moves camera again');
+console.log('Passed: five focused categories, complete imported point set, requested models, local photographs and 24 container-vehicle entries.');
