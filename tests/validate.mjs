@@ -89,7 +89,7 @@ for(const f of G.finds.filter(f=>f.cat==='Тату-салоны')){
 for(const t of ink.items){const bytes=readFileSync(new URL('../'+t.image,import.meta.url));assert.equal(bytes.subarray(0,4).toString(),'RIFF',t.id);assert.equal(bytes.subarray(8,12).toString(),'WEBP',t.id)}
 for(const key of ink.mapTiles)assert(readFileSync(new URL('../assets/map/3-'+key+'.webp',import.meta.url)).length>0,key);
 assert(ink.mapTiles.includes('3-3'),'central map tile must not be dropped');
-const atlasScope=vm.createContext({G,state:{items:{}},category:'Все',findOnly:'Все',query:''});
+const atlasScope=vm.createContext({G,state:{items:{}},category:'Все',findOnly:'Все',query:'',atlasSelection:null});
 vm.runInContext(html.match(/function atlasRows\(\)\{[\s\S]*?(?=\nfunction renderAtlas)/)[0],atlasScope);
 assert(vm.runInContext("atlasRows().every(r=>r.kind!=='mission'&&r.cat!=='Задание')",atlasScope),'missions on atlas');
 vm.runInContext("category='Тату-салоны'",atlasScope);
@@ -97,3 +97,26 @@ assert.equal(vm.runInContext('atlasRows().length',atlasScope),11);
 vm.runInContext("query='Blood Sugar'",atlasScope);
 assert.equal(vm.runInContext('atlasRows().length',atlasScope),1);
 console.log('Passed: 11 character galleries, 490 local images, map tiles, atlas categories and search.');
+
+const vehicleMedia=context.window.VICE_VEHICLE_MEDIA;
+const transport=G.finds.filter(f=>f.cat==='Транспорт');
+for(const f of transport){
+ assert(vehicleMedia[f.id],`${f.id}: vehicle media missing`);
+ assert(f.photos.length&&f.photos[0].url.startsWith('assets/vehicles/'),`${f.id}: local photograph missing`);
+ const bytes=readFileSync(new URL('../'+f.photos[0].url,import.meta.url));
+ assert(bytes.subarray(0,4).toString()==='RIFF'||bytes[0]===255&&bytes[1]===216,`${f.id}: invalid photograph`);
+ if(f.vehiclePhotoScope==='model')assert(f.photos[0].caption.includes('не подтверждена')||f.photos[0].caption.includes('требует проверки'),`${f.id}: model photo needs explicit qualification`);
+}
+const A=context.window.ViceAtlas;
+for(const size of [[390,740],[1024,800]])for(const scale of [.2,1,3]){
+ const camera={x:1700,y:1900,scale},point={x:123,y:234},next=A.zoomAt(camera,...size,point,1.3);
+ for(const [axis,index] of [['x',0],['y',1]])assert(Math.abs(camera[axis]+(point[axis]-size[index]/2)/scale-next[axis]-(point[axis]-size[index]/2)/next.scale)<1e-8,'atlas zoom focal point moved');
+}
+const crowded=Array.from({length:120},(_,i)=>({key:String(i),x:100+i%12*5,y:100+Math.floor(i/12)*5}));
+const grouped=A.clusters(crowded,.5,'7');assert(grouped.some(g=>g.length===1&&g[0].key==='7'),'selected marker must stay independently visible');assert.equal(grouped.flat().length,120);
+const labels=A.labelLayout(crowded.map(p=>({...p,width:120})),390,740);const boxes=labels.map(l=>{const p=crowded.find(p=>p.key===l.key);return {x:l.side>0?p.x+22:p.x-142,y:p.y-14,w:120,h:28}});
+for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++){const a=boxes[i],b=boxes[j];assert(!(a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y),'atlas labels overlap')}
+for(const key of context.window.VICE_ATLAS_DATA.tiles)assert(readFileSync(new URL('../assets/map/'+key.replaceAll('/','-')+'.webp',import.meta.url)).length,'missing local atlas detail');
+assert(!html.match(/function mapThumb\(owner,kind\)\{[^\n]*<img/),'nested map preview returned');
+assert(html.includes('navigateAtlas(kind,id)'),'unified map routing missing');
+console.log(`Passed: ${transport.length} vehicle photographs, local map detail, clusters, label collisions and zoom anchors.`);
