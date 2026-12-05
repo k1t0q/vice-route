@@ -120,3 +120,14 @@ for(const key of context.window.VICE_ATLAS_DATA.tiles)assert(readFileSync(new UR
 assert(!html.match(/function mapThumb\(owner,kind\)\{[^\n]*<img/),'nested map preview returned');
 assert(html.includes('navigateAtlas(kind,id)'),'unified map routing missing');
 console.log(`Passed: ${transport.length} vehicle photographs, local map detail, clusters, label collisions and zoom anchors.`);
+
+// Extra images must refer to existing finds and local files, with explicit provenance.
+const placeMedia=readFileSync(new URL('../data/place-media.js',import.meta.url),'utf8');
+const placesContext=vm.createContext({window:{GUIDE:G}});vm.runInContext(placeMedia,placesContext);
+for(const [id,p] of Object.entries(placesContext.window.VICE_PLACE_MEDIA)){
+ assert(G.finds.some(f=>f.id===id),id+': orphan place photograph');
+ assert(p.image.startsWith('assets/photos/places/'),id+': external place image');
+ assert(readFileSync(new URL('../'+p.image,import.meta.url)).length>1000,id+': empty photograph');
+ assert(p.source.startsWith('https://')&&p.caption,id+': missing photograph provenance');
+}
+console.log('Passed: 10 additional local gameplay photographs with source captions.');
