@@ -137,7 +137,7 @@ assert.equal(catalog.groups.length,5);
 assert.equal(new Set(catalog.rows.map(r=>r.id)).size,catalog.rows.length,'duplicate collection IDs');
 assert(catalog.rows.length>=500,'expanded collection missing');
 assert(catalog.rows.every(r=>catalog.groups.includes(r.catalogGroup)),'unrequested category returned');
-for(const r of catalog.rows){const f=G.finds.find(f=>f.id===r.id);assert(f&&(f.catalogActive||f.catalogDuplicateOf===r.duplicateOf),r.id+': catalogue item missing or improperly hidden');if(r.image)assert(readFileSync(new URL('../'+r.image,import.meta.url)).length>1000,r.id+': missing local image');}
+for(const r of catalog.rows){const f=G.finds.find(f=>f.id===r.id);assert(f&&(f.catalogActive||f.catalogDuplicateOf===r.duplicateOf||f.catalogExcluded===r.excluded),r.id+': catalogue item missing or improperly hidden');if(r.image)assert(readFileSync(new URL('../'+r.image,import.meta.url)).length>1000,r.id+': missing local image');}
 for(const category of ['standout-vehicle','unique-weapon','luxury-watch']){
  const snapshot=JSON.parse(readFileSync(new URL('../data/catalog-source.json',import.meta.url),'utf8'));
  for(const point of snapshot.rows.filter(p=>p.category===category))assert(catalog.rows.some(r=>r.sourceId===point.id),point.id+': source point omitted');
@@ -158,4 +158,10 @@ for(const [from,to] of Object.entries(catalog.duplicates)){
 }
 const active=G.finds.filter(f=>f.catalogActive),norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
 for(let i=0;i<active.length;i++)for(let j=i+1;j<active.length;j++){const a=active[i],b=active[j],ma=a.catalogMap||a.map||a.onlineMap,mb=b.catalogMap||b.map||b.onlineMap;if(a.baseModel||b.baseModel||norm(a.name)!==norm(b.name)||!ma||!mb)continue;assert(Math.hypot(ma.x-mb.x,ma.y-mb.y)>200,'Repeated nearby special item: '+a.name)}
-console.log('Passed: six audited duplicates hidden, legacy saves and undo preserved, distinct spawn locations retained.');
+assert.equal(G.finds.filter(f=>f.catalogActive&&/sultan/i.test(f.name)).length,1,'Moses Sultan must have one catalogue card');assert(!G.finds.find(f=>f.id==='sultan').catalogActive);assert(G.finds.find(f=>f.id==='catalog-standout-vehicle-200').catalogActive);
+console.log('Passed: '+Object.keys(catalog.duplicates).length+' audited duplicates hidden, legacy saves and undo preserved, distinct spawn locations retained.');
+
+// Restored guides must remain reachable and visible in collection mode.
+const atlasCss=readFileSync(new URL("../assets/atlas-v2.css",import.meta.url),"utf8");
+for(const view of ["secrets","gangs"]){assert(html.includes(`data-view="${view}"`),view+": menu link missing");assert(!atlasCss.includes(`body.collection-app [data-view="${view}"]`),view+": hidden by collection stylesheet")}
+console.log("Passed: restored secret and glitch navigation is visible.");

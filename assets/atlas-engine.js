@@ -12,12 +12,12 @@ function create(opts){
  opts.plane.hidden=true;el.querySelector('.atlas-markers').hidden=true;
  const map=L.map(el,{crs:L.CRS.Simple,zoomControl:false,attributionControl:false,minZoom:-2.7,maxZoom:3,zoomSnap:0,zoomDelta:.5,inertia:true,inertiaDeceleration:2600,inertiaMaxSpeed:1500,easeLinearity:.25,zoomAnimation:true,fadeAnimation:false,markerZoomAnimation:true,bounceAtZoomLimits:false,tapTolerance:12,maxBounds:[[-4600,-500],[500,4600]],maxBoundsViscosity:.85});
  const transparent='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg==';
- const sourceVersion=opts.tileVersion||'day-bb19216b1685';
- const tileLayer=L.GridLayer.extend({createTile(coords,done){const img=document.createElement('img'),address=tileAddress(coords);img.alt='';img.decoding='async';img.dataset.detailLevel=String(address.z);const local=opts.tile(address.key);img.onload=()=>done(null,img);img.onerror=()=>{img.onerror=null;img.dataset.fallback='true';img.src=transparent};img.src=local||(address.z===5?transparent:`https://assets.gta6gps.com/tiles/${sourceVersion}/${address.key}.webp`);return img}});
+ // HD mosaics are served locally; no external tile dependency at high zoom.
+ const tileLayer=L.GridLayer.extend({createTile(coords,done){const img=document.createElement('img'),address=tileAddress(coords);img.alt='';img.decoding='async';img.dataset.detailLevel=String(this.options.hd?7:address.z);const local=this.options.hd?opts.hdTile?.(address.key):opts.tile(address.key);img.onload=()=>done(null,img);img.onerror=()=>{img.onerror=null;img.dataset.fallback='true';img.src=transparent};img.src=local||transparent;return img}});
  // The overview belongs below raster tiles, not in Leaflet's overlay pane above them.
  L.imageOverlay('assets/map/overview.webp',[[-4096,0],[0,4096]],{interactive:false,pane:'tilePane',zIndex:0}).addTo(map);
  new tileLayer({tileSize:128,zIndex:1,noWrap:true,minZoom:-2.7,maxZoom:3,minNativeZoom:0,maxNativeZoom:0,updateWhenIdle:true,keepBuffer:2,bounds:[[-4096,0],[0,4096]]}).addTo(map);
- new tileLayer({tileSize:128,zIndex:2,noWrap:true,minZoom:.5,maxZoom:3,minNativeZoom:1,maxNativeZoom:2,updateWhenIdle:true,keepBuffer:2,bounds:[[-4096,0],[0,4096]]}).addTo(map);
+ new tileLayer({tileSize:128,zIndex:2,hd:true,noWrap:true,minZoom:.5,maxZoom:3,minNativeZoom:0,maxNativeZoom:0,updateWhenIdle:true,keepBuffer:0,bounds:[[-4096,0],[0,4096]]}).addTo(map);
  const markers=new Map(),clusterMarkers=new Map(),areas=L.layerGroup().addTo(map);let selected=opts.selected,dead=false;
  const ll=p=>L.latLng(-p.y,p.x);
  const click=(e,fn)=>{L.DomEvent.stop(e);fn()};
