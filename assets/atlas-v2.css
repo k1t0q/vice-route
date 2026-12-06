@@ -34,3 +34,11 @@ body.atlas-view .toolbar{position:relative;z-index:20;overflow:visible;flex-shri
 .tattoo-filters>label{min-width:0;width:100%}
 .tattoo-filters input,.tattoo-filters select{display:block;width:100%;min-width:0;max-width:100%;min-height:44px;box-sizing:border-box}
 .tattoo-filters select{overflow:hidden;text-overflow:ellipsis}
+
+.atlas-category-options{border:0;padding:0;margin:0 0 12px;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.atlas-category-options legend{padding:0 0 8px;font-size:14px;color:var(--muted)}
+.atlas-category-option{display:flex;align-items:center;gap:10px;min-height:44px;min-width:0;padding:10px;border:1px solid var(--line);border-radius:9px;background:#1c1923;font-size:14px;line-height:1.35;cursor:pointer}
+.atlas-category-option input{appearance:auto;-webkit-appearance:checkbox;accent-color:#c4b5fd;width:18px;height:18px;min-width:18px;margin:0;flex:none}
+.atlas-category-option:has(input:checked){background:#302842;border-color:#8573ba}
+.atlas-category-all{grid-column:1/-1}
+.atlas-filter-toggle span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

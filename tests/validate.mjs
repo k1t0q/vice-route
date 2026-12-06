@@ -96,6 +96,13 @@ vm.runInContext("category='Тату-салоны'",atlasScope);
 assert.equal(vm.runInContext('atlasRows().length',atlasScope),11);
 vm.runInContext("query='Blood Sugar'",atlasScope);
 assert.equal(vm.runInContext('atlasRows().length',atlasScope),1);
+
+vm.runInContext("category=['Оружие','Часы'];query=''",atlasScope);
+assert.equal(vm.runInContext('atlasRows().length',atlasScope),G.finds.filter(f=>f.catalogActive&&['Оружие','Часы'].includes(f.catalogGroup)).length,'combined weapon/watch filter must be a union');
+vm.runInContext("category=['Машины','Машины из контейнеров']",atlasScope);
+assert.equal(vm.runInContext('atlasRows().length',atlasScope),G.finds.filter(f=>f.catalogActive&&['Машины','Машины из контейнеров'].includes(f.catalogGroup)).length,'combined car/container filter must be a union');
+vm.runInContext("category=[]",atlasScope);assert.equal(vm.runInContext('atlasRows().length',atlasScope),0,'no checked categories must hide every marker');
+
 console.log('Passed: 11 character galleries, 490 local images, map tiles, atlas categories and search.');
 
 const vehicleMedia=context.window.VICE_VEHICLE_MEDIA;
