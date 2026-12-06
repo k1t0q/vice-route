@@ -11,9 +11,9 @@ function create(opts){
  const camera=opts.camera||{x:1735,y:1923,scale:Math.max(el.clientWidth/2300,el.clientHeight/2800)};
  opts.plane.hidden=true;el.querySelector('.atlas-markers').hidden=true;
  const map=L.map(el,{crs:L.CRS.Simple,zoomControl:false,attributionControl:false,minZoom:-2.7,maxZoom:3,zoomSnap:0,zoomDelta:.5,inertia:true,inertiaDeceleration:2600,inertiaMaxSpeed:1500,easeLinearity:.25,zoomAnimation:true,fadeAnimation:false,markerZoomAnimation:false,bounceAtZoomLimits:false,tapTolerance:12,maxBounds:[[-4600,-500],[500,4600]],maxBoundsViscosity:.85});
- const transparent='data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=';
+ const transparent='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg==';
  const sourceVersion=opts.tileVersion||'day-bb19216b1685';
- const tileLayer=L.GridLayer.extend({createTile(coords,done){const img=document.createElement('img'),address=tileAddress(coords);img.alt='';img.decoding='async';img.dataset.detailLevel=String(address.z);const local=opts.tile(address.key);img.onload=()=>done(null,img);img.onerror=()=>{img.onerror=null;img.onload=null;img.src=transparent;done(null,img)};img.src=local||(address.z===5?transparent:`https://assets.gta6gps.com/tiles/${sourceVersion}/${address.key}.webp`);return img}});
+ const tileLayer=L.GridLayer.extend({createTile(coords,done){const img=document.createElement('img'),address=tileAddress(coords);img.alt='';img.decoding='async';img.dataset.detailLevel=String(address.z);const local=opts.tile(address.key);img.onload=()=>done(null,img);img.onerror=()=>{img.onerror=null;img.dataset.fallback='true';img.src=transparent};img.src=local||(address.z===5?transparent:`https://assets.gta6gps.com/tiles/${sourceVersion}/${address.key}.webp`);return img}});
  // The overview belongs below raster tiles, not in Leaflet's overlay pane above them.
  L.imageOverlay('assets/map/overview.webp',[[-4096,0],[0,4096]],{interactive:false,pane:'tilePane',zIndex:0}).addTo(map);
  new tileLayer({tileSize:128,zIndex:1,noWrap:true,minZoom:-2.7,maxZoom:3,minNativeZoom:0,maxNativeZoom:0,updateWhenIdle:true,keepBuffer:2,bounds:[[-4096,0],[0,4096]]}).addTo(map);

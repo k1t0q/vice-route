@@ -5,10 +5,19 @@ const root=path.resolve(__dirname,'..');
 try{browser=await webkit.launch({headless:true});const page=await browser.newPage({viewport:{width:393,height:852},deviceScaleFactor:3,isMobile:true,hasTouch:true}),errors=[],remote=[];page.on('pageerror',e=>errors.push(e.message));
 // Offline test: cached HD tiles must render without a successful external request.
 await page.route('https://assets.gta6gps.com/**',r=>{remote.push(r.request().url());return r.abort()});
-await page.goto(`http://127.0.0.1:${server.address().port}/#atlas`);await page.locator('[data-atlas-select="find:catalog-scoop-container-005"]').evaluate(el=>el.click());await page.locator('[data-atlas-close]').tap();
+await page.addInitScript(()=>{if(!localStorage.getItem('vice-route-v1'))localStorage.setItem('vice-route-v1',JSON.stringify({items:{'catalog-vehicle-spawn-127':'done'},missions:{}}))});
+await page.goto(`http://127.0.0.1:${server.address().port}/#atlas`);await page.locator('[data-find-status="Все"]').evaluate(el=>el.click());
+for(const id of ['catalog-vehicle-spawn-127','standout-declassecalientepicador-70'])assert.equal(await page.locator(`[data-atlas-select="find:${id}"]`).count(),0,'duplicate must not appear in map list');
+assert.equal(await page.locator('[data-atlas-select="find:scoop-royal"]').count(),1);
+await page.locator('[data-atlas-select="find:scoop-royal"]').evaluate(el=>el.click());assert(await page.locator('[data-item="scoop-royal"]').isChecked(),'old duplicate completion must appear on the surviving card');
+await page.locator('[data-item="scoop-royal"]').evaluate(el=>el.click());
+await page.reload();await page.locator('[data-atlas-select="find:scoop-royal"]').evaluate(el=>el.click());assert(!(await page.locator('[data-item="scoop-royal"]').isChecked()),'cleared completion must stay cleared after reload');await page.locator('[data-atlas-close]').tap();
+await page.locator('[data-atlas-select="find:catalog-scoop-container-005"]').evaluate(el=>el.click());await page.locator('[data-atlas-close]').tap();
 const layer=page.locator('.leaflet-image-layer');assert(await layer.evaluate(el=>!!el.closest('.leaflet-tile-pane')),'overview must be below detailed tiles, not in overlay pane');
 for(let i=0;i<6;i++){await page.locator('[data-atlas-zoom="1"]').tap();await page.waitForTimeout(300)}
 await page.waitForFunction(()=>[...document.querySelectorAll('img[data-detail-level="7"]')].filter(i=>i.complete&&i.naturalWidth===512).length>=4);
+await page.waitForFunction(()=>[...document.querySelectorAll('.leaflet-tile')].every(i=>i.complete&&i.naturalWidth>0));
+const fallback=page.locator('.leaflet-tile[src^="data:image/png"]');assert(await fallback.count()>0,'offline/missing tiles must use the transparent fallback');assert(await fallback.evaluateAll(imgs=>imgs.every(i=>i.naturalWidth===1)),'fallback images must decode successfully in Safari');
 const details=page.locator('img[data-detail-level="7"]');assert(await details.count()>0,'higher zoom must request level 7 instead of stretching level 5');
 const visible=await details.evaluateAll(imgs=>imgs.filter(i=>i.naturalWidth===512).map(i=>({width:i.getBoundingClientRect().width,pixels:i.naturalWidth})));assert(visible.every(i=>i.width<=i.pixels),'native HD tile must not be stretched past source pixels');
 assert.equal(await page.locator('.leaflet-tile-container').last().evaluate(el=>Number(getComputedStyle(el.parentElement).zIndex)),2,'detail tile z-index');

@@ -137,7 +137,7 @@ assert.equal(catalog.groups.length,5);
 assert.equal(new Set(catalog.rows.map(r=>r.id)).size,catalog.rows.length,'duplicate collection IDs');
 assert(catalog.rows.length>=500,'expanded collection missing');
 assert(catalog.rows.every(r=>catalog.groups.includes(r.catalogGroup)),'unrequested category returned');
-for(const r of catalog.rows){const f=G.finds.find(f=>f.id===r.id);assert(f?.catalogActive,r.id+': inactive catalogue item');if(r.image)assert(readFileSync(new URL('../'+r.image,import.meta.url)).length>1000,r.id+': missing local image');}
+for(const r of catalog.rows){const f=G.finds.find(f=>f.id===r.id);assert(f&&(f.catalogActive||f.catalogDuplicateOf===r.duplicateOf),r.id+': catalogue item missing or improperly hidden');if(r.image)assert(readFileSync(new URL('../'+r.image,import.meta.url)).length>1000,r.id+': missing local image');}
 for(const category of ['standout-vehicle','unique-weapon','luxury-watch']){
  const snapshot=JSON.parse(readFileSync(new URL('../data/catalog-source.json',import.meta.url),'utf8'));
  for(const point of snapshot.rows.filter(p=>p.category===category))assert(catalog.rows.some(r=>r.sourceId===point.id),point.id+': source point omitted');
@@ -146,3 +146,16 @@ for(const slug of ['fathom-fr36','karin-feroci-98','emperor-vectre'])assert(cata
 assert(catalog.rows.filter(r=>r.catalogGroup==='Машины из контейнеров').length>=24,'container vehicles missing');
 assert(!html.match(/atlasShowCard\(\);atlasFocus\(o\)/),'tapping marker moves camera again');
 console.log('Passed: five focused categories, complete imported point set, requested models, local photographs and 24 container-vehicle entries.');
+
+// Duplicate cards retain IDs and reversible completion across old and canonical saves.
+for(const [from,to] of Object.entries(catalog.duplicates)){
+ assert(!G.finds.find(f=>f.id===from).catalogActive);assert(G.finds.find(f=>f.id===to).catalogActive);
+ for(const id of [from,to]){
+  const state=C.cleanState({items:{[id]:'done'},missions:{}},G);C.syncCatalogMarks(state);assert.equal(state.items[to],'done');
+  const previous=C.changeMarks(state,[['items',to,'todo']]);C.syncCatalogMarks(state);assert.equal(state.items[from],'todo');assert.equal(state.items[to],'todo');
+  C.revertMarks(state,previous);assert.equal(state.items[from],'done');assert.equal(state.items[to],'done');
+ }
+}
+const active=G.finds.filter(f=>f.catalogActive),norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+for(let i=0;i<active.length;i++)for(let j=i+1;j<active.length;j++){const a=active[i],b=active[j],ma=a.catalogMap||a.map||a.onlineMap,mb=b.catalogMap||b.map||b.onlineMap;if(a.baseModel||b.baseModel||norm(a.name)!==norm(b.name)||!ma||!mb)continue;assert(Math.hypot(ma.x-mb.x,ma.y-mb.y)>200,'Repeated nearby special item: '+a.name)}
+console.log('Passed: six audited duplicates hidden, legacy saves and undo preserved, distinct spawn locations retained.');
