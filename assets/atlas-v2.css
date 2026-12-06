@@ -27,3 +27,10 @@ body.atlas-view .toolbar{position:relative;z-index:20;overflow:visible;flex-shri
 .atlas-search-results strong{display:block;font-size:14px}.atlas-search-results small{display:block;font-size:12px;color:#b9adca;margin-top:4px}
 
 .atlas-pin.container{background:#f2c94c;color:#41310a;border-color:#ffe69a}
+
+/* Stable salon filters for both heroes, independent of option text width. */
+.tattoo-filters{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:10px;align-items:end}
+.tattoo-filters>.mission-tabs{grid-column:1/-1;min-width:0}
+.tattoo-filters>label{min-width:0;width:100%}
+.tattoo-filters input,.tattoo-filters select{display:block;width:100%;min-width:0;max-width:100%;min-height:44px;box-sizing:border-box}
+.tattoo-filters select{overflow:hidden;text-overflow:ellipsis}
