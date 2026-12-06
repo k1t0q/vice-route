@@ -25,3 +25,5 @@ body.atlas-view .toolbar{position:relative;z-index:20;overflow:visible;flex-shri
 .atlas-search-results button{display:block;width:100%;text-align:left;background:transparent;color:var(--text);border:0;border-bottom:1px solid #39313f;padding:12px 14px;min-height:54px}
 .atlas-search-results button:last-child{border-bottom:0}.atlas-search-results button:hover,.atlas-search-results button[aria-selected="true"]{background:#332941}
 .atlas-search-results strong{display:block;font-size:14px}.atlas-search-results small{display:block;font-size:12px;color:#b9adca;margin-top:4px}
+
+.atlas-pin.container{background:#f2c94c;color:#41310a;border-color:#ffe69a}
