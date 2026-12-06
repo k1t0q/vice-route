@@ -21,21 +21,21 @@ function create(opts){
  const markers=new Map(),clusterMarkers=new Map(),areas=L.layerGroup().addTo(map);let selected=opts.selected,dead=false;
  const ll=p=>L.latLng(-p.y,p.x);
  const click=(e,fn)=>{L.DomEvent.stop(e);fn()};
- for(const p of pins){p.el.hidden=false;p.el.style.cssText='';const icon=L.divIcon({className:'atlas-leaflet-pin',html:p.el,iconSize:[40,40],iconAnchor:[20,20]});const marker=L.marker(ll(p),{icon,keyboard:false,autoPanOnFocus:false,bubblingMouseEvents:false});p.el.addEventListener('click',e=>click(e,()=>opts.onOpen(p.key)),{signal});markers.set(p.key,marker);if(p.areaRadius)L.circle(ll(p),{radius:p.areaRadius,color:'#75d8c0',weight:2,dashArray:'6 5',fillOpacity:.08,interactive:false}).addTo(areas)}
+ for(const p of pins){p.el.hidden=false;p.el.style.cssText='';const icon=L.divIcon({className:'atlas-leaflet-pin',html:p.el,iconSize:[32,32],iconAnchor:[16,16]});const marker=L.marker(ll(p),{icon,keyboard:false,autoPanOnFocus:false,bubblingMouseEvents:false});p.el.addEventListener('click',e=>click(e,()=>opts.onOpen(p.key)),{signal});markers.set(p.key,marker);if(p.areaRadius)L.circle(ll(p),{radius:p.areaRadius,color:'#75d8c0',weight:2,dashArray:'6 5',fillOpacity:.08,interactive:false}).addTo(areas)}
  function current(){const center=map.getCenter();return{x:center.lng,y:-center.lat,scale:2**map.getZoom()}}
  function update(){if(dead)return;const camera=current(),visible=map.getBounds().pad(.3),candidates=pins.filter(p=>visible.contains(ll(p)));
   // Anchor buckets to the map, so a pan never reshuffles the same nearby places.
   const buckets=new Map(),singles=[],cell=camera.scale<1.6?48:38;
   for(const p of candidates){if(p.key===selected){singles.push([p]);continue}const key=Math.floor(p.x*camera.scale/cell)+':'+Math.floor(p.y*camera.scale/cell);if(!buckets.has(key))buckets.set(key,[]);buckets.get(key).push(p)}
-  const labels=[],nextMarkers=new Set(),nextClusters=new Set();
+  const nextMarkers=new Set(),nextClusters=new Set();
   // Reuse live layers. Add replacements before removing only obsolete layers.
-  for(const members of [...singles,...buckets.values()]){if(members.length===1){const p=members[0],marker=markers.get(p.key);nextMarkers.add(p.key);marker.setZIndexOffset(p.key===selected?1000:0);if(!map.hasLayer(marker))marker.addTo(map);if(camera.scale>=1.8||p.key===selected){const point=map.latLngToContainerPoint(ll(p));labels.push({key:p.key,x:point.x,y:point.y,width:p.width})}}else{
+  for(const members of [...singles,...buckets.values()]){if(members.length===1){const p=members[0],marker=markers.get(p.key);nextMarkers.add(p.key);marker.setZIndexOffset(p.key===selected?1000:0);if(!map.hasLayer(marker))marker.addTo(map);}else{
    const key=members.map(p=>p.key).sort().join('|');nextClusters.add(key);
-   if(!clusterMarkers.has(key)){const point={x:members.reduce((n,p)=>n+p.x,0)/members.length,y:members.reduce((n,p)=>n+p.y,0)/members.length},button=document.createElement('button');button.type='button';button.className='atlas-cluster';button.textContent=String(members.length);button.setAttribute('aria-label',members.length+' мест рядом — выбрать место');button.addEventListener('click',e=>click(e,()=>opts.onCluster?.(members.map(p=>p.key))));const marker=L.marker(ll(point),{icon:L.divIcon({className:'atlas-leaflet-cluster',html:button,iconSize:[44,44],iconAnchor:[22,22]}),keyboard:false,autoPanOnFocus:false,bubblingMouseEvents:false});clusterMarkers.set(key,marker);marker.addTo(map)}
+   if(!clusterMarkers.has(key)){const point={x:members.reduce((n,p)=>n+p.x,0)/members.length,y:members.reduce((n,p)=>n+p.y,0)/members.length},button=document.createElement('button');button.type='button';button.className='atlas-cluster';button.textContent=String(members.length);button.setAttribute('aria-label',members.length+' мест рядом — выбрать место');button.addEventListener('click',e=>click(e,()=>opts.onCluster?.(members.map(p=>p.key))));const marker=L.marker(ll(point),{icon:L.divIcon({className:'atlas-leaflet-cluster',html:button,iconSize:[36,36],iconAnchor:[18,18]}),keyboard:false,autoPanOnFocus:false,bubblingMouseEvents:false});clusterMarkers.set(key,marker);marker.addTo(map)}
   }}
   for(const [key,marker] of markers)if(!nextMarkers.has(key)&&map.hasLayer(marker))map.removeLayer(marker);
   for(const [key,marker] of clusterMarkers)if(!nextClusters.has(key)){map.removeLayer(marker);clusterMarkers.delete(key)}
-  labels.sort((a,b)=>(b.key===selected)-(a.key===selected));const layout=new Map(labelLayout(labels,el.clientWidth,el.clientHeight).map(l=>[l.key,l]));for(const p of pins){const l=layout.get(p.key);p.el.classList.toggle('label-visible',!!l);p.el.classList.toggle('label-left',l?.side===-1)}el.classList.remove('is-moving');opts.onCamera?.(camera);
+  el.classList.remove('is-moving');opts.onCamera?.(camera);
  }
  map.on('movestart zoomstart',()=>el.classList.add('is-moving'));map.on('moveend zoomend',update);map.setView([-camera.y,camera.x],Math.log2(camera.scale),{animate:false});update();
  const resize=new ResizeObserver(()=>map.invalidateSize({pan:false,debounceMoveend:true}));resize.observe(el);
