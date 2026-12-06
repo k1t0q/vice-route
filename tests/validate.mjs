@@ -165,3 +165,6 @@ console.log('Passed: '+Object.keys(catalog.duplicates).length+' audited duplicat
 const atlasCss=readFileSync(new URL("../assets/atlas-v2.css",import.meta.url),"utf8");
 for(const view of ["secrets","gangs"]){assert(html.includes(`data-view="${view}"`),view+": menu link missing");assert(!atlasCss.includes(`body.collection-app [data-view="${view}"]`),view+": hidden by collection stylesheet")}
 console.log("Passed: restored secret and glitch navigation is visible.");
+
+// Exhaustive provenance and category coverage for every current map marker.
+await import('./marker-audit.mjs');

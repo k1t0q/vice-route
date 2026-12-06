@@ -19,7 +19,8 @@
   'catalog-vehicle-spawn-127':'scoop-royal',
   'catalog-vehicle-spawn-143':'scoop-lagoon',
   'catalog-standout-vehicle-284':'catalog-standout-vehicle-103',
-  'catalog-standout-vehicle-184':'catalog-standout-vehicle-148'
+  'catalog-standout-vehicle-184':'catalog-standout-vehicle-148',
+  'catalog-scoop-container-324':'scoop-lagoon'
  };
  c.duplicates=duplicates;
  for(const [from,to] of Object.entries(duplicates)){
