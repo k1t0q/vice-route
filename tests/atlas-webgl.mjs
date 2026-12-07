@@ -26,9 +26,9 @@ const context=vm.createContext({window:root,URL,AbortController,DOMException,Uin
 let source=readFileSync(new URL('../assets/atlas-webgl.js',import.meta.url),'utf8');
 source=source.replace("import(asset('vendor/maplibre/maplibre-gl.mjs'))",'Promise.resolve(root.__M)').replace('root.ViceAtlas={...root.ViceAtlas,create,gpu:{toLngLat,fromLngLat,tilePlan}};','root.ViceAtlas={...root.ViceAtlas,create,gpu:{toLngLat,fromLngLat,tilePlan,createTiles}};');
 const savedLegacy=root.ViceAtlas.create;vm.runInContext(readFileSync(new URL('../assets/atlas-engine.js',import.meta.url),'utf8'),context);root.ViceAtlas.create=savedLegacy;vm.runInContext(source,context);
-for(const [w,h] of [[393,680],[852,393],[1070,780]]){
+for(const [w,h] of [[393,680],[852,393],[1070,780],[1574,775]]){
  const home=root.ViceAtlas.homeCamera(w,h);assert.equal(home.x,1600);assert.equal(home.y,1952);assert(1900*home.scale<=w+1e-8);assert(2604*home.scale<=h+1e-8);
- const far=root.ViceAtlas.constrainCamera({x:3200,y:500,scale:.15},w,h);assert.equal(far.x,1600);assert.equal(far.y,1952,'zoomed-out island must stay in the centre');
+ const far=root.ViceAtlas.constrainCamera({x:3200,y:500,scale:.15},w,h);assert.equal(far.scale,home.scale,'overview must be the farthest allowed zoom');assert.equal(far.x,1600);assert.equal(far.y,1952,'zoomed-out island must stay in the centre');
 }
 const {gpu}=root.ViceAtlas;
 for(const p of [{x:0,y:0},{x:4096,y:4096},{x:1735,y:1923}]){const [lng,lat]=gpu.toLngLat(p),roundtrip=gpu.fromLngLat({lng,lat});assert(Math.abs(roundtrip.x-p.x)<1e-8);assert(Math.abs(roundtrip.y-p.y)<1e-8)}
@@ -52,6 +52,6 @@ assert.equal(lastMap.getSource('places').cluster,false);assert(!lastMap.layers.s
 lastMap.hit={properties:{key:'find:2'}};await lastMap.events.click({point:{x:10,y:10}});assert.equal(opened,'find:2');
 lastMap.hit=[{properties:{key:'find:1'}},{properties:{key:'find:2'}},{properties:{key:'find:1'}}];await lastMap.events.click({point:{x:10,y:10}});assert.equal(group.join(','),'find:1,find:2');
 controller.fly({x:1400,y:2400,scale:2});assert(Math.abs(camera.x-1400)<1e-8);assert(Math.abs(camera.y-2400)<1e-8);controller.zoom(1.4);assert(Math.abs(controller.camera().scale-2.8)<1e-8);
-controller.destroy();assert(lastMap.removed);assert.equal(protocols.size,0);
+const overview=root.ViceAtlas.homeCamera(393,680);for(let i=0;i<30;i++)controller.zoom(1/1.4);assert(Math.abs(controller.camera().scale-overview.scale)<1e-8,'repeated zoom out must stop at overview');assert.equal(lastMap.options.minZoom,Math.log2(overview.scale)+3);assert.equal(constrained.zoom,lastMap.options.minZoom,'wheel/pinch constraints must stop at the same zoom');controller.fly({x:4000,y:0,scale:.0001});assert(Math.abs(controller.camera().scale-overview.scale)<1e-8);controller.home();assert(Math.abs(controller.camera().x-1600)<1e-8);assert(Math.abs(controller.camera().y-1952)<1e-8);controller.destroy();assert(lastMap.removed);assert.equal(protocols.size,0);
 failGPU=true;const fallback=root.ViceAtlas.create({...opts,viewport:viewport()});await tick();assert.equal(legacyCalls,1,'failed GPU initialization must retain a working map');fallback.destroy();
 console.log('Passed: GPU atlas coordinates, bounded 512px tile decoding, HD cache eviction, individual/overlapping place selection, camera controls and fallback.');
