@@ -37,11 +37,13 @@ const pins=Array.from({length:5},(_,i)=>({key:'find:'+i,x:1700+i,y:1900+i,el:ele
 const opts={viewport:viewport(),plane:element(),pins,tile:key=>'assets/map/'+key.replaceAll('/','-')+'.webp',hdTile:key=>'assets/map-hd/'+key.replaceAll('/','-')+'.webp'};
 const tiles=gpu.createTiles(opts),controllerAbort=new AbortController();
 for(const z of [2,3,4,5,6,7]){const {data}=await tiles.load({url:'test://'+z+'/3/3'},controllerAbort);assert.equal(data.width,512);data.close()}
-await Promise.all(Array.from({length:8},(_,i)=>tiles.load({url:`test://7/${i*4}/40`},controllerAbort).then(({data})=>data.close())));await tick();assert(peak<=2,'tile decoding must stay bounded');assert(closed>=5,'HD parents must be released by the LRU');
+peak=0;await Promise.all(Array.from({length:8},(_,i)=>tiles.load({url:`test://7/${i*4}/40`},controllerAbort).then(({data})=>data.close())));await tick();assert(peak<=2,'tile decoding must stay bounded');assert(closed>=5,'HD parents must be released by the LRU');
 const warmCount=loaded.length;
 for(const i of [4,5,6,7]){const {data}=await tiles.load({url:`test://7/${i*4}/40`},controllerAbort);data.close()}
 assert.equal(loaded.length,warmCount,'returning to recent HD areas must reuse decoded parents');
 const aborted=new AbortController();aborted.abort();await assert.rejects(tiles.load({url:'test://7/0/0'},aborted),{name:'AbortError'});tiles.destroy();
+let writes=0;root.ViceMapCache={readTile:async()=>bitmap(512,512),saveTile(){writes++}};
+const warmedTiles=gpu.createTiles(opts),warmRequests=loaded.length;const warmed=await warmedTiles.load({url:'test://7/42/40'},controllerAbort);warmed.data.close();assert.equal(loaded.length,warmRequests,'prepared raster must skip parent download and recomposition');assert.equal(writes,0,'prepared raster must not be re-encoded on each visit');warmedTiles.destroy();delete root.ViceMapCache;
 let opened,group,camera;
 const controller=root.ViceAtlas.create({...opts,onOpen:key=>opened=key,onCluster:keys=>group=keys,onCamera:c=>camera=c});await tick();assert.equal(opts.viewport.dataset.renderer,'webgl');assert.equal(legacyCalls,0);
 const constrained=lastMap.options.transformConstrain({lng:80,lat:40},.3);const position=gpu.fromLngLat(constrained.center);assert(Math.abs(position.x-1600)<1e-8);assert(Math.abs(position.y-1952)<1e-8);assert.equal(lastMap.options.pixelRatio,2);assert.equal(lastMap.options.maxTileCacheSize,64);assert.equal(lastMap.getSource('places').data.features.length,5);assert.equal(lastMap.layers.filter(l=>l.type==='symbol').length,2);

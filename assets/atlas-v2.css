@@ -63,3 +63,5 @@ details.safety-panel[data-chapter-check]:not([open])>summary{min-height:44px;pad
 .atlas-gpu{position:absolute;inset:0;z-index:0;overflow:hidden}
 .atlas-gpu .maplibregl-canvas{outline:none;touch-action:none}
 .atlas-viewport[data-renderer="webgl-loading"]{background:#2d92ab url('map/overview-low.webp') center/contain no-repeat}
+
+.atlas-cache-status{display:block;margin-top:5px;font-size:11px;line-height:1.3;color:#c5becf;font-weight:400}

@@ -13,20 +13,20 @@ const fromLngLat=p=>({x:(p.lng+180)/360*4096,y:(1-Math.asinh(Math.tan(p.lat*Math
 const tilePlan=(z,x,y)=>z>=6?{kind:'hd',key:'5/'+Math.floor(x/2**(z-5))+'/'+Math.floor(y/2**(z-5)),parts:2**(z-5),x:x%2**(z-5),y:y%2**(z-5)}:z===5||z===3?{kind:'direct',key:z+'/'+x+'/'+y}:{kind:z===4?'compose':'overview',z,x,y};
 let library;
 function gpuAvailable(){try{if(typeof root.WebGL2RenderingContext!=='function')return false;const canvas=document.createElement('canvas'),gl=canvas.getContext('webgl2',{antialias:false});if(!gl)return false;gl.getExtension('WEBGL_lose_context')?.loseContext();return true}catch{return false}}
-function loadLibrary(){return library||(library=import(asset('vendor/maplibre/maplibre-gl.mjs')).then(M=>{M.setWorkerUrl(asset('vendor/maplibre/maplibre-gl-worker.mjs'));M.setWorkerCount(2);M.setMaxParallelImageRequests(4);return M}))}
+function loadLibrary(){return library||(library=import(asset('vendor/maplibre/maplibre-gl.mjs')).then(M=>{M.setWorkerUrl(asset('vendor/maplibre/maplibre-gl-worker.mjs'));M.setWorkerCount(2);M.setMaxParallelImageRequests(8);return M}))}
 function createTiles(opts){
- const requests=new AbortController(),parents=new Map(),small=new Map();let dead=false,active=0;const waiters=[];
+ const requests=new AbortController(),parents=new Map(),small=new Map();let dead=false;const active={hd:0,small:0},waiters={hd:[],small:[]};
  const url=path=>new URL(path,document.baseURI).href;
  // Limit simultaneous image decoding as well as network requests on phones.
- async function run(fn){if(active>=2)await new Promise(resolve=>waiters.push(resolve));if(dead)throw new DOMException('Atlas closed','AbortError');active++;try{return await fn()}finally{active--;waiters.shift()?.()}}
+ async function run(fn,lane){const limit=lane==='hd'?2:4;if(active[lane]>=limit)await new Promise(resolve=>waiters[lane].push(resolve));if(dead)throw new DOMException('Atlas closed','AbortError');active[lane]++;try{return await fn()}finally{active[lane]--;waiters[lane].shift()?.()}}
  async function image(path,cache,limit,use){
-  if(!cache.has(path)){const entry={users:0,promise:fetch(url(path),{signal:requests.signal}).then(r=>{if(!r.ok)throw Error('Map tile '+r.status);return r.blob()}).then(blob=>createImageBitmap(blob))};cache.set(path,entry);entry.promise.catch(()=>{if(cache.get(path)===entry)cache.delete(path)})}
+  if(!cache.has(path)){const entry={users:0,promise:(root.ViceMapCache?root.ViceMapCache.fetch(url(path),{signal:requests.signal}):fetch(url(path),{signal:requests.signal})).then(r=>{if(!r.ok)throw Error('Map tile '+r.status);return r.blob()}).then(blob=>createImageBitmap(blob))};cache.set(path,entry);entry.promise.catch(()=>{if(cache.get(path)===entry)cache.delete(path)})}
   const entry=cache.get(path);cache.delete(path);cache.set(path,entry);entry.users++;
   try{return await use(await entry.promise)}finally{entry.users--;for(const [key,candidate] of cache){if(cache.size<=limit)break;if(!candidate.users){cache.delete(key);candidate.promise.then(b=>b.close()).catch(()=>{})}}}
  }
  function blank(){const c=document.createElement('canvas');c.width=c.height=1;return createImageBitmap(c)}
  async function crop(bitmap,x,y,w,h){return createImageBitmap(bitmap,x,y,w,h,{resizeWidth:512,resizeHeight:512,resizeQuality:'high'})}
- async function direct(z,x,y){const key=z+'/'+x+'/'+y,path=z===3?'assets/map/3-'+x+'-'+y+'.webp':opts.tile(key);if(!path)return blank();try{return await image(path,small,12,b=>createImageBitmap(b))}catch{return blank()}}
+ async function direct(z,x,y){if(z===3&&root.VICE_TATTOOS?.mapTiles&&!root.VICE_TATTOOS.mapTiles.includes(x+'-'+y))return blank();const key=z+'/'+x+'/'+y,path=z===3?'assets/map/3-'+x+'-'+y+'.webp':opts.tile(key);if(!path)return blank();try{return await image(path,small,12,b=>createImageBitmap(b))}catch{return blank()}}
  async function tile(z,x,y){
   const plan=tilePlan(z,x,y);
   if(plan.kind==='direct')return direct(z,x,y);
@@ -36,12 +36,12 @@ function createTiles(opts){
   }
   if(plan.kind==='compose'){
    const canvas=document.createElement('canvas');canvas.width=canvas.height=512;const ctx=canvas.getContext('2d');
-   for(let dy=0;dy<2;dy++)for(let dx=0;dx<2;dx++){const bitmap=await direct(5,x*2+dx,y*2+dy);ctx.drawImage(bitmap,dx*256,dy*256,256,256);bitmap.close()}
+   const bitmaps=await Promise.all([direct(5,x*2,y*2),direct(5,x*2+1,y*2),direct(5,x*2,y*2+1),direct(5,x*2+1,y*2+1)]);bitmaps.forEach((bitmap,i)=>{ctx.drawImage(bitmap,(i%2)*256,Math.floor(i/2)*256,256,256);bitmap.close()});
    return createImageBitmap(canvas);
   }
   return image('assets/map/overview-low.webp',small,12,bitmap=>{const size=bitmap.width/2**z;return crop(bitmap,x*size,y*size,size,size)});
  }
- return {async load(params,abort){const [z,x,y]=params.url.split('://')[1].split('/').map(Number);if(abort.signal.aborted)throw new DOMException('Aborted','AbortError');return run(async()=>{if(abort.signal.aborted)throw new DOMException('Aborted','AbortError');const data=await tile(z,x,y);if(dead||abort.signal.aborted){data.close();throw new DOMException('Aborted','AbortError')}return {data}})},destroy(){dead=true;requests.abort();for(const resolve of waiters.splice(0))resolve();for(const cache of [parents,small]){for(const entry of cache.values())entry.promise.then(b=>b.close()).catch(()=>{});cache.clear()}}};
+ return {async load(params,abort){const [z,x,y]=params.url.split('://')[1].split('/').map(Number);if(abort.signal.aborted)throw new DOMException('Aborted','AbortError');let data=await root.ViceMapCache?.readTile(z,x,y).catch(()=>null);const cached=!!data;if(!data)data=await run(async()=>{if(abort.signal.aborted)throw new DOMException('Aborted','AbortError');return tile(z,x,y)},z>=6?'hd':'small');if(dead||abort.signal.aborted){data.close();throw new DOMException('Aborted','AbortError')}if(!cached)root.ViceMapCache?.saveTile(z,x,y,data);return {data}},destroy(){dead=true;requests.abort();for(const lane of Object.values(waiters))for(const resolve of lane.splice(0))resolve();for(const cache of [parents,small]){for(const entry of cache.values())entry.promise.then(b=>b.close()).catch(()=>{});cache.clear()}}};
 }
 function iconImage(p){
  return new Promise(resolve=>{const canvas=document.createElement('canvas');canvas.width=canvas.height=48;const ctx=canvas.getContext('2d'),colors={car:'#75d8c0',container:'#f3cf64',weapon:'#efb47d',watch:'#8fc9f5',tattoo:'#e4a0c7'},kind=Object.keys(colors).find(k=>p.el.classList.contains(k))||'car';
@@ -50,6 +50,7 @@ function iconImage(p){
  });
 }
 function create(opts){
+ root.ViceMapCache?.start(opts.viewport);
  if(!gpuAvailable()){opts.viewport.dataset.renderer='leaflet';return legacy(opts)}
  const el=opts.viewport,pins=opts.pins;let width=el.clientWidth,height=el.clientHeight;let selected=opts.selected,camera=constrainCamera(opts.camera||homeCamera(width,height),width,height),map,ready=false,dead=false,fallback,resize,tiles,protocol,M,stage,recovering=false;
  el.dataset.renderer='webgl-loading';opts.plane.hidden=true;el.querySelector('.atlas-markers').hidden=true;
@@ -65,7 +66,7 @@ function create(opts){
   if(dead)return;M=lib;tiles=createTiles(opts);protocol='vice-map-'+Math.random().toString(36).slice(2);M.addProtocol(protocol,tiles.load);
   map=new M.Map({container:stage,center:toLngLat(camera),zoom:Math.log2(camera.scale)+3,minZoom:.3,maxZoom:6,renderWorldCopies:false,transformConstrain:(center,zoom)=>{const c=constrainCamera({...fromLngLat(center),scale:2**(zoom-3)},width,height),ll=toLngLat(c);return{center:new M.LngLat(ll[0],ll[1]),zoom}},attributionControl:false,dragRotate:false,pitchWithRotate:false,touchPitch:false,pixelRatio:Math.min(root.devicePixelRatio||1,2),fadeDuration:0,maxTileCacheSize:64,maxTileCacheZoomLevels:5,refreshExpiredTiles:false,canvasContextAttributes:{antialias:false},style:{version:8,sources:{overview:{type:'image',url:asset('map/overview-low.webp'),coordinates:[[-180,85.0511287798],[180,85.0511287798],[180,-85.0511287798],[-180,-85.0511287798]]},basemap:{type:'raster',tiles:[protocol+'://{z}/{x}/{y}'],tileSize:256,minzoom:0,maxzoom:7}},layers:[{id:'ocean',type:'background',paint:{'background-color':'#2d92ab'}},{id:'overview',type:'raster',source:'overview',paint:{'raster-fade-duration':0}},{id:'basemap',type:'raster',source:'basemap',paint:{'raster-fade-duration':100}}]}});
   map.touchZoomRotate.disableRotation();map.getCanvas().setAttribute('aria-label','Карта Леониды');
-  map.on('moveend',()=>{camera=snapshot();opts.onCamera?.(camera)});
+  map.on('moveend',()=>{camera=snapshot();opts.onCamera?.(camera)});map.on('move',()=>root.ViceMapCache?.pause());
   map.on('webglcontextlost',recover);
   map.once('style.load',async()=>{
    try{

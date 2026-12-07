@@ -183,3 +183,5 @@ for(const id of ['side189','side194','billy','m64']){
 }
 
 await import('./atlas-webgl.mjs');
+
+await import('./map-cache.mjs');
