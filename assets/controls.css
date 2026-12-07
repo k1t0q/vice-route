@@ -1,0 +1,55 @@
+/* Shared controls. One visual language for cards, filters, dialogs and the atlas. */
+:root{--control-bg:#1c1c23;--control-hover:#26252f;--control-border:#37353f;--control-text:#e9e7ee;--control-accent:#c4b5fd;--control-selected:#2b2639;--control-selected-border:#756594;--control-radius:10px}
+/* Keep photo buttons, map symbols and the moving map layers outside this system. */
+body :is(.open,.pill,.chapter,.import,.reorder button,.atlas-card-top button,.atlas-controls button,footer button:not(.textbtn)){
+ background:var(--control-bg);color:var(--control-text);border:1px solid var(--control-border);border-radius:var(--control-radius);min-height:42px;padding:9px 13px;font-size:14px;font-weight:600;line-height:22px;box-shadow:none;transition:background .15s,border-color .15s,color .15s;touch-action:manipulation
+}
+body :is(.pill.selected,.chapter.selected){background:var(--control-selected);border-color:var(--control-selected-border);color:#e5dcff;font-weight:650}
+body .textbtn{color:var(--control-accent);font-size:14px;font-weight:550;line-height:22px;border-radius:8px;padding:8px;min-height:42px;touch-action:manipulation}
+body #hero-continue.open{background:var(--control-accent);border-color:var(--control-accent);color:#181322}
+body :is(.close,.atlas-card-top button:last-child){display:grid;place-items:center;width:42px;height:42px;min-height:42px;flex:none;padding:0;border:1px solid var(--control-border);border-radius:var(--control-radius);background:var(--control-bg);color:var(--control-text);font-size:24px;line-height:1}
+body .atlas-controls button{display:grid;place-items:center;width:42px;height:42px;padding:0;font-size:23px;background:#191920f5}
+body .atlas-card-top{background:#19181f;border-bottom-color:var(--control-border)}
+body .atlas-card-host{border-color:#45404f;background:#151419}
+body :is(.search,.tattoo-filters input,.tattoo-filters select,#filters select,.find select,.notes-label textarea){background:#17171e;border:1px solid var(--control-border);border-radius:var(--control-radius);color:var(--control-text);box-shadow:none}
+body :is(.tattoo-filters input,.tattoo-filters select,#filters select,.find select){min-height:42px;padding:9px 12px;font-size:16px;line-height:22px}
+body .search:focus-within{border-color:var(--control-selected-border)}
+/* Completion labels are touch-sized buttons everywhere, including secrets and loot. */
+body .check:has(input[type=checkbox]),body .safety-row label:has(input[type=checkbox]){
+ display:inline-flex!important;align-items:center!important;justify-content:center;gap:9px!important;min-height:44px!important;padding:9px 12px!important;border:1px solid var(--control-border)!important;border-radius:var(--control-radius)!important;background:var(--control-bg)!important;color:var(--control-text)!important;font-size:14px!important;font-weight:600!important;line-height:22px!important;box-shadow:none!important;white-space:normal;cursor:pointer;touch-action:manipulation;transition:background .15s,border-color .15s!important
+}
+body .check:has(input:checked),body .safety-row label:has(input:checked){background:var(--control-selected)!important;border-color:var(--control-selected-border)!important;color:#e5dcff!important}
+body :is(.check,.safety-row label,.atlas-category-option) input[type=checkbox]{
+ appearance:none!important;-webkit-appearance:none!important;display:grid!important;place-content:center!important;width:18px!important;height:18px!important;min-width:18px!important;flex:none!important;margin:0!important;border:1.5px solid #777180!important;border-radius:5px!important;background:transparent!important;cursor:pointer;box-shadow:none!important
+}
+body :is(.check,.safety-row label,.atlas-category-option) input[type=checkbox]:checked,body .atlas-category-option input:indeterminate{background:var(--control-accent)!important;border-color:var(--control-accent)!important}
+body :is(.check,.safety-row label,.atlas-category-option) input[type=checkbox]:checked::after{content:"";display:block;width:8px!important;height:4px!important;border:0;border-left:2px solid #211a30!important;border-bottom:2px solid #211a30!important;transform:rotate(-45deg) translateY(-1px)!important}
+body .atlas-category-option input:indeterminate::after{content:"";width:8px;height:2px;background:#211a30}
+/* Multi-select filters look like chips; the real checkbox keeps keyboard semantics. */
+body .atlas-inline-filters{gap:8px}
+body .atlas-inline-filters .atlas-category-options{gap:6px}
+body .atlas-inline-filters .atlas-category-option{position:relative;gap:7px;min-height:42px;padding:9px 12px;border:1px solid var(--control-border);border-radius:var(--control-radius);background:var(--control-bg);color:#c9c5d0;font-size:14px;font-weight:550;line-height:22px;transition:background .15s,border-color .15s,color .15s}
+body .atlas-inline-filters .atlas-category-option input{position:absolute;width:1px!important;height:1px!important;min-width:0!important;opacity:0;clip-path:inset(50%)}
+body .atlas-inline-filters .atlas-category-option:has(input:checked),body .atlas-inline-filters .atlas-category-option:has(input:indeterminate){background:var(--control-selected);border-color:var(--control-selected-border);color:#e5dcff}
+body .atlas-inline-filters .atlas-category-option::before{content:"";width:8px;height:4px;border-left:1.8px solid transparent;border-bottom:1.8px solid transparent;transform:rotate(-45deg);margin-right:2px;margin-top:-3px;flex:none}
+body .loot-list .check:has(input){justify-content:flex-start;text-align:left}
+body .atlas-inline-filters .atlas-category-option:has(input:checked)::before{content:"";width:8px;height:4px;border-left:1.8px solid var(--control-accent);border-bottom:1.8px solid var(--control-accent);transform:rotate(-45deg);margin-right:2px;margin-top:-3px}
+body .atlas-inline-filters .atlas-category-option:has(input:indeterminate)::before{content:"";width:9px;height:2px;background:var(--control-accent);margin-right:2px}
+body .atlas-inline-filters :is(.pill,.atlas-filter-reset){min-height:42px;font-size:14px;line-height:22px;padding:9px 12px;border-radius:var(--control-radius)}
+body .badge{border-radius:6px;padding:3px 8px;background:#25212f;color:#c6bcdf;line-height:1.5}
+body .badge.warn{background:#34291e;color:#eac18b}
+body .undo-bar{border-color:var(--control-border);background:#201e27}
+@media(hover:hover) and (pointer:fine){
+ body :is(.open,.pill,.chapter,.import,.reorder button,.atlas-card-top button,.atlas-controls button,footer button:not(.textbtn)):hover{background:var(--control-hover);border-color:#62576f;color:#f4f0ff;box-shadow:none}
+ body :is(.pill.selected,.chapter.selected):hover{background:#353044;border-color:#9882b9;color:#f4efff}
+ body #hero-continue.open:hover{background:#d7caff;border-color:#d7caff;color:#181322}
+ body .check:has(input):hover,body .safety-row label:has(input):hover{background:var(--control-hover)!important;border-color:#75658a!important;color:#f4efff!important;box-shadow:none!important}
+ body .atlas-category-option:hover{border-color:#75658a}
+ body .textbtn:hover{background:#c4b5fd0d;color:#e0d6ff}
+}
+html[data-input-mode="keyboard"] body :is(.check:has(input),.safety-row label:has(input),.atlas-category-option):focus-within{outline:2px solid var(--control-accent)!important;outline-offset:3px}
+html[data-input-mode="pointer"] body :is(.check,.safety-row label,.atlas-category-option):focus-within{outline:none!important}
+@media(pointer:coarse){body :is(.open,.pill,.chapter,.import,.textbtn,.atlas-inline-filters .atlas-category-option,.atlas-inline-filters .pill,.atlas-inline-filters .atlas-filter-reset){min-height:44px}}
+@media(max-width:700px){body .find .find-check{width:auto;max-width:100%}body .card-actions{gap:12px}body .atlas-inline-filters .atlas-category-options{padding-bottom:5px}}
+@media(prefers-reduced-motion:reduce){body :is(.open,.pill,.chapter,.check,.atlas-category-option){transition:none!important}}
+@media(forced-colors:active){body .atlas-category-option:has(input:checked),body .check:has(input:checked){border-color:Highlight!important}body .atlas-category-option::before{border-color:Highlight!important}body :is(.check,.safety-row label) input[type=checkbox]{appearance:auto!important;-webkit-appearance:checkbox!important}body :is(.check,.safety-row label) input::after{display:none!important}}
