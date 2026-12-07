@@ -69,17 +69,13 @@ function create(opts){
   map.once('style.load',async()=>{
    try{
     for(const kind of ['car','container','weapon','watch','tattoo']){const p=pins.find(p=>pinKind(p)===kind);if(p){const image=await iconImage(p);if(dead||!map)return;map.addImage(kind,image,{pixelRatio:2})}}
-    // Number sprites avoid a remote font server and text layout during gestures.
-    map.on('styleimagemissing',e=>{if(!/^count-[0-9]+$/.test(e.id))return;const n=Number(e.id.slice(6));if(n<2||n>pins.length||map.hasImage(e.id))return;const canvas=document.createElement('canvas');canvas.width=canvas.height=56;const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.font='bold 23px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(n),28,29);map.addImage(e.id,ctx.getImageData(0,0,56,56),{pixelRatio:2})});
-    map.addSource('places',{type:'geojson',data:features(),cluster:true,clusterRadius:32,clusterMaxZoom:10});map.addSource('chosen',{type:'geojson',data:chosen()});
-    map.addLayer({id:'groups',type:'circle',source:'places',filter:['has','point_count'],paint:{'circle-radius':13,'circle-color':'#30243c','circle-stroke-width':1,'circle-stroke-color':'#bca4eb'}});
-    map.addLayer({id:'counts',type:'symbol',source:'places',filter:['has','point_count'],layout:{'icon-image':['concat','count-',['to-string',['get','point_count']]],'icon-allow-overlap':true,'icon-ignore-placement':true}});
-    map.addLayer({id:'places',type:'symbol',source:'places',filter:['!', ['has','point_count']],layout:{'icon-image':['get','icon'],'icon-allow-overlap':true,'icon-ignore-placement':true}});
+    map.addSource('places',{type:'geojson',data:features(),cluster:false});map.addSource('chosen',{type:'geojson',data:chosen()});
+    map.addLayer({id:'places',type:'symbol',source:'places',layout:{'icon-image':['get','icon'],'icon-allow-overlap':true,'icon-ignore-placement':true}});
     map.addLayer({id:'selected-ring',type:'circle',source:'chosen',paint:{'circle-radius':16,'circle-color':'#ffffff','circle-opacity':.95}});
     map.addLayer({id:'selected',type:'symbol',source:'chosen',layout:{'icon-image':['get','icon'],'icon-allow-overlap':true,'icon-ignore-placement':true}});
     ready=true;el.dataset.renderer='webgl';
-    map.on('click',async e=>{const hit=map.queryRenderedFeatures([[e.point.x-12,e.point.y-12],[e.point.x+12,e.point.y+12]],{layers:['selected','places','groups']})[0];if(!hit)return;if(hit.properties.cluster){const source=map.getSource('places'),leaves=await source.getClusterLeaves(hit.properties.cluster_id,pins.length,0);if(!dead)opts.onCluster?.(leaves.map(f=>f.properties.key))}else opts.onOpen(hit.properties.key)});
-    map.on('mousemove',e=>{map.getCanvas().style.cursor=map.queryRenderedFeatures(e.point,{layers:['selected','places','groups']}).length?'pointer':''});
+    map.on('click',e=>{const hits=map.queryRenderedFeatures([[e.point.x-12,e.point.y-12],[e.point.x+12,e.point.y+12]],{layers:['selected','places']}),keys=[...new Set(hits.map(f=>f.properties.key))];if(keys.length>1&&opts.onCluster)opts.onCluster(keys);else if(keys.length)opts.onOpen(keys[0])});
+    map.on('mousemove',e=>{map.getCanvas().style.cursor=map.queryRenderedFeatures(e.point,{layers:['selected','places']}).length?'pointer':''});
    }catch(error){console.warn('GPU atlas fallback',error);recover()}
   });
   resize=new ResizeObserver(()=>map?.resize());resize.observe(el);

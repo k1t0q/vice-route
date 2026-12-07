@@ -17,7 +17,7 @@ const root=path.resolve(__dirname,'..');
  page.on('pageerror',e=>errors.push(e.message));
  await page.goto(`http://127.0.0.1:${server.address().port}/#atlas`);
  await page.locator('.leaflet-marker-pane .atlas-pin').first().waitFor();
- assert(await page.locator('.atlas-pin.is-count').count()>0,'nearby places retain count bubbles');
+ assert.equal(await page.locator('.atlas-pin.is-count').count(),0,'individual places must never become count bubbles');
  const summary=await page.locator('.atlas-results summary').boundingBox();assert(summary.height<=48,'closed places list is oversized');
  await page.locator('[data-atlas-select="find:assassin"]').evaluate(el=>el.click());
  await page.locator('.atlas-card-host .find').waitFor();

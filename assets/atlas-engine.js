@@ -18,39 +18,18 @@ function create(opts){
  L.imageOverlay('assets/map/overview.webp',[[-4096,0],[0,4096]],{interactive:false,pane:'tilePane',zIndex:0}).addTo(map);
  new tileLayer({tileSize:128,zIndex:1,noWrap:true,minZoom:-2.7,maxZoom:3,minNativeZoom:0,maxNativeZoom:0,updateWhenIdle:false,updateInterval:120,keepBuffer:2,bounds:[[-4096,0],[0,4096]]}).addTo(map);
  new tileLayer({tileSize:128,zIndex:2,hd:true,noWrap:true,minZoom:.5,maxZoom:3,minNativeZoom:0,maxNativeZoom:0,updateWhenIdle:true,keepBuffer:0,bounds:[[-4096,0],[0,4096]]}).addTo(map);
- const markers=new Map(),areas=L.layerGroup().addTo(map),groupsByLevel=new Map();let selected=opts.selected,dead=false,level,groupTimer=0,updateFrame=0,zooming=false;
- const ll=p=>L.latLng(-p.y,p.x),membersByKey=new Map();
+ const markers=new Map(),areas=L.layerGroup().addTo(map);let selected=opts.selected,dead=false;
+ const ll=p=>L.latLng(-p.y,p.x);
  const click=(e,fn)=>{L.DomEvent.stop(e);fn()};
- for(const p of pins){
-  p.el.hidden=false;p.el.style.cssText='';const count=document.createElement('span');count.className='atlas-count';count.hidden=true;p.el.append(count);
-  const marker=L.marker(ll(p),{icon:L.divIcon({className:'atlas-leaflet-pin',html:p.el,iconSize:[24,24],iconAnchor:[12,12]}),keyboard:false,autoPanOnFocus:false,bubblingMouseEvents:false});
-  p.el.addEventListener('click',e=>click(e,()=>{const members=membersByKey.get(p.key)||[p];if(members.length>1&&opts.onCluster)opts.onCluster(members.map(q=>q.key));else opts.onOpen(p.key)}),{signal});
-  markers.set(p.key,{marker,p,count,name:p.el.getAttribute('aria-label'),shown:true,x:p.x,y:p.y,size:1});marker.addTo(map);
-  if(p.areaRadius)L.circle(ll(p),{radius:p.areaRadius,color:'#75d8c0',weight:2,dashArray:'6 5',fillOpacity:.08,interactive:false}).addTo(areas);
- }
+ for(const p of pins){p.el.hidden=false;p.el.style.cssText='';const icon=L.divIcon({className:'atlas-leaflet-pin',html:p.el,iconSize:[24,24],iconAnchor:[12,12]});const marker=L.marker(ll(p),{icon,keyboard:false,autoPanOnFocus:false,bubblingMouseEvents:false});p.el.addEventListener('click',e=>click(e,()=>{const scale=current().scale,nearby=pins.filter(q=>Math.hypot(q.x-p.x,q.y-p.y)*scale<=12);if(nearby.length>1&&opts.onCluster)opts.onCluster([p.key,...nearby.filter(q=>q.key!==p.key).map(q=>q.key)]);else opts.onOpen(p.key)}),{signal});markers.set(p.key,marker);marker.addTo(map);if(p.areaRadius)L.circle(ll(p),{radius:p.areaRadius,color:'#75d8c0',weight:2,dashArray:'6 5',fillOpacity:.08,interactive:false}).addTo(areas)}
  function current(){const center=map.getCenter();return{x:center.lng,y:-center.lat,scale:2**map.getZoom()}}
- // Cache whole-map groups at integer zoom levels. Panning never changes a group.
- function grouping(z){if(!groupsByLevel.has(z)){const buckets=new Map(),cell=48/(2**z);for(const p of pins){const key=Math.floor(p.x/cell)+':'+Math.floor(p.y/cell);if(!buckets.has(key))buckets.set(key,[]);buckets.get(key).push(p)}groupsByLevel.set(z,[...buckets.values()])}return groupsByLevel.get(z)}
- function regroup(force=false){
-  if(dead||zooming)return;const z=map.getZoom();let next=level;
-  if(next===undefined)next=Math.round(z);else if(z>level+.7||z<level-.7)next=Math.round(z);
-  if(!force&&next===level)return;level=next;membersByKey.clear();
-  const groups=[];for(const members of grouping(level)){const rest=members.filter(p=>p.key!==selected);if(rest.length)groups.push(rest)}const chosen=pins.find(p=>p.key===selected);if(chosen)groups.push([chosen]);
-  const shown=new Set();for(const members of groups){const p=members[0],entry=markers.get(p.key),n=members.length;shown.add(p.key);membersByKey.set(p.key,members);
-   const x=members.reduce((v,q)=>v+q.x,0)/n,y=members.reduce((v,q)=>v+q.y,0)/n;
-   if(entry.x!==x||entry.y!==y){entry.marker.setLatLng([-y,x]);entry.x=x;entry.y=y}
-   if(entry.size!==n){entry.p.el.classList.toggle('is-count',n>1);entry.count.hidden=n===1;entry.count.textContent=n>1?String(n):'';entry.p.el.setAttribute('aria-label',n>1?n+' мест рядом — выбрать место':entry.name);entry.size=n}
-   if(!entry.shown){entry.marker.getElement().style.display='';entry.shown=true}
-   entry.marker.setZIndexOffset(p.key===selected?1000:0);
-  }
-  for(const [key,entry] of markers)if(entry.shown&&!shown.has(key)){entry.marker.getElement().style.display='none';entry.shown=false}
- }
- function update(){if(dead)return;el.classList.remove('is-moving');opts.onCamera?.(current())}
- function settle(){if(!updateFrame)updateFrame=requestAnimationFrame(()=>{updateFrame=0;update()});clearTimeout(groupTimer);groupTimer=setTimeout(()=>regroup(),120)}
- map.on('movestart',()=>{clearTimeout(groupTimer);el.classList.add('is-moving')});map.on('zoomstart',()=>{zooming=true;clearTimeout(groupTimer)});map.on('zoomend',()=>{zooming=false;settle()});map.on('moveend',settle);
- map.setView([-camera.y,camera.x],Math.log2(camera.scale),{animate:false});regroup(true);update();
+ // Keep every filtered place mounted. Panning and zooming only move the same
+ // Leaflet nodes; no count bubbles or viewport-dependent regrouping.
+ let highlighted;
+ function update(){if(dead)return;if(highlighted!==selected){markers.get(highlighted)?.setZIndexOffset(0);markers.get(selected)?.setZIndexOffset(1000);highlighted=selected}el.classList.remove('is-moving');opts.onCamera?.(current())}
+ map.on('movestart zoomstart',()=>el.classList.add('is-moving'));let updateFrame=0;function scheduleUpdate(){if(!updateFrame)updateFrame=requestAnimationFrame(()=>{updateFrame=0;update()})}map.on('moveend zoomend',scheduleUpdate);map.setView([-camera.y,camera.x],Math.log2(camera.scale),{animate:false});update();
  const resize=new ResizeObserver(()=>map.invalidateSize({pan:false,debounceMoveend:true}));resize.observe(el);
- return{select(key){selected=key;regroup(true);update()},zoom:f=>map.setZoom(clamp(map.getZoom()+Math.log2(f),-2.7,3),{animate:true}),home(){map.setView([-1923,1735],Math.log2(Math.max(el.clientWidth/2300,el.clientHeight/2800)),{animate:false})},fly(target){map.setView([-target.y,target.x],Math.log2(clamp(target.scale,.15,8)),{animate:false})},camera:current,refresh(){regroup();update()},destroy(){dead=true;cancelAnimationFrame(updateFrame);clearTimeout(groupTimer);resize.disconnect();abort.abort();map.off();map.remove()}};
+ return{select(key){selected=key;update()},zoom:f=>map.setZoom(clamp(map.getZoom()+Math.log2(f),-2.7,3),{animate:true}),home(){map.setView([-1923,1735],Math.log2(Math.max(el.clientWidth/2300,el.clientHeight/2800)),{animate:false})},fly(target){map.setView([-target.y,target.x],Math.log2(clamp(target.scale,.15,8)),{animate:false})},camera:current,refresh:update,destroy(){dead=true;cancelAnimationFrame(updateFrame);resize.disconnect();abort.abort();map.off();map.remove()}};
 }
 root.ViceAtlas={create,zoomAt,clusters,labelLayout,tileAddress};
 })(window);

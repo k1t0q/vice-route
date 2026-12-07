@@ -19,7 +19,7 @@ const root=path.resolve(__dirname,'..');
  await page.route('**/assets/atlas-engine.js?*',r=>r.fulfill({contentType:'application/javascript',body:readFileSync(path.join(root,'assets/atlas-engine.js'),'utf8').replace(" const transparent="," root.__testMap=map; const transparent=")}));
  await page.goto(`http://127.0.0.1:${server.address().port}/#atlas`);
  await page.locator('.leaflet-marker-pane .atlas-pin').first().waitFor();
- assert(await page.locator('.leaflet-marker-pane .atlas-pin.is-count').count()>0,'count bubbles must be available');
+ assert.equal(await page.locator('.leaflet-marker-pane .atlas-pin.is-count').count(),0,'count bubbles must stay disabled');
  // Exercise the same engine with three permanent place buttons, including a count bubble.
  const stable=await page.evaluate(async()=>{
   const host=document.createElement('div');host.style.cssText='position:fixed;inset:0;z-index:10000;background:#222';host.innerHTML='<div class="atlas-viewport" style="width:100%;height:100%"><div class="atlas-plane"></div><div class="atlas-markers"></div></div>';document.body.append(host);

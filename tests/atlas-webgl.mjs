@@ -18,7 +18,7 @@ class GPUMap{
  addSource(id,source){this.sources.set(id,{...source,setData(data){this.data=data},async getClusterLeaves(){return [{properties:{key:'find:1'}},{properties:{key:'find:2'}}]}})}
  getSource(id){return this.sources.get(id)}addLayer(layer){this.layers.push(layer)}
  easeTo(o){this.center={lng:o.center[0],lat:o.center[1]};this.zoom=o.zoom;this.events.moveend?.()}
- resize(){}remove(){this.removed=true}queryRenderedFeatures(){return this.hit?[this.hit]:[]}
+ resize(){}remove(){this.removed=true}queryRenderedFeatures(){return Array.isArray(this.hit)?this.hit:this.hit?[this.hit]:[]}
 }
 const M={Map:GPUMap,setWorkerUrl(){},setWorkerCount(){},setMaxParallelImageRequests(){},addProtocol:(id,fn)=>protocols.set(id,fn),removeProtocol:id=>protocols.delete(id)};
 const root={__M:M,WebGL2RenderingContext:function(){},devicePixelRatio:3,ViceAtlas:{create:()=>{legacyCalls++;return {destroy(){},camera:()=>({x:10,y:20,scale:1})}}}};
@@ -37,12 +37,12 @@ await Promise.all(Array.from({length:8},(_,i)=>tiles.load({url:`test://7/${i*4}/
 const aborted=new AbortController();aborted.abort();await assert.rejects(tiles.load({url:'test://7/0/0'},aborted),{name:'AbortError'});tiles.destroy();
 let opened,group,camera;
 const controller=root.ViceAtlas.create({...opts,onOpen:key=>opened=key,onCluster:keys=>group=keys,onCamera:c=>camera=c});await tick();assert.equal(opts.viewport.dataset.renderer,'webgl');assert.equal(legacyCalls,0);
-assert.equal(lastMap.options.pixelRatio,2);assert.equal(lastMap.options.maxTileCacheSize,32);assert.equal(lastMap.getSource('places').data.features.length,5);assert.equal(lastMap.layers.filter(l=>l.type==='symbol').length,3);
+assert.equal(lastMap.options.pixelRatio,2);assert.equal(lastMap.options.maxTileCacheSize,32);assert.equal(lastMap.getSource('places').data.features.length,5);assert.equal(lastMap.layers.filter(l=>l.type==='symbol').length,2);
 controller.select('find:2');assert.equal(lastMap.getSource('places').data.features.length,4);assert.equal(lastMap.getSource('chosen').data.features[0].properties.key,'find:2');
-lastMap.events.styleimagemissing({id:'count-5'});assert(lastMap.hasImage('count-5'));
+assert.equal(lastMap.getSource('places').cluster,false);assert(!lastMap.layers.some(l=>l.id==='groups'||l.id==='counts'));assert(!lastMap.events.styleimagemissing);
 lastMap.hit={properties:{key:'find:2'}};await lastMap.events.click({point:{x:10,y:10}});assert.equal(opened,'find:2');
-lastMap.hit={properties:{cluster:true,cluster_id:1}};await lastMap.events.click({point:{x:10,y:10}});assert.equal(group.join(','),'find:1,find:2');
+lastMap.hit=[{properties:{key:'find:1'}},{properties:{key:'find:2'}},{properties:{key:'find:1'}}];await lastMap.events.click({point:{x:10,y:10}});assert.equal(group.join(','),'find:1,find:2');
 controller.fly({x:1400,y:2400,scale:2});assert(Math.abs(camera.x-1400)<1e-8);assert(Math.abs(camera.y-2400)<1e-8);controller.zoom(1.4);assert(Math.abs(controller.camera().scale-2.8)<1e-8);
 controller.destroy();assert(lastMap.removed);assert.equal(protocols.size,0);
 failGPU=true;const fallback=root.ViceAtlas.create({...opts,viewport:viewport()});await tick();assert.equal(legacyCalls,1,'failed GPU initialization must retain a working map');fallback.destroy();
-console.log('Passed: GPU atlas coordinates, bounded 512px tile decoding, HD cache eviction, clustering/card selection, camera controls and fallback.');
+console.log('Passed: GPU atlas coordinates, bounded 512px tile decoding, HD cache eviction, individual/overlapping place selection, camera controls and fallback.');
