@@ -2,15 +2,19 @@
 (function(root){
 'use strict';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+// Padded island bounds, rather than the off-centre square of ocean around it.
+const atlasBounds={left:650,top:650,right:2550,bottom:3254};
+function homeCamera(w,h){return{x:(atlasBounds.left+atlasBounds.right)/2,y:(atlasBounds.top+atlasBounds.bottom)/2,scale:clamp(Math.min(w/(atlasBounds.right-atlasBounds.left),h/(atlasBounds.bottom-atlasBounds.top)),.15,8)}}
+function constrainCamera(c,w,h){const fit=homeCamera(w,h),hx=w/(2*c.scale),hy=h/(2*c.scale);return{...c,x:2*hx>=atlasBounds.right-atlasBounds.left?fit.x:clamp(c.x,atlasBounds.left+hx,atlasBounds.right-hx),y:2*hy>=atlasBounds.bottom-atlasBounds.top?fit.y:clamp(c.y,atlasBounds.top+hy,atlasBounds.bottom-hy)}}
 function zoomAt(c,w,h,p,f){const scale=clamp(c.scale*f,.15,6);return {scale,x:c.x+(p.x-w/2)*(1/c.scale-1/scale),y:c.y+(p.y-h/2)*(1/c.scale-1/scale)}}
 function clusters(points,scale,selected,cell=48){const groups=[],single=[];for(const p of points){if(p.key===selected){single.push([p]);continue}let best=null,distance=cell;for(const g of groups){const d=Math.hypot((p.x-g.x)*scale,(p.y-g.y)*scale);if(d<distance){distance=d;best=g}}if(best){best.points.push(p);best.x=best.points.reduce((n,p)=>n+p.x,0)/best.points.length;best.y=best.points.reduce((n,p)=>n+p.y,0)/best.points.length}else groups.push({points:[p],x:p.x,y:p.y})}let merged=true;while(merged){merged=false;outer:for(let i=0;i<groups.length;i++)for(let j=i+1;j<groups.length;j++)if(Math.hypot((groups[i].x-groups[j].x)*scale,(groups[i].y-groups[j].y)*scale)<cell){groups[i].points.push(...groups[j].points);groups[i].x=groups[i].points.reduce((n,p)=>n+p.x,0)/groups[i].points.length;groups[i].y=groups[i].points.reduce((n,p)=>n+p.y,0)/groups[i].points.length;groups.splice(j,1);merged=true;break outer}}return [...single,...groups.map(g=>g.points)]}
 function labelLayout(points,w,h){const used=[],out=[];for(const p of points){const width=Math.min(220,p.width||160),height=28;for(const side of [1,-1]){const x=side===1?p.x+22:p.x-width-22,y=p.y-14;const box={x,y,w:width,h:height};if(x<8||y<8||x+width>w-70||y+height>h-65)continue;if(used.some(b=>x<b.x+b.w+10&&x+width+10>b.x&&y<b.y+b.h+6&&y+height+6>b.y))continue;used.push(box);out.push({key:p.key,side});break}if(out.length>=12)break}return out}
 function tileAddress(coords){const z=5+clamp(coords.z,0,2);return{z,x:coords.x,y:coords.y,key:z+'/'+coords.x+'/'+coords.y}}
 function create(opts){
  const L=root.L,el=opts.viewport,pins=opts.pins,abort=new AbortController(),signal=abort.signal;
- const camera=opts.camera||{x:1735,y:1923,scale:Math.max(el.clientWidth/2300,el.clientHeight/2800)};
+ const camera=opts.camera||homeCamera(el.clientWidth,el.clientHeight);
  opts.plane.hidden=true;el.querySelector('.atlas-markers').hidden=true;
- const map=L.map(el,{crs:L.CRS.Simple,zoomControl:false,attributionControl:false,minZoom:-2.7,maxZoom:3,zoomSnap:0,zoomDelta:.5,inertia:true,inertiaDeceleration:2600,inertiaMaxSpeed:1500,easeLinearity:.25,zoomAnimation:true,fadeAnimation:false,markerZoomAnimation:true,bounceAtZoomLimits:false,tapTolerance:12,maxBounds:[[-4600,-500],[500,4600]],maxBoundsViscosity:.85});
+ const map=L.map(el,{crs:L.CRS.Simple,zoomControl:false,attributionControl:false,minZoom:-2.7,maxZoom:3,zoomSnap:0,zoomDelta:.5,inertia:true,inertiaDeceleration:2600,inertiaMaxSpeed:1500,easeLinearity:.25,zoomAnimation:true,fadeAnimation:false,markerZoomAnimation:true,bounceAtZoomLimits:false,tapTolerance:12,maxBounds:[[-atlasBounds.bottom,atlasBounds.left],[-atlasBounds.top,atlasBounds.right]],maxBoundsViscosity:.85});
  const transparent='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg==';
  // HD mosaics are served locally; no external tile dependency at high zoom.
  const tileLayer=L.GridLayer.extend({createTile(coords,done){const img=document.createElement('img'),address=tileAddress(coords);img.alt='';img.decoding='async';img.dataset.detailLevel=String(this.options.hd?7:address.z);const local=this.options.hd?opts.hdTile?.(address.key):opts.tile(address.key);img.onload=()=>done(null,img);img.onerror=()=>{img.onerror=null;img.dataset.fallback='true';img.src=transparent};img.src=local||transparent;return img}});
@@ -29,7 +33,7 @@ function create(opts){
  function update(){if(dead)return;if(highlighted!==selected){markers.get(highlighted)?.setZIndexOffset(0);markers.get(selected)?.setZIndexOffset(1000);highlighted=selected}el.classList.remove('is-moving');opts.onCamera?.(current())}
  map.on('movestart zoomstart',()=>el.classList.add('is-moving'));let updateFrame=0;function scheduleUpdate(){if(!updateFrame)updateFrame=requestAnimationFrame(()=>{updateFrame=0;update()})}map.on('moveend zoomend',scheduleUpdate);map.setView([-camera.y,camera.x],Math.log2(camera.scale),{animate:false});update();
  const resize=new ResizeObserver(()=>map.invalidateSize({pan:false,debounceMoveend:true}));resize.observe(el);
- return{select(key){selected=key;update()},zoom:f=>map.setZoom(clamp(map.getZoom()+Math.log2(f),-2.7,3),{animate:true}),home(){map.setView([-1923,1735],Math.log2(Math.max(el.clientWidth/2300,el.clientHeight/2800)),{animate:false})},fly(target){map.setView([-target.y,target.x],Math.log2(clamp(target.scale,.15,8)),{animate:false})},camera:current,refresh:update,destroy(){dead=true;cancelAnimationFrame(updateFrame);resize.disconnect();abort.abort();map.off();map.remove()}};
+ return{select(key){selected=key;update()},zoom:f=>map.setZoom(clamp(map.getZoom()+Math.log2(f),-2.7,3),{animate:true}),home(){const c=homeCamera(el.clientWidth,el.clientHeight);map.setView([-c.y,c.x],Math.log2(c.scale),{animate:false})},fly(target){map.setView([-target.y,target.x],Math.log2(clamp(target.scale,.15,8)),{animate:false})},camera:current,refresh:update,destroy(){dead=true;cancelAnimationFrame(updateFrame);resize.disconnect();abort.abort();map.off();map.remove()}};
 }
-root.ViceAtlas={create,zoomAt,clusters,labelLayout,tileAddress};
+root.ViceAtlas={create,zoomAt,clusters,labelLayout,tileAddress,homeCamera,constrainCamera};
 })(window);

@@ -1,9 +1,10 @@
-/* GPU atlas: one canvas for the basemap, symbols and count bubbles.
+/* GPU atlas: one canvas for the basemap, individual symbols.
  * Map art stays local. Native 512px fragments are cropped from the HD cache;
  * large parent images have a bounded lifetime instead of becoming DOM tiles.
  */
 (function(root){
 'use strict';
+const {homeCamera,constrainCamera}=root.ViceAtlas;
 const legacy=root.ViceAtlas.create,scriptURL=typeof document!=='undefined'?document.currentScript?.src:null;
 const asset=path=>new URL(path,new URL('.',scriptURL||new URL('assets/atlas-webgl.js',document.baseURI))).href;
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
@@ -31,7 +32,7 @@ function createTiles(opts){
   if(plan.kind==='direct')return direct(z,x,y);
   if(plan.kind==='hd'){
    const path=opts.hdTile?.(plan.key);if(!path)return blank();
-   return image(path,parents,3,bitmap=>{const size=bitmap.width/plan.parts;return crop(bitmap,plan.x*size,plan.y*size,size,size)});
+   return image(path,parents,6,bitmap=>{const size=bitmap.width/plan.parts;return crop(bitmap,plan.x*size,plan.y*size,size,size)});
   }
   if(plan.kind==='compose'){
    const canvas=document.createElement('canvas');canvas.width=canvas.height=512;const ctx=canvas.getContext('2d');
@@ -50,7 +51,7 @@ function iconImage(p){
 }
 function create(opts){
  if(!gpuAvailable()){opts.viewport.dataset.renderer='leaflet';return legacy(opts)}
- const el=opts.viewport,pins=opts.pins;let selected=opts.selected,camera=opts.camera||{x:1735,y:1923,scale:Math.max(el.clientWidth/2300,el.clientHeight/2800)},map,ready=false,dead=false,fallback,resize,tiles,protocol,M,stage,recovering=false;
+ const el=opts.viewport,pins=opts.pins;let width=el.clientWidth,height=el.clientHeight;let selected=opts.selected,camera=constrainCamera(opts.camera||homeCamera(width,height),width,height),map,ready=false,dead=false,fallback,resize,tiles,protocol,M,stage,recovering=false;
  el.dataset.renderer='webgl-loading';opts.plane.hidden=true;el.querySelector('.atlas-markers').hidden=true;
  stage=document.createElement('div');stage.className='atlas-gpu';stage.setAttribute('aria-label','Интерактивная карта: перетаскивание и масштабирование');el.append(stage);
  const snapshot=()=>map?{...fromLngLat(map.getCenter()),scale:2**(map.getZoom()-3)}:camera;
@@ -62,7 +63,7 @@ function create(opts){
  function recover(){if(dead||fallback||recovering)return;recovering=true;camera=snapshot();clean();el.dataset.renderer='leaflet';fallback=legacy({...opts,camera,selected})}
  loadLibrary().then(async lib=>{
   if(dead)return;M=lib;tiles=createTiles(opts);protocol='vice-map-'+Math.random().toString(36).slice(2);M.addProtocol(protocol,tiles.load);
-  map=new M.Map({container:stage,center:toLngLat(camera),zoom:Math.log2(camera.scale)+3,minZoom:.3,maxZoom:6,renderWorldCopies:false,attributionControl:false,dragRotate:false,pitchWithRotate:false,touchPitch:false,pixelRatio:Math.min(root.devicePixelRatio||1,2),fadeDuration:0,maxTileCacheSize:32,maxTileCacheZoomLevels:2,refreshExpiredTiles:false,canvasContextAttributes:{antialias:false},style:{version:8,sources:{overview:{type:'image',url:asset('map/overview-low.webp'),coordinates:[[-180,85.0511287798],[180,85.0511287798],[180,-85.0511287798],[-180,-85.0511287798]]},basemap:{type:'raster',tiles:[protocol+'://{z}/{x}/{y}'],tileSize:256,minzoom:0,maxzoom:7}},layers:[{id:'ocean',type:'background',paint:{'background-color':'#2d92ab'}},{id:'overview',type:'raster',source:'overview',paint:{'raster-fade-duration':0}},{id:'basemap',type:'raster',source:'basemap',paint:{'raster-fade-duration':100}}]}});
+  map=new M.Map({container:stage,center:toLngLat(camera),zoom:Math.log2(camera.scale)+3,minZoom:.3,maxZoom:6,renderWorldCopies:false,transformConstrain:(center,zoom)=>{const c=constrainCamera({...fromLngLat(center),scale:2**(zoom-3)},width,height),ll=toLngLat(c);return{center:new M.LngLat(ll[0],ll[1]),zoom}},attributionControl:false,dragRotate:false,pitchWithRotate:false,touchPitch:false,pixelRatio:Math.min(root.devicePixelRatio||1,2),fadeDuration:0,maxTileCacheSize:64,maxTileCacheZoomLevels:5,refreshExpiredTiles:false,canvasContextAttributes:{antialias:false},style:{version:8,sources:{overview:{type:'image',url:asset('map/overview-low.webp'),coordinates:[[-180,85.0511287798],[180,85.0511287798],[180,-85.0511287798],[-180,-85.0511287798]]},basemap:{type:'raster',tiles:[protocol+'://{z}/{x}/{y}'],tileSize:256,minzoom:0,maxzoom:7}},layers:[{id:'ocean',type:'background',paint:{'background-color':'#2d92ab'}},{id:'overview',type:'raster',source:'overview',paint:{'raster-fade-duration':0}},{id:'basemap',type:'raster',source:'basemap',paint:{'raster-fade-duration':100}}]}});
   map.touchZoomRotate.disableRotation();map.getCanvas().setAttribute('aria-label','Карта Леониды');
   map.on('moveend',()=>{camera=snapshot();opts.onCamera?.(camera)});
   map.on('webglcontextlost',recover);
@@ -78,10 +79,10 @@ function create(opts){
     map.on('mousemove',e=>{map.getCanvas().style.cursor=map.queryRenderedFeatures(e.point,{layers:['selected','places']}).length?'pointer':''});
    }catch(error){console.warn('GPU atlas fallback',error);recover()}
   });
-  resize=new ResizeObserver(()=>map?.resize());resize.observe(el);
+  resize=new ResizeObserver(()=>{width=el.clientWidth;height=el.clientHeight;map?.resize()});resize.observe(el);
  }).catch(error=>{console.warn('GPU atlas unavailable',error);recover()});
  function move(target,animate=false){camera=target;if(fallback){fallback.fly(target);return}map?.easeTo({center:toLngLat(target),zoom:Math.log2(target.scale)+3,duration:animate?180:0})}
- return {select(key){selected=key;if(fallback)fallback.select(key);else refresh()},zoom(factor){if(fallback){fallback.zoom(factor);return}const c=snapshot();move({...c,scale:clamp(c.scale*factor,.15,8)},true)},home(){move({x:1735,y:1923,scale:Math.max(el.clientWidth/2300,el.clientHeight/2800)})},fly:move,camera(){return fallback?fallback.camera():snapshot()},refresh(){if(fallback)fallback.refresh();else map?.resize()},destroy(){dead=true;fallback?.destroy();clean()}};
+ return {select(key){selected=key;if(fallback)fallback.select(key);else refresh()},zoom(factor){if(fallback){fallback.zoom(factor);return}const c=snapshot();move({...c,scale:clamp(c.scale*factor,.15,8)},true)},home(){move(homeCamera(el.clientWidth,el.clientHeight))},fly:move,camera(){return fallback?fallback.camera():snapshot()},refresh(){if(fallback)fallback.refresh();else map?.resize()},destroy(){dead=true;fallback?.destroy();clean()}};
 }
 root.ViceAtlas={...root.ViceAtlas,create,gpu:{toLngLat,fromLngLat,tilePlan}};
 })(window);

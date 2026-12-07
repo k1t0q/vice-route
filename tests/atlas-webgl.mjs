@@ -20,12 +20,16 @@ class GPUMap{
  easeTo(o){this.center={lng:o.center[0],lat:o.center[1]};this.zoom=o.zoom;this.events.moveend?.()}
  resize(){}remove(){this.removed=true}queryRenderedFeatures(){return Array.isArray(this.hit)?this.hit:this.hit?[this.hit]:[]}
 }
-const M={Map:GPUMap,setWorkerUrl(){},setWorkerCount(){},setMaxParallelImageRequests(){},addProtocol:(id,fn)=>protocols.set(id,fn),removeProtocol:id=>protocols.delete(id)};
+const M={LngLat:class{constructor(lng,lat){this.lng=lng;this.lat=lat}},Map:GPUMap,setWorkerUrl(){},setWorkerCount(){},setMaxParallelImageRequests(){},addProtocol:(id,fn)=>protocols.set(id,fn),removeProtocol:id=>protocols.delete(id)};
 const root={__M:M,WebGL2RenderingContext:function(){},devicePixelRatio:3,ViceAtlas:{create:()=>{legacyCalls++;return {destroy(){},camera:()=>({x:10,y:20,scale:1})}}}};
 const context=vm.createContext({window:root,URL,AbortController,DOMException,Uint8Array,queueMicrotask,setTimeout,clearTimeout,console:{warn(){}},ResizeObserver:class{observe(){}disconnect(){}},document:{currentScript:{src:'https://example.test/assets/atlas-webgl.js'},baseURI:'https://example.test/',createElement:type=>type==='canvas'?canvas():element()},fetch:async url=>{inFlight++;peak=Math.max(peak,inFlight);loaded.push(url);await new Promise(r=>setTimeout(r,1));inFlight--;return {ok:true,blob:async()=>({width:url.includes('map-hd')?2048:url.includes('overview-low')?1024:512,height:url.includes('map-hd')?2048:url.includes('overview-low')?1024:512})}},createImageBitmap:async (image,...args)=>{assert(!image.closed,'cropping a released parent');await new Promise(r=>setTimeout(r,1));assert(!image.closed,'parent must stay alive until crop finishes');const options=args.at(-1);return options?.resizeWidth?bitmap(options.resizeWidth,options.resizeHeight):bitmap(image.width,image.height)}});
 let source=readFileSync(new URL('../assets/atlas-webgl.js',import.meta.url),'utf8');
 source=source.replace("import(asset('vendor/maplibre/maplibre-gl.mjs'))",'Promise.resolve(root.__M)').replace('root.ViceAtlas={...root.ViceAtlas,create,gpu:{toLngLat,fromLngLat,tilePlan}};','root.ViceAtlas={...root.ViceAtlas,create,gpu:{toLngLat,fromLngLat,tilePlan,createTiles}};');
-vm.runInContext(source,context);
+const savedLegacy=root.ViceAtlas.create;vm.runInContext(readFileSync(new URL('../assets/atlas-engine.js',import.meta.url),'utf8'),context);root.ViceAtlas.create=savedLegacy;vm.runInContext(source,context);
+for(const [w,h] of [[393,680],[852,393],[1070,780]]){
+ const home=root.ViceAtlas.homeCamera(w,h);assert.equal(home.x,1600);assert.equal(home.y,1952);assert(1900*home.scale<=w+1e-8);assert(2604*home.scale<=h+1e-8);
+ const far=root.ViceAtlas.constrainCamera({x:3200,y:500,scale:.15},w,h);assert.equal(far.x,1600);assert.equal(far.y,1952,'zoomed-out island must stay in the centre');
+}
 const {gpu}=root.ViceAtlas;
 for(const p of [{x:0,y:0},{x:4096,y:4096},{x:1735,y:1923}]){const [lng,lat]=gpu.toLngLat(p),roundtrip=gpu.fromLngLat({lng,lat});assert(Math.abs(roundtrip.x-p.x)<1e-8);assert(Math.abs(roundtrip.y-p.y)<1e-8)}
 for(const z of [6,7])for(const x of [0,33,51,127]){const plan=gpu.tilePlan(z,x,x);assert.equal(plan.kind,'hd');assert(plan.x>=0&&plan.x<plan.parts);assert(plan.y>=0&&plan.y<plan.parts);assert.equal(plan.key,`5/${Math.floor(x/2**(z-5))}/${Math.floor(x/2**(z-5))}`)}
@@ -34,10 +38,13 @@ const opts={viewport:viewport(),plane:element(),pins,tile:key=>'assets/map/'+key
 const tiles=gpu.createTiles(opts),controllerAbort=new AbortController();
 for(const z of [2,3,4,5,6,7]){const {data}=await tiles.load({url:'test://'+z+'/3/3'},controllerAbort);assert.equal(data.width,512);data.close()}
 await Promise.all(Array.from({length:8},(_,i)=>tiles.load({url:`test://7/${i*4}/40`},controllerAbort).then(({data})=>data.close())));await tick();assert(peak<=2,'tile decoding must stay bounded');assert(closed>=5,'HD parents must be released by the LRU');
+const warmCount=loaded.length;
+for(const i of [4,5,6,7]){const {data}=await tiles.load({url:`test://7/${i*4}/40`},controllerAbort);data.close()}
+assert.equal(loaded.length,warmCount,'returning to recent HD areas must reuse decoded parents');
 const aborted=new AbortController();aborted.abort();await assert.rejects(tiles.load({url:'test://7/0/0'},aborted),{name:'AbortError'});tiles.destroy();
 let opened,group,camera;
 const controller=root.ViceAtlas.create({...opts,onOpen:key=>opened=key,onCluster:keys=>group=keys,onCamera:c=>camera=c});await tick();assert.equal(opts.viewport.dataset.renderer,'webgl');assert.equal(legacyCalls,0);
-assert.equal(lastMap.options.pixelRatio,2);assert.equal(lastMap.options.maxTileCacheSize,32);assert.equal(lastMap.getSource('places').data.features.length,5);assert.equal(lastMap.layers.filter(l=>l.type==='symbol').length,2);
+const constrained=lastMap.options.transformConstrain({lng:80,lat:40},.3);const position=gpu.fromLngLat(constrained.center);assert(Math.abs(position.x-1600)<1e-8);assert(Math.abs(position.y-1952)<1e-8);assert.equal(lastMap.options.pixelRatio,2);assert.equal(lastMap.options.maxTileCacheSize,64);assert.equal(lastMap.getSource('places').data.features.length,5);assert.equal(lastMap.layers.filter(l=>l.type==='symbol').length,2);
 controller.select('find:2');assert.equal(lastMap.getSource('places').data.features.length,4);assert.equal(lastMap.getSource('chosen').data.features[0].properties.key,'find:2');
 assert.equal(lastMap.getSource('places').cluster,false);assert(!lastMap.layers.some(l=>l.id==='groups'||l.id==='counts'));assert(!lastMap.events.styleimagemissing);
 lastMap.hit={properties:{key:'find:2'}};await lastMap.events.click({point:{x:10,y:10}});assert.equal(opened,'find:2');
