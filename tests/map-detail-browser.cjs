@@ -14,7 +14,7 @@ await page.locator('[data-item="scoop-royal"]').evaluate(el=>el.click());
 await page.reload();await page.locator('[data-atlas-select="find:scoop-royal"]').evaluate(el=>el.click());assert(!(await page.locator('[data-item="scoop-royal"]').isChecked()),'cleared completion must stay cleared after reload');await page.locator('[data-atlas-close]').tap();
 await page.locator('[data-atlas-select="find:catalog-scoop-container-005"]').evaluate(el=>el.click());await page.locator('[data-atlas-close]').tap();
 const layer=page.locator('.leaflet-image-layer');assert(await layer.evaluate(el=>!!el.closest('.leaflet-tile-pane')),'overview must be below detailed tiles, not in overlay pane');
-for(let i=0;i<6;i++){await page.locator('[data-atlas-zoom="1"]').tap();await page.waitForTimeout(300)}
+for(let i=0;i<6;i++){await page.locator('.atlas-viewport').press('+');await page.waitForTimeout(300)}
 await page.waitForFunction(()=>[...document.querySelectorAll('img[data-detail-level="7"]')].filter(i=>i.complete&&i.naturalWidth===2048).length>=1);
 await page.waitForFunction(()=>[...document.querySelectorAll('.leaflet-tile')].every(i=>i.complete&&i.naturalWidth>0));
 const fallback=page.locator('.leaflet-tile[src^="data:image/png"]');assert(await fallback.evaluateAll(imgs=>imgs.every(i=>i.naturalWidth===1)),'fallback images must decode successfully in Safari');
