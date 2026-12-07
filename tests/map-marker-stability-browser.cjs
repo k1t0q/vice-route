@@ -18,8 +18,9 @@ const root=path.resolve(__dirname,'..');
  await page.route('https://**/*',r=>r.abort());
  await page.route('**/assets/atlas-engine.js?*',r=>r.fulfill({contentType:'application/javascript',body:readFileSync(path.join(root,'assets/atlas-engine.js'),'utf8').replace(" const transparent="," root.__testMap=map; const transparent=")}));
  await page.goto(`http://127.0.0.1:${server.address().port}/#atlas`);
- await page.locator('.leaflet-marker-pane .atlas-cluster').first().waitFor();
- // Exercise the same engine with a stable single marker and stable cluster.
+ await page.locator('.leaflet-marker-pane .atlas-pin').first().waitFor();
+ assert.equal(await page.locator('.leaflet-marker-pane .atlas-cluster').count(),0,'map must not replace places with count bubbles');
+ // Exercise the same engine with a three independently mounted places, including overlapping places.
  const stable=await page.evaluate(async()=>{
   const host=document.createElement('div');host.style.cssText='position:fixed;inset:0;z-index:10000;background:#222';host.innerHTML='<div class="atlas-viewport" style="width:100%;height:100%"><div class="atlas-plane"></div><div class="atlas-markers"></div></div>';document.body.append(host);
   const viewport=host.firstElementChild,pins=[{key:'one',x:2000,y:2000},{key:'two',x:2040,y:2040},{key:'three',x:2041,y:2041}].map(p=>{p.el=document.createElement('button');p.el.className='atlas-pin';p.el.textContent=p.key;return p});
@@ -29,7 +30,7 @@ const root=path.resolve(__dirname,'..');
   const result={removed,retained:nodes.every(n=>n.isConnected),nodes:nodes.length};observer.disconnect();
   const frames=[];let sampling=true;function capture(){const children=[...pane.children];frames.push({visible:children.filter(el=>getComputedStyle(el).visibility!=='hidden'&&getComputedStyle(el).display!=='none').length,zooming:!!viewport.querySelector('.leaflet-zoom-anim')})}function sample(){capture();if(sampling)requestAnimationFrame(sample)}__testMap.on('zoomanim',capture);requestAnimationFrame(sample);
   for(const factor of [1.4,1/1.4,1.4,1/1.4]){controller.zoom(factor);await new Promise(r=>setTimeout(r,350))}sampling=false;result.frames=frames;result.hidden=!!pane.querySelector('.leaflet-zoom-hide');controller.destroy();host.remove();return result;
- });assert(stable.nodes>=2);assert.equal(stable.removed,0,'unchanged marker/cluster layers must never be detached');assert(stable.retained,'stable layers keep their DOM nodes');assert(stable.frames.some(f=>f.zooming),'test must sample active zoom animation');assert(stable.frames.every(f=>f.visible>0),'markers must remain visible during zoom');assert(!stable.hidden);
- assert.deepEqual(errors,[]);console.log('Passed WebKit: markers stay visible during animated zoom; repeated refresh, selection and pan retain unchanged marker/cluster DOM.');
+ });assert.equal(stable.nodes,3);assert.equal(stable.removed,0,'unchanged place marker layers must never be detached');assert(stable.retained,'stable layers keep their DOM nodes');assert(stable.frames.some(f=>f.zooming),'test must sample active zoom animation');assert(stable.frames.every(f=>f.visible>0),'markers must remain visible during zoom');assert(!stable.hidden);
+ assert.deepEqual(errors,[]);console.log('Passed WebKit: markers stay visible during animated zoom; repeated refresh, selection and pan retain unchanged place marker DOM.');
  }finally{await browser?.close();await new Promise(r=>server.close(r))}
 })().catch(e=>{console.error(e);process.exitCode=1});
