@@ -46,3 +46,10 @@ body.atlas-view .toolbar{position:relative;z-index:20;overflow:visible;flex-shri
 /* A collapsed chapter warning is one touch-sized row, without double padding. */
 details.safety-panel[data-chapter-check]:not([open]){padding:0}
 details.safety-panel[data-chapter-check]:not([open])>summary{min-height:44px;padding:10px 14px;line-height:1.4}
+
+/* Small, crisp symbols. Invisible touch targets retain room for a fingertip. */
+.atlas-leaflet-pin .atlas-pin{width:24px;height:24px;padding:4px;border-radius:6px;border-width:1px;box-shadow:none;overflow:visible}
+@media(pointer:coarse){.atlas-leaflet-pin .atlas-pin::after{content:"";position:absolute;inset:-9px;border-radius:50%}}
+.atlas-leaflet-pin .atlas-pin.is-selected{outline-width:2px;outline-offset:2px}
+.atlas-leaflet-cluster .atlas-cluster{width:28px;height:28px;font-size:11px;border-width:1px;box-shadow:none}
+@media(pointer:coarse){.atlas-leaflet-cluster .atlas-cluster::after{content:"";position:absolute;inset:-7px;border-radius:50%}}

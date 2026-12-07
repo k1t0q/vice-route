@@ -21,7 +21,7 @@ const root=path.resolve(__dirname,'..');
  assert.equal(await page.locator('.atlas-pin-label').count(),0,'no names attached to map symbols');
  const resultBox=await results.first().boundingBox(),searchBox=await page.locator('#search').boundingBox();assert(resultBox.y>searchBox.y,'suggestions appear below search');
  const key=await results.first().getAttribute('data-atlas-search');await results.first().tap();assert(await page.locator('#atlas-search-results').isHidden());assert.equal(await page.locator('#search').inputValue(),'');assert(await page.locator('.atlas-card-host h3').textContent()==='Fathom FR36');
- const selected=page.locator('.leaflet-marker-pane .atlas-pin.is-selected');assert.equal(await selected.getAttribute('data-atlas-pin'),key);const box=await selected.boundingBox();assert.equal(box.width,32);assert.equal(box.height,32);
+ const selected=page.locator('.leaflet-marker-pane .atlas-pin.is-selected');assert.equal(await selected.getAttribute('data-atlas-pin'),key);const box=await selected.boundingBox();assert.equal(box.width,24);assert.equal(box.height,24);
  await page.locator('[data-atlas-close]').tap();await page.locator('#search').fill('zzzznomatch');assert(await page.locator('#atlas-search-results').textContent().then(s=>s.includes('Ничего не найдено')));
  await page.locator('#clear-search').tap();assert(await page.locator('#atlas-search-results').isHidden());
  await page.locator('#search').fill('Vectre');await page.locator('#search').press('ArrowDown');assert.equal(await page.locator('[data-atlas-search][aria-selected="true"]').count(),1);await page.locator('#search').press('Enter');assert(await page.locator('.atlas-card-host h3').textContent()==='Emperor Vectre');
