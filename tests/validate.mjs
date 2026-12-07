@@ -175,3 +175,9 @@ console.log("Passed: restored secret and glitch navigation is visible.");
 
 // Exhaustive provenance and category coverage for every current map marker.
 await import('./marker-audit.mjs');
+
+// Explicit side-mission classification overrides the old imported tracker flag.
+for(const id of ['side189','side194','billy','m64']){
+ const mission=G.missions.find(m=>m.id===id);assert.equal(mission.type,'Побочное');
+ assert(!C.storyRoute(G).some(m=>m.id===id),id+': side mission leaked into the story route');
+}
