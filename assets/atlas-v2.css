@@ -42,3 +42,7 @@ body.atlas-view .toolbar{position:relative;z-index:20;overflow:visible;flex-shri
 .atlas-category-option:has(input:checked){background:#302842;border-color:#8573ba}
 .atlas-category-all{grid-column:1/-1}
 .atlas-filter-toggle span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* A collapsed chapter warning is one touch-sized row, without double padding. */
+details.safety-panel[data-chapter-check]:not([open]){padding:0}
+details.safety-panel[data-chapter-check]:not([open])>summary{min-height:44px;padding:10px 14px;line-height:1.4}
