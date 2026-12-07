@@ -92,10 +92,10 @@ img[data-original-src].image-unavailable{display:none!important}
 #modal-body>.card-actions+.safety-panel{margin-top:20px}
 #modal-body>.find-grid{margin-bottom:20px}
 .find-risk{display:block;font-size:12px;line-height:1.45;margin:10px 0;padding:9px 11px;background:#1e1b21;border:1px solid var(--line);border-radius:8px}
-.undo-bar[hidden]{display:none!important}.undo-bar{position:fixed;z-index:1000;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(480px,calc(100vw - 32px));box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;align-items:center;padding:11px 12px 10px 16px;border:1px solid #514762;border-radius:13px;background:#25212e;color:#f4f4f7;box-shadow:0 10px 32px #0008;overflow:hidden;font-size:13px}
+.undo-bar[hidden]{display:none!important}.undo-bar{position:fixed;z-index:1000;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:4px 6px 4px 14px;border:1px solid #514762;border-radius:13px;background:#25212e;color:#f4f4f7;box-shadow:0 10px 32px #0008;overflow:hidden;font-size:15px}
 .undo-message{line-height:1.4;overflow-wrap:anywhere}
-.undo-bar .undo-button{background:#c4b5fd;color:#181323;border:0;border-radius:8px;padding:9px 13px;font-size:13px;font-weight:750;min-height:44px;white-space:nowrap}
-.undo-bar .undo-timer{grid-column:1/-1;height:2px;background:#c4b5fd;transform-origin:left center;animation:undo-countdown var(--undo-duration,10s) linear forwards}
+.undo-bar .undo-button{background:transparent;color:#c4b5fd;border:0;border-radius:8px;padding:10px;font-size:15px;line-height:24px;font-weight:750;min-height:44px;white-space:nowrap}
+.undo-bar .undo-timer{position:absolute;bottom:0;left:0;width:100%;height:2px;background:#c4b5fd;transform-origin:left center;animation:undo-countdown var(--undo-duration,10s) linear forwards}
 @keyframes undo-countdown{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 @media(max-width:700px){.safety-panel{padding:14px}.safety-row .safety-title{font-size:14px}.safety-row .safety-kind{font-size:11px}.safety-row label{font-size:12px}.undo-bar{bottom:max(16px,env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){.undo-bar .undo-timer{animation:none}}
