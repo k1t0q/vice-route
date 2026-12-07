@@ -53,3 +53,31 @@ html[data-input-mode="pointer"] body :is(.check,.safety-row label,.atlas-categor
 @media(max-width:700px){body .find .find-check{width:auto;max-width:100%}body .card-actions{gap:12px}body .atlas-inline-filters .atlas-category-options{padding-bottom:5px}}
 @media(prefers-reduced-motion:reduce){body :is(.open,.pill,.chapter,.check,.atlas-category-option){transition:none!important}}
 @media(forced-colors:active){body .atlas-category-option:has(input:checked),body .check:has(input:checked){border-color:Highlight!important}body .atlas-category-option::before{border-color:Highlight!important}body :is(.check,.safety-row label) input[type=checkbox]{appearance:auto!important;-webkit-appearance:checkbox!important}body :is(.check,.safety-row label) input::after{display:none!important}}
+
+/* Native place dialogs share the tattoo dialog's mobile presentation. */
+body .atlas-card-host{display:block;left:auto;margin:0;padding:0;max-width:none}
+body .atlas-card-host::backdrop{background:#090710b8;backdrop-filter:blur(5px)}
+@media(max-width:760px){
+ body .atlas-card-host:modal{position:fixed;inset:0;margin:auto;width:calc(100% - 24px);height:fit-content;max-height:calc(100dvh - 24px);border:1px solid var(--control-border);border-radius:16px;background:#131316;box-shadow:0 20px 70px #0009;overflow:auto;overscroll-behavior:contain}
+ body .atlas-card-host .atlas-card-top{position:sticky;top:0;float:right;display:block;width:58px;min-height:0;padding:10px 10px 0 6px;border:0;background:transparent}
+ body .atlas-card-host .atlas-card-top strong,body .atlas-card-host [data-atlas-recenter]{display:none}
+ body .atlas-card-host .find{padding:24px 18px 20px}
+ body .atlas-card-host .find .card-badges{padding-right:44px;min-height:24px}
+ body .atlas-card-host .find h3{font-size:26px;line-height:1.2;letter-spacing:-.6px;margin:16px 0 22px}
+ body .atlas-card-host .item-photo img,body .atlas-card-host .photo-open{aspect-ratio:auto;height:auto;max-height:46dvh;object-fit:contain;background:#101014}
+ body .atlas-card-host .photo-open{display:flex;justify-content:center;min-height:0}
+ body .atlas-card-host .item-photo img{width:100%;height:auto;max-height:46dvh}
+ body .atlas-card-host .where,body .atlas-card-host .note{font-size:15px;line-height:1.6}
+ body .atlas-card-host .bottom{margin-top:22px}
+ body .atlas-card-host .atlas-group-hint{padding-top:18px;padding-right:52px}
+ body.atlas-view .search{padding:4px 10px;min-height:42px}
+ body.atlas-view .search input{font-size:16px;min-height:30px}
+ body.atlas-view .toolbar{margin-bottom:4px}
+ body .atlas-inline-filters{gap:4px 6px}
+ body .atlas-inline-filters .atlas-category-options{padding:4px 0 5px;scrollbar-width:none}
+ body .atlas-inline-filters .atlas-category-options::-webkit-scrollbar{display:none}
+ body .atlas-inline-filters .atlas-category-option,body .atlas-inline-filters .pill,body .atlas-inline-filters .atlas-filter-reset{position:relative;min-height:34px;padding:5px 9px;font-size:13px;line-height:22px;border-radius:8px}
+ body .atlas-inline-filters :is(.atlas-category-option,.pill,.atlas-filter-reset)::after{content:"";position:absolute;inset:-5px 0;pointer-events:auto}
+ body .atlas-inline-filters .find-status-tabs{gap:4px}
+ body.atlas-view #filters{margin-bottom:6px}
+}
