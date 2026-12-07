@@ -16,6 +16,8 @@ const root=path.resolve(__dirname,'..');
  page.on('pageerror',e=>errors.push(e.message));
 
  await page.route('https://**/*',r=>r.abort());await page.goto(`http://127.0.0.1:${server.address().port}/#atlas`);
+ assert(await page.locator('.atlas-inline-filters').isVisible());assert.equal(await page.locator('[data-atlas-filters]').count(),0,'category choices must stay visible without a dropdown');
+ const filterBox=await page.locator('.atlas-inline-filters').boundingBox(),mapBox=await page.locator('.atlas-viewport').boundingBox();assert(filterBox.y+filterBox.height<=mapBox.y,'filters must sit above the map');
  assert(await page.locator('#atlas-search-results').isHidden());
  await page.locator('#search').fill('Fath');const results=page.locator('[data-atlas-search]');assert.equal(await results.count(),7,'partial model name must show every parking location');assert(await results.first().isVisible());
  assert.equal(await page.locator('.atlas-pin-label').count(),0,'no names attached to map symbols');

@@ -18,7 +18,7 @@ const root=path.resolve(__dirname,'..');
  await page.goto(`http://127.0.0.1:${server.address().port}/#atlas`);
  await page.locator('.leaflet-marker-pane .atlas-pin').first().waitFor();
  assert.equal(await page.locator('.atlas-pin.is-count').count(),0,'individual places must never become count bubbles');
- const summary=await page.locator('.atlas-results summary').boundingBox();assert(summary.height<=48,'closed places list is oversized');
+ assert(!(await page.locator('.atlas-results').isVisible()),'places list panel must be removed from the map UI');
  await page.locator('[data-atlas-select="find:assassin"]').evaluate(el=>el.click());
  await page.locator('.atlas-card-host .find').waitFor();
  assert(await page.locator('.atlas-card-host').evaluate(el=>el.offsetTop<30),'mobile card opens near top');
