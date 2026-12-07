@@ -53,3 +53,8 @@ details.safety-panel[data-chapter-check]:not([open])>summary{min-height:44px;pad
 .atlas-leaflet-pin .atlas-pin.is-selected{outline-width:2px;outline-offset:2px}
 .atlas-leaflet-cluster .atlas-cluster{width:28px;height:28px;font-size:11px;border-width:1px;box-shadow:none}
 @media(pointer:coarse){.atlas-leaflet-cluster .atlas-cluster::after{content:"";position:absolute;inset:-7px;border-radius:50%}}
+
+/* Reuse the same place button for its cached group; no layer replacement. */
+.atlas-leaflet-pin .atlas-pin.is-count{border-radius:50%;background:#30243c;color:#fff;border:1px solid #bca4eb;padding:0;display:grid;place-items:center;font:700 11px system-ui}
+.atlas-pin.is-count .atlas-pin-icon{display:none}
+.atlas-count[hidden]{display:none!important}
