@@ -181,3 +181,5 @@ for(const id of ['side189','side194','billy','m64']){
  const mission=G.missions.find(m=>m.id===id);assert.equal(mission.type,'Побочное');
  assert(!C.storyRoute(G).some(m=>m.id===id),id+': side mission leaked into the story route');
 }
+
+await import('./atlas-webgl.mjs');

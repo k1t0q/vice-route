@@ -58,3 +58,8 @@ details.safety-panel[data-chapter-check]:not([open])>summary{min-height:44px;pad
 .atlas-leaflet-pin .atlas-pin.is-count{border-radius:50%;background:#30243c;color:#fff;border:1px solid #bca4eb;padding:0;display:grid;place-items:center;font:700 11px system-ui}
 .atlas-pin.is-count .atlas-pin-icon{display:none}
 .atlas-count[hidden]{display:none!important}
+
+/* GPU renderer shares the existing viewport and place cards. */
+.atlas-gpu{position:absolute;inset:0;z-index:0;overflow:hidden}
+.atlas-gpu .maplibregl-canvas{outline:none;touch-action:none}
+.atlas-viewport[data-renderer="webgl-loading"]{background:#2d92ab url('map/overview-low.webp') center/contain no-repeat}
