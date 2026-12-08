@@ -140,7 +140,7 @@ for(const [id,p] of Object.entries(placesContext.window.VICE_PLACE_MEDIA)){
 console.log('Passed: 10 additional local gameplay photographs with source captions.');
 
 const catalog=context.window.VICE_CATALOG;
-assert.equal(catalog.groups.length,6);
+assert.equal(catalog.groups.length,7);assert(catalog.groups.includes('Секреты и бонусы'));
 assert.equal(new Set(catalog.rows.map(r=>r.id)).size,catalog.rows.length,'duplicate collection IDs');
 assert(catalog.rows.length>=500,'expanded collection missing');
 assert(catalog.rows.every(r=>catalog.groups.includes(r.catalogGroup)),'unrequested category returned');
@@ -152,7 +152,7 @@ for(const category of ['standout-vehicle','unique-weapon','luxury-watch']){
 for(const slug of ['fathom-fr36','karin-feroci-98','emperor-vectre'])assert(catalog.rows.filter(r=>r.id.startsWith('requested-'+slug)).length>=4,slug+': parking locations missing');
 assert(catalog.rows.filter(r=>r.catalogGroup==='Машины из контейнеров').length>=24,'container vehicles missing');
 assert(!html.match(/atlasShowCard\(\);atlasFocus\(o\)/),'tapping marker moves camera again');
-console.log('Passed: six focused categories, complete imported point set, requested models, local photographs and 24 container-vehicle entries.');
+console.log('Passed: seven focused categories, complete imported point set, requested models, local photographs and 24 container-vehicle entries.');
 
 // Duplicate cards retain IDs and reversible completion across old and canonical saves.
 for(const [from,to] of Object.entries(catalog.duplicates)){
@@ -174,6 +174,16 @@ for(const view of ["secrets"]){assert(html.includes(`data-view="${view}"`),view+
 assert(html.includes('data-secret-section')&&!html.includes('class="nav" data-view="gangs"'));console.log("Passed: secret and glitch guides share one visible navigation section.");
 
 // Exhaustive provenance and category coverage for every current map marker.
+// Focused routes deliberately show even previously completed steps and ignore unrelated filters.
+const routeScope=vm.createContext({G,state:{items:{ufo:'done'}},category:['Машины'],findOnly:'Не найдено',query:'',atlasSelection:{kind:'find',id:'ufo'},mediaOwner:(kind,id)=>G.finds.find(f=>f.id===id)});
+for(const name of ['atlasRows','activeSecretRoute','routeNumber'])vm.runInContext(html.match(new RegExp('function '+name+'\\([^\\n]+'))[0],routeScope);
+assert.equal(vm.runInContext('JSON.stringify(atlasRows().map(r=>[r.o.id,routeNumber(r.o.id)]))',routeScope),JSON.stringify([['secret-ufo-road',1],['ufo',5]]));
+vm.runInContext("atlasSelection={kind:'find',id:'flush'}",routeScope);
+assert.equal(vm.runInContext('JSON.stringify(atlasRows().map(r=>r.o.id))',routeScope),JSON.stringify(G.secretRoutes['secret-flush']));
+vm.runInContext('atlasSelection=null',routeScope);
+assert.equal(vm.runInContext('atlasRows().length',routeScope),G.finds.filter(f=>f.catalogActive&&f.catalogGroup==='Машины').length);
+for(const ids of Object.values(G.secretRoutes)){assert.equal(new Set(ids).size,ids.length);assert(ids.every(id=>G.finds.find(f=>f.id===id)?.catalogActive))}
+console.log('Passed: focused route isolation, UFO step 5, ordered flush route, filter restoration and canonical route IDs.');
 await import('./marker-audit.mjs');
 
 // Explicit side-mission classification overrides the old imported tracker flag.
