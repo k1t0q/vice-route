@@ -52,7 +52,7 @@ function iconImage(p,found=false,number=0){
 function create(opts){
  root.ViceMapCache?.start(opts.viewport);
  if(!gpuAvailable()){opts.viewport.dataset.renderer='leaflet';return legacy(opts)}
- const el=opts.viewport;let pins=opts.pins;let width=el.clientWidth,height=el.clientHeight;let selected=opts.selected,camera=constrainCamera(opts.camera||homeCamera(width,height),width,height),map,ready=false,dead=false,fallback,resize,tiles,protocol,M,stage,recovering=false;
+ const el=opts.viewport;let pins=opts.pins;let width=el.clientWidth,height=el.clientHeight;let selected=opts.selected,camera=constrainCamera(opts.camera||homeCamera(width,height),width,height),map,ready=false,dead=false,fallback,resize,tiles,protocol,M,stage,recovering=false,dark=!!opts.dark;
  el.dataset.renderer='webgl-loading';opts.plane.hidden=true;el.querySelector('.atlas-markers').hidden=true;
  stage=document.createElement('div');stage.className='atlas-gpu';stage.setAttribute('aria-label','Интерактивная карта: перетаскивание и масштабирование');el.append(stage);
  const snapshot=()=>map?{...fromLngLat(map.getCenter()),scale:2**(map.getZoom()-3)}:camera;
@@ -61,9 +61,10 @@ function create(opts){
  const features=()=>({type:'FeatureCollection',features:pins.filter(p=>p.key!==selected).map(p=>({type:'Feature',properties:{key:p.key,icon:iconKey(p)},geometry:{type:'Point',coordinates:toLngLat(p)}}))});
  const pinKind=p=>['car','container','weapon','watch','tattoo','hair','secret'].find(k=>p.el.classList.contains(k))||'car';
  function chosen(){const p=pins.find(p=>p.key===selected);return {type:'FeatureCollection',features:p?[{type:'Feature',properties:{key:p.key,icon:iconKey(p)},geometry:{type:'Point',coordinates:toLngLat(p)}}]:[]}}
+ function setTheme(value){dark=!!value;if(fallback){fallback.setTheme?.(dark);return}if(!map?.isStyleLoaded())return;for(const layer of ['overview','basemap'])if(map.getLayer(layer)){map.setPaintProperty(layer,'raster-brightness-max',dark?.68:1);map.setPaintProperty(layer,'raster-saturation',dark?-.55:0);map.setPaintProperty(layer,'raster-contrast',dark?.10:0)}if(map.getLayer('ocean'))map.setPaintProperty('ocean','background-color',dark?'#194552':'#2d92ab')}
  function refresh(){if(ready){map.getSource('places').setData(features());map.getSource('chosen').setData(chosen());map.getSource('secret-route').setData(routeData())}}
  function clean(){resize?.disconnect();if(map){map.remove();map=null}tiles?.destroy();if(protocol)M.removeProtocol(protocol);stage?.remove()}
- function recover(){if(dead||fallback||recovering)return;recovering=true;camera=snapshot();clean();el.dataset.renderer='leaflet';fallback=legacy({...opts,pins,camera,selected})}
+ function recover(){if(dead||fallback||recovering)return;recovering=true;camera=snapshot();clean();el.dataset.renderer='leaflet';fallback=legacy({...opts,pins,camera,selected,dark})}
  loadLibrary().then(async lib=>{
   if(dead)return;M=lib;tiles=createTiles(opts);protocol='vice-map-'+Math.random().toString(36).slice(2);M.addProtocol(protocol,tiles.load);
   // Transparent sea fragments must not crossfade with opaque parent tiles.
@@ -73,7 +74,7 @@ function create(opts){
   map.on('moveend',()=>{camera=snapshot();opts.onCamera?.(camera)});map.on('move',()=>root.ViceMapCache?.pause());
   map.on('webglcontextlost',recover);
   map.once('style.load',async()=>{
-   try{
+   try{setTheme(dark);
     for(const kind of ['car','container','weapon','watch','tattoo','hair','secret']){let p=pins.find(p=>pinKind(p)===kind);if(!p){const button=document.createElement('button');button.className=kind;button.innerHTML=opts.icon?.(kind)||'';p={el:button}}const image=await iconImage(p);if(dead||!map)return;map.addImage(kind,image,{pixelRatio:2});const foundImage=await iconImage(p,true);if(dead||!map)return;map.addImage(kind+'-found',foundImage,{pixelRatio:2})}
     const routeButton=document.createElement('button');routeButton.className='secret';routeButton.innerHTML=opts.icon?.('secret')||'';
     for(let n=1;n<=16;n++){const image=await iconImage({el:routeButton},false,n);if(dead||!map)return;map.addImage('route-'+n,image,{pixelRatio:2});const foundImage=await iconImage({el:routeButton},true,n);if(dead||!map)return;map.addImage('route-'+n+'-found',foundImage,{pixelRatio:2})}
@@ -84,7 +85,7 @@ function create(opts){
     map.addLayer({id:'places',type:'symbol',source:'places',layout:{'icon-image':['get','icon'],'icon-allow-overlap':true,'icon-ignore-placement':true}});
     map.addLayer({id:'selected-ring',type:'circle',source:'chosen',paint:{'circle-radius':16,'circle-color':'#ffffff','circle-opacity':.95}});
     map.addLayer({id:'selected',type:'symbol',source:'chosen',layout:{'icon-image':['get','icon'],'icon-allow-overlap':true,'icon-ignore-placement':true}});
-    ready=true;el.dataset.renderer='webgl';
+    ready=true;el.dataset.renderer='webgl';setTheme(dark);opts.onCamera?.(snapshot());
     map.on('click',e=>{const hits=map.queryRenderedFeatures([[e.point.x-12,e.point.y-12],[e.point.x+12,e.point.y+12]],{layers:['selected','places']}),keys=[...new Set(hits.map(f=>f.properties.key))];if(keys.length>1&&opts.onCluster)opts.onCluster(keys);else if(keys.length)opts.onOpen(keys[0])});
     map.on('mousemove',e=>{map.getCanvas().style.cursor=map.queryRenderedFeatures(e.point,{layers:['selected','places']}).length?'pointer':''});
    }catch(error){console.warn('GPU atlas fallback',error);recover()}
@@ -92,7 +93,7 @@ function create(opts){
   resize=new ResizeObserver(()=>{width=el.clientWidth;height=el.clientHeight;if(map){map.setMinZoom(Math.log2(homeCamera(width,height).scale)+3);map.resize()}});resize.observe(el);
  }).catch(error=>{console.warn('GPU atlas unavailable',error);recover()});
  function move(target,animate=false){target=constrainCamera(target,width,height);camera=target;if(fallback){fallback.fly(target);return}map?.easeTo({center:toLngLat(target),zoom:Math.log2(target.scale)+3,duration:animate?180:0})}
- return {setPins(next,key){pins=next;selected=key;if(fallback)fallback.setPins(next,key);else refresh()},select(key){selected=key;if(fallback)fallback.select(key);else refresh()},zoom(factor){if(fallback){fallback.zoom(factor);return}const c=snapshot();move({...c,scale:clamp(c.scale*factor,.15,maxScale)},true)},home(){move(homeCamera(el.clientWidth,el.clientHeight))},fly:move,camera(){return fallback?fallback.camera():snapshot()},refresh(){if(fallback)fallback.refresh();else map?.resize()},destroy(){dead=true;fallback?.destroy();clean()}};
+ return {setTheme,setPins(next,key){pins=next;selected=key;if(fallback)fallback.setPins(next,key);else refresh()},select(key){selected=key;if(fallback)fallback.select(key);else refresh()},zoom(factor){if(fallback){fallback.zoom(factor);return}const c=snapshot();move({...c,scale:clamp(c.scale*factor,.15,maxScale)},true)},home(){move(homeCamera(el.clientWidth,el.clientHeight))},fly:move,camera(){return fallback?fallback.camera():snapshot()},refresh(){if(fallback)fallback.refresh();else map?.resize()},destroy(){dead=true;fallback?.destroy();clean()}};
 }
 root.ViceAtlas={...root.ViceAtlas,create,gpu:{toLngLat,fromLngLat,tilePlan}};
 })(window);
