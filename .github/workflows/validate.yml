@@ -1,7 +1,7 @@
 name: Validate VICE ROUTE
 on:
   push:
-    branches: [main, 'fix/verified-location-pins', 'fix/glitches-guide', 'fix/russian-sources', 'fix/personal-map', 'fix/catalog-expansion', 'fix/career-rewards', 'fix/career-polish', 'fix/career-finish']
+    branches: [main, 'fix/verified-location-pins', 'fix/glitches-guide', 'fix/russian-sources', 'fix/personal-map', 'fix/catalog-expansion', 'fix/career-rewards', 'fix/career-polish', 'fix/career-finish', 'fix/legend-emblem-v4']
     paths: ['index.html','assets/**','server/**','data/**','tests/**','.github/workflows/validate.yml']
   workflow_dispatch:
 permissions:
