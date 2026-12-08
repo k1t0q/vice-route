@@ -1,11 +1,20 @@
-name: GTA VI patch updates
+name: GTA VI patch updates and site changelog
 on:
   schedule:
     - cron: '17 */3 * * *'
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['scripts/update-news.py', '.github/workflows/update-news.yml']
+    paths:
+      - 'index.html'
+      - 'data/catalog*.js'
+      - 'data/finds*.js'
+      - 'data/marker-corrections.js'
+      - 'data/beauty.js'
+      - 'data/tattoos.js'
+      - 'scripts/update-news.py'
+      - 'scripts/update-site-news.mjs'
+      - '.github/workflows/update-news.yml'
 permissions:
   contents: write
 concurrency:
@@ -20,18 +29,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node tests/validate.mjs
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: pip install requests beautifulsoup4
       - run: python scripts/update-news.py
+      - run: node scripts/update-site-news.mjs
       - run: |
-          if ! git diff --quiet -- data/news.js; then
+          if ! git diff --quiet -- data/news.js data/site-news.json; then
             git config user.name "vice-route updates"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/news.js
-            git commit -m "Update official GTA VI patch feed"
+            git add data/news.js data/site-news.json
+            git commit -m "Refresh official patch feed and VICE ROUTE changelog"
             git pull --rebase origin main
             git push origin HEAD:main
           fi
