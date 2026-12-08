@@ -49,15 +49,32 @@ def classify(slot,typ):
     t=typ.lower()
     if "outfit" in slot.lower() or "outfit" in t: return "Комплекты"
     if "short" in t and "shirt" not in t: return "Шорты"
+    if "mask" in t or "balaclava" in t: return "Маски"
+    if "glove" in t: return "Перчатки"
     if slot.lower()=="top": return "Верх"
     if slot.lower()=="bottom": return "Брюки"
     if slot.lower() in ("shoe","shoes"): return "Обувь"
-    if "mask" in t: return "Маски"
-    if "glove" in t: return "Перчатки"
     if "eyewear" in t or "glasses" in t: return "Очки"
     if slot.lower()=="hat" or re.search(r"\b(?:hats?|caps?|headwear|beanies|headbands)\b",t): return "Головные уборы"
     if slot.lower() in ("accessory","accessories","watch","jewelry","bag","glasses","mask","earrings"): return "Аксессуары"
     return None
+def ru_name(name):
+    # Translate garment type, retain brand/model names exactly. Unknown names stay English.
+    rules = [
+        (r"\bBomber Jacket\b","бомбер"),(r"\bPullover Hoodie\b","худи"),(r"\bZip Neck Sweater\b","свитер с молнией"),
+        (r"\bTrack Pants\b","спортивные брюки"),(r"\bTrack Shorts\b","спортивные шорты"),
+        (r"\bCrop Top\b","кроп-топ"),(r"\bT-Shirt\b","футболка"),(r"\bHoodie\b","худи"),
+        (r"\bBoonie Hat\b","панама"),(r"\bBucket Hat\b","панама"),(r"\bBaseball Cap\b","бейсболка"),
+        (r"\bSneakers\b","кроссовки"),(r"\bSunglasses\b","солнцезащитные очки"),(r"\bBandana\b","бандана"),
+        (r"\bGloves\b","перчатки"),(r"\bShorts\b","шорты"),(r"\bJeans\b","джинсы"),(r"\bBoots\b","ботинки"),
+        (r"\bSlides\b","шлёпанцы"),(r"\bJersey\b","спортивная майка"),(r"\bBeanie\b","шапка"),(r"\bCap\b","кепка")
+    ]
+    for pattern, ru in rules:
+        m=re.search(pattern,name,re.I)
+        if m:
+            rest=(name[:m.start()]+" "+name[m.end():]).strip()
+            return (ru.capitalize()+" "+re.sub(r"\s+"," ",rest)).strip()
+    return name
 def parse(slug,soup):
     h=soup.find("h1")
     if not h: return None
@@ -100,10 +117,12 @@ def parse(slug,soup):
         if type_line and lines.index(type_line)+1<len(lines):
             candidate=lines[lines.index(type_line)+1]
             if not candidate.startswith(("Unlock:","$")): region=candidate
-        note=next((z for z in lines if z.startswith("Unlock:")),"")
+        note=next((z for z in lines if z.startswith("Unlock:") and len(z)>7),"")
+        if not note and "Unlock:" in lines and lines.index("Unlock:")+1<len(lines):
+            note="Unlock: "+lines[lines.index("Unlock:")+1]
         if not any(x["name"]==store for x in stores):
             stores.append({"name":store,"region":region,"price":p,**({"note":note} if note else {})})
-    zone=classify(slot,typ)
+    zone=classify(slot,typ+' '+name)
     if not zone or not stores: return None
     images=[]
     for img in soup.select("img"):
@@ -117,7 +136,7 @@ def parse(slug,soup):
     if not images: return None
     prices=[x["price"] for x in stores if isinstance(x["price"],int)]
     if not prices: return None
-    return {"id":slug,"name":name,"en":name,"who":who,"zone":zone,"type":typ or slot,
+    return {"id":slug,"name":ru_name(name),"en":name,"who":who,"zone":zone,"type":typ or slot,
             "price":min(prices),"stores":stores,"image":images[0]["image"],"variants":images,
             "source":urljoin(BASE,"items/"+slug)}
 def main():

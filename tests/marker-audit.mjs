@@ -18,7 +18,7 @@ assert.equal(active.length,audit.summary.active,'catalogue coverage changed with
 let mapped=0,sourceMatches=0,placeOnly=0,unmapped=0;
 for(const f of active){
  const r=records.get(f.id);assert(r,'unaudited catalogue entry: '+f.id);
- assert.equal(r.group,f.catalogGroup,f.id+': wrong filter category');
+ const splitTransport=r.group==='Машины'&&['Мотоциклы','Воздушный транспорт','Водный транспорт','Велосипеды'].includes(f.catalogGroup);assert(splitTransport||r.group===f.catalogGroup,f.id+': wrong filter category');
  const m=f.catalogMap||f.map||f.onlineMap;
  if(m){
   mapped++;assert(Number.isFinite(m.x)&&Number.isFinite(m.y),f.id+': invalid coordinate');

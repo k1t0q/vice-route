@@ -3,12 +3,12 @@
   "items": [
     {
       "id": "1-hole-ski-mask",
-      "name": "1 Hole Ski Mask",
+      "name": "Лыжная маска с одним отверстием",
       "en": "1 Hole Ski Mask",
       "who": [
         "jason"
       ],
-      "zone": "Аксессуары",
+      "zone": "Маски",
       "type": "Cash or Card",
       "price": 110,
       "stores": [
@@ -25,8 +25,7 @@
         {
           "name": "Stock 305",
           "region": "Stockyard",
-          "price": 205,
-          "note": "Unlock:"
+          "price": 205
         }
       ],
       "image": "https://gta6fashion.com/frames/gf-21d9d3de.webp",
@@ -40,7 +39,7 @@
     },
     {
       "id": "177-crop-top",
-      "name": "177 Crop Top",
+      "name": "Кроп-топ 177",
       "en": "177 Crop Top",
       "who": [
         "lucia"
@@ -52,8 +51,7 @@
         {
           "name": "Stock 305",
           "region": "Stockyard",
-          "price": 310,
-          "note": "Unlock:"
+          "price": 310
         }
       ],
       "image": "https://gta6fashion.com/frames/177-crop-top-neon-orange.webp",
@@ -67,7 +65,7 @@
     },
     {
       "id": "177-hoodie",
-      "name": "177 Hoodie",
+      "name": "Худи 177",
       "en": "177 Hoodie",
       "who": [
         "jason"
@@ -79,8 +77,7 @@
         {
           "name": "Stock 305",
           "region": "Stockyard",
-          "price": 405,
-          "note": "Unlock:"
+          "price": 405
         }
       ],
       "image": "https://gta6fashion.com/frames/177-hoodie-black.webp",
@@ -94,7 +91,7 @@
     },
     {
       "id": "aaa-dont-make-me-t-shirt",
-      "name": "Aaa Don't Make Me T-Shirt",
+      "name": "Футболка AAA Don't Make Me",
       "en": "Aaa Don't Make Me T-Shirt",
       "who": [
         "jason"
@@ -120,7 +117,7 @@
     },
     {
       "id": "aaa-track-pants",
-      "name": "Aaa Track Pants",
+      "name": "Спортивные брюки AAA",
       "en": "Aaa Track Pants",
       "who": [
         "jason"
@@ -146,7 +143,7 @@
     },
     {
       "id": "abuse-hoodie",
-      "name": "Abuse Hoodie",
+      "name": "Худи Abuse",
       "en": "Abuse Hoodie",
       "who": [
         "jason"
@@ -158,8 +155,7 @@
         {
           "name": "Stock 305",
           "region": "Stockyard",
-          "price": 405,
-          "note": "Unlock:"
+          "price": 405
         }
       ],
       "image": "https://gta6fashion.com/frames/gf-a81036b8.webp",
@@ -173,7 +169,7 @@
     },
     {
       "id": "adorn-bandana",
-      "name": "Adorn Bandana",
+      "name": "Бандана Adorn",
       "en": "Adorn Bandana",
       "who": [
         "jason"
@@ -199,7 +195,7 @@
     },
     {
       "id": "adorn-bomber-jacket",
-      "name": "Adorn Bomber Jacket",
+      "name": "Бомбер Adorn",
       "en": "Adorn Bomber Jacket",
       "who": [
         "jason"
@@ -225,7 +221,7 @@
     },
     {
       "id": "adorn-pullover-hoodie",
-      "name": "Adorn Pullover Hoodie",
+      "name": "Худи Adorn",
       "en": "Adorn Pullover Hoodie",
       "who": [
         "jason"
@@ -251,7 +247,7 @@
     },
     {
       "id": "adorn-zip-neck-sweater",
-      "name": "Adorn Zip Neck Sweater",
+      "name": "Свитер Adorn с молнией",
       "en": "Adorn Zip Neck Sweater",
       "who": [
         "jason"
@@ -277,7 +273,7 @@
     },
     {
       "id": "aes-bomber-jacket",
-      "name": "Aes Bomber Jacket",
+      "name": "Бомбер AES",
       "en": "Aes Bomber Jacket",
       "who": [
         "jason"
@@ -289,8 +285,7 @@
         {
           "name": "Stock 305",
           "region": "Stockyard",
-          "price": 780,
-          "note": "Unlock:"
+          "price": 780
         }
       ],
       "image": "https://gta6fashion.com/frames/gf-cc330494.webp",
@@ -304,7 +299,7 @@
     },
     {
       "id": "ahol-bandana",
-      "name": "Ahol Bandana",
+      "name": "Бандана Ahol",
       "en": "Ahol Bandana",
       "who": [
         "jason"
@@ -316,8 +311,7 @@
         {
           "name": "Stock 305",
           "region": "Stockyard",
-          "price": 175,
-          "note": "Unlock:"
+          "price": 175
         }
       ],
       "image": "https://gta6fashion.com/frames/gf-89a13917.webp",
@@ -343,8 +337,7 @@
         {
           "name": "Stock 305",
           "region": "Stockyard",
-          "price": 210,
-          "note": "Unlock:"
+          "price": 210
         }
       ],
       "image": "https://gta6fashion.com/frames/gf-6195ef98.webp",
@@ -363,15 +356,14 @@
       "who": [
         "jason"
       ],
-      "zone": "Аксессуары",
+      "zone": "Маски",
       "type": "Cash or Card",
       "price": 205,
       "stores": [
         {
           "name": "Stock 305",
           "region": "Stockyard",
-          "price": 205,
-          "note": "Unlock:"
+          "price": 205
         }
       ],
       "image": "https://gta6fashion.com/frames/gf-efa389f0.webp",
@@ -397,8 +389,7 @@
         {
           "name": "Stock 305",
           "region": "Stockyard",
-          "price": 310,
-          "note": "Unlock:"
+          "price": 310
         }
       ],
       "image": "https://gta6fashion.com/frames/gf-166cc942.webp",
@@ -642,8 +633,7 @@
         {
           "name": "Stock 305",
           "region": "Stockyard",
-          "price": 255,
-          "note": "Unlock:"
+          "price": 255
         }
       ],
       "image": "https://gta6fashion.com/frames/gf-86bad455.webp",
