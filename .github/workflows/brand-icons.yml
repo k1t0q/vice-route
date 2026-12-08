@@ -1,0 +1,41 @@
+name: Build brand icons
+on:
+  push:
+    branches: [main]
+    paths: ['assets/icons/vr-icon-v3.webp', '.github/workflows/brand-icons.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: vice-route-brand
+  cancel-in-progress: false
+jobs:
+  icons:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow
+      - run: |
+          python - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          folder=Path('assets/icons')
+          icon=Image.open(folder/'vr-icon-v3.webp').convert('RGB')
+          for size,name in [(180,'apple-touch-icon-v3.png'),(192,'icon-192-v3.png'),(512,'icon-512-v3.png'),(32,'favicon-v3.png')]:
+              dst=folder/name
+              icon.resize((size,size),Image.Resampling.LANCZOS).save(dst,optimize=True)
+              with Image.open(dst) as check:
+                  assert check.size==(size,size) and check.format=='PNG'
+          PY
+      - run: |
+          git config user.name "vice-route assets"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/icons/*-v3.png
+          if ! git diff --cached --quiet; then
+            git commit -m "Build iOS and Android home screen icons"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
