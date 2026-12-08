@@ -37,10 +37,10 @@ def get(p, path):
     time.sleep(1.5)
     return BeautifulSoup(raw(url),"html.parser")
 def links(soup):
-    return sorted({urlsplit(urljoin(BASE,a["href"])).path.strip("/").split("/")[-1]
+    return {urlsplit(urljoin(BASE,a["href"])).path.strip("/").split("/")[-1]
         for a in soup.select("a[href]")
         if urlsplit(urljoin(BASE,a["href"])).hostname==urlsplit(BASE).hostname
-        and re.fullmatch(r"/items/[a-z0-9-]+/?",urlsplit(urljoin(BASE,a["href"])).path)})
+        and re.fullmatch(r"/items/[a-z0-9-]+/?",urlsplit(urljoin(BASE,a["href"])).path)}
 def price(s):
     if s.strip().lower()=="free": return 0
     m=re.search(r"\$\s*([\d,]+)(?:\.\d+)?",s)
@@ -53,6 +53,7 @@ def classify(slot,typ):
     if slot.lower()=="bottom": return "Брюки"
     if slot.lower() in ("shoe","shoes"): return "Обувь"
     if "mask" in t: return "Маски"
+    if "glove" in t: return "Перчатки"
     if "eyewear" in t or "glasses" in t: return "Очки"
     if slot.lower()=="hat" or re.search(r"\b(?:hats?|caps?|headwear|beanies|headbands)\b",t): return "Головные уборы"
     if slot.lower() in ("accessory","accessories","watch","jewelry","bag","glasses","mask","earrings"): return "Аксессуары"
@@ -143,13 +144,17 @@ def main():
         except Exception as e: print("Discovery skipped",category,str(e))
     pending-=seen
     added=0
+    attempted=0
+    skipped=0
     for slug in sorted(pending)[:LIMIT]:
         try:
+            attempted+=1
             soup=get(policy,"items/"+slug)
             pending.update(links(soup)-seen)
             item=parse(slug,soup)
             if not item:
                 print("Unrecognized card, skipped:",slug)
+                skipped+=1
             else:
                 current.setdefault(slug,item)
                 added+=1
@@ -161,5 +166,5 @@ def main():
         write_json(DATA,old)
     nextq={"pending":sorted(pending-seen),"seen":sorted(seen)}
     if nextq!=q and (nextq["pending"] or added): write_json(QUEUE,nextq)
-    print("Added",added,"total",len(current),"queued",len(nextq["pending"]))
+    print("Added",added,"total",len(current),"queued",len(nextq["pending"]),"attempted",attempted,"unrecognized",skipped)
 if __name__=="__main__": main()
