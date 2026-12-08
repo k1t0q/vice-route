@@ -1,0 +1,124 @@
+{
+  "source": "https://gta6fashion.com/catalogue",
+  "items": [
+    {
+      "id": "vice-city-narcos-jersey",
+      "name": "Майка Vice City Narcos",
+      "en": "Vice City Narcos Jersey",
+      "who": [
+        "jason",
+        "lucia"
+      ],
+      "zone": "Верх",
+      "type": "Баскетбольные майки",
+      "price": 119,
+      "stores": [
+        {
+          "name": "Eris",
+          "region": "Даунтаун",
+          "price": 119
+        }
+      ],
+      "variants": [
+        {
+          "name": "Неоново-розовый",
+          "image": "https://gta6fashion.com/frames/gf-6f314f59.webp"
+        },
+        {
+          "name": "Чёрный",
+          "image": "https://gta6fashion.com/frames/gf-7dfeecf4.webp"
+        },
+        {
+          "name": "Голубой и оранжевый",
+          "image": "https://gta6fashion.com/frames/gf-86881a9b.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/vice-city-narcos-jersey",
+      "image": "https://gta6fashion.com/frames/gf-6f314f59.webp"
+    },
+    {
+      "id": "eris-basics-track-shorts",
+      "name": "Спортивные шорты Eris Basics",
+      "en": "Eris Basics Track Shorts",
+      "who": [
+        "jason"
+      ],
+      "zone": "Шорты",
+      "type": "Спортивные шорты",
+      "price": 35,
+      "stores": [
+        {
+          "name": "Eris",
+          "region": "Даунтаун",
+          "price": 35
+        }
+      ],
+      "variants": [
+        {
+          "name": "Чёрный с белым логотипом",
+          "image": "https://gta6fashion.com/frames/gf-e5bf859b.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/eris-basics-track-shorts",
+      "image": "https://gta6fashion.com/frames/gf-e5bf859b.webp"
+    },
+    {
+      "id": "eris-basics-slides",
+      "name": "Шлёпанцы Eris Basics",
+      "en": "Eris Basics Slides",
+      "who": [
+        "jason"
+      ],
+      "zone": "Обувь",
+      "type": "Шлёпанцы",
+      "price": 35,
+      "stores": [
+        {
+          "name": "Eris",
+          "region": "Даунтаун",
+          "price": 35
+        }
+      ],
+      "variants": [
+        {
+          "name": "Чёрная кожа",
+          "image": "https://gta6fashion.com/frames/gf-0184ea77.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/eris-basics-slides",
+      "image": "https://gta6fashion.com/frames/gf-0184ea77.webp"
+    },
+    {
+      "id": "vc-narcos-cap",
+      "name": "Кепка VC Narcos",
+      "en": "Vc Narcos Cap",
+      "who": [
+        "lucia"
+      ],
+      "zone": "Головные уборы",
+      "type": "Кепки",
+      "price": 0,
+      "stores": [
+        {
+          "name": "Eris",
+          "region": "Даунтаун",
+          "price": 0,
+          "note": "Забросить мяч в 10 разных баскетбольных колец"
+        },
+        {
+          "name": "Endzone",
+          "region": "Downtown, Ocean Beach, Washington Beach",
+          "price": 39
+        }
+      ],
+      "variants": [
+        {
+          "name": "Белый, голубой и оранжевый",
+          "image": "https://gta6fashion.com/frames/gf-13fd4a92.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/vc-narcos-cap",
+      "image": "https://gta6fashion.com/frames/gf-13fd4a92.webp"
+    }
+  ]
+}
