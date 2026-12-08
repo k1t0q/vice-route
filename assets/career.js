@@ -37,7 +37,7 @@ function rankWings(n,metal,edge){
  return '<g class="vr-rank-wings" data-wing-tier="'+n+'"><g>'+half+'</g><g transform="translate(120 0) scale(-1 1)">'+half+'</g></g>';
 }
 function legendArt(id,locked){
- const p=locked?{light:'#c4bccc',mid:'#91879d',dark:'#50485e',pink:'#82788f',violet:'#534b65',sun:'#9a8b9f',sky:'#302a40',night:'#191622'}:{light:'#fff8e9',mid:'#e5d6ff',dark:'#65538e',pink:'#ff8bc9',violet:'#8556db',sun:'#ffd2a1',sky:'#583065',night:'#21192e'};
+ const p=locked?{light:'#80798c',mid:'#625b70',dark:'#393344',pink:'#5f586c',violet:'#40384f',sun:'#665e72',sky:'#292536',night:'#191622'}:{light:'#fff8e9',mid:'#e5d6ff',dark:'#65538e',pink:'#ff8bc9',violet:'#8556db',sun:'#ffd2a1',sky:'#583065',night:'#21192e'};
  const u=k=>'url(#'+id+'-'+k+')';
  return '<svg viewBox="-8 0 136 132" class="vr-career-art vr-legend-art" aria-hidden="true"><defs>'+
  '<linearGradient id="'+id+'-metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+p.light+'"/><stop offset=".23" stop-color="'+p.mid+'"/><stop offset=".46" stop-color="'+p.dark+'"/><stop offset=".67" stop-color="'+p.light+'"/><stop offset="1" stop-color="'+p.pink+'"/></linearGradient>'+
