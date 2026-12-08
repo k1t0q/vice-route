@@ -55,7 +55,7 @@ function legendArt(id,locked){
  '<path d="M22 88V71H29V59H35V88H40V76H47V68H53V88H59V77H65V88H70V63H76V56H81V70H86V88H91V76H99V102H22Z" fill="'+p.night+'" opacity=".9"/>'+
  '<path d="M23 92H97M34 96H86M43 100H77" stroke="'+p.pink+'" stroke-width=".7" opacity=".8"/></g>'+
  '<path d="M60 15 64 21 70 23 64 25 60 31 56 25 50 23 56 21Z" fill="'+u('metal')+'" stroke="'+p.night+'" stroke-width="1"/>'+
- ''+rankWings(5,u('metal'),p.night)+'
+ rankWings(5,u('metal'),p.night)+
  '<g class="vr-legend-monogram" transform="translate(-2.5 0)"><path d="M28 37H43L51 66 59 37H74L59 86H43Z M79 37H93V86H79Z" fill="'+p.night+'" stroke="'+p.night+'" stroke-width="5" stroke-linejoin="round"/>'+
  '<path d="M28 37H43L51 66 59 37H74L59 86H43Z M79 37H93V86H79Z" fill="'+u('letters')+'" stroke="'+p.light+'" stroke-width="1.15" stroke-linejoin="round"/>'+
  '<path d="M32 40H40L51 76 62 40H70M82 40H90V83" fill="none" stroke="'+p.light+'" stroke-width=".9" opacity=".85"/></g>'+
