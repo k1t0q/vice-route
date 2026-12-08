@@ -23,14 +23,14 @@ function create(opts){
  L.imageOverlay('assets/map/overview.webp',[[-4096,0],[0,4096]],{interactive:false,pane:'tilePane',zIndex:0}).addTo(map);
  new tileLayer({tileSize:128,zIndex:1,noWrap:true,minZoom:-2.7,maxZoom:Math.log2(maxScale),minNativeZoom:0,maxNativeZoom:0,updateWhenIdle:false,updateInterval:120,keepBuffer:2,bounds:[[-4096,0],[0,4096]]}).addTo(map);
  new tileLayer({tileSize:128,zIndex:2,hd:true,noWrap:true,minZoom:.5,maxZoom:Math.log2(maxScale),minNativeZoom:0,maxNativeZoom:0,updateWhenIdle:true,keepBuffer:0,bounds:[[-4096,0],[0,4096]]}).addTo(map);
- const markers=new Map(),areas=L.layerGroup().addTo(map);let selected=opts.selected,dead=false;
+ const markers=new Map(),areas=L.layerGroup().addTo(map),routeLayer=L.layerGroup().addTo(map);let selected=opts.selected,dead=false;
  const ll=p=>L.latLng(-p.y,p.x);
  const click=(e,fn)=>{L.DomEvent.stop(e);fn()};
  function setPins(next,key=null){
-  selected=key;const wanted=new Set(next.map(p=>p.key));
+  selected=key;routeLayer.clearLayers();const route=next.filter(p=>p.routeNumber).sort((a,b)=>a.routeNumber-b.routeNumber);if(route.length>1){const points=route.map(ll);L.polyline(points,{color:'#17151c',weight:6,opacity:.8,interactive:false}).addTo(routeLayer);L.polyline(points,{color:'#f3d28b',weight:3,opacity:.95,dashArray:'8 5',interactive:false}).addTo(routeLayer)}const wanted=new Set(next.map(p=>p.key));
   for(const [id,entry] of markers)if(!wanted.has(id)){entry.p.el.removeEventListener('click',entry.onClick);map.removeLayer(entry.marker);if(entry.area)areas.removeLayer(entry.area);markers.delete(id)}
   pins=next.map(p=>{
-   if(markers.has(p.key)){const entry=markers.get(p.key);entry.p.el.className=p.el.className;entry.p.el.setAttribute('aria-label',p.el.getAttribute('aria-label'));if(entry.p.el!==p.el)p.el.remove();return entry.p}
+   if(markers.has(p.key)){const entry=markers.get(p.key);entry.p.el.className=p.el.className;entry.p.routeNumber=p.routeNumber;entry.p.el.innerHTML=p.el.innerHTML;entry.p.el.setAttribute('aria-label',p.el.getAttribute('aria-label'));if(entry.p.el!==p.el)p.el.remove();return entry.p}
    p.el.hidden=false;p.el.style.cssText='';const icon=L.divIcon({className:'atlas-leaflet-pin',html:p.el,iconSize:[24,24],iconAnchor:[12,12]}),marker=L.marker(ll(p),{icon,keyboard:false,autoPanOnFocus:false,bubblingMouseEvents:false});
    const onClick=e=>click(e,()=>{const scale=current().scale,nearby=pins.filter(q=>Math.hypot(q.x-p.x,q.y-p.y)*scale<=12);if(nearby.length>1&&opts.onCluster)opts.onCluster([p.key,...nearby.filter(q=>q.key!==p.key).map(q=>q.key)]);else opts.onOpen(p.key)});
    p.el.addEventListener('click',onClick);const area=p.areaRadius?L.circle(ll(p),{radius:p.areaRadius,color:'#75d8c0',weight:2,dashArray:'6 5',fillOpacity:.08,interactive:false}).addTo(areas):null;markers.set(p.key,{marker,p,onClick,area});marker.addTo(map);return p;
