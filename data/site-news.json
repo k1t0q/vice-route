@@ -68,6 +68,13 @@
   ],
   "research": [
     {
+      "id": "research-burg-underwater-labs",
+      "date": "2026-12-06",
+      "title": "Пять подводных лабораторий BURG",
+      "summary": "Русский гайд описывает пять станций, сейф с кодом 80085 и переписку Занды Бёрг, связанную с загадкой четырёх всадников. Условия совпадают с GTA Companion; точные координаты всех пяти станций пока не сверены с каталогом. Кандидат, без новых меток.",
+      "source": "https://showgamer.com/guides/8997-vse-podvodnye-stancii-burg-v-gta-6-gde-nayti-kod-seyfa-i-sekret-zandy-berg"
+    },
+    {
       "id": "20261207-tunnel",
       "date": "2026-12-07",
       "title": "Тюремный тоннель и уникальное оружие",
