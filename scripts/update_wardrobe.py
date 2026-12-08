@@ -11,7 +11,8 @@ BASE = "https://gta6fashion.com/"
 AGENT = "ViceRouteCatalog/1.0"
 DATA = Path("data/clothes.json")
 QUEUE = Path("data/clothes-discovery.json")
-LIMIT = 24
+LIMIT = 180
+SITEMAP_HOSTS = {"gta6fashion.com", "gta6fits.com"}
 LISTS = ["tops","bottoms","shoes","accessories","outfits"]
 def read_json(path, default):
     try: return json.loads(path.read_text(encoding="utf-8"))
@@ -47,6 +48,8 @@ def price(s):
     return int(m[1].replace(",","")) if m else None
 def classify(slot,typ):
     t=typ.lower()
+    sl=slot.lower().strip()
+    if re.search(r"tattoo|pierc|hair|beard|makeup|nail|beauty|grillz",sl): return None
     if "outfit" in slot.lower() or "outfit" in t: return "Комплекты"
     if "short" in t and "shirt" not in t: return "Шорты"
     if "mask" in t or "balaclava" in t: return "Маски"
@@ -56,7 +59,7 @@ def classify(slot,typ):
     if slot.lower() in ("shoe","shoes"): return "Обувь"
     if "eyewear" in t or "glasses" in t: return "Очки"
     if slot.lower()=="hat" or re.search(r"\b(?:hats?|caps?|headwear|beanies|headbands)\b",t): return "Головные уборы"
-    if slot.lower() in ("accessory","accessories","watch","jewelry","bag","glasses","mask","earrings"): return "Аксессуары"
+    if sl in ("accessory","accessories","watch","jewelry","jewellery","bag","glasses","mask","earrings","earring","necklace","bracelet","ring","chain","wrist","neck","wristwear","face","gloves","glove","belt","scarf","bandana","socks"): return "Аксессуары"
     return None
 def ru_name(name):
     # Translate garment type, retain brand/model names exactly. Unknown names stay English.
@@ -76,74 +79,63 @@ def ru_name(name):
             return (ru.capitalize()+" "+re.sub(r"\s+"," ",rest)).strip()
     return name
 def parse(slug,soup):
-    h=soup.find("h1")
-    if not h: return None
+    info=soup.select_one(".prod-info")
+    if not info: return None
+    h=info.find("h1")
+    who_node=info.select_one(".prod-who")
+    if not h or not who_node: return None
     name=h.get_text(" ",strip=True)
-    if not name: return None
-    text=soup.get_text("\n",strip=True)
-    m=re.search(r"Worn by\s+((?:Jason|Lucia)(?:\s*(?:and|,|&)\s*(?:Jason|Lucia))?)",text,re.I)
-    who=sorted({w.lower() for w in re.findall(r"Jason|Lucia",m[1],re.I)}) if m else []
-    slotm=re.search(r"(?:^|\n)Slot\s*\n\s*([^\n]+)",text)
-    slot=slotm[1].strip() if slotm else ""
-    where=soup.find(lambda tag: tag.name in ("h2","h3") and tag.get_text(" ",strip=True).lower()=="where to buy")
-    if not where or not who or not slot: return None
-    # Prefer the exact breadcrumb type. Do not infer a character or a price.
+    who=sorted({w.lower() for w in re.findall(r"Jason|Lucia",who_node.get_text(" ",strip=True),re.I)})
+    specs={}
+    for dt in info.select("dl.specs dt"):
+        dd=dt.find_next_sibling("dd")
+        if dd: specs[dt.get_text(" ",strip=True).lower()]=dd.get_text(" ",strip=True)
+    slot=specs.get("slot","")
     typ=""
-    for a in soup.select('a[href]'):
-        href=a.get("href","")
-        if "/types/" in href or "/type/" in href:
-            typ=a.get_text(" ",strip=True)
-            if typ: break
+    for link in info.select(".crumbs a[href]"):
+        if "?type=" in link.get("href",""): typ=link.get_text(" ",strip=True)
+    zone=classify(slot,typ+" "+name)
+    if not name or not who or not zone: return None
     stores=[]
-    for node in where.next_elements:
-        if node is where: continue
-        if getattr(node,"name",None) in ("h1","h2","h3"): break
-        if getattr(node,"name",None)!="a" or not re.search(r"/stores/[^/]+",node.get("href","")): continue
-        store=node.get_text(" ",strip=True)
+    for li in info.select(".buy li"):
+        store=li.select_one(".buy-store")
+        pp=li.select_one(".buy-price")
         if not store: continue
-        box=node
-        for _ in range(5):
-            parent=box.parent
-            if not parent or parent.find(["h1","h2","h3"]): break
-            if len(parent.select('a[href*="/stores/"]'))>1: break
-            box=parent
-            lines=list(box.stripped_strings)
-            if len(lines)>=4 and any("Cash" in z or "Card" in z for z in lines): break
-        lines=list(box.stripped_strings)
-        p=next((price(z) for z in lines if price(z) is not None),None)
-        type_line=next((z for z in lines if "Cash" in z or "Card" in z),"")
-        if not typ and type_line: typ=type_line.split("·")[0].strip()
-        region=""
-        if type_line and lines.index(type_line)+1<len(lines):
-            candidate=lines[lines.index(type_line)+1]
-            if not candidate.startswith(("Unlock:","$")): region=candidate
-        note=next((z for z in lines if z.startswith("Unlock:") and len(z)>7),"")
-        if not note and "Unlock:" in lines and lines.index("Unlock:")+1<len(lines):
-            note="Unlock: "+lines[lines.index("Unlock:")+1]
-        if not any(x["name"]==store for x in stores):
-            stores.append({"name":store,"region":region,"price":p,**({"note":note} if note else {})})
-    zone=classify(slot,typ+' '+name)
-    if not zone or not stores: return None
+        ps=[p.get_text(" ",strip=True) for p in li.select("p") if "buy-unlock" not in p.get("class",[])]
+        unlock=li.select_one(".buy-unlock")
+        if not typ and ps: typ=ps[0].split("·")[0].strip()
+        region=ps[1] if len(ps)>1 else ""
+        row={"name":store.get_text(" ",strip=True),"region":region,"price":price(pp.get_text(" ",strip=True)) if pp else None}
+        if unlock: row["note"]=unlock.get_text(" ",strip=True)
+        if row not in stores: stores.append(row)
     images=[]
-    for img in soup.select("img"):
-        alt=img.get("alt","")
-        if not alt.casefold().startswith(name.casefold()+","): continue
-        src=img.get("src") or img.get("data-src") or ""
-        src=urljoin(BASE,src)
-        if urlsplit(src).hostname!=urlsplit(BASE).hostname or not re.search(r"/frames/[^/]+\.(?:webp|png|jpe?g)$",urlsplit(src).path,re.I): continue
-        color=alt[len(name)+1:].strip()
-        if color and not any(v["image"]==src for v in images): images.append({"name":color,"image":src})
+    def add_image(src,label):
+        src=urljoin(BASE,src or "")
+        if urlsplit(src).hostname not in SITEMAP_HOSTS or not re.search(r"/frames/[^/]+\\.(?:webp|png|jpe?g)$",urlsplit(src).path,re.I): return
+        if not any(v["image"]==src for v in images):
+            images.append({"name":label or "Основной вариант","image":src})
+    # Each colour radio has its own exact photo and title, even if the alt is empty.
+    for label in info.select("fieldset.colours label"):
+        img=label.select_one("img")
+        if img: add_image(img.get("src") or img.get("data-src"),label.get("title") or label.get_text(" ",strip=True))
+    main=soup.select_one(".prod-media .prod-shot img")
+    if main:
+        alt=main.get("alt","")
+        add_image(main.get("src") or main.get("data-src"),alt[len(name)+1:].strip() if alt.startswith(name+",") else "")
     if not images: return None
     prices=[x["price"] for x in stores if isinstance(x["price"],int)]
-    if not prices: return None
+    pp=info.select_one(".prod-price")
+    cost=min(prices) if prices else price(pp.get_text(" ",strip=True)) if pp else None
     return {"id":slug,"name":ru_name(name),"en":name,"who":who,"zone":zone,"type":typ or slot,
-            "price":min(prices),"stores":stores,"image":images[0]["image"],"variants":images,
+            "price":cost,"stores":stores,"image":images[0]["image"],"variants":images,
             "source":urljoin(BASE,"items/"+slug)}
 def main():
     old=read_json(DATA,{"source":urljoin(BASE,"catalogue"),"items":[]})
     current={x["id"]:x for x in old["items"]}
     q=read_json(QUEUE,{"pending":[],"seen":[]})
-    pending=set(q["pending"]); seen=set(q["seen"])|set(current)
+    pending=set(q.get("pending",[])); seen=set(q.get("seen",[])) if q.get("schema")==2 else set()
+    # Recheck previously skipped pages and older items once with the improved parser.
+    if q.get("schema")!=2: pending.update(q.get("seen",[])); pending.update(current)
     try: policy=robots()
     except Exception as e:
         print("Source permission could not be verified; preserving catalog:",e)
@@ -154,18 +146,21 @@ def main():
         for loc in sitemap.find_all("loc"):
             url = loc.get_text(strip=True)
             path = urlsplit(url).path
-            if urlsplit(url).hostname == urlsplit(BASE).hostname and re.fullmatch(r"/items/[a-z0-9-]+/?", path):
+            if urlsplit(url).hostname in SITEMAP_HOSTS and re.fullmatch(r"/items/[a-z0-9-]+/?", path):
                 pending.add(path.strip("/").split("/")[-1])
     except Exception as e:
         print("Sitemap unavailable:",e)
+    priority=set()
     for category in LISTS:
-        try: pending.update(links(get(policy,"catalogue/"+category))-seen)
+        try:
+            found=links(get(policy,"catalogue/"+category))-seen
+            pending.update(found); priority.update(found)
         except Exception as e: print("Discovery skipped",category,str(e))
     pending-=seen
     added=0
     attempted=0
     skipped=0
-    for slug in sorted(pending)[:LIMIT]:
+    for slug in (sorted(pending & priority)+sorted(pending-priority))[:LIMIT]:
         try:
             attempted+=1
             soup=get(policy,"items/"+slug)
@@ -175,15 +170,19 @@ def main():
                 print("Unrecognized card, skipped:",slug)
                 skipped+=1
             else:
-                current.setdefault(slug,item)
-                added+=1
+                previous=current.get(slug)
+                if previous and previous.get("name") and previous.get("en")==item["en"] and previous["name"]!=previous["en"]:
+                    item["name"]=previous["name"]
+                if previous!=item:
+                    current[slug]=item
+                    added+=1
             seen.add(slug); pending.discard(slug)
         except Exception as e:
             print("Fetch failed; leaving queued",slug,str(e))
     if added:
         old["items"]=sorted(current.values(),key=lambda x:x["id"])
         write_json(DATA,old)
-    nextq={"pending":sorted(pending-seen),"seen":sorted(seen)}
+    nextq={"schema":2,"pending":sorted(pending-seen),"seen":sorted(seen)}
     if nextq!=q and (nextq["pending"] or added): write_json(QUEUE,nextq)
     print("Added",added,"total",len(current),"queued",len(nextq["pending"]),"attempted",attempted,"unrecognized",skipped)
 if __name__=="__main__": main()
