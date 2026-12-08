@@ -184,6 +184,28 @@ vm.runInContext('atlasSelection=null',routeScope);
 assert.equal(vm.runInContext('atlasRows().length',routeScope),G.finds.filter(f=>f.catalogActive&&f.catalogGroup==='Машины').length);
 for(const ids of Object.values(G.secretRoutes)){assert.equal(new Set(ids).size,ids.length);assert(ids.every(id=>G.finds.find(f=>f.id===id)?.catalogActive))}
 console.log('Passed: focused route isolation, UFO step 5, ordered flush route, filter restoration and canonical route IDs.');
+// Salon filters use existing stable catalogue IDs and remain separate from player progress.
+const salonScope=vm.createContext({G,window:context.window,state:{items:{}},category:[],atlasSecretSelection:null,atlasSalonSelection:{},atlasSoloPrevious:null,atlasSelection:null,findOnly:'Все',query:'',atlasSalonCategories:['Тату-салоны','Салоны красоты'],atlasSalonExpanded:new Set(),atlasSecretCategory:'Секреты и бонусы',esc:String,atlasIcon:()=>'<svg/>'});
+for(const name of ['atlasRows','atlasSelectedCategories','atlasSalonOptions','atlasSalonSelected','atlasSalonSet','atlasSalonFilterHtml','atlasSoloActive','atlasSoloApply','atlasSoloRestore','atlasSoloButton'])vm.runInContext(html.match(new RegExp('function '+name+'\\([^\\n]+'))[0],salonScope);
+vm.runInContext(`
+const t=atlasSalonOptions(atlasSalonCategories[0]),h=atlasSalonOptions(atlasSalonCategories[1]);
+atlasSalonSet(atlasSalonCategories[0],new Set([t[0].id]));
+atlasSalonSet(atlasSalonCategories[1],new Set([h[0].id,h[1].id]));
+const before=atlasRows().map(r=>r.o.id);
+atlasSoloApply('salon',h[2].id);
+const isolated=atlasRows().map(r=>r.o.id);
+atlasSoloRestore();
+const after=atlasRows().map(r=>r.o.id);
+const rendered=atlasSalonFilterHtml(atlasSalonCategories[0],'tattoo');
+`,salonScope);
+assert.equal(vm.runInContext('t.length',salonScope),11);
+assert.equal(vm.runInContext('h.length',salonScope),18);
+assert.equal(vm.runInContext('before.length',salonScope),3);
+assert.equal(vm.runInContext('JSON.stringify(isolated)',salonScope),vm.runInContext('JSON.stringify([h[2].id])',salonScope));
+assert.equal(vm.runInContext('JSON.stringify(before)',salonScope),vm.runInContext('JSON.stringify(after)',salonScope));
+assert.equal(vm.runInContext('(rendered.match(/data-atlas-salon="/g)||[]).length',salonScope),11);
+assert(html.includes('class="vr-search-icon"')&&html.includes('id="vr-search-and-salon-polish"'));
+console.log('Passed: 29 salon filters, individual selection, solo mode, restoration and shared search markup.');
 await import('./marker-audit.mjs');
 
 // Explicit side-mission classification overrides the old imported tracker flag.
