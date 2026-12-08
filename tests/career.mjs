@@ -29,7 +29,8 @@ assert(html.includes('class="vr-achievement-collection"'));
 assert(html.indexOf("window.ViceCareer?.render(cards)")<html.indexOf('<div class="ach-summary">',html.indexOf("function renderAchievements(")));
 assert.equal(C.date('level:c0:1',true).includes('дата неизвестна'),false);
 const css=readFileSync(new URL('../assets/career.css',import.meta.url),'utf8');assert(css.includes('grid-column:1/-1;grid-row:1'));assert(css.includes('vr-halo-orbit'));assert(css.includes('body aside .vr-rank-head.is-legend{background:none!important;border:0!important'));
-const legend=C.art(5),lockedLegend=C.art(5,true);assert(legend.includes('vr-legend-art')&&lockedLegend.includes('vr-legend-art'));assert(legend.includes('#ff8bc9'));assert(lockedLegend.includes('#c4bccc'));assert(!C.art(4).includes('vr-legend-art'));assert(legend.includes('vr-emblem-sheen'));
+const legend=C.art(5),lockedLegend=C.art(5,true);assert(legend.includes('vr-legend-art')&&lockedLegend.includes('vr-legend-art'));assert(legend.includes('#ff8bc9'));assert(lockedLegend.includes('#80798c'));assert(!C.art(4).includes('vr-legend-art'));assert(legend.includes('vr-emblem-sheen'));
 for(let n=1;n<=5;n++){for(const locked of [false,true]){const svg=C.art(n,locked);assert(svg.includes('data-wing-tier="'+n+'"'));assert.equal((svg.match(/data-wing-feather=/g)||[]).length,2*n);assert(svg.includes('translate(120 0) scale(-1 1)'));assert(svg.includes('viewBox="-8 0 136 132"'));}}
 assert(C.art(5).includes('class="vr-legend-monogram" transform="translate(-2.5 0)"'));
+assert(html.includes('id="vr-mobile-compact"'));assert(html.includes('grid-template-columns:repeat(6,minmax(0,1fr))'));assert(html.includes('main>#filters:empty'));assert(css.includes('.vr-career-rank.locked .vr-rank-emblem .vr-legend-art'));assert(!lockedLegend.includes('#fff8e9'));
 console.log('Career ranks, dates, backup, undo, map filters, placeholders and startup hooks passed.');
