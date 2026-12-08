@@ -2,7 +2,7 @@ name: Validate VICE ROUTE
 on:
   push:
     branches: [main, 'fix/verified-location-pins', 'fix/glitches-guide', 'fix/russian-sources', 'fix/personal-map', 'fix/catalog-expansion']
-    paths: ['index.html','data/**','tests/**','.github/workflows/validate.yml']
+    paths: ['index.html','assets/**','server/**','data/**','tests/**','.github/workflows/validate.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -17,6 +17,7 @@ jobs:
         with:
           node-version: '22'
       - run: node tests/validate.mjs
+      - run: node tests/cloud-sync.mjs
       - run: node tests/progress-compat.mjs
         env:
           PREVIOUS_REVISION: ${{ github.event.before }}

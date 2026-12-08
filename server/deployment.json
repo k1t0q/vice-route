@@ -1,0 +1,45 @@
+{
+  "worker": "vice-route-sync",
+  "endpoint": "https://vice-route-sync.nikitinrf.workers.dev",
+  "database_name": "vice-route-sync-db",
+  "database_id": "1a55754e-fe35-4a79-97ca-d10b6a871eb8",
+  "compatibility_date": "2026-12-08",
+  "bindings": [
+    {
+      "type": "d1",
+      "name": "DB",
+      "database_id": "1a55754e-fe35-4a79-97ca-d10b6a871eb8"
+    },
+    {
+      "type": "ratelimit",
+      "name": "REQUEST_LIMIT",
+      "namespace_id": "897136821",
+      "simple": {
+        "limit": 120,
+        "period": 60
+      }
+    },
+    {
+      "type": "ratelimit",
+      "name": "PAIR_LIMIT",
+      "namespace_id": "897136822",
+      "simple": {
+        "limit": 10,
+        "period": 60
+      }
+    }
+  ],
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 0.1,
+    "redact_query_string": true,
+    "logs": {
+      "enabled": true,
+      "invocation_logs": true
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.1
+    }
+  }
+}
