@@ -38,6 +38,33 @@
       "source": "https://gta6fashion.com/items/1-hole-ski-mask"
     },
     {
+      "id": "117-shorts",
+      "name": "Шорты 117",
+      "en": "117 Shorts",
+      "who": [
+        "jason"
+      ],
+      "zone": "Шорты",
+      "type": "Cash or Card",
+      "price": 210,
+      "stores": [
+        {
+          "name": "Stock 305",
+          "region": "Stockyard",
+          "price": 210,
+          "note": "Unlock: Part of the Ultimate Edition"
+        }
+      ],
+      "image": "https://gta6fashion.com/frames/117-shorts-charcoal.webp",
+      "variants": [
+        {
+          "name": "Charcoal",
+          "image": "https://gta6fashion.com/frames/117-shorts-charcoal.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/117-shorts"
+    },
+    {
       "id": "177-crop-top",
       "name": "Кроп-топ 177",
       "en": "177 Crop Top",
@@ -88,6 +115,86 @@
         }
       ],
       "source": "https://gta6fashion.com/items/177-hoodie"
+    },
+    {
+      "id": "177-shorts",
+      "name": "Шорты 177",
+      "en": "177 Shorts",
+      "who": [
+        "jason"
+      ],
+      "zone": "Шорты",
+      "type": "Cash or Card",
+      "price": 210,
+      "stores": [
+        {
+          "name": "Stock 305",
+          "region": "Stockyard",
+          "price": 210,
+          "note": "Unlock: Part of the Ultimate Edition"
+        }
+      ],
+      "image": "https://gta6fashion.com/frames/177-shorts-charcoal.webp",
+      "variants": [
+        {
+          "name": "Charcoal",
+          "image": "https://gta6fashion.com/frames/177-shorts-charcoal.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/177-shorts"
+    },
+    {
+      "id": "777-crop-top",
+      "name": "Кроп-топ 777",
+      "en": "777 Crop Top",
+      "who": [
+        "lucia"
+      ],
+      "zone": "Верх",
+      "type": "Cash or Card",
+      "price": 310,
+      "stores": [
+        {
+          "name": "Stock 305",
+          "region": "Stockyard",
+          "price": 310,
+          "note": "Unlock: Part of the Ultimate Edition"
+        }
+      ],
+      "image": "https://gta6fashion.com/frames/gf-d64ed341.webp",
+      "variants": [
+        {
+          "name": "Neon Orange",
+          "image": "https://gta6fashion.com/frames/gf-d64ed341.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/777-crop-top"
+    },
+    {
+      "id": "aaa-cat-t-shirt",
+      "name": "Футболка Aaa Cat",
+      "en": "Aaa Cat T-Shirt",
+      "who": [
+        "lucia"
+      ],
+      "zone": "Верх",
+      "type": "Cash or Card",
+      "price": 57,
+      "stores": [
+        {
+          "name": "Urban Legendz",
+          "region": "Crosstown",
+          "price": 57
+        }
+      ],
+      "image": "https://gta6fashion.com/frames/gf-06f3a325.webp",
+      "variants": [
+        {
+          "name": "Red",
+          "image": "https://gta6fashion.com/frames/gf-06f3a325.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/aaa-cat-t-shirt"
     },
     {
       "id": "aaa-dont-make-me-t-shirt",
@@ -194,6 +301,32 @@
       "source": "https://gta6fashion.com/items/adorn-bandana"
     },
     {
+      "id": "adorn-bandana-lucia",
+      "name": "Бандана Adorn",
+      "en": "Adorn Bandana",
+      "who": [
+        "lucia"
+      ],
+      "zone": "Аксессуары",
+      "type": "Cash or Card",
+      "price": 75,
+      "stores": [
+        {
+          "name": "Suburban",
+          "region": "Downtown",
+          "price": 75
+        }
+      ],
+      "image": "https://gta6fashion.com/frames/gf-483a60f4.webp",
+      "variants": [
+        {
+          "name": "Forest Green Paisley",
+          "image": "https://gta6fashion.com/frames/gf-483a60f4.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/adorn-bandana-lucia"
+    },
+    {
       "id": "adorn-bomber-jacket",
       "name": "Бомбер Adorn",
       "en": "Adorn Bomber Jacket",
@@ -298,6 +431,33 @@
       "source": "https://gta6fashion.com/items/aes-bomber-jacket"
     },
     {
+      "id": "aes-bomber-jacket-lucia",
+      "name": "Бомбер Aes",
+      "en": "Aes Bomber Jacket",
+      "who": [
+        "lucia"
+      ],
+      "zone": "Верх",
+      "type": "Cash or Card",
+      "price": 780,
+      "stores": [
+        {
+          "name": "Stock 305",
+          "region": "Stockyard",
+          "price": 780,
+          "note": "Unlock: Part of the Ultimate Edition"
+        }
+      ],
+      "image": "https://gta6fashion.com/frames/gf-cc330494.webp",
+      "variants": [
+        {
+          "name": "Black",
+          "image": "https://gta6fashion.com/frames/gf-cc330494.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/aes-bomber-jacket-lucia"
+    },
+    {
       "id": "ahol-bandana",
       "name": "Бандана Ahol",
       "en": "Ahol Bandana",
@@ -322,6 +482,33 @@
         }
       ],
       "source": "https://gta6fashion.com/items/ahol-bandana"
+    },
+    {
+      "id": "ahol-bandana-lucia",
+      "name": "Бандана Ahol",
+      "en": "Ahol Bandana",
+      "who": [
+        "lucia"
+      ],
+      "zone": "Аксессуары",
+      "type": "Cash or Card",
+      "price": 175,
+      "stores": [
+        {
+          "name": "Stock 305",
+          "region": "Stockyard",
+          "price": 175,
+          "note": "Unlock: Part of the Ultimate Edition"
+        }
+      ],
+      "image": "https://gta6fashion.com/frames/gf-89a13917.webp",
+      "variants": [
+        {
+          "name": "Multicolor Eyes",
+          "image": "https://gta6fashion.com/frames/gf-89a13917.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/ahol-bandana-lucia"
     },
     {
       "id": "ahol-shorts",
@@ -452,6 +639,32 @@
         }
       ],
       "source": "https://gta6fashion.com/items/alien-pussycat-cap"
+    },
+    {
+      "id": "alien-pussycat-cap-lucia",
+      "name": "Кепка Alien Pussycat",
+      "en": "Alien Pussycat Cap",
+      "who": [
+        "lucia"
+      ],
+      "zone": "Головные уборы",
+      "type": "Cash or Card",
+      "price": 42,
+      "stores": [
+        {
+          "name": "Lost Mines Souvenirs",
+          "region": "Tola Bay",
+          "price": 42
+        }
+      ],
+      "image": "https://gta6fashion.com/frames/gf-8df85fa6.webp",
+      "variants": [
+        {
+          "name": "Faded Red",
+          "image": "https://gta6fashion.com/frames/gf-8df85fa6.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/alien-pussycat-cap-lucia"
     },
     {
       "id": "alines-thrift-ensemble",
@@ -620,6 +833,33 @@
       "source": "https://gta6fashion.com/items/arm-visor"
     },
     {
+      "id": "atomik-t-shirt",
+      "name": "Футболка Atomik",
+      "en": "Atomik T-Shirt",
+      "who": [
+        "jason"
+      ],
+      "zone": "Верх",
+      "type": "Cash or Card",
+      "price": 310,
+      "stores": [
+        {
+          "name": "Stock 305",
+          "region": "Stockyard",
+          "price": 310,
+          "note": "Unlock: Part of the Ultimate Edition"
+        }
+      ],
+      "image": "https://gta6fashion.com/frames/gf-8788afd2.webp",
+      "variants": [
+        {
+          "name": "Black & Neon",
+          "image": "https://gta6fashion.com/frames/gf-8788afd2.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/atomik-t-shirt"
+    },
+    {
       "id": "atomik-tank",
       "name": "Atomik Tank",
       "en": "Atomik Tank",
@@ -644,6 +884,401 @@
         }
       ],
       "source": "https://gta6fashion.com/items/atomik-tank"
+    },
+    {
+      "id": "baggy-cargo-shorts",
+      "name": "Шорты Baggy Cargo",
+      "en": "Baggy Cargo Shorts",
+      "who": [
+        "jason"
+      ],
+      "zone": "Шорты",
+      "type": "Cash or Card",
+      "price": 13,
+      "stores": [
+        {
+          "name": "The Wonder Whale",
+          "region": "Key Lento",
+          "price": 33
+        },
+        {
+          "name": "Nifty Threads Island Wear",
+          "region": "Key Lento",
+          "price": 20
+        },
+        {
+          "name": "Bargain World",
+          "region": "Port Gellhorn",
+          "price": 13
+        },
+        {
+          "name": "Phil's Ammu-Nation",
+          "region": "Southside",
+          "price": null
+        }
+      ],
+      "image": "https://gta6fashion.com/frames/gf-20e529f9.webp",
+      "variants": [
+        {
+          "name": "Moss Green",
+          "image": "https://gta6fashion.com/frames/gf-20e529f9.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/baggy-cargo-shorts"
+    },
+    {
+      "id": "bandana",
+      "name": "Бандана",
+      "en": "Bandana",
+      "who": [
+        "lucia"
+      ],
+      "zone": "Аксессуары",
+      "type": "Cash or Card",
+      "price": 75,
+      "stores": [
+        {
+          "name": "Stock 305",
+          "region": "Stockyard",
+          "price": 75,
+          "note": "Unlock: Part of the Ultimate Edition"
+        }
+      ],
+      "image": "https://gta6fashion.com/frames/gf-b4a5b9c5.webp",
+      "variants": [
+        {
+          "name": "Gold Chain Bolts",
+          "image": "https://gta6fashion.com/frames/gf-b4a5b9c5.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/bandana"
+    },
+    {
+      "id": "bargain-cap",
+      "name": "Кепка Bargain",
+      "en": "Bargain Cap",
+      "who": [
+        "jason"
+      ],
+      "zone": "Головные уборы",
+      "type": "Cash or Card",
+      "price": 15,
+      "stores": [
+        {
+          "name": "Nifty Threads Island Wear",
+          "region": "Key Lento",
+          "price": 15
+        }
+      ],
+      "image": "https://gta6fashion.com/frames/gf-0eef4cc3.webp",
+      "variants": [
+        {
+          "name": "Faded Black",
+          "image": "https://gta6fashion.com/frames/gf-0eef4cc3.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/bargain-cap"
+    },
+    {
+      "id": "bargain-world-ensemble",
+      "name": "Bargain World Ensemble",
+      "en": "Bargain World Ensemble",
+      "who": [
+        "lucia"
+      ],
+      "zone": "Комплекты",
+      "type": "Cash or Card",
+      "price": 52,
+      "stores": [
+        {
+          "name": "Bargain World",
+          "region": "Port Gellhorn",
+          "price": 52
+        }
+      ],
+      "image": "https://gta6fashion.com/frames/gf-525c5035.webp",
+      "variants": [
+        {
+          "name": "Cuban Shirt & Denim Shorts",
+          "image": "https://gta6fashion.com/frames/gf-525c5035.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/bargain-world-ensemble"
+    },
+    {
+      "id": "bargain-world-ensemble-jason",
+      "name": "Bargain World Ensemble",
+      "en": "Bargain World Ensemble",
+      "who": [
+        "jason"
+      ],
+      "zone": "Комплекты",
+      "type": "Cash or Card",
+      "price": 49,
+      "stores": [
+        {
+          "name": "Bargain World",
+          "region": "Port Gellhorn",
+          "price": 49
+        }
+      ],
+      "image": "https://gta6fashion.com/frames/gf-8d2da743.webp",
+      "variants": [
+        {
+          "name": "Cuban Shirt & Cargo Pants",
+          "image": "https://gta6fashion.com/frames/gf-8d2da743.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/bargain-world-ensemble-jason"
+    },
+    {
+      "id": "baseball-cap",
+      "name": "Бейсболка",
+      "en": "Baseball Cap",
+      "who": [
+        "jason"
+      ],
+      "zone": "Головные уборы",
+      "type": "Cash or Card",
+      "price": 22,
+      "stores": [
+        {
+          "name": "Podium Sports",
+          "region": "Southside, Tequesta, Downtown, Ocean Beach, Waning Sands",
+          "price": 22
+        },
+        {
+          "name": "Mid",
+          "region": "Ocean Beach, Waning Sands",
+          "price": 46
+        },
+        {
+          "name": "Flip Flop House",
+          "region": "Key Lento",
+          "price": 27
+        }
+      ],
+      "image": "https://gta6fashion.com/frames/gf-836713ca.webp",
+      "variants": [
+        {
+          "name": "Ginger",
+          "image": "https://gta6fashion.com/frames/gf-836713ca.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/baseball-cap"
+    },
+    {
+      "id": "basic-cross-trainers",
+      "name": "Basic Cross Trainers",
+      "en": "Basic Cross Trainers",
+      "who": [
+        "jason"
+      ],
+      "zone": "Обувь",
+      "type": "Cash or Card",
+      "price": 115,
+      "stores": [
+        {
+          "name": "Slinger",
+          "region": "Southside, Peacock Bay, Tequesta, Downtown, Ocean Beach, Decor District",
+          "price": 115
+        }
+      ],
+      "image": "https://gta6fashion.com/frames/gf-c736956b.webp",
+      "variants": [
+        {
+          "name": "Beige & Red",
+          "image": "https://gta6fashion.com/frames/gf-c736956b.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/basic-cross-trainers"
+    },
+    {
+      "id": "beach-shorts",
+      "name": "Шорты Beach",
+      "en": "Beach Shorts",
+      "who": [
+        "lucia"
+      ],
+      "zone": "Шорты",
+      "type": "Cash or Card",
+      "price": 30,
+      "stores": [
+        {
+          "name": "The Wonder Whale",
+          "region": "Key Lento",
+          "price": 30
+        },
+        {
+          "name": "This/That",
+          "region": "Ocean Beach, Decor District, Waning Sands",
+          "price": 195
+        }
+      ],
+      "image": "https://gta6fashion.com/frames/gf-a6e53acf.webp",
+      "variants": [
+        {
+          "name": "Burgundy",
+          "image": "https://gta6fashion.com/frames/gf-a6e53acf.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/beach-shorts"
+    },
+    {
+      "id": "bigness-bomber-jacket",
+      "name": "Бомбер Bigness",
+      "en": "Bigness Bomber Jacket",
+      "who": [
+        "jason"
+      ],
+      "zone": "Верх",
+      "type": "Cash or Card",
+      "price": 315,
+      "stores": [
+        {
+          "name": "Suburban",
+          "region": "Downtown",
+          "price": 315
+        }
+      ],
+      "image": "https://gta6fashion.com/frames/gf-f5e1ae96.webp",
+      "variants": [
+        {
+          "name": "Muted Brown Leather",
+          "image": "https://gta6fashion.com/frames/gf-f5e1ae96.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/bigness-bomber-jacket"
+    },
+    {
+      "id": "bigness-long-sleeve-top",
+      "name": "Bigness Long Sleeve Top",
+      "en": "Bigness Long Sleeve Top",
+      "who": [
+        "jason"
+      ],
+      "zone": "Верх",
+      "type": "Cash or Card",
+      "price": 125,
+      "stores": [
+        {
+          "name": "Suburban",
+          "region": "Downtown",
+          "price": 125
+        }
+      ],
+      "image": "https://gta6fashion.com/frames/gf-975b8fd2.webp",
+      "variants": [
+        {
+          "name": "Red Gothic Script",
+          "image": "https://gta6fashion.com/frames/gf-975b8fd2.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/bigness-long-sleeve-top"
+    },
+    {
+      "id": "bigness-mask",
+      "name": "Bigness Mask",
+      "en": "Bigness Mask",
+      "who": [
+        "lucia"
+      ],
+      "zone": "Маски",
+      "type": "Cash or Card",
+      "price": 89,
+      "stores": [
+        {
+          "name": "Suburban",
+          "region": "Downtown",
+          "price": 89
+        }
+      ],
+      "image": "https://gta6fashion.com/frames/gf-6d1a3583.webp",
+      "variants": [
+        {
+          "name": "White & Red Wires",
+          "image": "https://gta6fashion.com/frames/gf-6d1a3583.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/bigness-mask"
+    },
+    {
+      "id": "bigness-popper-joggers",
+      "name": "Bigness Popper Joggers",
+      "en": "Bigness Popper Joggers",
+      "who": [
+        "jason"
+      ],
+      "zone": "Брюки",
+      "type": "Cash or Card",
+      "price": 155,
+      "stores": [
+        {
+          "name": "Suburban",
+          "region": "Downtown",
+          "price": 155
+        }
+      ],
+      "image": "https://gta6fashion.com/frames/gf-0a2f89bc.webp",
+      "variants": [
+        {
+          "name": "Dark Blue & Cinnamon",
+          "image": "https://gta6fashion.com/frames/gf-0a2f89bc.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/bigness-popper-joggers"
+    },
+    {
+      "id": "bigness-pullover-hoodie",
+      "name": "Худи Bigness",
+      "en": "Bigness Pullover Hoodie",
+      "who": [
+        "jason"
+      ],
+      "zone": "Верх",
+      "type": "Cash or Card",
+      "price": 175,
+      "stores": [
+        {
+          "name": "Suburban",
+          "region": "Downtown",
+          "price": 175
+        }
+      ],
+      "image": "https://gta6fashion.com/frames/gf-f5f369f0.webp",
+      "variants": [
+        {
+          "name": "Black & White Text",
+          "image": "https://gta6fashion.com/frames/gf-f5f369f0.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/bigness-pullover-hoodie"
+    },
+    {
+      "id": "bigness-shorts",
+      "name": "Шорты Bigness",
+      "en": "Bigness Shorts",
+      "who": [
+        "jason"
+      ],
+      "zone": "Шорты",
+      "type": "Cash or Card",
+      "price": 104,
+      "stores": [
+        {
+          "name": "Suburban",
+          "region": "Downtown",
+          "price": 104
+        }
+      ],
+      "image": "https://gta6fashion.com/frames/gf-e0bd1f7f.webp",
+      "variants": [
+        {
+          "name": "Cinnamon Gothic Script",
+          "image": "https://gta6fashion.com/frames/gf-e0bd1f7f.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/bigness-shorts"
     },
     {
       "id": "eris-basics-slides",
