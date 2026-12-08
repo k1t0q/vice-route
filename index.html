@@ -295,7 +295,7 @@ body #sync-dialog .sync-progress-import input{min-height:0;padding:0;border:0}
  body.collection-app:not(.atlas-view) #filters>.mission-tabs+.status-pills{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:2px 0 0}
  body.collection-app:not(.atlas-view) #filters>.mission-tabs+.status-pills>.status-pills-label{grid-column:1/-1;margin:0 0 1px}
  body.collection-app:not(.atlas-view) #filters>.mission-tabs+.status-pills>.pill{grid-column:span 2;display:flex;align-items:center;justify-content:center;text-align:center;min-width:0;min-height:44px;height:44px;padding:5px 3px;line-height:1.2;font-size:clamp(10px,2.9vw,13px);white-space:normal;overflow-wrap:normal;word-break:normal;hyphens:none}
- body.collection-app:not(.atlas-view) #filters>.mission-tabs+.status-pills>.pill:nth-last-child(-n+2){grid-column:span 3}
+ body.collection-app:not(.atlas-view) #filters>.mission-tabs+.status-pills:has(>.pill:nth-of-type(5))>.pill:nth-last-child(-n+2){grid-column:span 3}
  body.collection-app:not(.atlas-view) #content>.vr-career{margin-top:0!important}
 }
 </style></head>
