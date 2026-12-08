@@ -2,65 +2,658 @@
   "source": "https://gta6fashion.com/catalogue",
   "items": [
     {
-      "id": "vice-city-narcos-jersey",
-      "name": "Майка Vice City Narcos",
-      "en": "Vice City Narcos Jersey",
-      "who": [
-        "jason",
-        "lucia"
-      ],
-      "zone": "Верх",
-      "type": "Баскетбольные майки",
-      "price": 119,
-      "stores": [
-        {
-          "name": "Eris",
-          "region": "Даунтаун",
-          "price": 119
-        }
-      ],
-      "variants": [
-        {
-          "name": "Неоново-розовый",
-          "image": "https://gta6fashion.com/frames/gf-6f314f59.webp"
-        },
-        {
-          "name": "Чёрный",
-          "image": "https://gta6fashion.com/frames/gf-7dfeecf4.webp"
-        },
-        {
-          "name": "Голубой и оранжевый",
-          "image": "https://gta6fashion.com/frames/gf-86881a9b.webp"
-        }
-      ],
-      "source": "https://gta6fashion.com/items/vice-city-narcos-jersey",
-      "image": "https://gta6fashion.com/frames/gf-6f314f59.webp"
-    },
-    {
-      "id": "eris-basics-track-shorts",
-      "name": "Спортивные шорты Eris Basics",
-      "en": "Eris Basics Track Shorts",
+      "id": "1-hole-ski-mask",
+      "name": "1 Hole Ski Mask",
+      "en": "1 Hole Ski Mask",
       "who": [
         "jason"
       ],
-      "zone": "Шорты",
-      "type": "Спортивные шорты",
-      "price": 35,
+      "zone": "Аксессуары",
+      "type": "Cash or Card",
+      "price": 110,
       "stores": [
         {
-          "name": "Eris",
-          "region": "Даунтаун",
-          "price": 35
+          "name": "Suburban",
+          "region": "Downtown",
+          "price": 110
+        },
+        {
+          "name": "Aline's Thrift Store",
+          "region": "La Perle",
+          "price": 140
+        },
+        {
+          "name": "Stock 305",
+          "region": "Stockyard",
+          "price": 205,
+          "note": "Unlock:"
         }
       ],
+      "image": "https://gta6fashion.com/frames/gf-21d9d3de.webp",
       "variants": [
         {
-          "name": "Чёрный с белым логотипом",
-          "image": "https://gta6fashion.com/frames/gf-e5bf859b.webp"
+          "name": "Gray Heather Melange",
+          "image": "https://gta6fashion.com/frames/gf-21d9d3de.webp"
         }
       ],
-      "source": "https://gta6fashion.com/items/eris-basics-track-shorts",
-      "image": "https://gta6fashion.com/frames/gf-e5bf859b.webp"
+      "source": "https://gta6fashion.com/items/1-hole-ski-mask"
+    },
+    {
+      "id": "177-crop-top",
+      "name": "177 Crop Top",
+      "en": "177 Crop Top",
+      "who": [
+        "lucia"
+      ],
+      "zone": "Верх",
+      "type": "Cash or Card",
+      "price": 310,
+      "stores": [
+        {
+          "name": "Stock 305",
+          "region": "Stockyard",
+          "price": 310,
+          "note": "Unlock:"
+        }
+      ],
+      "image": "https://gta6fashion.com/frames/177-crop-top-neon-orange.webp",
+      "variants": [
+        {
+          "name": "Neon Orange",
+          "image": "https://gta6fashion.com/frames/177-crop-top-neon-orange.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/177-crop-top"
+    },
+    {
+      "id": "177-hoodie",
+      "name": "177 Hoodie",
+      "en": "177 Hoodie",
+      "who": [
+        "jason"
+      ],
+      "zone": "Верх",
+      "type": "Cash or Card",
+      "price": 405,
+      "stores": [
+        {
+          "name": "Stock 305",
+          "region": "Stockyard",
+          "price": 405,
+          "note": "Unlock:"
+        }
+      ],
+      "image": "https://gta6fashion.com/frames/177-hoodie-black.webp",
+      "variants": [
+        {
+          "name": "Black",
+          "image": "https://gta6fashion.com/frames/177-hoodie-black.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/177-hoodie"
+    },
+    {
+      "id": "aaa-dont-make-me-t-shirt",
+      "name": "Aaa Don't Make Me T-Shirt",
+      "en": "Aaa Don't Make Me T-Shirt",
+      "who": [
+        "jason"
+      ],
+      "zone": "Верх",
+      "type": "Cash or Card",
+      "price": 50,
+      "stores": [
+        {
+          "name": "Urban Legendz",
+          "region": "Crosstown",
+          "price": 50
+        }
+      ],
+      "image": "https://gta6fashion.com/frames/gf-3d3b3d5a.webp",
+      "variants": [
+        {
+          "name": "White",
+          "image": "https://gta6fashion.com/frames/gf-3d3b3d5a.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/aaa-dont-make-me-t-shirt"
+    },
+    {
+      "id": "aaa-track-pants",
+      "name": "Aaa Track Pants",
+      "en": "Aaa Track Pants",
+      "who": [
+        "jason"
+      ],
+      "zone": "Брюки",
+      "type": "Cash or Card",
+      "price": 64,
+      "stores": [
+        {
+          "name": "Urban Legendz",
+          "region": "Crosstown",
+          "price": 64
+        }
+      ],
+      "image": "https://gta6fashion.com/frames/gf-9d58b3a0.webp",
+      "variants": [
+        {
+          "name": "Black",
+          "image": "https://gta6fashion.com/frames/gf-9d58b3a0.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/aaa-track-pants"
+    },
+    {
+      "id": "abuse-hoodie",
+      "name": "Abuse Hoodie",
+      "en": "Abuse Hoodie",
+      "who": [
+        "jason"
+      ],
+      "zone": "Верх",
+      "type": "Cash or Card",
+      "price": 405,
+      "stores": [
+        {
+          "name": "Stock 305",
+          "region": "Stockyard",
+          "price": 405,
+          "note": "Unlock:"
+        }
+      ],
+      "image": "https://gta6fashion.com/frames/gf-a81036b8.webp",
+      "variants": [
+        {
+          "name": "Off-White",
+          "image": "https://gta6fashion.com/frames/gf-a81036b8.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/abuse-hoodie"
+    },
+    {
+      "id": "adorn-bandana",
+      "name": "Adorn Bandana",
+      "en": "Adorn Bandana",
+      "who": [
+        "jason"
+      ],
+      "zone": "Аксессуары",
+      "type": "Cash or Card",
+      "price": 75,
+      "stores": [
+        {
+          "name": "Suburban",
+          "region": "Downtown",
+          "price": 75
+        }
+      ],
+      "image": "https://gta6fashion.com/frames/gf-483a60f4.webp",
+      "variants": [
+        {
+          "name": "Forest Green Paisley",
+          "image": "https://gta6fashion.com/frames/gf-483a60f4.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/adorn-bandana"
+    },
+    {
+      "id": "adorn-bomber-jacket",
+      "name": "Adorn Bomber Jacket",
+      "en": "Adorn Bomber Jacket",
+      "who": [
+        "jason"
+      ],
+      "zone": "Верх",
+      "type": "Cash or Card",
+      "price": 245,
+      "stores": [
+        {
+          "name": "Suburban",
+          "region": "Downtown",
+          "price": 245
+        }
+      ],
+      "image": "https://gta6fashion.com/frames/gf-17eee6fa.webp",
+      "variants": [
+        {
+          "name": "Dark Red, Gray & White",
+          "image": "https://gta6fashion.com/frames/gf-17eee6fa.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/adorn-bomber-jacket"
+    },
+    {
+      "id": "adorn-pullover-hoodie",
+      "name": "Adorn Pullover Hoodie",
+      "en": "Adorn Pullover Hoodie",
+      "who": [
+        "jason"
+      ],
+      "zone": "Верх",
+      "type": "Cash or Card",
+      "price": 219,
+      "stores": [
+        {
+          "name": "Suburban",
+          "region": "Downtown",
+          "price": 219
+        }
+      ],
+      "image": "https://gta6fashion.com/frames/gf-d94cb09f.webp",
+      "variants": [
+        {
+          "name": "Blue Paisley",
+          "image": "https://gta6fashion.com/frames/gf-d94cb09f.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/adorn-pullover-hoodie"
+    },
+    {
+      "id": "adorn-zip-neck-sweater",
+      "name": "Adorn Zip Neck Sweater",
+      "en": "Adorn Zip Neck Sweater",
+      "who": [
+        "jason"
+      ],
+      "zone": "Верх",
+      "type": "Cash or Card",
+      "price": 189,
+      "stores": [
+        {
+          "name": "Suburban",
+          "region": "Downtown",
+          "price": 189
+        }
+      ],
+      "image": "https://gta6fashion.com/frames/gf-56606cef.webp",
+      "variants": [
+        {
+          "name": "Burgundy & Cream",
+          "image": "https://gta6fashion.com/frames/gf-56606cef.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/adorn-zip-neck-sweater"
+    },
+    {
+      "id": "aes-bomber-jacket",
+      "name": "Aes Bomber Jacket",
+      "en": "Aes Bomber Jacket",
+      "who": [
+        "jason"
+      ],
+      "zone": "Верх",
+      "type": "Cash or Card",
+      "price": 780,
+      "stores": [
+        {
+          "name": "Stock 305",
+          "region": "Stockyard",
+          "price": 780,
+          "note": "Unlock:"
+        }
+      ],
+      "image": "https://gta6fashion.com/frames/gf-cc330494.webp",
+      "variants": [
+        {
+          "name": "Black",
+          "image": "https://gta6fashion.com/frames/gf-cc330494.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/aes-bomber-jacket"
+    },
+    {
+      "id": "ahol-bandana",
+      "name": "Ahol Bandana",
+      "en": "Ahol Bandana",
+      "who": [
+        "jason"
+      ],
+      "zone": "Аксессуары",
+      "type": "Cash or Card",
+      "price": 175,
+      "stores": [
+        {
+          "name": "Stock 305",
+          "region": "Stockyard",
+          "price": 175,
+          "note": "Unlock:"
+        }
+      ],
+      "image": "https://gta6fashion.com/frames/gf-89a13917.webp",
+      "variants": [
+        {
+          "name": "Multicolor Eyes",
+          "image": "https://gta6fashion.com/frames/gf-89a13917.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/ahol-bandana"
+    },
+    {
+      "id": "ahol-shorts",
+      "name": "Ahol Shorts",
+      "en": "Ahol Shorts",
+      "who": [
+        "jason"
+      ],
+      "zone": "Брюки",
+      "type": "Cash or Card",
+      "price": 210,
+      "stores": [
+        {
+          "name": "Stock 305",
+          "region": "Stockyard",
+          "price": 210,
+          "note": "Unlock:"
+        }
+      ],
+      "image": "https://gta6fashion.com/frames/gf-6195ef98.webp",
+      "variants": [
+        {
+          "name": "Black & White",
+          "image": "https://gta6fashion.com/frames/gf-6195ef98.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/ahol-shorts"
+    },
+    {
+      "id": "ahol-ski-mask",
+      "name": "Ahol Ski Mask",
+      "en": "Ahol Ski Mask",
+      "who": [
+        "jason"
+      ],
+      "zone": "Аксессуары",
+      "type": "Cash or Card",
+      "price": 205,
+      "stores": [
+        {
+          "name": "Stock 305",
+          "region": "Stockyard",
+          "price": 205,
+          "note": "Unlock:"
+        }
+      ],
+      "image": "https://gta6fashion.com/frames/gf-efa389f0.webp",
+      "variants": [
+        {
+          "name": "Black & Lime",
+          "image": "https://gta6fashion.com/frames/gf-efa389f0.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/ahol-ski-mask"
+    },
+    {
+      "id": "ahol-t-shirt",
+      "name": "Ahol T-Shirt",
+      "en": "Ahol T-Shirt",
+      "who": [
+        "jason"
+      ],
+      "zone": "Верх",
+      "type": "Cash or Card",
+      "price": 310,
+      "stores": [
+        {
+          "name": "Stock 305",
+          "region": "Stockyard",
+          "price": 310,
+          "note": "Unlock:"
+        }
+      ],
+      "image": "https://gta6fashion.com/frames/gf-166cc942.webp",
+      "variants": [
+        {
+          "name": "Black & Gray",
+          "image": "https://gta6fashion.com/frames/gf-166cc942.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/ahol-t-shirt"
+    },
+    {
+      "id": "akedo-bucket-hat",
+      "name": "Akedo Bucket Hat",
+      "en": "Akedo Bucket Hat",
+      "who": [
+        "lucia"
+      ],
+      "zone": "Головные уборы",
+      "type": "Cash or Card",
+      "price": 16,
+      "stores": [
+        {
+          "name": "Bargain World",
+          "region": "Port Gellhorn",
+          "price": 16
+        }
+      ],
+      "image": "https://gta6fashion.com/frames/gf-02b7f402.webp",
+      "variants": [
+        {
+          "name": "Retro Pixelated",
+          "image": "https://gta6fashion.com/frames/gf-02b7f402.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/akedo-bucket-hat"
+    },
+    {
+      "id": "alien-pussycat-cap",
+      "name": "Alien Pussycat Cap",
+      "en": "Alien Pussycat Cap",
+      "who": [
+        "jason"
+      ],
+      "zone": "Головные уборы",
+      "type": "Cash or Card",
+      "price": 42,
+      "stores": [
+        {
+          "name": "Lost Mines Souvenirs",
+          "region": "Tola Bay",
+          "price": 42
+        }
+      ],
+      "image": "https://gta6fashion.com/frames/gf-8df85fa6.webp",
+      "variants": [
+        {
+          "name": "Faded Red",
+          "image": "https://gta6fashion.com/frames/gf-8df85fa6.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/alien-pussycat-cap"
+    },
+    {
+      "id": "alines-thrift-ensemble",
+      "name": "Aline's Thrift Ensemble",
+      "en": "Aline's Thrift Ensemble",
+      "who": [
+        "jason"
+      ],
+      "zone": "Комплекты",
+      "type": "Cash or Card",
+      "price": 159,
+      "stores": [
+        {
+          "name": "Aline's Thrift Store",
+          "region": "La Perle",
+          "price": 159
+        }
+      ],
+      "image": "https://gta6fashion.com/frames/gf-42f98dd9.webp",
+      "variants": [
+        {
+          "name": "Baseball Jacket & Cargo Pants",
+          "image": "https://gta6fashion.com/frames/gf-42f98dd9.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/alines-thrift-ensemble"
+    },
+    {
+      "id": "alines-thrift-ensemble-lucia",
+      "name": "Aline's Thrift Ensemble",
+      "en": "Aline's Thrift Ensemble",
+      "who": [
+        "lucia"
+      ],
+      "zone": "Комплекты",
+      "type": "Cash or Card",
+      "price": 125,
+      "stores": [
+        {
+          "name": "Aline's Thrift Store",
+          "region": "La Perle",
+          "price": 125
+        }
+      ],
+      "image": "https://gta6fashion.com/frames/gf-c60cf6ac.webp",
+      "variants": [
+        {
+          "name": "Cross Strap Bikini & Joggers",
+          "image": "https://gta6fashion.com/frames/gf-c60cf6ac.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/alines-thrift-ensemble-lucia"
+    },
+    {
+      "id": "alpha-sports-gear",
+      "name": "Alpha Sports Gear",
+      "en": "Alpha Sports Gear",
+      "who": [
+        "jason"
+      ],
+      "zone": "Комплекты",
+      "type": "Cash or Card",
+      "price": 160,
+      "stores": [
+        {
+          "name": "Alpha Sports",
+          "region": "Downtown, Ocean Beach, Waning Sands",
+          "price": 160
+        }
+      ],
+      "image": "https://gta6fashion.com/frames/gf-eca69591.webp",
+      "variants": [
+        {
+          "name": "Heat T-Shirt & Shorts",
+          "image": "https://gta6fashion.com/frames/gf-eca69591.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/alpha-sports-gear"
+    },
+    {
+      "id": "alpha-sports-gear-lucia",
+      "name": "Alpha Sports Gear",
+      "en": "Alpha Sports Gear",
+      "who": [
+        "lucia"
+      ],
+      "zone": "Комплекты",
+      "type": "Cash or Card",
+      "price": 360,
+      "stores": [
+        {
+          "name": "Alpha Sports",
+          "region": "Downtown, Ocean Beach, Waning Sands",
+          "price": 360
+        }
+      ],
+      "image": "https://gta6fashion.com/frames/gf-bb95f5cb.webp",
+      "variants": [
+        {
+          "name": "Romper & Heat Hoodie",
+          "image": "https://gta6fashion.com/frames/gf-bb95f5cb.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/alpha-sports-gear-lucia"
+    },
+    {
+      "id": "ankle-strap-stilettos",
+      "name": "Ankle Strap Stilettos",
+      "en": "Ankle Strap Stilettos",
+      "who": [
+        "lucia"
+      ],
+      "zone": "Обувь",
+      "type": "Cash or Card",
+      "price": 560,
+      "stores": [
+        {
+          "name": "Nola",
+          "region": "Peacock Bay, Ocean Beach, Decor District, Capri",
+          "price": 789
+        },
+        {
+          "name": "Callus",
+          "region": "Ocean Beach, Decor District, Capri, Waning Sands",
+          "price": 560
+        },
+        {
+          "name": "Ferruccio Tucci",
+          "region": "Ocean Beach, Decor District, Capri, Waning Sands",
+          "price": 1360
+        }
+      ],
+      "image": "https://gta6fashion.com/frames/gf-6ffaf0ae.webp",
+      "variants": [
+        {
+          "name": "Black Patent Crocodile",
+          "image": "https://gta6fashion.com/frames/gf-6ffaf0ae.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/ankle-strap-stilettos"
+    },
+    {
+      "id": "arm-visor",
+      "name": "Arm Visor",
+      "en": "Arm Visor",
+      "who": [
+        "lucia"
+      ],
+      "zone": "Головные уборы",
+      "type": "Cash or Card",
+      "price": 8,
+      "stores": [
+        {
+          "name": "Bargain World",
+          "region": "Port Gellhorn",
+          "price": 8
+        }
+      ],
+      "image": "https://gta6fashion.com/frames/gf-eb02335a.webp",
+      "variants": [
+        {
+          "name": "Beige",
+          "image": "https://gta6fashion.com/frames/gf-eb02335a.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/arm-visor"
+    },
+    {
+      "id": "atomik-tank",
+      "name": "Atomik Tank",
+      "en": "Atomik Tank",
+      "who": [
+        "jason"
+      ],
+      "zone": "Верх",
+      "type": "Cash or Card",
+      "price": 255,
+      "stores": [
+        {
+          "name": "Stock 305",
+          "region": "Stockyard",
+          "price": 255,
+          "note": "Unlock:"
+        }
+      ],
+      "image": "https://gta6fashion.com/frames/gf-86bad455.webp",
+      "variants": [
+        {
+          "name": "Monochrome",
+          "image": "https://gta6fashion.com/frames/gf-86bad455.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/atomik-tank"
     },
     {
       "id": "eris-basics-slides",
@@ -89,98 +682,30 @@
       "image": "https://gta6fashion.com/frames/gf-0184ea77.webp"
     },
     {
-      "id": "vc-narcos-cap",
-      "name": "Кепка VC Narcos",
-      "en": "Vc Narcos Cap",
+      "id": "eris-basics-track-shorts",
+      "name": "Спортивные шорты Eris Basics",
+      "en": "Eris Basics Track Shorts",
       "who": [
-        "lucia"
+        "jason"
       ],
-      "zone": "Головные уборы",
-      "type": "Кепки",
-      "price": 0,
+      "zone": "Шорты",
+      "type": "Спортивные шорты",
+      "price": 35,
       "stores": [
         {
           "name": "Eris",
           "region": "Даунтаун",
-          "price": 0,
-          "note": "Забросить мяч в 10 разных баскетбольных колец"
-        },
-        {
-          "name": "Endzone",
-          "region": "Downtown, Ocean Beach, Washington Beach",
-          "price": 39
+          "price": 35
         }
       ],
       "variants": [
         {
-          "name": "Белый, голубой и оранжевый",
-          "image": "https://gta6fashion.com/frames/gf-13fd4a92.webp"
+          "name": "Чёрный с белым логотипом",
+          "image": "https://gta6fashion.com/frames/gf-e5bf859b.webp"
         }
       ],
-      "source": "https://gta6fashion.com/items/vc-narcos-cap",
-      "image": "https://gta6fashion.com/frames/gf-13fd4a92.webp"
-    },
-    {
-      "id": "vice-city-manatees-jersey",
-      "name": "Футболка Vice City Manatees",
-      "en": "Vice City Manatees Jersey",
-      "who": [
-        "jason",
-        "lucia"
-      ],
-      "zone": "Верх",
-      "type": "Футбольные майки",
-      "price": 119,
-      "stores": [
-        {
-          "name": "Eris",
-          "region": "Даунтаун",
-          "price": 119
-        }
-      ],
-      "variants": [
-        {
-          "name": "Неоново-розовый",
-          "image": "https://gta6fashion.com/frames/gf-ac401bca.webp"
-        },
-        {
-          "name": "Чёрный",
-          "image": "https://gta6fashion.com/frames/gf-2b3499c1.webp"
-        }
-      ],
-      "source": "https://gta6fashion.com/items/vice-city-manatees-jersey",
-      "image": "https://gta6fashion.com/frames/gf-ac401bca.webp"
-    },
-    {
-      "id": "vice-city-flamingos-jersey",
-      "name": "Бейсбольная рубашка Vice City Flamingos",
-      "en": "Vice City Flamingos Jersey",
-      "who": [
-        "jason",
-        "lucia"
-      ],
-      "zone": "Верх",
-      "type": "Бейсбольные майки",
-      "price": 119,
-      "stores": [
-        {
-          "name": "Eris",
-          "region": "Даунтаун",
-          "price": 119
-        }
-      ],
-      "variants": [
-        {
-          "name": "Белый и ярко-розовый",
-          "image": "https://gta6fashion.com/frames/gf-91928f85.webp"
-        },
-        {
-          "name": "Чёрный и ярко-розовый",
-          "image": "https://gta6fashion.com/frames/gf-9fd42c08.webp"
-        }
-      ],
-      "source": "https://gta6fashion.com/items/vice-city-flamingos-jersey",
-      "image": "https://gta6fashion.com/frames/gf-91928f85.webp"
+      "source": "https://gta6fashion.com/items/eris-basics-track-shorts",
+      "image": "https://gta6fashion.com/frames/gf-e5bf859b.webp"
     },
     {
       "id": "eris-origins-cutout-top",
@@ -207,6 +732,36 @@
       ],
       "source": "https://gta6fashion.com/items/eris-origins-cutout-top",
       "image": "https://gta6fashion.com/frames/gf-0a3f0994.webp"
+    },
+    {
+      "id": "eris-origins-leggings-jason",
+      "name": "Легинсы Eris Origins",
+      "en": "Eris Origins Leggings",
+      "who": [
+        "jason"
+      ],
+      "zone": "Брюки",
+      "type": "Легинсы",
+      "price": 57,
+      "stores": [
+        {
+          "name": "Eris",
+          "region": "Даунтаун",
+          "price": 57
+        }
+      ],
+      "variants": [
+        {
+          "name": "Серый меланж",
+          "image": "https://gta6fashion.com/frames/gf-44dbe88b.webp"
+        },
+        {
+          "name": "Тёмно-красный",
+          "image": "https://gta6fashion.com/frames/gf-79cdd26e.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/eris-origins-leggings-jason",
+      "image": "https://gta6fashion.com/frames/gf-44dbe88b.webp"
     },
     {
       "id": "eris-origins-shorts",
@@ -261,34 +816,133 @@
       "image": "https://gta6fashion.com/frames/gf-b051ed75.webp"
     },
     {
-      "id": "eris-origins-leggings-jason",
-      "name": "Легинсы Eris Origins",
-      "en": "Eris Origins Leggings",
+      "id": "vc-narcos-cap",
+      "name": "Кепка VC Narcos",
+      "en": "Vc Narcos Cap",
       "who": [
-        "jason"
+        "lucia"
       ],
-      "zone": "Брюки",
-      "type": "Легинсы",
-      "price": 57,
+      "zone": "Головные уборы",
+      "type": "Кепки",
+      "price": 0,
       "stores": [
         {
           "name": "Eris",
           "region": "Даунтаун",
-          "price": 57
+          "price": 0,
+          "note": "Забросить мяч в 10 разных баскетбольных колец"
+        },
+        {
+          "name": "Endzone",
+          "region": "Downtown, Ocean Beach, Washington Beach",
+          "price": 39
         }
       ],
       "variants": [
         {
-          "name": "Серый меланж",
-          "image": "https://gta6fashion.com/frames/gf-44dbe88b.webp"
-        },
-        {
-          "name": "Тёмно-красный",
-          "image": "https://gta6fashion.com/frames/gf-79cdd26e.webp"
+          "name": "Белый, голубой и оранжевый",
+          "image": "https://gta6fashion.com/frames/gf-13fd4a92.webp"
         }
       ],
-      "source": "https://gta6fashion.com/items/eris-origins-leggings-jason",
-      "image": "https://gta6fashion.com/frames/gf-44dbe88b.webp"
+      "source": "https://gta6fashion.com/items/vc-narcos-cap",
+      "image": "https://gta6fashion.com/frames/gf-13fd4a92.webp"
+    },
+    {
+      "id": "vice-city-flamingos-jersey",
+      "name": "Бейсбольная рубашка Vice City Flamingos",
+      "en": "Vice City Flamingos Jersey",
+      "who": [
+        "jason",
+        "lucia"
+      ],
+      "zone": "Верх",
+      "type": "Бейсбольные майки",
+      "price": 119,
+      "stores": [
+        {
+          "name": "Eris",
+          "region": "Даунтаун",
+          "price": 119
+        }
+      ],
+      "variants": [
+        {
+          "name": "Белый и ярко-розовый",
+          "image": "https://gta6fashion.com/frames/gf-91928f85.webp"
+        },
+        {
+          "name": "Чёрный и ярко-розовый",
+          "image": "https://gta6fashion.com/frames/gf-9fd42c08.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/vice-city-flamingos-jersey",
+      "image": "https://gta6fashion.com/frames/gf-91928f85.webp"
+    },
+    {
+      "id": "vice-city-manatees-jersey",
+      "name": "Футболка Vice City Manatees",
+      "en": "Vice City Manatees Jersey",
+      "who": [
+        "jason",
+        "lucia"
+      ],
+      "zone": "Верх",
+      "type": "Футбольные майки",
+      "price": 119,
+      "stores": [
+        {
+          "name": "Eris",
+          "region": "Даунтаун",
+          "price": 119
+        }
+      ],
+      "variants": [
+        {
+          "name": "Неоново-розовый",
+          "image": "https://gta6fashion.com/frames/gf-ac401bca.webp"
+        },
+        {
+          "name": "Чёрный",
+          "image": "https://gta6fashion.com/frames/gf-2b3499c1.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/vice-city-manatees-jersey",
+      "image": "https://gta6fashion.com/frames/gf-ac401bca.webp"
+    },
+    {
+      "id": "vice-city-narcos-jersey",
+      "name": "Майка Vice City Narcos",
+      "en": "Vice City Narcos Jersey",
+      "who": [
+        "jason",
+        "lucia"
+      ],
+      "zone": "Верх",
+      "type": "Баскетбольные майки",
+      "price": 119,
+      "stores": [
+        {
+          "name": "Eris",
+          "region": "Даунтаун",
+          "price": 119
+        }
+      ],
+      "variants": [
+        {
+          "name": "Неоново-розовый",
+          "image": "https://gta6fashion.com/frames/gf-6f314f59.webp"
+        },
+        {
+          "name": "Чёрный",
+          "image": "https://gta6fashion.com/frames/gf-7dfeecf4.webp"
+        },
+        {
+          "name": "Голубой и оранжевый",
+          "image": "https://gta6fashion.com/frames/gf-86881a9b.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/vice-city-narcos-jersey",
+      "image": "https://gta6fashion.com/frames/gf-6f314f59.webp"
     }
   ]
 }
