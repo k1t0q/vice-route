@@ -109,3 +109,7 @@ body .vr-career-history{margin-top:12px;padding-top:9px}
 body .vr-career-history>summary{min-height:28px;line-height:1.4;padding:4px 0;margin:0}
 body .vr-career-history[open]>summary{margin-bottom:5px}
 body .vr-career-note{margin:7px 0 0!important;line-height:1.45}
+
+/* An unearned final rank must never resemble an unlocked platinum trophy. */
+.vr-career-rank.locked .vr-rank-emblem .vr-legend-art{filter:brightness(.85) saturate(.4) drop-shadow(0 5px 6px #0007);animation:none!important}
+.vr-career-rank.locked .vr-emblem-effects,.vr-career-rank.locked .vr-emblem-sparks{display:none!important}
