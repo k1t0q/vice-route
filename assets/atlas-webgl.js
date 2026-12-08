@@ -43,10 +43,10 @@ function createTiles(opts){
  }
  return {async load(params,abort){const [z,x,y]=params.url.split('://')[1].split('/').map(Number);if(abort.signal.aborted)throw new DOMException('Aborted','AbortError');let data=await root.ViceMapCache?.readTile(z,x,y).catch(()=>null);const cached=!!data;if(!data)data=await run(async()=>{if(abort.signal.aborted)throw new DOMException('Aborted','AbortError');return tile(z,x,y)},z>=6?'hd':'small');if(dead||abort.signal.aborted){data.close();throw new DOMException('Aborted','AbortError')}if(!cached)root.ViceMapCache?.saveTile(z,x,y,data);return {data}},destroy(){dead=true;requests.abort();for(const lane of Object.values(waiters))for(const resolve of lane.splice(0))resolve();for(const cache of [parents,small]){for(const entry of cache.values())entry.promise.then(b=>b.close()).catch(()=>{});cache.clear()}}};
 }
-function iconImage(p,found=false){
- return new Promise(resolve=>{const canvas=document.createElement('canvas');canvas.width=canvas.height=48;const ctx=canvas.getContext('2d'),colors={car:'#75d8c0',container:'#f3cf64',weapon:'#efb47d',watch:'#8fc9f5',tattoo:'#e4a0c7',hair:'#b5a4ec',secret:'#e8c67d'},kind=Object.keys(colors).find(k=>p.el.classList.contains(k))||'car';
-  ctx.fillStyle=found?'#748a88':colors[kind];ctx.strokeStyle='#ffffffb3';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(1,1,46,46,11);ctx.fill();ctx.stroke();
-  function finish(){if(found){ctx.fillStyle='#182a26';ctx.beginPath();ctx.roundRect(25,25,22,22,8);ctx.fill();ctx.fillStyle='#a8f0d7';ctx.font='bold 20px sans-serif';ctx.fillText('✓',28,43)}return ctx.getImageData(0,0,48,48)}const svg=p.el.querySelector('svg')?.outerHTML;if(!svg){resolve(finish());return}const image=new Image();image.onload=()=>{ctx.drawImage(image,9,9,30,30);resolve(finish())};image.onerror=()=>resolve(finish());image.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"').replaceAll('currentColor','#17151c'));
+function iconImage(p,found=false,number=0){
+ return new Promise(resolve=>{const canvas=document.createElement('canvas');canvas.width=number?80:48;canvas.height=48;const ctx=canvas.getContext('2d'),colors={car:'#75d8c0',container:'#f3cf64',weapon:'#efb47d',watch:'#8fc9f5',tattoo:'#e4a0c7',hair:'#b5a4ec',secret:'#e8c67d'},kind=Object.keys(colors).find(k=>p.el.classList.contains(k))||'car';
+  ctx.fillStyle=found?'#748a88':colors[kind];ctx.strokeStyle='#ffffffb3';ctx.lineWidth=2;ctx.beginPath();const dx=number?16:0;ctx.roundRect(1+dx,1,46,46,11);ctx.fill();ctx.stroke();
+  function finish(){if(found){ctx.fillStyle='#182a26';ctx.beginPath();ctx.roundRect(25+dx,25,22,22,8);ctx.fill();ctx.fillStyle='#a8f0d7';ctx.font='bold 20px sans-serif';ctx.fillText('✓',28+dx,43)}if(number){ctx.fillStyle='#191522';ctx.strokeStyle='#e8c67d';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(53,0,26,25,7);ctx.fill();ctx.stroke();ctx.fillStyle='#fff5d5';ctx.font='bold 17px sans-serif';ctx.fillText(String(number),number>9?56:61,18)}return ctx.getImageData(0,0,canvas.width,48)}const svg=p.el.querySelector('svg')?.outerHTML;if(!svg){resolve(finish());return}const image=new Image();image.onload=()=>{ctx.drawImage(image,9+dx,9,30,30);resolve(finish())};image.onerror=()=>resolve(finish());image.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"').replaceAll('currentColor','#17151c'));
  });
 }
 function create(opts){
@@ -56,10 +56,12 @@ function create(opts){
  el.dataset.renderer='webgl-loading';opts.plane.hidden=true;el.querySelector('.atlas-markers').hidden=true;
  stage=document.createElement('div');stage.className='atlas-gpu';stage.setAttribute('aria-label','Интерактивная карта: перетаскивание и масштабирование');el.append(stage);
  const snapshot=()=>map?{...fromLngLat(map.getCenter()),scale:2**(map.getZoom()-3)}:camera;
- const features=()=>({type:'FeatureCollection',features:pins.filter(p=>p.key!==selected).map(p=>({type:'Feature',properties:{key:p.key,icon:pinKind(p)+(p.el.classList.contains('is-found')?'-found':'')},geometry:{type:'Point',coordinates:toLngLat(p)}}))});
+ const iconKey=p=>p.routeNumber?'route-'+p.routeNumber+(p.el.classList.contains('is-found')?'-found':''):pinKind(p)+(p.el.classList.contains('is-found')?'-found':'');
+ const routeData=()=>{const ordered=pins.filter(p=>p.routeNumber).sort((a,b)=>a.routeNumber-b.routeNumber);return {type:'FeatureCollection',features:ordered.length>1?[{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:ordered.map(toLngLat)}}]:[]}};
+ const features=()=>({type:'FeatureCollection',features:pins.filter(p=>p.key!==selected).map(p=>({type:'Feature',properties:{key:p.key,icon:iconKey(p)},geometry:{type:'Point',coordinates:toLngLat(p)}}))});
  const pinKind=p=>['car','container','weapon','watch','tattoo','hair','secret'].find(k=>p.el.classList.contains(k))||'car';
- function chosen(){const p=pins.find(p=>p.key===selected);return {type:'FeatureCollection',features:p?[{type:'Feature',properties:{key:p.key,icon:pinKind(p)+(p.el.classList.contains('is-found')?'-found':'')},geometry:{type:'Point',coordinates:toLngLat(p)}}]:[]}}
- function refresh(){if(ready){map.getSource('places').setData(features());map.getSource('chosen').setData(chosen())}}
+ function chosen(){const p=pins.find(p=>p.key===selected);return {type:'FeatureCollection',features:p?[{type:'Feature',properties:{key:p.key,icon:iconKey(p)},geometry:{type:'Point',coordinates:toLngLat(p)}}]:[]}}
+ function refresh(){if(ready){map.getSource('places').setData(features());map.getSource('chosen').setData(chosen());map.getSource('secret-route').setData(routeData())}}
  function clean(){resize?.disconnect();if(map){map.remove();map=null}tiles?.destroy();if(protocol)M.removeProtocol(protocol);stage?.remove()}
  function recover(){if(dead||fallback||recovering)return;recovering=true;camera=snapshot();clean();el.dataset.renderer='leaflet';fallback=legacy({...opts,pins,camera,selected})}
  loadLibrary().then(async lib=>{
@@ -73,6 +75,11 @@ function create(opts){
   map.once('style.load',async()=>{
    try{
     for(const kind of ['car','container','weapon','watch','tattoo','hair','secret']){let p=pins.find(p=>pinKind(p)===kind);if(!p){const button=document.createElement('button');button.className=kind;button.innerHTML=opts.icon?.(kind)||'';p={el:button}}const image=await iconImage(p);if(dead||!map)return;map.addImage(kind,image,{pixelRatio:2});const foundImage=await iconImage(p,true);if(dead||!map)return;map.addImage(kind+'-found',foundImage,{pixelRatio:2})}
+    const routeButton=document.createElement('button');routeButton.className='secret';routeButton.innerHTML=opts.icon?.('secret')||'';
+    for(let n=1;n<=16;n++){const image=await iconImage({el:routeButton},false,n);if(dead||!map)return;map.addImage('route-'+n,image,{pixelRatio:2});const foundImage=await iconImage({el:routeButton},true,n);if(dead||!map)return;map.addImage('route-'+n+'-found',foundImage,{pixelRatio:2})}
+    map.addSource('secret-route',{type:'geojson',data:routeData()});
+    map.addLayer({id:'secret-route-outline',type:'line',source:'secret-route',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#17151c','line-width':6,'line-opacity':.8}});
+    map.addLayer({id:'secret-route-line',type:'line',source:'secret-route',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#f3d28b','line-width':3,'line-opacity':.95,'line-dasharray':[2,1.3]}});
     map.addSource('places',{type:'geojson',data:features(),cluster:false});map.addSource('chosen',{type:'geojson',data:chosen()});
     map.addLayer({id:'places',type:'symbol',source:'places',layout:{'icon-image':['get','icon'],'icon-allow-overlap':true,'icon-ignore-placement':true}});
     map.addLayer({id:'selected-ring',type:'circle',source:'chosen',paint:{'circle-radius':16,'circle-color':'#ffffff','circle-opacity':.95}});
