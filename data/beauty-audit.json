@@ -1,0 +1,365 @@
+{
+  "checked": "2026-12-08",
+  "sources": [
+    "https://paradrew.com/ru/gta-6/businesses/hair-and-beauty-salons/",
+    "https://gameta.gg/ru/gta6/guides/hairstyles/",
+    "https://www.powerpyx.com/gta-6-all-hair-beauty-salon-locations/",
+    "https://meowdb.com/gta6/barbers",
+    "https://gta6fashion.com/items/single-heart-buzz-cut"
+  ],
+  "projection": {
+    "x": "sourceX / 3 + 635",
+    "y": "sourceY / 3 + 635",
+    "note": "Atlas pixels; calibrated against 11 existing tattoo salons. Community positions, not independently surveyed in game."
+  },
+  "salons": [
+    {
+      "id": "hair-barnacle-beauties",
+      "sourceX": 3041,
+      "sourceY": 6754,
+      "map": {
+        "id": "hair-barnacle-beauties",
+        "x": -3194.667,
+        "y": -6706.667,
+        "precision": "place",
+        "source": "https://paradrew.com/ru/gta-6/businesses/hair-and-beauty-salons/",
+        "provider": "Parádrew / GTADB, CC BY 4.0"
+      }
+    },
+    {
+      "id": "hair-lori-scott",
+      "sourceX": 2381,
+      "sourceY": 5502,
+      "map": {
+        "id": "hair-lori-scott",
+        "x": -4954.667,
+        "y": -3368.0,
+        "precision": "place",
+        "source": "https://paradrew.com/ru/gta-6/businesses/hair-and-beauty-salons/",
+        "provider": "Parádrew / GTADB, CC BY 4.0"
+      }
+    },
+    {
+      "id": "hair-hair-by-clair",
+      "sourceX": 1639,
+      "sourceY": 4176,
+      "map": {
+        "id": "hair-hair-by-clair",
+        "x": -6933.333,
+        "y": 168.0,
+        "precision": "place",
+        "source": "https://paradrew.com/ru/gta-6/businesses/hair-and-beauty-salons/",
+        "provider": "Parádrew / GTADB, CC BY 4.0"
+      }
+    },
+    {
+      "id": "hair-kurts",
+      "sourceX": 3273,
+      "sourceY": 5574,
+      "map": {
+        "id": "hair-kurts",
+        "x": -2576.0,
+        "y": -3560.0,
+        "precision": "place",
+        "source": "https://paradrew.com/ru/gta-6/businesses/hair-and-beauty-salons/",
+        "provider": "Parádrew / GTADB, CC BY 4.0"
+      }
+    },
+    {
+      "id": "hair-saras",
+      "sourceX": 3279,
+      "sourceY": 5522,
+      "map": {
+        "id": "hair-saras",
+        "x": -2560.0,
+        "y": -3421.333,
+        "precision": "place",
+        "source": "https://paradrew.com/ru/gta-6/businesses/hair-and-beauty-salons/",
+        "provider": "Parádrew / GTADB, CC BY 4.0"
+      }
+    },
+    {
+      "id": "hair-au-courant",
+      "sourceX": 3791,
+      "sourceY": 4898,
+      "map": {
+        "id": "hair-au-courant",
+        "x": -1194.667,
+        "y": -1757.333,
+        "precision": "place",
+        "source": "https://paradrew.com/ru/gta-6/businesses/hair-and-beauty-salons/",
+        "provider": "Parádrew / GTADB, CC BY 4.0"
+      }
+    },
+    {
+      "id": "hair-perez",
+      "sourceX": 3845,
+      "sourceY": 4182,
+      "map": {
+        "id": "hair-perez",
+        "x": -1050.667,
+        "y": 152.0,
+        "precision": "place",
+        "source": "https://paradrew.com/ru/gta-6/businesses/hair-and-beauty-salons/",
+        "provider": "Parádrew / GTADB, CC BY 4.0"
+      }
+    },
+    {
+      "id": "hair-bellissima",
+      "sourceX": 3187,
+      "sourceY": 3956,
+      "map": {
+        "id": "hair-bellissima",
+        "x": -2805.333,
+        "y": 754.667,
+        "precision": "place",
+        "source": "https://paradrew.com/ru/gta-6/businesses/hair-and-beauty-salons/",
+        "provider": "Parádrew / GTADB, CC BY 4.0"
+      }
+    },
+    {
+      "id": "hair-belle",
+      "sourceX": 3753,
+      "sourceY": 3938,
+      "map": {
+        "id": "hair-belle",
+        "x": -1296.0,
+        "y": 802.667,
+        "precision": "place",
+        "source": "https://paradrew.com/ru/gta-6/businesses/hair-and-beauty-salons/",
+        "provider": "Parádrew / GTADB, CC BY 4.0"
+      }
+    },
+    {
+      "id": "hair-fabiolas",
+      "sourceX": 3785,
+      "sourceY": 3814,
+      "map": {
+        "id": "hair-fabiolas",
+        "x": -1210.667,
+        "y": 1133.333,
+        "precision": "place",
+        "source": "https://paradrew.com/ru/gta-6/businesses/hair-and-beauty-salons/",
+        "provider": "Parádrew / GTADB, CC BY 4.0"
+      }
+    },
+    {
+      "id": "hair-crosstown",
+      "sourceX": 4005,
+      "sourceY": 3796,
+      "map": {
+        "id": "hair-crosstown",
+        "x": -624.0,
+        "y": 1181.333,
+        "precision": "place",
+        "source": "https://paradrew.com/ru/gta-6/businesses/hair-and-beauty-salons/",
+        "provider": "Parádrew / GTADB, CC BY 4.0"
+      }
+    },
+    {
+      "id": "hair-clip-fade",
+      "sourceX": 4131,
+      "sourceY": 3566,
+      "map": {
+        "id": "hair-clip-fade",
+        "x": -288.0,
+        "y": 1794.667,
+        "precision": "place",
+        "source": "https://paradrew.com/ru/gta-6/businesses/hair-and-beauty-salons/",
+        "provider": "Parádrew / GTADB, CC BY 4.0"
+      }
+    },
+    {
+      "id": "hair-onyx",
+      "sourceX": 4180,
+      "sourceY": 3418,
+      "map": {
+        "id": "hair-onyx",
+        "x": -157.333,
+        "y": 2189.333,
+        "precision": "place",
+        "source": "https://paradrew.com/ru/gta-6/businesses/hair-and-beauty-salons/",
+        "provider": "Parádrew / GTADB, CC BY 4.0"
+      }
+    },
+    {
+      "id": "hair-oomph",
+      "sourceX": 4957,
+      "sourceY": 3631,
+      "map": {
+        "id": "hair-oomph",
+        "x": 1914.667,
+        "y": 1621.333,
+        "precision": "place",
+        "source": "https://paradrew.com/ru/gta-6/businesses/hair-and-beauty-salons/",
+        "provider": "Parádrew / GTADB, CC BY 4.0"
+      }
+    },
+    {
+      "id": "hair-gabriel",
+      "sourceX": 4937,
+      "sourceY": 4014,
+      "map": {
+        "id": "hair-gabriel",
+        "x": 1861.333,
+        "y": 600.0,
+        "precision": "place",
+        "source": "https://paradrew.com/ru/gta-6/businesses/hair-and-beauty-salons/",
+        "provider": "Parádrew / GTADB, CC BY 4.0"
+      }
+    },
+    {
+      "id": "hair-better-you",
+      "sourceX": 3777,
+      "sourceY": 3156,
+      "map": {
+        "id": "hair-better-you",
+        "x": -1232.0,
+        "y": 2888.0,
+        "precision": "place",
+        "source": "https://paradrew.com/ru/gta-6/businesses/hair-and-beauty-salons/",
+        "provider": "Parádrew / GTADB, CC BY 4.0"
+      }
+    },
+    {
+      "id": "hair-pearl",
+      "sourceX": 1865,
+      "sourceY": 3006,
+      "map": {
+        "id": "hair-pearl",
+        "x": -6330.667,
+        "y": 3288.0,
+        "precision": "place",
+        "source": "https://paradrew.com/ru/gta-6/businesses/hair-and-beauty-salons/",
+        "provider": "Parádrew / GTADB, CC BY 4.0"
+      }
+    },
+    {
+      "id": "hair-starlings",
+      "sourceX": 3199,
+      "sourceY": 2612,
+      "map": {
+        "id": "hair-starlings",
+        "x": -2773.333,
+        "y": 4338.667,
+        "precision": "place",
+        "source": "https://paradrew.com/ru/gta-6/businesses/hair-and-beauty-salons/",
+        "provider": "Parádrew / GTADB, CC BY 4.0"
+      }
+    }
+  ],
+  "items": 418,
+  "withLocalPhoto": 396,
+  "missingPhoto": [
+    {
+      "id": "look-jason-color-15e9e343e859",
+      "name": "Dark Brown Variegated",
+      "part": "color"
+    },
+    {
+      "id": "look-lucia-color-05c6010c4d08",
+      "name": "Chestnut Brown",
+      "part": "color"
+    },
+    {
+      "id": "look-lucia-color-065b100638c7",
+      "name": "Bleach Blonde Balayage",
+      "part": "color"
+    },
+    {
+      "id": "look-lucia-color-36dba16efe6e",
+      "name": "Warm Brown Highlights",
+      "part": "color"
+    },
+    {
+      "id": "look-lucia-color-3931a9db6cba",
+      "name": "Intense Brown Highlights",
+      "part": "color"
+    },
+    {
+      "id": "look-lucia-color-3ae41304120c",
+      "name": "Brown-Blonde Ombré",
+      "part": "color"
+    },
+    {
+      "id": "look-lucia-color-3fea90340718",
+      "name": "Platinum-Brown Ombré",
+      "part": "color"
+    },
+    {
+      "id": "look-jason-color-ab4838448442",
+      "name": "Off Black",
+      "part": "color"
+    },
+    {
+      "id": "look-jason-color-09bfbb98a795",
+      "name": "Brown Balayage",
+      "part": "color"
+    },
+    {
+      "id": "look-jason-color-2f22ea8909a4",
+      "name": "Intense Blonde Balayage",
+      "part": "color"
+    },
+    {
+      "id": "look-jason-color-b8c56aee8743",
+      "name": "Golden Dark Blonde",
+      "part": "color"
+    },
+    {
+      "id": "look-jason-color-72283bf9021b",
+      "name": "Bleach Blonde",
+      "part": "color"
+    },
+    {
+      "id": "look-jason-color-3d96bc735767",
+      "name": "Brown Ash",
+      "part": "color"
+    },
+    {
+      "id": "look-jason-color-b5a894db7bdc",
+      "name": "Copper Brown Highlights",
+      "part": "color"
+    },
+    {
+      "id": "look-jason-color-534bd755d74f",
+      "name": "Light Brown",
+      "part": "color"
+    },
+    {
+      "id": "look-jason-color-d96199798a93",
+      "name": "Light Copper Blonde",
+      "part": "color"
+    },
+    {
+      "id": "look-jason-color-656e58b8512a",
+      "name": "Platinum Blonde",
+      "part": "color"
+    },
+    {
+      "id": "look-lucia-color-1887fa095646",
+      "name": "Bleach Blonde",
+      "part": "color"
+    },
+    {
+      "id": "look-jason-color-4229163519a1",
+      "name": "Warm Brown Highlights",
+      "part": "color"
+    },
+    {
+      "id": "look-jason-color-d725754002ae",
+      "name": "Golden Bleach Blonde",
+      "part": "color"
+    },
+    {
+      "id": "look-lucia-makeup-5e8e70a3e765",
+      "name": "Sultry Grunge",
+      "part": "makeup"
+    },
+    {
+      "id": "look-lucia-nails-0e8d71efd094",
+      "name": "Black Stars",
+      "part": "nails"
+    }
+  ]
+}

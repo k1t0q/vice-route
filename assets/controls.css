@@ -81,3 +81,10 @@ body .atlas-card-host::backdrop{background:#090710b8;backdrop-filter:blur(5px)}
  body .atlas-inline-filters .find-status-tabs{gap:4px}
  body.atlas-view #filters{margin-bottom:6px}
 }
+
+/* Shared salon catalogs and unmistakable completed places. */
+body .atlas-pin.hair{background:#b5a4ec}
+body .atlas-pin.is-found{opacity:.68;background:#748a88;border-color:#a8f0d7}
+body .atlas-pin.is-found::after{content:'✓';position:absolute;right:-4px;bottom:-4px;width:13px;height:13px;display:grid;place-items:center;border-radius:50%;background:#182a26;color:#a8f0d7;font:700 11px/1 sans-serif}
+body .atlas-pin.is-found.is-selected{opacity:1}
+.style-tabs{margin-bottom:20px}.beauty-no-photo{aspect-ratio:1;display:grid;place-items:center;text-align:center;padding:16px;color:var(--muted);background:#201c28;margin:0 -12px 12px}.beauty-grid .tattoo-photo img{object-fit:contain;background:#16131c}.beauty-grid .badge{white-space:normal}

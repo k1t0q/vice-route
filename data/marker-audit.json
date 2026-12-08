@@ -5,10 +5,10 @@
   "summary": {
     "source-match": 495,
     "no-coordinate": 14,
-    "place-only": 2,
+    "place-only": 20,
     "duplicate": 1,
-    "active": 511,
-    "mapped": 497,
+    "active": 529,
+    "mapped": 515,
     "missingPhotos": [
       "bae-bat",
       "alvan-longshot",
@@ -38,6 +38,13 @@
     "gtabase-place": {
       "url": "https://www.gtabase.com/gta-6/map/",
       "retrieved": "2026-12-06"
+    },
+    "paradrew-beauty": {
+      "url": "https://paradrew.com/ru/gta-6/businesses/hair-and-beauty-salons/",
+      "retrieved": "2026-12-08",
+      "count": 18,
+      "license": "GTADB contributors, CC BY 4.0",
+      "projection": "Source image pixels / 3 + 635; calibrated against 11 tattoo salon markers."
     }
   },
   "rows": [
@@ -10089,6 +10096,366 @@
       "map": {
         "x": -1581,
         "y": -2074
+      }
+    },
+    {
+      "id": "hair-barnacle-beauties",
+      "group": "Салоны красоты",
+      "status": "place-only",
+      "evidence": [
+        {
+          "source": "paradrew-beauty",
+          "id": "hair-barnacle-beauties",
+          "name": "Barnacle Beauties",
+          "x": -3194.667,
+          "y": -6706.667,
+          "category": "hair-salon"
+        }
+      ],
+      "hasPhoto": false,
+      "map": {
+        "x": -3194.667,
+        "y": -6706.667
+      }
+    },
+    {
+      "id": "hair-lori-scott",
+      "group": "Салоны красоты",
+      "status": "place-only",
+      "evidence": [
+        {
+          "source": "paradrew-beauty",
+          "id": "hair-lori-scott",
+          "name": "Lori Scott Hair & Beauty",
+          "x": -4954.667,
+          "y": -3368.0,
+          "category": "hair-salon"
+        }
+      ],
+      "hasPhoto": false,
+      "map": {
+        "x": -4954.667,
+        "y": -3368.0
+      }
+    },
+    {
+      "id": "hair-hair-by-clair",
+      "group": "Салоны красоты",
+      "status": "place-only",
+      "evidence": [
+        {
+          "source": "paradrew-beauty",
+          "id": "hair-hair-by-clair",
+          "name": "Hair By Clair",
+          "x": -6933.333,
+          "y": 168.0,
+          "category": "hair-salon"
+        }
+      ],
+      "hasPhoto": false,
+      "map": {
+        "x": -6933.333,
+        "y": 168.0
+      }
+    },
+    {
+      "id": "hair-kurts",
+      "group": "Салоны красоты",
+      "status": "place-only",
+      "evidence": [
+        {
+          "source": "paradrew-beauty",
+          "id": "hair-kurts",
+          "name": "Kurt’s Barber Shop",
+          "x": -2576.0,
+          "y": -3560.0,
+          "category": "hair-salon"
+        }
+      ],
+      "hasPhoto": false,
+      "map": {
+        "x": -2576.0,
+        "y": -3560.0
+      }
+    },
+    {
+      "id": "hair-saras",
+      "group": "Салоны красоты",
+      "status": "place-only",
+      "evidence": [
+        {
+          "source": "paradrew-beauty",
+          "id": "hair-saras",
+          "name": "Sara’s Unisex Salon",
+          "x": -2560.0,
+          "y": -3421.333,
+          "category": "hair-salon"
+        }
+      ],
+      "hasPhoto": false,
+      "map": {
+        "x": -2560.0,
+        "y": -3421.333
+      }
+    },
+    {
+      "id": "hair-au-courant",
+      "group": "Салоны красоты",
+      "status": "place-only",
+      "evidence": [
+        {
+          "source": "paradrew-beauty",
+          "id": "hair-au-courant",
+          "name": "AU Courant",
+          "x": -1194.667,
+          "y": -1757.333,
+          "category": "hair-salon"
+        }
+      ],
+      "hasPhoto": false,
+      "map": {
+        "x": -1194.667,
+        "y": -1757.333
+      }
+    },
+    {
+      "id": "hair-perez",
+      "group": "Салоны красоты",
+      "status": "place-only",
+      "evidence": [
+        {
+          "source": "paradrew-beauty",
+          "id": "hair-perez",
+          "name": "Salon Pérez",
+          "x": -1050.667,
+          "y": 152.0,
+          "category": "hair-salon"
+        }
+      ],
+      "hasPhoto": false,
+      "map": {
+        "x": -1050.667,
+        "y": 152.0
+      }
+    },
+    {
+      "id": "hair-bellissima",
+      "group": "Салоны красоты",
+      "status": "place-only",
+      "evidence": [
+        {
+          "source": "paradrew-beauty",
+          "id": "hair-bellissima",
+          "name": "Bellissima Hair Salon",
+          "x": -2805.333,
+          "y": 754.667,
+          "category": "hair-salon"
+        }
+      ],
+      "hasPhoto": false,
+      "map": {
+        "x": -2805.333,
+        "y": 754.667
+      }
+    },
+    {
+      "id": "hair-belle",
+      "group": "Салоны красоты",
+      "status": "place-only",
+      "evidence": [
+        {
+          "source": "paradrew-beauty",
+          "id": "hair-belle",
+          "name": "Salon Belle",
+          "x": -1296.0,
+          "y": 802.667,
+          "category": "hair-salon"
+        }
+      ],
+      "hasPhoto": false,
+      "map": {
+        "x": -1296.0,
+        "y": 802.667
+      }
+    },
+    {
+      "id": "hair-fabiolas",
+      "group": "Салоны красоты",
+      "status": "place-only",
+      "evidence": [
+        {
+          "source": "paradrew-beauty",
+          "id": "hair-fabiolas",
+          "name": "Fabiola’s Unisex Salon",
+          "x": -1210.667,
+          "y": 1133.333,
+          "category": "hair-salon"
+        }
+      ],
+      "hasPhoto": false,
+      "map": {
+        "x": -1210.667,
+        "y": 1133.333
+      }
+    },
+    {
+      "id": "hair-crosstown",
+      "group": "Салоны красоты",
+      "status": "place-only",
+      "evidence": [
+        {
+          "source": "paradrew-beauty",
+          "id": "hair-crosstown",
+          "name": "Crosstown Cutz",
+          "x": -624.0,
+          "y": 1181.333,
+          "category": "hair-salon"
+        }
+      ],
+      "hasPhoto": false,
+      "map": {
+        "x": -624.0,
+        "y": 1181.333
+      }
+    },
+    {
+      "id": "hair-clip-fade",
+      "group": "Салоны красоты",
+      "status": "place-only",
+      "evidence": [
+        {
+          "source": "paradrew-beauty",
+          "id": "hair-clip-fade",
+          "name": "Clip & Fade",
+          "x": -288.0,
+          "y": 1794.667,
+          "category": "hair-salon"
+        }
+      ],
+      "hasPhoto": false,
+      "map": {
+        "x": -288.0,
+        "y": 1794.667
+      }
+    },
+    {
+      "id": "hair-onyx",
+      "group": "Салоны красоты",
+      "status": "place-only",
+      "evidence": [
+        {
+          "source": "paradrew-beauty",
+          "id": "hair-onyx",
+          "name": "Onyx Salon",
+          "x": -157.333,
+          "y": 2189.333,
+          "category": "hair-salon"
+        }
+      ],
+      "hasPhoto": false,
+      "map": {
+        "x": -157.333,
+        "y": 2189.333
+      }
+    },
+    {
+      "id": "hair-oomph",
+      "group": "Салоны красоты",
+      "status": "place-only",
+      "evidence": [
+        {
+          "source": "paradrew-beauty",
+          "id": "hair-oomph",
+          "name": "Oomph!",
+          "x": 1914.667,
+          "y": 1621.333,
+          "category": "hair-salon"
+        }
+      ],
+      "hasPhoto": false,
+      "map": {
+        "x": 1914.667,
+        "y": 1621.333
+      }
+    },
+    {
+      "id": "hair-gabriel",
+      "group": "Салоны красоты",
+      "status": "place-only",
+      "evidence": [
+        {
+          "source": "paradrew-beauty",
+          "id": "hair-gabriel",
+          "name": "Gabriel Wexler",
+          "x": 1861.333,
+          "y": 600.0,
+          "category": "hair-salon"
+        }
+      ],
+      "hasPhoto": false,
+      "map": {
+        "x": 1861.333,
+        "y": 600.0
+      }
+    },
+    {
+      "id": "hair-better-you",
+      "group": "Салоны красоты",
+      "status": "place-only",
+      "evidence": [
+        {
+          "source": "paradrew-beauty",
+          "id": "hair-better-you",
+          "name": "A Better You",
+          "x": -1232.0,
+          "y": 2888.0,
+          "category": "hair-salon"
+        }
+      ],
+      "hasPhoto": false,
+      "map": {
+        "x": -1232.0,
+        "y": 2888.0
+      }
+    },
+    {
+      "id": "hair-pearl",
+      "group": "Салоны красоты",
+      "status": "place-only",
+      "evidence": [
+        {
+          "source": "paradrew-beauty",
+          "id": "hair-pearl",
+          "name": "Pearl House Hair Salon",
+          "x": -6330.667,
+          "y": 3288.0,
+          "category": "hair-salon"
+        }
+      ],
+      "hasPhoto": false,
+      "map": {
+        "x": -6330.667,
+        "y": 3288.0
+      }
+    },
+    {
+      "id": "hair-starlings",
+      "group": "Салоны красоты",
+      "status": "place-only",
+      "evidence": [
+        {
+          "source": "paradrew-beauty",
+          "id": "hair-starlings",
+          "name": "Captain Starlings Barber Shop",
+          "x": -2773.333,
+          "y": 4338.667,
+          "category": "hair-salon"
+        }
+      ],
+      "hasPhoto": false,
+      "map": {
+        "x": -2773.333,
+        "y": 4338.667
       }
     }
   ]

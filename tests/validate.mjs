@@ -140,7 +140,7 @@ for(const [id,p] of Object.entries(placesContext.window.VICE_PLACE_MEDIA)){
 console.log('Passed: 10 additional local gameplay photographs with source captions.');
 
 const catalog=context.window.VICE_CATALOG;
-assert.equal(catalog.groups.length,5);
+assert.equal(catalog.groups.length,6);
 assert.equal(new Set(catalog.rows.map(r=>r.id)).size,catalog.rows.length,'duplicate collection IDs');
 assert(catalog.rows.length>=500,'expanded collection missing');
 assert(catalog.rows.every(r=>catalog.groups.includes(r.catalogGroup)),'unrequested category returned');
@@ -152,7 +152,7 @@ for(const category of ['standout-vehicle','unique-weapon','luxury-watch']){
 for(const slug of ['fathom-fr36','karin-feroci-98','emperor-vectre'])assert(catalog.rows.filter(r=>r.id.startsWith('requested-'+slug)).length>=4,slug+': parking locations missing');
 assert(catalog.rows.filter(r=>r.catalogGroup==='Машины из контейнеров').length>=24,'container vehicles missing');
 assert(!html.match(/atlasShowCard\(\);atlasFocus\(o\)/),'tapping marker moves camera again');
-console.log('Passed: five focused categories, complete imported point set, requested models, local photographs and 24 container-vehicle entries.');
+console.log('Passed: six focused categories, complete imported point set, requested models, local photographs and 24 container-vehicle entries.');
 
 // Duplicate cards retain IDs and reversible completion across old and canonical saves.
 for(const [from,to] of Object.entries(catalog.duplicates)){
@@ -170,8 +170,8 @@ console.log('Passed: '+Object.keys(catalog.duplicates).length+' audited duplicat
 
 // Restored guides must remain reachable and visible in collection mode.
 const atlasCss=readFileSync(new URL("../assets/atlas-v2.css",import.meta.url),"utf8");
-for(const view of ["secrets","gangs"]){assert(html.includes(`data-view="${view}"`),view+": menu link missing");assert(!atlasCss.includes(`body.collection-app [data-view="${view}"]`),view+": hidden by collection stylesheet")}
-console.log("Passed: restored secret and glitch navigation is visible.");
+for(const view of ["secrets"]){assert(html.includes(`data-view="${view}"`),view+": menu link missing");assert(!atlasCss.includes(`body.collection-app [data-view="${view}"]`),view+": hidden by collection stylesheet")}
+assert(html.includes('data-secret-section')&&!html.includes('class="nav" data-view="gangs"'));console.log("Passed: secret and glitch guides share one visible navigation section.");
 
 // Exhaustive provenance and category coverage for every current map marker.
 await import('./marker-audit.mjs');
@@ -185,3 +185,5 @@ for(const id of ['side189','side194','billy','m64']){
 await import('./atlas-webgl.mjs');
 
 await import('./map-cache.mjs');
+
+await import('./beauty.mjs');
