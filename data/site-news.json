@@ -443,7 +443,7 @@
       },
       "kd-bike": {
         "name": "KD’s SFB 1000",
-        "group": "Машины",
+        "group": "Мотоциклы",
         "x": -1120,
         "y": 1208,
         "hash": "7ed6a386b39b06a8"
@@ -485,7 +485,7 @@
       },
       "ultimate-boat": {
         "name": "Shitzu Typhoon Squalo",
-        "group": "Машины",
+        "group": "Водный транспорт",
         "x": 1825,
         "y": 1646,
         "hash": "767543dbb91985ae"
@@ -527,7 +527,7 @@
       },
       "standout-lccmonarchavarus-5": {
         "name": "LCC Monarch Avarus",
-        "group": "Машины",
+        "group": "Мотоциклы",
         "x": -2024,
         "y": 3931,
         "hash": "6111e6a64ba3e1e8"
@@ -562,14 +562,14 @@
       },
       "standout-westernsearingzombiebobber-11": {
         "name": "Western Searing Zombie Bobber",
-        "group": "Машины",
+        "group": "Мотоциклы",
         "x": -1175,
         "y": 3741.4,
         "hash": "a4201de4c044416e"
       },
       "standout-airgatordrsheehansairboat-12": {
         "name": "Airgator Dr Sheehan's Airboat",
-        "group": "Машины",
+        "group": "Водный транспорт",
         "x": -3925,
         "y": -4104,
         "hash": "836941dc28060c35"
@@ -597,21 +597,21 @@
       },
       "standout-lapwingstolenvalor300h-17": {
         "name": "Lapwing Stolen Valor 300-H",
-        "group": "Машины",
+        "group": "Воздушный транспорт",
         "x": -5957,
         "y": -2369.1,
         "hash": "566341cb5ed152e3"
       },
       "standout-seasharkhydroblast-18": {
         "name": "Seashark Hydroblast",
-        "group": "Машины",
+        "group": "Водный транспорт",
         "x": -3996,
         "y": -4134,
         "hash": "ead573293e5c3c21"
       },
       "standout-seasharkwestboundazure-19": {
         "name": "Seashark Westbound Azure",
-        "group": "Машины",
+        "group": "Водный транспорт",
         "x": -3959.8,
         "y": -3919.3,
         "hash": "817acb9eede585a5"
@@ -625,7 +625,7 @@
       },
       "standout-westernmagmacliffhanger-21": {
         "name": "Western Magma Cliffhanger",
-        "group": "Машины",
+        "group": "Мотоциклы",
         "x": -5002.5,
         "y": -2923.6,
         "hash": "762f3c5831678125"
@@ -674,14 +674,14 @@
       },
       "standout-lurepredatorrainbowripplel20s-28": {
         "name": "Lure Predator Rainbow Ripple L20S",
-        "group": "Машины",
+        "group": "Водный транспорт",
         "x": -3958.5,
         "y": -5452.4,
         "hash": "9734d3333523c7f2"
       },
       "standout-nagasakirudolphtao-29": {
         "name": "Nagasaki Rudolph Tao",
-        "group": "Машины",
+        "group": "Мотоциклы",
         "x": -2756,
         "y": -6151.8,
         "hash": "8d73dbd4990fb754"
@@ -765,7 +765,7 @@
       },
       "standout-buckinghamvolatus-46": {
         "name": "Buckingham Volatus",
-        "group": "Машины",
+        "group": "Воздушный транспорт",
         "x": -1857.5,
         "y": 7260,
         "hash": "de9117d5110a267e"
@@ -800,14 +800,14 @@
       },
       "standout-delperromidsummererode-51": {
         "name": "Del Perro Midsummer Erode",
-        "group": "Машины",
+        "group": "Велосипеды",
         "x": -4127.2,
         "y": 8146.1,
         "hash": "13e9c9461b69eb49"
       },
       "standout-delperroscorcher-52": {
         "name": "Del Perro Candyman Scorcher",
-        "group": "Машины",
+        "group": "Велосипеды",
         "x": -6537,
         "y": 3595,
         "hash": "bb66f9c7770fc2be"
@@ -821,7 +821,7 @@
       },
       "standout-maibatsumywaysmanchez-54": {
         "name": "Maibatsu MyWays Manchez",
-        "group": "Машины",
+        "group": "Мотоциклы",
         "x": -4449.4,
         "y": 7422.8,
         "hash": "77c7cd45b9097acd"
@@ -870,14 +870,14 @@
       },
       "standout-walterghostcruiser-64": {
         "name": "Walter Ghost Cruiser",
-        "group": "Машины",
+        "group": "Велосипеды",
         "x": -6299,
         "y": 3108.2,
         "hash": "86f6e219c1576bb5"
       },
       "standout-airgatornaughtyboyairboat-65": {
         "name": "Airgator Naughty Boy Airboat",
-        "group": "Машины",
+        "group": "Водный транспорт",
         "x": -3777,
         "y": 1304,
         "hash": "b7cda90a30ef42f6"
@@ -933,7 +933,7 @@
       },
       "standout-lccmidnightsunavarus-75": {
         "name": "LCC Midnight Sun Avarus",
-        "group": "Машины",
+        "group": "Мотоциклы",
         "x": -2815.5,
         "y": -3333.3,
         "hash": "8f01e8237269b155"
@@ -947,7 +947,7 @@
       },
       "standout-maibatsutropicalmanchez-78": {
         "name": "Maibatsu Tropical Manchez",
-        "group": "Машины",
+        "group": "Мотоциклы",
         "x": -1696,
         "y": -1832,
         "hash": "8f257bf6a135cbf3"
@@ -996,7 +996,7 @@
       },
       "standout-tuffimmortalbmx-87": {
         "name": "Tuff Immortal BMX",
-        "group": "Машины",
+        "group": "Велосипеды",
         "x": -2589,
         "y": -3118.1,
         "hash": "e9a66a073ad03837"
@@ -1493,7 +1493,7 @@
       },
       "catalog-standout-vehicle-031": {
         "name": "Nagasaki Hung Carbon RS",
-        "group": "Машины",
+        "group": "Мотоциклы",
         "x": -1858,
         "y": 3788,
         "hash": "050d34a1290d339c"
@@ -1535,7 +1535,7 @@
       },
       "catalog-standout-vehicle-093": {
         "name": "Shitzu Street Art Squalo",
-        "group": "Машины",
+        "group": "Водный транспорт",
         "x": -2633,
         "y": -5921,
         "hash": "c7fc26759812f93f"
@@ -1556,7 +1556,7 @@
       },
       "catalog-standout-vehicle-094": {
         "name": "Maibatsu Pharaoh Sanchez",
-        "group": "Машины",
+        "group": "Мотоциклы",
         "x": -7626,
         "y": 3025,
         "hash": "ddaba2d1e44138f0"
@@ -1577,7 +1577,7 @@
       },
       "catalog-standout-vehicle-100": {
         "name": "Western Peacock Sovereign",
-        "group": "Машины",
+        "group": "Мотоциклы",
         "x": -6233.3,
         "y": -794.2,
         "hash": "17d6713c4ff1d2e0"
@@ -1633,14 +1633,14 @@
       },
       "catalog-standout-vehicle-106": {
         "name": "Principe Emilio's Lectro",
-        "group": "Машины",
+        "group": "Мотоциклы",
         "x": -1105,
         "y": 719,
         "hash": "c95270f76f62f7f0"
       },
       "catalog-standout-vehicle-109": {
         "name": "Seashark Revolutionary Azure",
-        "group": "Машины",
+        "group": "Водный транспорт",
         "x": -2865,
         "y": -6279,
         "hash": "aad6968d9a5a9f4b"
@@ -1661,7 +1661,7 @@
       },
       "catalog-standout-vehicle-111": {
         "name": "Lapwing Blazing Mallard",
-        "group": "Машины",
+        "group": "Воздушный транспорт",
         "x": -5905,
         "y": -2422,
         "hash": "45d3966a3a891d70"
@@ -1780,7 +1780,7 @@
       },
       "catalog-standout-vehicle-136": {
         "name": "Maibatsu Pacific Manchez",
-        "group": "Машины",
+        "group": "Мотоциклы",
         "x": -5336,
         "y": 1068,
         "hash": "babd48fb313e102c"
@@ -1913,7 +1913,7 @@
       },
       "catalog-standout-vehicle-148": {
         "name": "Lapwing Kyle's Mallard",
-        "group": "Машины",
+        "group": "Воздушный транспорт",
         "x": -4130,
         "y": 4085,
         "hash": "352f004f665d717c"
@@ -2214,7 +2214,7 @@
       },
       "catalog-standout-vehicle-155": {
         "name": "Western Dirt Rocket Zombie Bobber",
-        "group": "Машины",
+        "group": "Мотоциклы",
         "x": -3816.9,
         "y": 7063,
         "hash": "f683107133043ac9"
@@ -2228,7 +2228,7 @@
       },
       "catalog-standout-vehicle-157": {
         "name": "Western Emerald Zombie Bobber",
-        "group": "Машины",
+        "group": "Мотоциклы",
         "x": -5658.9,
         "y": 6760,
         "hash": "bc9d41d35047f3e2"
@@ -2242,7 +2242,7 @@
       },
       "catalog-standout-vehicle-159": {
         "name": "LCC Hellraiser Avarus",
-        "group": "Машины",
+        "group": "Мотоциклы",
         "x": -1111.9,
         "y": 6484.9,
         "hash": "c0be2c00e060884d"
@@ -2263,7 +2263,7 @@
       },
       "catalog-standout-vehicle-162": {
         "name": "Bottcher Meteor Duster",
-        "group": "Машины",
+        "group": "Воздушный транспорт",
         "x": -4410.9,
         "y": 5610,
         "hash": "c304e09fc071eb92"
@@ -2305,7 +2305,7 @@
       },
       "catalog-standout-vehicle-168": {
         "name": "Maibatsu Jackals Sanchez",
-        "group": "Машины",
+        "group": "Мотоциклы",
         "x": -412.9,
         "y": 5017,
         "hash": "c0fed9d631d50a45"
@@ -2354,21 +2354,21 @@
       },
       "catalog-standout-vehicle-175": {
         "name": "Maibatsu Berserker Sanchez",
-        "group": "Машины",
+        "group": "Мотоциклы",
         "x": -809.9,
         "y": 4409,
         "hash": "8805ff30f8528b5f"
       },
       "catalog-standout-vehicle-176": {
         "name": "Buckingham Black Dragon Maverick",
-        "group": "Машины",
+        "group": "Воздушный транспорт",
         "x": -811.9,
         "y": 4400,
         "hash": "dbba0cc690059659"
       },
       "catalog-standout-vehicle-177": {
         "name": "Lapwing Black Dragon Mallard",
-        "group": "Машины",
+        "group": "Воздушный транспорт",
         "x": -801.9,
         "y": 4390,
         "hash": "a1d59b0819e9b027"
@@ -2382,14 +2382,14 @@
       },
       "catalog-standout-vehicle-179": {
         "name": "Shitzu Shining Sea Squalo",
-        "group": "Машины",
+        "group": "Водный транспорт",
         "x": -6561.9,
         "y": 4370,
         "hash": "81de3476a9e6bf84"
       },
       "catalog-standout-vehicle-180": {
         "name": "LCC Final Chapter Avarus",
-        "group": "Машины",
+        "group": "Мотоциклы",
         "x": -2675.9,
         "y": 4304,
         "hash": "8ce25d6f1cd27e86"
@@ -2452,7 +2452,7 @@
       },
       "catalog-standout-vehicle-190": {
         "name": "Del Perro Glacier Erode",
-        "group": "Машины",
+        "group": "Велосипеды",
         "x": -6382.9,
         "y": 3887,
         "hash": "2093dd2921cf5dac"
@@ -2487,7 +2487,7 @@
       },
       "catalog-standout-vehicle-195": {
         "name": "Maibatsu Memorial Sanchez",
-        "group": "Машины",
+        "group": "Мотоциклы",
         "x": -74.3,
         "y": 3599.8,
         "hash": "3ffed4dae71a1957"
@@ -2501,7 +2501,7 @@
       },
       "catalog-standout-vehicle-197": {
         "name": "Buckingham Cellerica Shamal",
-        "group": "Машины",
+        "group": "Воздушный транспорт",
         "x": -1529.9,
         "y": 3522,
         "hash": "4b5cb4ca301de55d"
@@ -2515,7 +2515,7 @@
       },
       "catalog-standout-vehicle-199": {
         "name": "Lapwing Silver Bullet Mallard",
-        "group": "Машины",
+        "group": "Воздушный транспорт",
         "x": -7210.9,
         "y": 3481,
         "hash": "00142fe84561fe4d"
@@ -2564,21 +2564,21 @@
       },
       "catalog-standout-vehicle-207": {
         "name": "Airgator Will O' The Wisp Airboat",
-        "group": "Машины",
+        "group": "Водный транспорт",
         "x": -3790.9,
         "y": 1956,
         "hash": "31a97c98c0e410f8"
       },
       "catalog-standout-vehicle-208": {
         "name": "Dinka Crushed Velvet Double-T",
-        "group": "Машины",
+        "group": "Мотоциклы",
         "x": -382.9,
         "y": 1885,
         "hash": "12a3920dbf586350"
       },
       "catalog-standout-vehicle-209": {
         "name": "Western Oxygen Zombie Bobber",
-        "group": "Машины",
+        "group": "Мотоциклы",
         "x": 1588.1,
         "y": 1879,
         "hash": "b42b47a941542631"
@@ -2592,14 +2592,14 @@
       },
       "catalog-standout-vehicle-211": {
         "name": "Western Blood Fever Sovereign",
-        "group": "Машины",
+        "group": "Мотоциклы",
         "x": -803.9,
         "y": 1721,
         "hash": "711877e10b4d6f1e"
       },
       "catalog-standout-vehicle-213": {
         "name": "Airgator Kowaachobee Airboat",
-        "group": "Машины",
+        "group": "Водный транспорт",
         "x": -3813.9,
         "y": 1645,
         "hash": "9066292643dc5177"
@@ -2627,21 +2627,21 @@
       },
       "catalog-standout-vehicle-217": {
         "name": "Western Malibu Zombie Bobber",
-        "group": "Машины",
+        "group": "Мотоциклы",
         "x": 1837.1,
         "y": 1569,
         "hash": "daa7cc51832b4aba"
       },
       "catalog-standout-vehicle-218": {
         "name": "Airgator Big Game Airboat",
-        "group": "Машины",
+        "group": "Водный транспорт",
         "x": -3305.9,
         "y": 1506,
         "hash": "833244323a4e5b84"
       },
       "catalog-standout-vehicle-219": {
         "name": "Calder Dot Matrix Dibnah",
-        "group": "Машины",
+        "group": "Водный транспорт",
         "x": 434.1,
         "y": 1487,
         "hash": "f3ff11150b328109"
@@ -2746,7 +2746,7 @@
       },
       "catalog-standout-vehicle-234": {
         "name": "Nagasaki Bogskimmer Sea Sparrow",
-        "group": "Машины",
+        "group": "Воздушный транспорт",
         "x": -4227.9,
         "y": 935,
         "hash": "8b857ab07126c7c4"
@@ -2767,7 +2767,7 @@
       },
       "catalog-standout-vehicle-237": {
         "name": "Western DriveShaft Sovereign",
-        "group": "Машины",
+        "group": "Мотоциклы",
         "x": -6769.9,
         "y": 841,
         "hash": "8bb26a74c157721f"
@@ -2802,7 +2802,7 @@
       },
       "catalog-standout-vehicle-242": {
         "name": "Principe Burnished Alvino",
-        "group": "Машины",
+        "group": "Мотоциклы",
         "x": 841.1,
         "y": 464,
         "hash": "dc711a92baa77f3b"
@@ -2816,7 +2816,7 @@
       },
       "catalog-standout-vehicle-244": {
         "name": "Tuff Millionaire BMX",
-        "group": "Машины",
+        "group": "Велосипеды",
         "x": -1295.7,
         "y": 450.6,
         "hash": "d098e4b9f732dd57"
@@ -2858,7 +2858,7 @@
       },
       "catalog-standout-vehicle-251": {
         "name": "Western Cultist Nightblade",
-        "group": "Машины",
+        "group": "Мотоциклы",
         "x": -2013.9,
         "y": 317,
         "hash": "1377b965c60c74c1"
@@ -2886,14 +2886,14 @@
       },
       "catalog-standout-vehicle-255": {
         "name": "Lapwing Booty Bang Nimbus",
-        "group": "Машины",
+        "group": "Воздушный транспорт",
         "x": -2602.9,
         "y": -61,
         "hash": "b2b2cee58bc803c8"
       },
       "catalog-standout-vehicle-256": {
         "name": "Buckingham Love Fist Shamal",
-        "group": "Машины",
+        "group": "Воздушный транспорт",
         "x": -2487.9,
         "y": -92,
         "hash": "849de28d708e30da"
@@ -2956,14 +2956,14 @@
       },
       "catalog-standout-vehicle-265": {
         "name": "Buckingham Dragonfly Volatus",
-        "group": "Машины",
+        "group": "Воздушный транспорт",
         "x": -469.6,
         "y": -241.5,
         "hash": "b05fd13b44ef0f26"
       },
       "catalog-standout-vehicle-266": {
         "name": "Buckingham Atlantic Volatus",
-        "group": "Машины",
+        "group": "Воздушный транспорт",
         "x": -1914.9,
         "y": -345,
         "hash": "22167b2d699bcb85"
@@ -2984,14 +2984,14 @@
       },
       "catalog-standout-vehicle-269": {
         "name": "Übermacht Booty FCR 1000",
-        "group": "Машины",
+        "group": "Мотоциклы",
         "x": -1856.9,
         "y": -1012,
         "hash": "97dd262cdb950c3f"
       },
       "catalog-standout-vehicle-270": {
         "name": "Calder Ocean Pearl CB69",
-        "group": "Машины",
+        "group": "Водный транспорт",
         "x": -586.9,
         "y": -1157,
         "hash": "5de88707f0b76d45"
@@ -3012,14 +3012,14 @@
       },
       "catalog-standout-vehicle-273": {
         "name": "Calder Mosaic Dibnah",
-        "group": "Машины",
+        "group": "Водный транспорт",
         "x": 1588.1,
         "y": -1668,
         "hash": "ac4b0eb160570fc2"
       },
       "catalog-standout-vehicle-274": {
         "name": "Principe Thicc Esskey",
-        "group": "Машины",
+        "group": "Мотоциклы",
         "x": -1713.8,
         "y": -1764.3,
         "hash": "c5a276ac0e6c5083"
@@ -3089,14 +3089,14 @@
       },
       "catalog-standout-vehicle-285": {
         "name": "Lure Predator Cold Case L35P",
-        "group": "Машины",
+        "group": "Водный транспорт",
         "x": -4717.9,
         "y": -3940,
         "hash": "92cae42f6ac0525b"
       },
       "catalog-standout-vehicle-286": {
         "name": "Lapwing Pussycat Mammatus",
-        "group": "Машины",
+        "group": "Воздушный транспорт",
         "x": -2811.9,
         "y": -4498,
         "hash": "d20a60099bb5d33c"
@@ -3404,7 +3404,7 @@
       },
       "catalog-vehicle-spawn-168": {
         "name": "Maibatsu Sunset Sanchez",
-        "group": "Машины",
+        "group": "Мотоциклы",
         "x": -5230,
         "y": 7135,
         "hash": "0d04fdb87d845e88"
