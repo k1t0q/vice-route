@@ -20,4 +20,9 @@ const atlas=html.match(/function atlasRows\(\)[^\n]+/)[0],context=vm.createConte
 vm.runInContext(atlas,context);assert.equal(vm.runInContext("atlasRows().map(r=>r.o.id).join(',')",context),'a');vm.runInContext("findOnly='Все'",context);assert.equal(vm.runInContext("atlasRows().length",context),4);
 const links=html.match(/function glitchLinks\(g\)[^\n]+/)[0],lc=vm.createContext({a:(url,label)=>url.includes('allow.test')?'<a href="x">'+label+'</a>':'<span>'+label+'</span>'});vm.runInContext(links,lc);assert.equal(vm.runInContext("glitchLinks({source:'https://other.test',video:'https://other.test'})",lc),'');assert.equal(vm.runInContext('glitchLinks({})',lc),'');assert(vm.runInContext("glitchLinks({source:'https://allow.test'})",lc).includes('Источник'));
 assert(html.includes('id="vr-startup"'));assert(html.includes('window.VRBoot?.ready()'));assert(html.includes('id="vr-career-head"'));
+for(let rank=0;rank<=5;rank++){const order=Array.from(C.rankOrder(rank));assert.equal(order.length,5);assert.equal(new Set(order).size,5);assert.equal(order[2],Math.max(1,rank));}
+const featured=C.render(make([5,0,0,0,0]));assert.equal((featured.match(/class="vr-rank-emblem"/g)||[]).length,5);assert.equal((featured.match(/vr-career-rank [^"]*featured/g)||[]).length,1);assert.equal((featured.match(/role="switch"/g)||[]).length,2);
+assert(html.indexOf("window.ViceCareer?.render(cards)")<html.indexOf('<div class="ach-summary">',html.indexOf("function renderAchievements(")));
+assert.equal(C.date('level:c0:1',true).includes('дата неизвестна'),false);
+const css=readFileSync(new URL('../assets/career.css',import.meta.url),'utf8');assert(css.includes('grid-column:1/-1;grid-row:1'));assert(css.includes('vr-halo-orbit'));assert(css.includes('body aside .vr-rank-head.is-legend{background:none!important;border:0!important'));
 console.log('Career ranks, dates, backup, undo, map filters, placeholders and startup hooks passed.');
