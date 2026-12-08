@@ -64,13 +64,6 @@ body aside .vr-rank-head.is-legend:not(.vr-no-motion) .vr-career-art{animation:v
 .vr-career-rank .vr-rank-current{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--rank)}
 .vr-career-rank .vr-rank-next{font-size:11px;color:var(--rank);margin-top:4px}
 .vr-career-rank .vr-rank-date{min-height:14px}
-.vr-career-switch{position:relative;display:inline-flex!important;gap:9px!important;align-items:center;cursor:pointer;min-height:34px}
-.vr-career-switch input{position:absolute;left:0;top:50%;transform:translateY(-50%);width:38px;height:24px;opacity:0;cursor:pointer;margin:0}
-.vr-career-switch i{display:block;width:38px;height:22px;border-radius:20px;background:#282431;border:1px solid #62566e;position:relative;transition:background .2s,border-color .2s;pointer-events:none;flex:none}
-.vr-career-switch i:after{content:'';position:absolute;width:14px;height:14px;left:3px;top:3px;background:#a49aac;border-radius:50%;transition:transform .2s,background .2s}
-.vr-career-switch input:checked+i{background:linear-gradient(100deg,#a875cc,#dc80b1);border-color:#e29bc7}
-.vr-career-switch input:checked+i:after{transform:translateX(16px);background:#fff0fa}
-.vr-career-switch input:focus-visible+i{outline:2px solid #f0c2e9;outline-offset:3px}
 @keyframes vr-emblem-breathe{from{filter:drop-shadow(0 3px 4px #0006) drop-shadow(0 0 4px color-mix(in srgb,var(--rank) 22%,transparent))}to{filter:drop-shadow(0 3px 4px #0006) drop-shadow(0 0 13px color-mix(in srgb,var(--rank) 60%,transparent))}}
 @keyframes vr-halo-pulse{from{opacity:.35;transform:scale(.91)}to{opacity:.85;transform:scale(1.14)}}
 @keyframes vr-halo-orbit{to{transform:rotate(360deg)}}
@@ -83,3 +76,10 @@ body .vr-ach-milestones>div>b{justify-self:end;line-height:1.1}
 body .vr-ach-milestones>div>small{grid-column:1/-1;line-height:1.25;min-width:0;overflow-wrap:anywhere}
 body .vr-ach-milestones>div.reached>small{color:color-mix(in srgb,var(--ach-color) 76%,#e0d9eb)}
 @media(max-width:760px){body .vr-ach-back>header{font-size:9px;letter-spacing:.5px;padding:9px 10px;gap:4px}body .vr-ach-back>header span:last-child{font-size:17px}body .vr-ach-back-scroll{padding:9px 8px}body .vr-ach-back-scroll h3{font-size:13px;line-height:1.3;margin:0 0 5px}body .vr-ach-back-scroll p{font-size:11px;line-height:1.35;margin:0 0 8px}body .vr-ach-milestones{gap:4px;margin:6px 0 9px}body .vr-ach-milestones>div{padding:5px 7px;gap:2px 6px;font-size:10px}body .vr-ach-milestones b{font-size:12px}body .vr-ach-milestones small{font-size:9px}body .vr-ach-back-scroll .vr-ach-next{font-size:11px;line-height:1.3}}
+
+/* One shared frame for the achievement collection, matching the career panel. */
+body .vr-achievement-collection{margin:0 0 16px;padding:22px;border:1px solid #62495e;border-radius:16px;background:radial-gradient(ellipse at 92% 0%,#4a254555,transparent 55%),linear-gradient(145deg,#211927,#13131b);min-width:0}
+body .vr-achievement-collection>.ach-summary{padding:0 0 18px;margin:0 0 20px;border:0;border-bottom:1px solid #ffffff15;border-radius:0;background:none;box-shadow:none}
+body .vr-achievement-collection>.achievement-grid{margin:0;min-width:0}
+body .vr-career-note{margin-top:16px}
+@media(max-width:760px){body .vr-achievement-collection{padding:10px;border-radius:14px}body .vr-achievement-collection>.ach-summary{padding:4px 4px 13px;margin:0 0 12px}body .vr-achievement-collection>.achievement-grid{gap:9px}}
