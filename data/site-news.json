@@ -80,5 +80,3875 @@
       "source": "https://sixintelhq.com/changelog"
     }
   ],
-  "snapshot": null
+  "snapshot": {
+    "markers": {
+      "revolver": {
+        "name": "Ride Free H&L .38",
+        "group": "Оружие",
+        "x": -1993,
+        "y": 3942,
+        "hash": "fb60af3f1f6d51c4"
+      },
+      "vr-watch": {
+        "name": "B&G Ark Royal Quantum (Red)",
+        "group": "Часы",
+        "x": -1942.2,
+        "y": -5440.6,
+        "hash": "0066e490fe7a2c3f"
+      },
+      "elite": {
+        "name": "Crowex Octane «Elite» (Gold)",
+        "group": "Часы",
+        "x": -5391,
+        "y": -3108,
+        "hash": "72115bd17f958843"
+      },
+      "penumbra": {
+        "name": "’97 Penumbra FF — «Форсаж»",
+        "group": "Машины",
+        "x": 561,
+        "y": 1281,
+        "hash": "6dcc3778f55fe85a"
+      },
+      "kamacho": {
+        "name": "Canis Black Moth Kamacho",
+        "group": "Машины",
+        "x": -4584,
+        "y": -2942,
+        "hash": "040de709e555d6a8"
+      },
+      "strawberry": {
+        "name": "Мутировавшая клубника Кайла",
+        "group": "Секреты и бонусы",
+        "x": -4028,
+        "y": 4059,
+        "hash": "6dcdd2a0937696e8"
+      },
+      "orca-watch": {
+        "name": "Crowex Octane «Orca»",
+        "group": "Часы",
+        "x": -6374.7,
+        "y": 3203.9,
+        "hash": "3b8cb1a5a4676291"
+      },
+      "gutterball": {
+        "name": "Gutterball Moreland 850",
+        "group": "Оружие",
+        "x": -6382,
+        "y": 3226,
+        "hash": "f95c34b92227080e"
+      },
+      "rainbow": {
+        "name": "Crowex Octane «Kaleidoscope»",
+        "group": "Часы",
+        "x": 800,
+        "y": 1411,
+        "hash": "4273d75efdd76595"
+      },
+      "hell": {
+        "name": "Круги ада — 1. Жёлтый дом / красный гараж",
+        "group": "Секреты и бонусы",
+        "x": -6356,
+        "y": 4355,
+        "hash": "d72514d28bd45c00"
+      },
+      "flush": {
+        "name": "Последний смыв — 3. Очистные Gloriana Key",
+        "group": "Секреты и бонусы",
+        "x": 572,
+        "y": -1183,
+        "hash": "870b258c169fe190"
+      },
+      "ufo": {
+        "name": "НЛО — 5. Лаборатория Southpoint Airfield",
+        "group": "Секреты и бонусы",
+        "x": -2639,
+        "y": -4176,
+        "hash": "5f4979d15fc688cd"
+      },
+      "tank": {
+        "name": "Hauners Ridgway — секретный танк",
+        "group": "Машины",
+        "x": -5702,
+        "y": -1630,
+        "hash": "54d107c93ae43d67"
+      },
+      "coldwar": {
+        "name": "Cold War 556",
+        "group": "Оружие",
+        "x": -5698,
+        "y": -1572,
+        "hash": "5a9a1e2009c77171"
+      },
+      "monty": {
+        "name": "Monty's 1922",
+        "group": "Оружие",
+        "x": 421,
+        "y": 1437,
+        "hash": "73311f7e43f5f72e"
+      },
+      "francisco": {
+        "name": "Francisco's LMG 6",
+        "group": "Оружие",
+        "x": -1232,
+        "y": 1667,
+        "hash": "6724f0d1e3b0b133"
+      },
+      "pete": {
+        "name": "Pete's KZ-59",
+        "group": "Оружие",
+        "x": -782,
+        "y": 4391,
+        "hash": "ee2347409d5968ec"
+      },
+      "hell-van": {
+        "name": "Bravado Circles of Hell Youga",
+        "group": "Машины",
+        "x": -6347,
+        "y": 4377,
+        "hash": "a8a00e025fb18c67"
+      },
+      "mural1": {
+        "name": "1010 · Loophole Architecture",
+        "group": "Секреты и бонусы",
+        "x": -1329,
+        "y": 742,
+        "hash": "d9f8df5c49dc2976"
+      },
+      "mural2": {
+        "name": "1010 · Compliance Theater",
+        "group": "Секреты и бонусы",
+        "x": -496,
+        "y": -476,
+        "hash": "cb51dcfb11bd7605"
+      },
+      "mural3": {
+        "name": "1010 · Extraction Service",
+        "group": "Секреты и бонусы",
+        "x": -483,
+        "y": -124,
+        "hash": "7688d43ff70af319"
+      },
+      "mural4": {
+        "name": "1010 · Privatized Pains Socialized Gains",
+        "group": "Секреты и бонусы",
+        "x": 1388,
+        "y": 1367,
+        "hash": "9b9e4a2c6802d673"
+      },
+      "mural5": {
+        "name": "1010 · You Signed the Terms & Conditions",
+        "group": "Секреты и бонусы",
+        "x": -663,
+        "y": 969,
+        "hash": "1b946e78204aa707"
+      },
+      "crab": {
+        "name": "Crabshack VF5",
+        "group": "Оружие",
+        "x": -3975.1,
+        "y": -4083,
+        "hash": "35af4f174e5860f5"
+      },
+      "vamos": {
+        "name": "’74 Declasse Vamos",
+        "group": "Машины",
+        "x": -5068.7,
+        "y": 7066,
+        "hash": "79ee9848be4c946e"
+      },
+      "keygarage": {
+        "name": "Invetero Spiderweb Coquette",
+        "group": "Машины",
+        "x": -1869.1,
+        "y": -5337.1,
+        "hash": "3a57389140c36460"
+      },
+      "robot-watch": {
+        "name": "Crowex Submerge (Yellow Gold & Green)",
+        "group": "Часы",
+        "x": -1738,
+        "y": 335,
+        "hash": "f7b5bc117a2c18cc"
+      },
+      "breakfast-watch": {
+        "name": "Crowex Ambassador «Breakfast»",
+        "group": "Часы",
+        "x": -652,
+        "y": 653,
+        "hash": "f3eda055ac0c2b14"
+      },
+      "ratface-watch": {
+        "name": "Crowex Submerge «Ratface»",
+        "group": "Часы",
+        "x": 1445,
+        "y": 111,
+        "hash": "6828924089ac1be2"
+      },
+      "dog-watch": {
+        "name": "B&G Ark Royal Ashore Chronograph «Charlie» (Ocean Fog / Silver)",
+        "group": "Часы",
+        "x": 2128,
+        "y": 1375,
+        "hash": "b99b092c32edc638"
+      },
+      "swamp": {
+        "name": "Swamp Bait Akulus",
+        "group": "Оружие",
+        "x": -3571.1,
+        "y": -4078.4,
+        "hash": "82f1863ba9202395"
+      },
+      "huntsman": {
+        "name": "Cruel Huntsman's SM-69",
+        "group": "Оружие",
+        "x": -3562,
+        "y": -4078,
+        "hash": "09790f59476a6a84"
+      },
+      "hunter": {
+        "name": "Hunter's Laird 350",
+        "group": "Оружие",
+        "x": -2763,
+        "y": -3839,
+        "hash": "6cc804d4132b91e4"
+      },
+      "hobo": {
+        "name": "Marabunta Grande Hobo",
+        "group": "Оружие",
+        "x": -2513,
+        "y": -3615,
+        "hash": "88f145e2533327f1"
+      },
+      "conspiracist": {
+        "name": "Conspiracist Type 9 SMG",
+        "group": "Оружие",
+        "x": -2403.5,
+        "y": 1185.4,
+        "hash": "36dcaac8df3c8b6f"
+      },
+      "blackeagle": {
+        "name": "Black Eagle Import Kalinga",
+        "group": "Оружие",
+        "x": -2593,
+        "y": 1378,
+        "hash": "78ca728d928b42cf"
+      },
+      "assassin": {
+        "name": "Assassin Nipper .38",
+        "group": "Оружие",
+        "x": -5552,
+        "y": -6730,
+        "hash": "65df190974079edd"
+      },
+      "smugglergun": {
+        "name": "Smuggler Gorse 425",
+        "group": "Оружие",
+        "x": -6121,
+        "y": -5884,
+        "hash": "bdf5a8c489151928"
+      },
+      "drugmule": {
+        "name": "Drug Mule KZ-59",
+        "group": "Оружие",
+        "x": -7471,
+        "y": -5339,
+        "hash": "f1f5300cff65b4a7"
+      },
+      "deadringer": {
+        "name": "Deadringer 1922",
+        "group": "Оружие",
+        "x": -2212,
+        "y": 7969,
+        "hash": "04cff5f4e49678f2"
+      },
+      "moneybag": {
+        "name": "Money Bag 1922",
+        "group": "Оружие",
+        "x": -2198.8,
+        "y": 7972.1,
+        "hash": "0256500effc4cc3d"
+      },
+      "martha": {
+        "name": "Martha's 1922 Pistol",
+        "group": "Оружие",
+        "x": -3561,
+        "y": 8142,
+        "hash": "80e47dbb731d1db4"
+      },
+      "couch": {
+        "name": "Couch Potato Mustang .357",
+        "group": "Оружие",
+        "x": -6459,
+        "y": 3681,
+        "hash": "752dd3327d00480a"
+      },
+      "stoner": {
+        "name": "Stoner K17 MCD",
+        "group": "Оружие",
+        "x": -2807.9,
+        "y": 4511,
+        "hash": "fd41af9eec4adb53"
+      },
+      "cargo": {
+        "name": "Cargo H&L .38",
+        "group": "Оружие",
+        "x": 882,
+        "y": -340,
+        "hash": "428bba2aa5785e59"
+      },
+      "unpacked": {
+        "name": "Unpacked Comshot 12",
+        "group": "Оружие",
+        "x": -2856,
+        "y": -6248,
+        "hash": "47729fff5f362412"
+      },
+      "turnt": {
+        "name": "Turnt Nipper .38",
+        "group": "Оружие",
+        "x": -7364,
+        "y": -704,
+        "hash": "cb48ad9a87716c41"
+      },
+      "killtelligence": {
+        "name": "Killtelligence SM-69",
+        "group": "Оружие",
+        "x": -2787,
+        "y": 7382,
+        "hash": "da353adb12ea144a"
+      },
+      "kd-bike": {
+        "name": "KD’s SFB 1000",
+        "group": "Машины",
+        "x": -1120,
+        "y": 1208,
+        "hash": "7ed6a386b39b06a8"
+      },
+      "randy-tempesta": {
+        "name": "Pegassi Raul's Tempesta",
+        "group": "Машины",
+        "x": -1822.9,
+        "y": 442,
+        "hash": "22722046e234f3e9"
+      },
+      "node-thrax": {
+        "name": "Truffade Andrew Node's Thrax",
+        "group": "Машины",
+        "x": 825.7,
+        "y": 428.1,
+        "hash": "00f973e95902603d"
+      },
+      "hotel-cars": {
+        "name": "Машины у въезда в Y Hotel",
+        "group": "Машины",
+        "x": 1940,
+        "y": 1593,
+        "hash": "a9f06667fe6489c6"
+      },
+      "hustler": {
+        "name": "’32 Hustler Халифакса",
+        "group": "Машины",
+        "x": -2912,
+        "y": 4214,
+        "hash": "54e95ced39b29539"
+      },
+      "jack-sheepe": {
+        "name": "Jack Sheepe H&L .38",
+        "group": "Оружие",
+        "x": -3298,
+        "y": 4241,
+        "hash": "ad77fc73f8ff368d"
+      },
+      "ultimate-boat": {
+        "name": "Shitzu Typhoon Squalo",
+        "group": "Машины",
+        "x": 1825,
+        "y": 1646,
+        "hash": "767543dbb91985ae"
+      },
+      "standout-albanydriveshaftdevanity-0": {
+        "name": "Albany DriveShaft Devanity",
+        "group": "Машины",
+        "x": -2462.7,
+        "y": 5866.9,
+        "hash": "2df7161d79e167ef"
+      },
+      "standout-bfsludgewraithinjection-1": {
+        "name": "BF Sludge Wraith Injection",
+        "group": "Машины",
+        "x": -3737.9,
+        "y": 5104.8,
+        "hash": "8e217a1c61a3c078"
+      },
+      "standout-bravadocopperheadsgauntlet-2": {
+        "name": "Bravado Copperheads Gauntlet",
+        "group": "Машины",
+        "x": -2573.4,
+        "y": 4236.3,
+        "hash": "a093b98680c11263"
+      },
+      "standout-bravadodevilsropegauntlet-3": {
+        "name": "Bravado Devil's Rope Gauntlet",
+        "group": "Машины",
+        "x": -2771,
+        "y": 4077,
+        "hash": "7a270d26c53c5e38"
+      },
+      "standout-classiqueemancipatorstallion-4": {
+        "name": "Classique Emancipator Stallion",
+        "group": "Машины",
+        "x": -3586,
+        "y": 3992,
+        "hash": "d7769429e05a2493"
+      },
+      "standout-lccmonarchavarus-5": {
+        "name": "LCC Monarch Avarus",
+        "group": "Машины",
+        "x": -2024,
+        "y": 3931,
+        "hash": "6111e6a64ba3e1e8"
+      },
+      "standout-ocelotbloodlessjugular-7": {
+        "name": "Ocelot Bloodless Jugular",
+        "group": "Машины",
+        "x": -1393.7,
+        "y": 3047.4,
+        "hash": "9fa583f086ba49e0"
+      },
+      "standout-pegassigoldropeinfernus-8": {
+        "name": "Pegassi Gold Rope Infernus",
+        "group": "Машины",
+        "x": -2738.2,
+        "y": 4554.9,
+        "hash": "ff12145cba863e1d"
+      },
+      "standout-siriusholdoutsungrazer-9": {
+        "name": "Sirius Holdout Sungrazer",
+        "group": "Машины",
+        "x": -3180.5,
+        "y": 3753,
+        "hash": "b5eb0b692c7fe111"
+      },
+      "standout-vapidbeermonstermarshall-10": {
+        "name": "Vapid Beer Monster Marshall",
+        "group": "Машины",
+        "x": -3848.7,
+        "y": 4976,
+        "hash": "dec5cc9d389d0517"
+      },
+      "standout-westernsearingzombiebobber-11": {
+        "name": "Western Searing Zombie Bobber",
+        "group": "Машины",
+        "x": -1175,
+        "y": 3741.4,
+        "hash": "a4201de4c044416e"
+      },
+      "standout-airgatordrsheehansairboat-12": {
+        "name": "Airgator Dr Sheehan's Airboat",
+        "group": "Машины",
+        "x": -3925,
+        "y": -4104,
+        "hash": "836941dc28060c35"
+      },
+      "standout-bfbloodmoonbandito-13": {
+        "name": "BF Blood Moon Bandito",
+        "group": "Машины",
+        "x": -3150.4,
+        "y": -3515.5,
+        "hash": "892ccc34ebc0076e"
+      },
+      "standout-brutecherrypopperboxville-14": {
+        "name": "Brute Cherry Popper Boxville",
+        "group": "Машины",
+        "x": -4056,
+        "y": -2531,
+        "hash": "ed79927bf9bba7a3"
+      },
+      "standout-declassemountainyosemite-16": {
+        "name": "Declasse Mountain Yosemite",
+        "group": "Машины",
+        "x": -3916.5,
+        "y": -3040.1,
+        "hash": "3a1b1635ba266c9b"
+      },
+      "standout-lapwingstolenvalor300h-17": {
+        "name": "Lapwing Stolen Valor 300-H",
+        "group": "Машины",
+        "x": -5957,
+        "y": -2369.1,
+        "hash": "566341cb5ed152e3"
+      },
+      "standout-seasharkhydroblast-18": {
+        "name": "Seashark Hydroblast",
+        "group": "Машины",
+        "x": -3996,
+        "y": -4134,
+        "hash": "ead573293e5c3c21"
+      },
+      "standout-seasharkwestboundazure-19": {
+        "name": "Seashark Westbound Azure",
+        "group": "Машины",
+        "x": -3959.8,
+        "y": -3919.3,
+        "hash": "817acb9eede585a5"
+      },
+      "standout-sirius61sungrazer-20": {
+        "name": "Sirius '61 Sungrazer",
+        "group": "Машины",
+        "x": -4708.9,
+        "y": -3003.2,
+        "hash": "1c03372a88605d79"
+      },
+      "standout-westernmagmacliffhanger-21": {
+        "name": "Western Magma Cliffhanger",
+        "group": "Машины",
+        "x": -5002.5,
+        "y": -2923.6,
+        "hash": "762f3c5831678125"
+      },
+      "standout-vapidcultivatorsandking-22": {
+        "name": "Vapid Cultivator Sandking",
+        "group": "Машины",
+        "x": -5364.6,
+        "y": -1142.3,
+        "hash": "af0a05f0190ed86b"
+      },
+      "standout-bruteboxville-23": {
+        "name": "Brute Boxville",
+        "group": "Машины",
+        "x": 337,
+        "y": 4604,
+        "hash": "d0cf41f980f545a8"
+      },
+      "standout-invetero64coquette-24": {
+        "name": "Invetero '64 Coquette",
+        "group": "Машины",
+        "x": 128,
+        "y": 5004,
+        "hash": "4a2e071e0cdf3e9b"
+      },
+      "standout-taciragno-25": {
+        "name": "Taci Ragno",
+        "group": "Машины",
+        "x": 469,
+        "y": 4423,
+        "hash": "7c1034705fc4838b"
+      },
+      "standout-bravadotropicdawnyouga-26": {
+        "name": "Bravado Tropic Dawn Youga",
+        "group": "Машины",
+        "x": -2079.4,
+        "y": -5679,
+        "hash": "5bf162ff97c5100f"
+      },
+      "standout-declassecousincarlosakane-27": {
+        "name": "Declasse Cousin Carlo's Akane",
+        "group": "Машины",
+        "x": -3025.9,
+        "y": -6558.2,
+        "hash": "000156af4570c467"
+      },
+      "standout-lurepredatorrainbowripplel20s-28": {
+        "name": "Lure Predator Rainbow Ripple L20S",
+        "group": "Машины",
+        "x": -3958.5,
+        "y": -5452.4,
+        "hash": "9734d3333523c7f2"
+      },
+      "standout-nagasakirudolphtao-29": {
+        "name": "Nagasaki Rudolph Tao",
+        "group": "Машины",
+        "x": -2756,
+        "y": -6151.8,
+        "hash": "8d73dbd4990fb754"
+      },
+      "standout-vapidshrimpandsaveshifter-31": {
+        "name": "Vapid Shrimp and Save Shifter",
+        "group": "Машины",
+        "x": -2803,
+        "y": -6325,
+        "hash": "23876ca533d904e1"
+      },
+      "standout-bravadothirdeyeyouga-32": {
+        "name": "Bravado Third Eye Youga",
+        "group": "Машины",
+        "x": -5549,
+        "y": 6827,
+        "hash": "787d1afc9e551176"
+      },
+      "standout-declassebeachcandybobcat-35": {
+        "name": "Declasse Beach Candy Bobcat",
+        "group": "Машины",
+        "x": -6554.5,
+        "y": -1217.3,
+        "hash": "9efd3009cb0ef803"
+      },
+      "standout-declassebugstarsburrito-36": {
+        "name": "Declasse Bugstars Burrito",
+        "group": "Машины",
+        "x": -6564,
+        "y": -45.1,
+        "hash": "3314db04c1132516"
+      },
+      "standout-declasseghostsexposedparkland-37": {
+        "name": "Declasse Ghosts Exposed Parkland",
+        "group": "Машины",
+        "x": -6656.6,
+        "y": 41.4,
+        "hash": "b0ee2ccadbf881fe"
+      },
+      "standout-inveteroenforcercoquette-39": {
+        "name": "Invetero Enforcer Coquette",
+        "group": "Машины",
+        "x": -7043,
+        "y": 165,
+        "hash": "7ea85a348faf81ec"
+      },
+      "standout-mercanblast-40": {
+        "name": "Mer-Can Blast",
+        "group": "Машины",
+        "x": -5973,
+        "y": -39,
+        "hash": "c9be839d9057dc4c"
+      },
+      "standout-vapidredhothustler-41": {
+        "name": "Vapid Red Hot Hustler",
+        "group": "Машины",
+        "x": -7136.6,
+        "y": 13.1,
+        "hash": "e5dd9f32fedcf8fa"
+      },
+      "standout-vapidsmushganado-42": {
+        "name": "Vapid Smush! Ganado",
+        "group": "Машины",
+        "x": -5612.9,
+        "y": 900.3,
+        "hash": "e0b3c54129f19ce1"
+      },
+      "standout-albanyverdantbuccaneer-43": {
+        "name": "Albany Verdant Buccaneer",
+        "group": "Машины",
+        "x": -1376.8,
+        "y": 7121.5,
+        "hash": "3e85ee4656df2cc4"
+      },
+      "standout-annis95hellion-44": {
+        "name": "Annis '95 Hellion",
+        "group": "Машины",
+        "x": -2067,
+        "y": 7296,
+        "hash": "d497561127571e2b"
+      },
+      "standout-buckinghamvolatus-46": {
+        "name": "Buckingham Volatus",
+        "group": "Машины",
+        "x": -1857.5,
+        "y": 7260,
+        "hash": "de9117d5110a267e"
+      },
+      "standout-canisnancyscrawler-47": {
+        "name": "Canis Nancy's Crawler",
+        "group": "Машины",
+        "x": -4543,
+        "y": 7530,
+        "hash": "7e0321a7cd23a48f"
+      },
+      "standout-declasseflowerpoweredrancher-48": {
+        "name": "Declasse Flower Powered Rancher",
+        "group": "Машины",
+        "x": -2434.9,
+        "y": 6486.6,
+        "hash": "a2452fa88e3a0d0e"
+      },
+      "standout-declassemarthasvamos-49": {
+        "name": "Declasse Martha's Vamos",
+        "group": "Машины",
+        "x": -4005.8,
+        "y": 8298.9,
+        "hash": "f2163f789dd54c39"
+      },
+      "standout-declassetrutherburrito-50": {
+        "name": "Declasse Truther Burrito",
+        "group": "Машины",
+        "x": -947.4,
+        "y": 6230.7,
+        "hash": "8a6bdfa809c80634"
+      },
+      "standout-delperromidsummererode-51": {
+        "name": "Del Perro Midsummer Erode",
+        "group": "Машины",
+        "x": -4127.2,
+        "y": 8146.1,
+        "hash": "13e9c9461b69eb49"
+      },
+      "standout-delperroscorcher-52": {
+        "name": "Del Perro Candyman Scorcher",
+        "group": "Машины",
+        "x": -6537,
+        "y": 3595,
+        "hash": "bb66f9c7770fc2be"
+      },
+      "standout-dinkaverus-53": {
+        "name": "Dinka Verus",
+        "group": "Машины",
+        "x": -4747,
+        "y": 5985,
+        "hash": "7dc257b21988f373"
+      },
+      "standout-maibatsumywaysmanchez-54": {
+        "name": "Maibatsu MyWays Manchez",
+        "group": "Машины",
+        "x": -4449.4,
+        "y": 7422.8,
+        "hash": "77c7cd45b9097acd"
+      },
+      "standout-vapidfinnsreclaimer-55": {
+        "name": "Vapid Finns Reclaimer",
+        "group": "Машины",
+        "x": -1210.7,
+        "y": 7012.5,
+        "hash": "e6f8736aca696bcb"
+      },
+      "standout-vapidgradysslamvan-56": {
+        "name": "Vapid Grady's Slamvan",
+        "group": "Машины",
+        "x": -3604.9,
+        "y": 8036.7,
+        "hash": "275a30356756ee3e"
+      },
+      "standout-declassefruitoutletwalton-58": {
+        "name": "Declasse Fruit Outlet Walton",
+        "group": "Машины",
+        "x": -6565,
+        "y": 3610,
+        "hash": "3d157cc0cc926943"
+      },
+      "standout-declasseredappleorchardrancher-59": {
+        "name": "Declasse Red Apple Orchard Rancher",
+        "group": "Машины",
+        "x": -5816,
+        "y": 5344,
+        "hash": "e918992933e5084a"
+      },
+      "standout-karinbustedcheaterrebel-60": {
+        "name": "Karin Busted Cheater Rebel",
+        "group": "Машины",
+        "x": -6950,
+        "y": 3696,
+        "hash": "f0c173a56b9f9fd7"
+      },
+      "standout-vapidtruthjusticecaracara-63": {
+        "name": "Vapid Truth & Justice Caracara",
+        "group": "Машины",
+        "x": -6476,
+        "y": 3559,
+        "hash": "7364db4c965b462d"
+      },
+      "standout-walterghostcruiser-64": {
+        "name": "Walter Ghost Cruiser",
+        "group": "Машины",
+        "x": -6299,
+        "y": 3108.2,
+        "hash": "86f6e219c1576bb5"
+      },
+      "standout-airgatornaughtyboyairboat-65": {
+        "name": "Airgator Naughty Boy Airboat",
+        "group": "Машины",
+        "x": -3777,
+        "y": 1304,
+        "hash": "b7cda90a30ef42f6"
+      },
+      "standout-albanytenientemanana-66": {
+        "name": "Albany Teniente Manana",
+        "group": "Машины",
+        "x": -2484.6,
+        "y": -3415.8,
+        "hash": "fd3828dcdac5fcb3"
+      },
+      "standout-buckinghambourbonwindsor-68": {
+        "name": "Buckingham Bourbon Windsor",
+        "group": "Машины",
+        "x": -402.1,
+        "y": 1929.7,
+        "hash": "7b59dd258d293fba"
+      },
+      "standout-canisgunrunnerkamacho-69": {
+        "name": "Canis Gunrunner Kamacho",
+        "group": "Машины",
+        "x": -2310.8,
+        "y": 678.3,
+        "hash": "621f9fe3291912f0"
+      },
+      "standout-declassepinkgintulip-71": {
+        "name": "Declasse Pink Gin Tulip",
+        "group": "Машины",
+        "x": -1265.2,
+        "y": 1207.3,
+        "hash": "8c3db73a98313ce0"
+      },
+      "standout-dundrearycherrybombchino-72": {
+        "name": "Dundreary Cherry Bomb Chino",
+        "group": "Машины",
+        "x": -1387.1,
+        "y": 161.4,
+        "hash": "381d87b234165ce1"
+      },
+      "standout-granformatsunamizorrusso-73": {
+        "name": "Granforma Tsunami Zorrusso",
+        "group": "Машины",
+        "x": -1046.6,
+        "y": -2675.6,
+        "hash": "f537694603a9fae2"
+      },
+      "standout-impontebloodbathphoenix-74": {
+        "name": "Imponte Bloodbath Phoenix",
+        "group": "Машины",
+        "x": -1422.9,
+        "y": -1339.8,
+        "hash": "62c80916e8e3cbfc"
+      },
+      "standout-lccmidnightsunavarus-75": {
+        "name": "LCC Midnight Sun Avarus",
+        "group": "Машины",
+        "x": -2815.5,
+        "y": -3333.3,
+        "hash": "8f01e8237269b155"
+      },
+      "standout-maibatsuspeedyboomazoom-77": {
+        "name": "Maibatsu Speedy Boomazoom",
+        "group": "Машины",
+        "x": -1093.8,
+        "y": -40.2,
+        "hash": "154e7f1c2ad94d10"
+      },
+      "standout-maibatsutropicalmanchez-78": {
+        "name": "Maibatsu Tropical Manchez",
+        "group": "Машины",
+        "x": -1696,
+        "y": -1832,
+        "hash": "8f257bf6a135cbf3"
+      },
+      "standout-pegassigoldrushtempesta-80": {
+        "name": "Pegassi Gold Rush Tempesta",
+        "group": "Машины",
+        "x": 1649,
+        "y": 2545,
+        "hash": "646b77b57be07a4c"
+      },
+      "standout-pegassitempestagold-81": {
+        "name": "Pegassi Gold Rush Tempesta",
+        "group": "Машины",
+        "x": 1976,
+        "y": 564,
+        "hash": "978b9e4b301d1c36"
+      },
+      "standout-pegassivalianttempesta-82": {
+        "name": "Pegassi Valiant Tempesta",
+        "group": "Машины",
+        "x": 1834,
+        "y": 1482,
+        "hash": "23097aa6918caff1"
+      },
+      "standout-pfisterclassactcomet-83": {
+        "name": "Pfister Class Act Comet",
+        "group": "Машины",
+        "x": 616.2,
+        "y": 336.2,
+        "hash": "64d4f4bd24c94ff5"
+      },
+      "standout-progenpurpledrankemerus-84": {
+        "name": "Progen Purple Drank Emerus",
+        "group": "Машины",
+        "x": 102.1,
+        "y": 365.5,
+        "hash": "4b6fcf1ace763d18"
+      },
+      "standout-progenroyalrubyemerus-85": {
+        "name": "Progen Royal Ruby Emerus",
+        "group": "Машины",
+        "x": 509,
+        "y": 1211.6,
+        "hash": "6ae7455a578ef7b4"
+      },
+      "standout-tuffimmortalbmx-87": {
+        "name": "Tuff Immortal BMX",
+        "group": "Машины",
+        "x": -2589,
+        "y": -3118.1,
+        "hash": "e9a66a073ad03837"
+      },
+      "standout-vapidbrimstonegolfer-88": {
+        "name": "Vapid Brimstone Golfer",
+        "group": "Машины",
+        "x": 883.1,
+        "y": 2393.4,
+        "hash": "1916a8bfa74a7e8f"
+      },
+      "standout-vapidrumpo-89": {
+        "name": "Vapid Rumpo",
+        "group": "Машины",
+        "x": -1836,
+        "y": -2899,
+        "hash": "9e7aef63a65aec1c"
+      },
+      "applesauce-bobcat": {
+        "name": "Declasse Applesauce Bobcat",
+        "group": "Машины",
+        "x": -5883,
+        "y": 5238,
+        "hash": "4e6b24e68f03a481"
+      },
+      "red-queen-dubsta": {
+        "name": "Benefactor Red Queen Dubsta",
+        "group": "Машины",
+        "x": 416.3,
+        "y": 2235.4,
+        "hash": "4ca92e5d58ced6b9"
+      },
+      "drifter-elegy": {
+        "name": "Annis Drifter Elegy",
+        "group": "Машины",
+        "x": -6739.1,
+        "y": 2497.3,
+        "hash": "c13512e231a575ee"
+      },
+      "jurassic-montagne": {
+        "name": "Vapid Montagne XL — Jurassic Park",
+        "group": "Машины",
+        "x": -1109,
+        "y": 6351,
+        "hash": "e6c97782cb0b17ad"
+      },
+      "turbo-ruiner": {
+        "name": "Imponte Turbo Ruiner",
+        "group": "Машины",
+        "x": -2227,
+        "y": -5827,
+        "hash": "0f8796ad46c9f57f"
+      },
+      "randy-infernus": {
+        "name": "Pegassi Infernus — полицейская парковка",
+        "group": "Машины",
+        "x": -856.2,
+        "y": 780.3,
+        "hash": "c4bb0817a22e9c31"
+      },
+      "randy-furia": {
+        "name": "Piccia Furia",
+        "group": "Машины",
+        "x": -1095.2,
+        "y": -2781,
+        "hash": "627d96804b9ff3da"
+      },
+      "randy-vitello": {
+        "name": "Pegassi Vitello",
+        "group": "Машины",
+        "x": 656.8,
+        "y": 3772.2,
+        "hash": "097c8279a5e72a5b"
+      },
+      "randy-zorrusso": {
+        "name": "Granforma Zorrusso",
+        "group": "Машины",
+        "x": 2024.7,
+        "y": 116,
+        "hash": "8228fa4042727ece"
+      },
+      "randy-paragon": {
+        "name": "Ascot Paragon",
+        "group": "Машины",
+        "x": -1623.6,
+        "y": 3502.4,
+        "hash": "7298b75a682d759d"
+      },
+      "randy-banshee": {
+        "name": "Bravado Banshee — синяя",
+        "group": "Машины",
+        "x": -1633.4,
+        "y": -1800.8,
+        "hash": "1f8d489be0340b46"
+      },
+      "randy-growler": {
+        "name": "Pfister Growler — Shore Drive",
+        "group": "Машины",
+        "x": -1652.1,
+        "y": -1751.7,
+        "hash": "a24c5cee975e89c9"
+      },
+      "alvan-ff50": {
+        "name": "Island Poacher FF-50",
+        "group": "Оружие",
+        "x": -2780,
+        "y": 8966,
+        "hash": "388e335c1b7c9493"
+      },
+      "alvan-nipper": {
+        "name": "Mahi Nipper .38",
+        "group": "Оружие",
+        "x": -2140,
+        "y": -5537,
+        "hash": "183d6a69f2b90539"
+      },
+      "salon-blood-sugar": {
+        "name": "Blood Sugar Tattoo",
+        "group": "Тату-салоны",
+        "x": -2739,
+        "y": 4365,
+        "hash": "0a2ea39c3bc0b1d1"
+      },
+      "salon-layin": {
+        "name": "Layin’ Ink",
+        "group": "Тату-салоны",
+        "x": -2554,
+        "y": -3450,
+        "hash": "35546e6652253334"
+      },
+      "salon-mermaid": {
+        "name": "The Inked Mermaid",
+        "group": "Тату-салоны",
+        "x": -2112,
+        "y": -5485,
+        "hash": "8e212dbcb4f4a438"
+      },
+      "salon-freedom": {
+        "name": "Freedom Tattoo",
+        "group": "Тату-салоны",
+        "x": -6397,
+        "y": 3629,
+        "hash": "3627b208cc028239"
+      },
+      "salon-electric": {
+        "name": "Electric Fang Tattoo",
+        "group": "Тату-салоны",
+        "x": -378,
+        "y": 1840,
+        "hash": "987b29bdda0c9003"
+      },
+      "salon-black-spot": {
+        "name": "Black Spot Tattoo",
+        "group": "Тату-салоны",
+        "x": 1805,
+        "y": 970,
+        "hash": "0763d561ad92da3c"
+      },
+      "salon-cross-heart": {
+        "name": "Cross My Heart Tattoos",
+        "group": "Тату-салоны",
+        "x": -739,
+        "y": 941,
+        "hash": "e3f678a7d9763dcb"
+      },
+      "salon-dominion": {
+        "name": "Dominion Ink",
+        "group": "Тату-салоны",
+        "x": -794,
+        "y": -298,
+        "hash": "5207c339533780d2"
+      },
+      "salon-hyper": {
+        "name": "Hyper Ink",
+        "group": "Тату-салоны",
+        "x": -1363,
+        "y": 403,
+        "hash": "0312c1c7512dd062"
+      },
+      "salon-inkomplete": {
+        "name": "Inkomplete Tattoo Co.",
+        "group": "Тату-салоны",
+        "x": -1178,
+        "y": 1130,
+        "hash": "5f96431e3d163101"
+      },
+      "salon-twa": {
+        "name": "Twa Ponya Tattoo",
+        "group": "Тату-салоны",
+        "x": -1046,
+        "y": 1395,
+        "hash": "5245988fe03c4cbb"
+      },
+      "scoop-black-widow": {
+        "name": "Progen Black Widow Emerus",
+        "group": "Машины из контейнеров",
+        "x": 1222,
+        "y": -426,
+        "hash": "6d47686a2d8fd9dd"
+      },
+      "scoop-caliente": {
+        "name": "Declasse Caliente Picador",
+        "group": "Машины из контейнеров",
+        "x": -3937.4,
+        "y": -2062.6,
+        "hash": "463ddf349d9abbfe"
+      },
+      "scoop-royal": {
+        "name": "Maibatsu Royal Sanchez",
+        "group": "Машины из контейнеров",
+        "x": -3895,
+        "y": -2058,
+        "hash": "9c6fd47fb22378f6"
+      },
+      "scoop-pixel": {
+        "name": "Annis Pixel Elegy",
+        "group": "Машины из контейнеров",
+        "x": -6963,
+        "y": -122,
+        "hash": "3cfa6be68ec78e41"
+      },
+      "scoop-obsidian": {
+        "name": "Western Obsidian Sovereign",
+        "group": "Машины из контейнеров",
+        "x": -7313.3,
+        "y": 5184,
+        "hash": "0a39b2c37cdfadcb"
+      },
+      "scoop-cuban": {
+        "name": "Albany Cuban Hermes",
+        "group": "Машины из контейнеров",
+        "x": -7846,
+        "y": 4703,
+        "hash": "3a7325c20eddc6c5"
+      },
+      "scoop-muck": {
+        "name": "BF Muckspreader Bandito",
+        "group": "Машины из контейнеров",
+        "x": -2927,
+        "y": -3529,
+        "hash": "f2d5d5e1e936053b"
+      },
+      "scoop-sandblasted": {
+        "name": "Western Sandblasted Cliffhanger",
+        "group": "Машины из контейнеров",
+        "x": -4018,
+        "y": -1411,
+        "hash": "cb5a72108ec87668"
+      },
+      "scoop-oubliette": {
+        "name": "Invetero Oubliette Coquette",
+        "group": "Машины из контейнеров",
+        "x": -998,
+        "y": 1328,
+        "hash": "ada3dc76c62bd1f9"
+      },
+      "scoop-bullion": {
+        "name": "Bravado Bullion Gauntlet",
+        "group": "Машины из контейнеров",
+        "x": -826,
+        "y": 7111,
+        "hash": "3243db8bbfc564a5"
+      },
+      "scoop-flipside": {
+        "name": "Dinka Flipside Enduro",
+        "group": "Машины из контейнеров",
+        "x": -4576,
+        "y": 6858,
+        "hash": "a5552919b014f39e"
+      },
+      "scoop-lagoon": {
+        "name": "Benefactor Lagoon Schafter",
+        "group": "Машины из контейнеров",
+        "x": 1539,
+        "y": 1074,
+        "hash": "f44f2134b3d7caf1"
+      },
+      "scoop-burning": {
+        "name": "Übermacht Burning Cypher",
+        "group": "Машины из контейнеров",
+        "x": -6376,
+        "y": 2960,
+        "hash": "580dcadef58984cc"
+      },
+      "scoop-smokescreen": {
+        "name": "Nagasaki Smokescreen Carbon RS",
+        "group": "Машины из контейнеров",
+        "x": -6160,
+        "y": 3973,
+        "hash": "0f82cd32aa908da7"
+      },
+      "scoop-chrome": {
+        "name": "Nagasaki Chrome Street Blazer",
+        "group": "Машины из контейнеров",
+        "x": -5425,
+        "y": 3721,
+        "hash": "0b545342474d06ec"
+      },
+      "scoop-donk": {
+        "name": "Dinka Donk Verus",
+        "group": "Машины из контейнеров",
+        "x": -1481,
+        "y": 640,
+        "hash": "a6af031c3392c573"
+      },
+      "watch-alcazar": {
+        "name": "Novak Laurent Alcazar (Steel & Opaline Salmon)",
+        "group": "Часы",
+        "x": -1853,
+        "y": -5333,
+        "hash": "7178460a6b650dd1"
+      },
+      "watch-quantum-black": {
+        "name": "B&G Ark Royal Quantum (Black)",
+        "group": "Часы",
+        "x": -4578,
+        "y": -2926,
+        "hash": "f78d2a4545362cfc"
+      },
+      "watch-argonaut-steel": {
+        "name": "Novak Laurent Argonaut (Steel)",
+        "group": "Часы",
+        "x": -7084,
+        "y": 448,
+        "hash": "13f1cb04942f60c3"
+      },
+      "watch-croc": {
+        "name": "B&G Ark Royal Ashore «Croc-O-Dial» (Seafoam)",
+        "group": "Часы",
+        "x": -7340,
+        "y": 297,
+        "hash": "dfe7af8af4c7e0dd"
+      },
+      "watch-ambassador-diamond-platinum": {
+        "name": "Crowex Ambassador (Diamonds & Platinum)",
+        "group": "Часы",
+        "x": -7433,
+        "y": 443,
+        "hash": "99e21c1a680275d2"
+      },
+      "watch-ashore-navy": {
+        "name": "B&G Ark Royal Ashore (Navy)",
+        "group": "Часы",
+        "x": -8343,
+        "y": -327,
+        "hash": "2f6a95fcbb87733b"
+      },
+      "watch-ashore-rose": {
+        "name": "B&G Ark Royal Ashore (Rose)",
+        "group": "Часы",
+        "x": -1718.7,
+        "y": -2158.1,
+        "hash": "fea481c50aed27c5"
+      },
+      "watch-argonaut-bijoux": {
+        "name": "Novak Laurent Argonaut (Bijoux Fantaisie)",
+        "group": "Часы",
+        "x": -1685,
+        "y": -1962,
+        "hash": "e3e2eeffad2c69ea"
+      },
+      "watch-argonaut-haute": {
+        "name": "Novak Laurent Argonaut (Haute Fantaisie)",
+        "group": "Часы",
+        "x": -454,
+        "y": -2783,
+        "hash": "91d72d0f376b9a7f"
+      },
+      "watch-midas": {
+        "name": "Crowex Octane «Midas» (Diamonds & Gold)",
+        "group": "Часы",
+        "x": -2357,
+        "y": 705,
+        "hash": "f0367d000a1c309e"
+      },
+      "watch-crystal": {
+        "name": "B&G Ark Royal Ashore «Crystal Meth» (Crystal Seas)",
+        "group": "Часы",
+        "x": -1551.8,
+        "y": 596.9,
+        "hash": "2b4a388ac958eaba"
+      },
+      "watch-argonaut-rose": {
+        "name": "Novak Laurent Argonaut (Rose Gold)",
+        "group": "Часы",
+        "x": -1054,
+        "y": 763,
+        "hash": "d3a879dd180663b4"
+      },
+      "watch-ambassador-gold": {
+        "name": "Crowex Ambassador (Gold)",
+        "group": "Часы",
+        "x": -1138,
+        "y": 396,
+        "hash": "98c28df808425fe7"
+      },
+      "watch-haute-white": {
+        "name": "Novak Laurent Haute Grandeur (Yellow Gold & Opaline White)",
+        "group": "Часы",
+        "x": -1211.6,
+        "y": -44.5,
+        "hash": "9cc35054f2f0c703"
+      },
+      "watch-plutus": {
+        "name": "Crowex Octane «Plutus» (Platinum)",
+        "group": "Часы",
+        "x": -1635.3,
+        "y": -583.7,
+        "hash": "711789e043ad17c7"
+      },
+      "watch-battleship": {
+        "name": "B&G Ark Royal Ashore (Black Ceramic / Commodore Battleship)",
+        "group": "Часы",
+        "x": -2334,
+        "y": -773,
+        "hash": "58f6e4a60d5f0302"
+      },
+      "watch-ambassador-rose": {
+        "name": "Crowex Ambassador (Rose Gold)",
+        "group": "Часы",
+        "x": 237,
+        "y": -328,
+        "hash": "e5038aed9e371bbb"
+      },
+      "watch-haute-green": {
+        "name": "Novak Laurent Haute Grandeur (Platinum & Lacquered Green)",
+        "group": "Часы",
+        "x": 1627,
+        "y": -178,
+        "hash": "e1e2278aa80dd234"
+      },
+      "watch-quantum-navy": {
+        "name": "B&G Ark Royal Quantum (Navy)",
+        "group": "Часы",
+        "x": 889.1,
+        "y": 2394.1,
+        "hash": "83b660ad202b5a6e"
+      },
+      "watch-ambassador-diamond-gold": {
+        "name": "Crowex Ambassador (Diamonds & Gold)",
+        "group": "Часы",
+        "x": 426,
+        "y": 1409,
+        "hash": "a0d414f5973f48ef"
+      },
+      "watch-chrono-rose": {
+        "name": "B&G Ark Royal Ashore Chronograph (Rose)",
+        "group": "Часы",
+        "x": 654.1,
+        "y": 1152.3,
+        "hash": "28c33b22f43c58fe"
+      },
+      "watch-titanic": {
+        "name": "B&G Ark Royal Ashore «Titanic» (Black Rose)",
+        "group": "Часы",
+        "x": -11,
+        "y": 3512,
+        "hash": "ac3b6f8c9ed4b0be"
+      },
+      "watch-sprunk": {
+        "name": "Crowex Ambassador «Sprunk»",
+        "group": "Часы",
+        "x": -1917.2,
+        "y": 7000.9,
+        "hash": "0ef601ca467ed707"
+      },
+      "watch-haute-blue": {
+        "name": "Novak Laurent Haute Grandeur (Platinum & Lacquered Blue)",
+        "group": "Часы",
+        "x": -942,
+        "y": 7102,
+        "hash": "d25f03ad859a400d"
+      },
+      "catalog-standout-vehicle-004": {
+        "name": "Bravado Alpha Bison",
+        "group": "Машины",
+        "x": -2503,
+        "y": 7931,
+        "hash": "9f067bf9f4ffb725"
+      },
+      "catalog-standout-vehicle-025": {
+        "name": "Vapid Smuggler Caracara",
+        "group": "Машины",
+        "x": -6559,
+        "y": 4287,
+        "hash": "95b2b4652d33321b"
+      },
+      "catalog-standout-vehicle-029": {
+        "name": "Vapid Firebug Dominator",
+        "group": "Машины",
+        "x": -6842.2,
+        "y": 3972.5,
+        "hash": "5f4bd19c2917db82"
+      },
+      "catalog-standout-vehicle-031": {
+        "name": "Nagasaki Hung Carbon RS",
+        "group": "Машины",
+        "x": -1858,
+        "y": 3788,
+        "hash": "050d34a1290d339c"
+      },
+      "catalog-standout-vehicle-041": {
+        "name": "Pegassi Charred Toros",
+        "group": "Машины",
+        "x": -759,
+        "y": 1709,
+        "hash": "e288b87801ba1b53"
+      },
+      "catalog-standout-vehicle-050": {
+        "name": "Benefactor Nightlight Schafter",
+        "group": "Машины",
+        "x": -1120,
+        "y": 415,
+        "hash": "d9dc0c29dc28b484"
+      },
+      "catalog-standout-vehicle-088": {
+        "name": "Declasse Twinstripe Vigero",
+        "group": "Машины",
+        "x": -3229,
+        "y": -6552,
+        "hash": "cd95d279849c5d04"
+      },
+      "catalog-weapon-spawn-013": {
+        "name": "Kingfishers Laird 350",
+        "group": "Оружие",
+        "x": -3012,
+        "y": -4131,
+        "hash": "5e98f360f5c0807c"
+      },
+      "catalog-weapon-spawn-014": {
+        "name": "Kingfishers W-22",
+        "group": "Оружие",
+        "x": -4493,
+        "y": -4442,
+        "hash": "3cc9da888969b834"
+      },
+      "catalog-standout-vehicle-093": {
+        "name": "Shitzu Street Art Squalo",
+        "group": "Машины",
+        "x": -2633,
+        "y": -5921,
+        "hash": "c7fc26759812f93f"
+      },
+      "catalog-weapon-spawn-020": {
+        "name": "Black Eagle Import M306 TMR",
+        "group": "Оружие",
+        "x": -2611,
+        "y": 1384,
+        "hash": "1ec81e1428a96a98"
+      },
+      "catalog-weapon-spawn-021": {
+        "name": "Darknite Drifter",
+        "group": "Оружие",
+        "x": -6750.6,
+        "y": 4036.3,
+        "hash": "fb9492908bec2291"
+      },
+      "catalog-standout-vehicle-094": {
+        "name": "Maibatsu Pharaoh Sanchez",
+        "group": "Машины",
+        "x": -7626,
+        "y": 3025,
+        "hash": "ddaba2d1e44138f0"
+      },
+      "catalog-standout-vehicle-095": {
+        "name": "Schyster Flower Child Woodland",
+        "group": "Машины",
+        "x": -2961,
+        "y": -6510,
+        "hash": "efbfc86086748a81"
+      },
+      "catalog-standout-vehicle-096": {
+        "name": "Bravado Revenant Gauntlet",
+        "group": "Машины",
+        "x": -3783,
+        "y": 4263,
+        "hash": "f322ebea0f6a1348"
+      },
+      "catalog-standout-vehicle-100": {
+        "name": "Western Peacock Sovereign",
+        "group": "Машины",
+        "x": -6233.3,
+        "y": -794.2,
+        "hash": "17d6713c4ff1d2e0"
+      },
+      "catalog-standout-vehicle-101": {
+        "name": "Piccia Big Cat Furia",
+        "group": "Машины",
+        "x": 900,
+        "y": 642,
+        "hash": "b242a14187fae529"
+      },
+      "catalog-standout-vehicle-103": {
+        "name": "Bravado DriveShaft Banshee",
+        "group": "Машины",
+        "x": -3043,
+        "y": -3561,
+        "hash": "a0d9b8013ccf8952"
+      },
+      "catalog-standout-vehicle-104": {
+        "name": "Maibatsu Partytime Caddy",
+        "group": "Машины",
+        "x": -6558,
+        "y": 3600,
+        "hash": "f1e54de7858e3cbd"
+      },
+      "catalog-weapon-spawn-033": {
+        "name": "Buntosaurus Bat",
+        "group": "Оружие",
+        "x": -4457,
+        "y": 3900,
+        "hash": "9f3713395395d72f"
+      },
+      "catalog-weapon-spawn-035": {
+        "name": "Redneck W-22",
+        "group": "Оружие",
+        "x": -3826,
+        "y": 7460,
+        "hash": "bddc14fd0d0cc05b"
+      },
+      "catalog-standout-vehicle-105": {
+        "name": "Karin Cheshire Rebel",
+        "group": "Машины",
+        "x": -5638,
+        "y": 4491,
+        "hash": "4b04569d76638d75"
+      },
+      "catalog-weapon-spawn-037": {
+        "name": "Cockroach Xtreme 556 Assault Rifle",
+        "group": "Оружие",
+        "x": -949.8,
+        "y": -935,
+        "hash": "99d6f81cb5571e30"
+      },
+      "catalog-standout-vehicle-106": {
+        "name": "Principe Emilio's Lectro",
+        "group": "Машины",
+        "x": -1105,
+        "y": 719,
+        "hash": "c95270f76f62f7f0"
+      },
+      "catalog-standout-vehicle-109": {
+        "name": "Seashark Revolutionary Azure",
+        "group": "Машины",
+        "x": -2865,
+        "y": -6279,
+        "hash": "aad6968d9a5a9f4b"
+      },
+      "catalog-standout-vehicle-110": {
+        "name": "Mer-Can Love Buggy Outlaw",
+        "group": "Машины",
+        "x": -6289,
+        "y": 4497,
+        "hash": "0d0cbae73614ec5b"
+      },
+      "catalog-standout-vehicle-108": {
+        "name": "Bravado Gator Shack Bison",
+        "group": "Машины",
+        "x": -5580,
+        "y": -1418,
+        "hash": "f782269800644d03"
+      },
+      "catalog-standout-vehicle-111": {
+        "name": "Lapwing Blazing Mallard",
+        "group": "Машины",
+        "x": -5905,
+        "y": -2422,
+        "hash": "45d3966a3a891d70"
+      },
+      "catalog-standout-vehicle-112": {
+        "name": "Pfister Vanessa's Growler",
+        "group": "Машины",
+        "x": -980.5,
+        "y": 1375.6,
+        "hash": "10c219b91743ae63"
+      },
+      "catalog-weapon-spawn-048": {
+        "name": "Scrapper VF5C",
+        "group": "Оружие",
+        "x": -6849,
+        "y": 3991,
+        "hash": "9ab52e8e93638c80"
+      },
+      "catalog-standout-vehicle-113": {
+        "name": "Vapid DriveShaft Marshall",
+        "group": "Машины",
+        "x": -6361,
+        "y": 4350,
+        "hash": "0e4e1b3f8d1ef2c2"
+      },
+      "catalog-standout-vehicle-114": {
+        "name": "Albany Sunrise Emperor",
+        "group": "Машины",
+        "x": -276,
+        "y": 1764,
+        "hash": "051f30a7a00281e7"
+      },
+      "catalog-standout-vehicle-115": {
+        "name": "Pegassi Splattered Vitello",
+        "group": "Машины",
+        "x": -7191,
+        "y": 596,
+        "hash": "c62d57e2fcd4f04f"
+      },
+      "catalog-standout-vehicle-117": {
+        "name": "Declasse Mud Crasher Rancher",
+        "group": "Машины",
+        "x": -6393,
+        "y": 4421,
+        "hash": "a0eea09a072ed440"
+      },
+      "catalog-standout-vehicle-121": {
+        "name": "Vapid DriveShaft Hustler",
+        "group": "Машины",
+        "x": -2002,
+        "y": -5629,
+        "hash": "40efc5e228b0dfcd"
+      },
+      "catalog-standout-vehicle-122": {
+        "name": "Maibatsu Yesteryear Boomazoom",
+        "group": "Машины",
+        "x": -6392,
+        "y": 2762,
+        "hash": "fc40495e38f4b369"
+      },
+      "catalog-weapon-spawn-051": {
+        "name": "Convict Kalinga .50",
+        "group": "Оружие",
+        "x": -4973,
+        "y": 2104,
+        "hash": "b4c5b0888509d8e2"
+      },
+      "catalog-standout-vehicle-119": {
+        "name": "Gallivanter Pink Sunset Baller",
+        "group": "Машины",
+        "x": -1188,
+        "y": 2632,
+        "hash": "a2601e9f831719f8"
+      },
+      "catalog-standout-vehicle-126": {
+        "name": "BF Beer Buggy Bandito",
+        "group": "Машины",
+        "x": -7605,
+        "y": 3436,
+        "hash": "963d565fff2fbdcb"
+      },
+      "catalog-standout-vehicle-128": {
+        "name": "Benefactor Gilded Dubsta",
+        "group": "Машины",
+        "x": 598,
+        "y": 467,
+        "hash": "cc650fe542c77b37"
+      },
+      "catalog-standout-vehicle-129": {
+        "name": "Buckingham Gold Scarab Windsor",
+        "group": "Машины",
+        "x": 713.7,
+        "y": 3692.9,
+        "hash": "a796b1a6244a225b"
+      },
+      "catalog-standout-vehicle-132": {
+        "name": "Dinka She's All That Blista",
+        "group": "Машины",
+        "x": -6396,
+        "y": 3465,
+        "hash": "5b7b0146197cec87"
+      },
+      "catalog-weapon-spawn-057": {
+        "name": "Chromium W-10",
+        "group": "Оружие",
+        "x": -787.7,
+        "y": 1710.7,
+        "hash": "2a9971b2843efbac"
+      },
+      "catalog-weapon-spawn-059": {
+        "name": "Spangled Vatra",
+        "group": "Оружие",
+        "x": -1726,
+        "y": 431,
+        "hash": "06d262b2eecbebc4"
+      },
+      "catalog-standout-vehicle-136": {
+        "name": "Maibatsu Pacific Manchez",
+        "group": "Машины",
+        "x": -5336,
+        "y": 1068,
+        "hash": "babd48fb313e102c"
+      },
+      "catalog-standout-vehicle-130": {
+        "name": "Progen Seaspray Emerus",
+        "group": "Машины",
+        "x": -7432.4,
+        "y": 603.1,
+        "hash": "d9626fbdea267e4f"
+      },
+      "catalog-weapon-spawn-060": {
+        "name": "Guardia Brothers VF5",
+        "group": "Оружие",
+        "x": -1557,
+        "y": 600.1,
+        "hash": "ff2dda38e304382c"
+      },
+      "catalog-standout-vehicle-140": {
+        "name": "Pegassi Lustrous Toros",
+        "group": "Машины",
+        "x": 886,
+        "y": 1283,
+        "hash": "b221799d8c2ff0e8"
+      },
+      "catalog-weapon-spawn-062": {
+        "name": "Kolt & Associates Vatra",
+        "group": "Оружие",
+        "x": -6489,
+        "y": 3556,
+        "hash": "9f03fefbfcb0b75e"
+      },
+      "catalog-weapon-spawn-063": {
+        "name": "La Polilla Negra KZ-59",
+        "group": "Оружие",
+        "x": -5398,
+        "y": -3111,
+        "hash": "6695f685fe54ef2d"
+      },
+      "catalog-weapon-spawn-064": {
+        "name": "Zodiac Nipper .38",
+        "group": "Оружие",
+        "x": 1806,
+        "y": 606,
+        "hash": "cb9c5032ce7efc3a"
+      },
+      "catalog-vehicle-spawn-030": {
+        "name": "Cheetah (1010 Murals reward)",
+        "group": "Машины",
+        "x": -1410,
+        "y": -1278,
+        "hash": "761caa1c95505016"
+      },
+      "catalog-standout-vehicle-141": {
+        "name": "Pfister Hornet Growler",
+        "group": "Машины",
+        "x": 1639,
+        "y": -210,
+        "hash": "c318f11fae5e8af3"
+      },
+      "catalog-weapon-spawn-069": {
+        "name": "Double Cross Vatra (Heavy SMG)",
+        "group": "Оружие",
+        "x": -7172,
+        "y": -2420,
+        "hash": "2fac156bbcd9406c"
+      },
+      "catalog-weapon-spawn-070": {
+        "name": "Kolt & Associates 556",
+        "group": "Оружие",
+        "x": -6360.4,
+        "y": 4314.1,
+        "hash": "85c486ca4982e1f3"
+      },
+      "catalog-weapon-spawn-073": {
+        "name": "Kingfishers Akulus",
+        "group": "Оружие",
+        "x": -3494,
+        "y": -4518.6,
+        "hash": "8253175fcc756531"
+      },
+      "catalog-standout-vehicle-143": {
+        "name": "Nagasaki Tormentor Street Blazer",
+        "group": "Машины",
+        "x": -3991,
+        "y": 8478,
+        "hash": "b3b4518c88949785"
+      },
+      "catalog-weapon-spawn-075": {
+        "name": "Kingpin Heathen",
+        "group": "Оружие",
+        "x": 486.1,
+        "y": 1212.4,
+        "hash": "bf970297ab8bac51"
+      },
+      "catalog-weapon-spawn-077": {
+        "name": "Explorer's Knife",
+        "group": "Оружие",
+        "x": -4559,
+        "y": 2695,
+        "hash": "33b880d4f910471f"
+      },
+      "catalog-standout-vehicle-144": {
+        "name": "Invetero Vice Vinyl Coquette",
+        "group": "Машины",
+        "x": 633.7,
+        "y": 1116.9,
+        "hash": "2480db7b9b315ccc"
+      },
+      "catalog-standout-vehicle-145": {
+        "name": "Buckingham Princess Jubilee",
+        "group": "Машины",
+        "x": 296,
+        "y": 1267,
+        "hash": "8a772d03ec6011d3"
+      },
+      "catalog-standout-vehicle-146": {
+        "name": "Declasse Beer Nuts Yosemite",
+        "group": "Машины",
+        "x": -6292,
+        "y": 4508,
+        "hash": "c5d7185ecf8d6d36"
+      },
+      "catalog-unique-weapon-001": {
+        "name": "Basher Gorse 425",
+        "group": "Оружие",
+        "x": -6338,
+        "y": 3396,
+        "hash": "cc2c74628aca287e"
+      },
+      "catalog-standout-vehicle-148": {
+        "name": "Lapwing Kyle's Mallard",
+        "group": "Машины",
+        "x": -4130,
+        "y": 4085,
+        "hash": "352f004f665d717c"
+      },
+      "catalog-standout-vehicle-149": {
+        "name": "Declasse Battler Picador",
+        "group": "Машины",
+        "x": -5109,
+        "y": 478,
+        "hash": "ccb46bfac9e4a444"
+      },
+      "catalog-unique-weapon-037": {
+        "name": "Vice City Heathen",
+        "group": "Оружие",
+        "x": 1684,
+        "y": 1369,
+        "hash": "85c7d47b9e714d37"
+      },
+      "catalog-unique-weapon-003": {
+        "name": "Quarter Mile ES9",
+        "group": "Оружие",
+        "x": 129.4,
+        "y": 360.4,
+        "hash": "74601e9642ce86a5"
+      },
+      "catalog-unique-weapon-004": {
+        "name": "PTT Youngin$ K17",
+        "group": "Оружие",
+        "x": -1680.4,
+        "y": -1967.6,
+        "hash": "93bc61fafc7be3b4"
+      },
+      "catalog-unique-weapon-005": {
+        "name": "San4San K17",
+        "group": "Оружие",
+        "x": -391,
+        "y": 1923.6,
+        "hash": "e612d17c66ffab41"
+      },
+      "catalog-unique-weapon-006": {
+        "name": "Hellspawn Comshot 12",
+        "group": "Оружие",
+        "x": -4859,
+        "y": 5109,
+        "hash": "e6223ab89fd76e6a"
+      },
+      "catalog-unique-weapon-008": {
+        "name": "The Patriarch DRX",
+        "group": "Оружие",
+        "x": -2934,
+        "y": 6613,
+        "hash": "afc11770538169e6"
+      },
+      "catalog-unique-weapon-009": {
+        "name": "Lyle's H&L .38",
+        "group": "Оружие",
+        "x": -4010.3,
+        "y": 8294.7,
+        "hash": "26192c20cc038030"
+      },
+      "catalog-unique-weapon-010": {
+        "name": "Dirty Drifter",
+        "group": "Оружие",
+        "x": -3889,
+        "y": 8388,
+        "hash": "7bf1852eab70b4ea"
+      },
+      "catalog-unique-weapon-011": {
+        "name": "Little Friend W-10",
+        "group": "Оружие",
+        "x": 1915,
+        "y": 417,
+        "hash": "17c600257fa3a0aa"
+      },
+      "catalog-unique-weapon-013": {
+        "name": "Twin's Laird 350",
+        "group": "Оружие",
+        "x": -2630,
+        "y": 6810,
+        "hash": "6e15a4f75d983d07"
+      },
+      "catalog-unique-weapon-014": {
+        "name": "IAA SMS-01",
+        "group": "Оружие",
+        "x": 1489,
+        "y": 2617,
+        "hash": "e5a45a216286c3a6"
+      },
+      "catalog-unique-weapon-015": {
+        "name": "Internal Affairs FF-SR",
+        "group": "Оружие",
+        "x": 1604,
+        "y": 2539,
+        "hash": "94f0a2bd27a64c87"
+      },
+      "catalog-unique-weapon-016": {
+        "name": "FIB SM-69",
+        "group": "Оружие",
+        "x": 1688,
+        "y": 2314,
+        "hash": "7efe23e2d062b3a0"
+      },
+      "catalog-unique-weapon-018": {
+        "name": "Tallaloko Knife",
+        "group": "Оружие",
+        "x": -1878,
+        "y": 7022,
+        "hash": "c2a64ddc4d9c8d7a"
+      },
+      "catalog-unique-weapon-019": {
+        "name": "Shark Knife",
+        "group": "Оружие",
+        "x": -3320,
+        "y": 9172,
+        "hash": "6f4b0971443438cc"
+      },
+      "catalog-unique-weapon-020": {
+        "name": "Mercenary LMG 6",
+        "group": "Оружие",
+        "x": 880,
+        "y": -220,
+        "hash": "57b12e3334162269"
+      },
+      "catalog-unique-weapon-021": {
+        "name": "Soldier's Combat Knife",
+        "group": "Оружие",
+        "x": -6632,
+        "y": -1720,
+        "hash": "50ca4a312bdaca43"
+      },
+      "catalog-unique-weapon-023": {
+        "name": "Marabunta Grande Type 9",
+        "group": "Оружие",
+        "x": -1335,
+        "y": 7145,
+        "hash": "bbfe0f74cedea816"
+      },
+      "catalog-unique-weapon-024": {
+        "name": "Eris Fresh DSG",
+        "group": "Оружие",
+        "x": -1680,
+        "y": -1791.5,
+        "hash": "0eee978fd436c052"
+      },
+      "catalog-unique-weapon-025": {
+        "name": "Chronic Vatra",
+        "group": "Оружие",
+        "x": -5315,
+        "y": -1144,
+        "hash": "762edcda46b4957e"
+      },
+      "catalog-unique-weapon-026": {
+        "name": "San4San Gorse 425",
+        "group": "Оружие",
+        "x": -1310,
+        "y": 722,
+        "hash": "0edff2b151ef32fb"
+      },
+      "catalog-unique-weapon-027": {
+        "name": "Final Chapter Shortstraw",
+        "group": "Оружие",
+        "x": -2783,
+        "y": 4062,
+        "hash": "43955703d07b5948"
+      },
+      "catalog-unique-weapon-028": {
+        "name": "Throttler Verro",
+        "group": "Оружие",
+        "x": -1172,
+        "y": 3747,
+        "hash": "04ca67cd8d5318d9"
+      },
+      "catalog-unique-weapon-029": {
+        "name": "Hostile Super400",
+        "group": "Оружие",
+        "x": -4922,
+        "y": -2522,
+        "hash": "306faf9c117e0e5a"
+      },
+      "catalog-unique-weapon-030": {
+        "name": "Final Chapter KVGA-12",
+        "group": "Оружие",
+        "x": -2995,
+        "y": 3988,
+        "hash": "dbe3cbae5d675de4"
+      },
+      "catalog-unique-weapon-031": {
+        "name": "Clunker 556",
+        "group": "Оружие",
+        "x": -6524,
+        "y": 4325.5,
+        "hash": "308e5211c467e54c"
+      },
+      "catalog-unique-weapon-032": {
+        "name": "GRX 556",
+        "group": "Оружие",
+        "x": -2318,
+        "y": 717,
+        "hash": "6787284d60443cdb"
+      },
+      "catalog-unique-weapon-033": {
+        "name": "Marabunta Grande KZ-59",
+        "group": "Оружие",
+        "x": -2492,
+        "y": -3355,
+        "hash": "00ed2ebe24da63d5"
+      },
+      "catalog-unique-weapon-034": {
+        "name": "San4San KZ-59",
+        "group": "Оружие",
+        "x": -1240,
+        "y": 1227,
+        "hash": "8dd3ce18f41b3f4d"
+      },
+      "catalog-unique-weapon-035": {
+        "name": "Guardia Brothers FRA",
+        "group": "Оружие",
+        "x": -1103,
+        "y": 414,
+        "hash": "b9c2f023d04190ec"
+      },
+      "catalog-luxury-watch-014": {
+        "name": "B&G Ark Royal Quantum — сейф в доме игрока в VR",
+        "group": "Часы",
+        "x": -6635,
+        "y": 78,
+        "hash": "489e3784eb53661e"
+      },
+      "catalog-unique-weapon-038": {
+        "name": "Gun Nut SMS-01",
+        "group": "Оружие",
+        "x": -2771.5,
+        "y": -6491.9,
+        "hash": "8ce588f96414f111"
+      },
+      "catalog-standout-vehicle-289": {
+        "name": "Buckingham GILF Windsor",
+        "group": "Машины",
+        "x": -7417.4,
+        "y": 544.7,
+        "hash": "0e726a4bd41a5f40"
+      },
+      "catalog-unique-weapon-039": {
+        "name": "Donnie's H&L .38",
+        "group": "Оружие",
+        "x": -2685.5,
+        "y": -6056.6,
+        "hash": "9692f6aec185b0e6"
+      },
+      "catalog-unique-weapon-040": {
+        "name": "President Russo's Pistol",
+        "group": "Оружие",
+        "x": 160,
+        "y": 5296,
+        "hash": "6d8231f9e7499ede"
+      },
+      "catalog-standout-vehicle-290": {
+        "name": "Grotti Status RSX",
+        "group": "Машины",
+        "x": -5533,
+        "y": 2239,
+        "hash": "a053cceca2b16580"
+      },
+      "catalog-standout-vehicle-150": {
+        "name": "Willard Preacher's Moocher",
+        "group": "Машины",
+        "x": -3889.9,
+        "y": 8141,
+        "hash": "ca97f8958ce3e061"
+      },
+      "catalog-standout-vehicle-151": {
+        "name": "Willard Thirsty Grouse",
+        "group": "Машины",
+        "x": -3310.5,
+        "y": 8001.5,
+        "hash": "1c05f3a319668018"
+      },
+      "catalog-standout-vehicle-152": {
+        "name": "Classique Apocalypse Stallion",
+        "group": "Машины",
+        "x": -2631.2,
+        "y": 7537.4,
+        "hash": "015a7f63858313bc"
+      },
+      "catalog-standout-vehicle-153": {
+        "name": "Vapid Venomous Marshall",
+        "group": "Машины",
+        "x": -2945.9,
+        "y": 7470,
+        "hash": "f4a49cb5b6746236"
+      },
+      "catalog-standout-vehicle-154": {
+        "name": "Maibatsu Tactical Caddy",
+        "group": "Машины",
+        "x": -4223.9,
+        "y": 7347,
+        "hash": "5ce13c228877cfd9"
+      },
+      "catalog-standout-vehicle-155": {
+        "name": "Western Dirt Rocket Zombie Bobber",
+        "group": "Машины",
+        "x": -3816.9,
+        "y": 7063,
+        "hash": "f683107133043ac9"
+      },
+      "catalog-standout-vehicle-156": {
+        "name": "Bravado DriveShaft Gauntlet",
+        "group": "Машины",
+        "x": -5385.9,
+        "y": 6977,
+        "hash": "3f6335a6b24e2f63"
+      },
+      "catalog-standout-vehicle-157": {
+        "name": "Western Emerald Zombie Bobber",
+        "group": "Машины",
+        "x": -5658.9,
+        "y": 6760,
+        "hash": "bc9d41d35047f3e2"
+      },
+      "catalog-standout-vehicle-158": {
+        "name": "Declasse Gravekeeper Walton",
+        "group": "Машины",
+        "x": -5573.9,
+        "y": 6757,
+        "hash": "f7a4e976118f8647"
+      },
+      "catalog-standout-vehicle-159": {
+        "name": "LCC Hellraiser Avarus",
+        "group": "Машины",
+        "x": -1111.9,
+        "y": 6484.9,
+        "hash": "c0be2c00e060884d"
+      },
+      "catalog-standout-vehicle-160": {
+        "name": "Bravado DriveShaft Youga",
+        "group": "Машины",
+        "x": -1025.9,
+        "y": 6382,
+        "hash": "ee53f868c2ace697"
+      },
+      "catalog-standout-vehicle-161": {
+        "name": "Declasse Broken Oak Bobcat",
+        "group": "Машины",
+        "x": -1687.9,
+        "y": 5905,
+        "hash": "f0c6b756b6d7f8c1"
+      },
+      "catalog-standout-vehicle-162": {
+        "name": "Bottcher Meteor Duster",
+        "group": "Машины",
+        "x": -4410.9,
+        "y": 5610,
+        "hash": "c304e09fc071eb92"
+      },
+      "catalog-standout-vehicle-163": {
+        "name": "Maibatsu Spec Ops Boomazoom",
+        "group": "Машины",
+        "x": -4736.9,
+        "y": 5466,
+        "hash": "eff8207c01e1ca6d"
+      },
+      "catalog-standout-vehicle-164": {
+        "name": "Maibatsu Celebration Caddy",
+        "group": "Машины",
+        "x": -983.9,
+        "y": 5445,
+        "hash": "98b9a6a8af6d8dac"
+      },
+      "catalog-standout-vehicle-165": {
+        "name": "Benefactor Freddie's Dubsta",
+        "group": "Машины",
+        "x": -2440.9,
+        "y": 5426,
+        "hash": "a3f815f68ff33827"
+      },
+      "catalog-standout-vehicle-166": {
+        "name": "Maibatsu Punk Putter Caddy",
+        "group": "Машины",
+        "x": -1157.9,
+        "y": 5357,
+        "hash": "24e9681be0d0af09"
+      },
+      "catalog-standout-vehicle-167": {
+        "name": "Vapid Venomous Marshall",
+        "group": "Машины",
+        "x": -3918.9,
+        "y": 5059,
+        "hash": "983b784333d63aa9"
+      },
+      "catalog-standout-vehicle-168": {
+        "name": "Maibatsu Jackals Sanchez",
+        "group": "Машины",
+        "x": -412.9,
+        "y": 5017,
+        "hash": "c0fed9d631d50a45"
+      },
+      "catalog-standout-vehicle-169": {
+        "name": "Maibatsu Glamor Caddy",
+        "group": "Машины",
+        "x": -580.9,
+        "y": 4926,
+        "hash": "508b8609ffc3f04d"
+      },
+      "catalog-standout-vehicle-170": {
+        "name": "Declasse Battler Picador",
+        "group": "Машины",
+        "x": -2872.9,
+        "y": 4828,
+        "hash": "a6db4f1e65e645de"
+      },
+      "catalog-standout-vehicle-171": {
+        "name": "Osprey Erotic Journey",
+        "group": "Машины",
+        "x": -2861.9,
+        "y": 4821,
+        "hash": "b4c247a5acb9474a"
+      },
+      "catalog-standout-vehicle-172": {
+        "name": "Maibatsu Blue Drake Penumbra",
+        "group": "Машины",
+        "x": -3008.5,
+        "y": 4615,
+        "hash": "d601d4dbe2511628"
+      },
+      "catalog-standout-vehicle-173": {
+        "name": "Vapid Murica Dominator",
+        "group": "Машины",
+        "x": -3002.4,
+        "y": 4615,
+        "hash": "502b2ac6a2c16450"
+      },
+      "catalog-standout-vehicle-174": {
+        "name": "Rugger Henshaw Rhode",
+        "group": "Машины",
+        "x": -2168.9,
+        "y": 4419,
+        "hash": "5ebc59a270c18fb8"
+      },
+      "catalog-standout-vehicle-175": {
+        "name": "Maibatsu Berserker Sanchez",
+        "group": "Машины",
+        "x": -809.9,
+        "y": 4409,
+        "hash": "8805ff30f8528b5f"
+      },
+      "catalog-standout-vehicle-176": {
+        "name": "Buckingham Black Dragon Maverick",
+        "group": "Машины",
+        "x": -811.9,
+        "y": 4400,
+        "hash": "dbba0cc690059659"
+      },
+      "catalog-standout-vehicle-177": {
+        "name": "Lapwing Black Dragon Mallard",
+        "group": "Машины",
+        "x": -801.9,
+        "y": 4390,
+        "hash": "a1d59b0819e9b027"
+      },
+      "catalog-standout-vehicle-178": {
+        "name": "Willard Getaway Grouse",
+        "group": "Машины",
+        "x": -2717.9,
+        "y": 4372,
+        "hash": "e082d2ac6ec0dae4"
+      },
+      "catalog-standout-vehicle-179": {
+        "name": "Shitzu Shining Sea Squalo",
+        "group": "Машины",
+        "x": -6561.9,
+        "y": 4370,
+        "hash": "81de3476a9e6bf84"
+      },
+      "catalog-standout-vehicle-180": {
+        "name": "LCC Final Chapter Avarus",
+        "group": "Машины",
+        "x": -2675.9,
+        "y": 4304,
+        "hash": "8ce25d6f1cd27e86"
+      },
+      "catalog-standout-vehicle-181": {
+        "name": "Classique Rampant Stallion",
+        "group": "Машины",
+        "x": -435.9,
+        "y": 4223,
+        "hash": "31dca9061a5049d2"
+      },
+      "catalog-standout-vehicle-182": {
+        "name": "Declasse Trippin' Picador",
+        "group": "Машины",
+        "x": -5157.9,
+        "y": 4094,
+        "hash": "c6c1b0f6fc43db5e"
+      },
+      "catalog-standout-vehicle-183": {
+        "name": "Bravado Allegiance Dorado",
+        "group": "Машины",
+        "x": -2706.9,
+        "y": 4081,
+        "hash": "5c959f21a920d350"
+      },
+      "catalog-standout-vehicle-185": {
+        "name": "Karin Trash Rebel",
+        "group": "Машины",
+        "x": -3072.9,
+        "y": 4036,
+        "hash": "5b7c2acf6535de7c"
+      },
+      "catalog-standout-vehicle-186": {
+        "name": "Vapid Old Glory Caracara",
+        "group": "Машины",
+        "x": -2762.9,
+        "y": 4003,
+        "hash": "c2863aa313d666ea"
+      },
+      "catalog-standout-vehicle-187": {
+        "name": "Maibatsu Lowrider Boomazoom",
+        "group": "Машины",
+        "x": 552.1,
+        "y": 3945,
+        "hash": "d17d1ef3050a7230"
+      },
+      "catalog-standout-vehicle-188": {
+        "name": "JoBuilt 1776 Phantom",
+        "group": "Машины",
+        "x": -2475,
+        "y": 3924,
+        "hash": "1d3466298b51df31"
+      },
+      "catalog-standout-vehicle-189": {
+        "name": "Maibatsu Donk Caddy",
+        "group": "Машины",
+        "x": 566.1,
+        "y": 3899,
+        "hash": "27660f88244393b0"
+      },
+      "catalog-standout-vehicle-190": {
+        "name": "Del Perro Glacier Erode",
+        "group": "Машины",
+        "x": -6382.9,
+        "y": 3887,
+        "hash": "2093dd2921cf5dac"
+      },
+      "catalog-standout-vehicle-191": {
+        "name": "Maibatsu Donk Boomazoom",
+        "group": "Машины",
+        "x": 608.1,
+        "y": 3848,
+        "hash": "8fde0b30f0d6f856"
+      },
+      "catalog-standout-vehicle-192": {
+        "name": "Maibatsu Lowrider Caddy",
+        "group": "Машины",
+        "x": 608.1,
+        "y": 3838,
+        "hash": "e13c4b55e88aa74b"
+      },
+      "catalog-standout-vehicle-193": {
+        "name": "Maibatsu Sweet Land Caddy",
+        "group": "Машины",
+        "x": -2301.9,
+        "y": 3815,
+        "hash": "f779363b70e90643"
+      },
+      "catalog-standout-vehicle-194": {
+        "name": "Maibatsu Pink Champagne Caddy",
+        "group": "Машины",
+        "x": 83.1,
+        "y": 3779,
+        "hash": "42d01cdeb556ba41"
+      },
+      "catalog-standout-vehicle-195": {
+        "name": "Maibatsu Memorial Sanchez",
+        "group": "Машины",
+        "x": -74.3,
+        "y": 3599.8,
+        "hash": "3ffed4dae71a1957"
+      },
+      "catalog-standout-vehicle-196": {
+        "name": "Ascot Queen Bee Paragon",
+        "group": "Машины",
+        "x": 777.1,
+        "y": 3553,
+        "hash": "08b3b00b8d014967"
+      },
+      "catalog-standout-vehicle-197": {
+        "name": "Buckingham Cellerica Shamal",
+        "group": "Машины",
+        "x": -1529.9,
+        "y": 3522,
+        "hash": "4b5cb4ca301de55d"
+      },
+      "catalog-standout-vehicle-198": {
+        "name": "Albany Cotton Candy Devanity",
+        "group": "Машины",
+        "x": 815.1,
+        "y": 3507.6,
+        "hash": "73b19440f09e3e16"
+      },
+      "catalog-standout-vehicle-199": {
+        "name": "Lapwing Silver Bullet Mallard",
+        "group": "Машины",
+        "x": -7210.9,
+        "y": 3481,
+        "hash": "00142fe84561fe4d"
+      },
+      "catalog-standout-vehicle-200": {
+        "name": "Emperor Moses' Sultan",
+        "group": "Машины",
+        "x": -6432.9,
+        "y": 3276,
+        "hash": "8ca172275e5ff575"
+      },
+      "catalog-standout-vehicle-201": {
+        "name": "Buckingham Diamond Jubilee",
+        "group": "Машины",
+        "x": 585,
+        "y": 2850,
+        "hash": "ff15990795432819"
+      },
+      "catalog-standout-vehicle-202": {
+        "name": "Übermacht Glitterbomb APOC",
+        "group": "Машины",
+        "x": -1464.9,
+        "y": 2744,
+        "hash": "729dc2bb7a691e41"
+      },
+      "catalog-standout-vehicle-203": {
+        "name": "Dundreary Sal's Chino",
+        "group": "Машины",
+        "x": -6414.9,
+        "y": 2719,
+        "hash": "670c3e43182f68fc"
+      },
+      "catalog-standout-vehicle-204": {
+        "name": "Vapid Darkling Dominator",
+        "group": "Машины",
+        "x": -6775.3,
+        "y": 2352.8,
+        "hash": "d8e11b45707b69ae"
+      },
+      "catalog-standout-vehicle-206": {
+        "name": "Gallivanter Big Shot Baller-STD",
+        "group": "Машины",
+        "x": 1678.1,
+        "y": 2215,
+        "hash": "7f166402f99c9cd1"
+      },
+      "catalog-standout-vehicle-207": {
+        "name": "Airgator Will O' The Wisp Airboat",
+        "group": "Машины",
+        "x": -3790.9,
+        "y": 1956,
+        "hash": "31a97c98c0e410f8"
+      },
+      "catalog-standout-vehicle-208": {
+        "name": "Dinka Crushed Velvet Double-T",
+        "group": "Машины",
+        "x": -382.9,
+        "y": 1885,
+        "hash": "12a3920dbf586350"
+      },
+      "catalog-standout-vehicle-209": {
+        "name": "Western Oxygen Zombie Bobber",
+        "group": "Машины",
+        "x": 1588.1,
+        "y": 1879,
+        "hash": "b42b47a941542631"
+      },
+      "catalog-standout-vehicle-210": {
+        "name": "Benefactor DWNPLY's Schutzen",
+        "group": "Машины",
+        "x": -462,
+        "y": 1741,
+        "hash": "38702588c3f68549"
+      },
+      "catalog-standout-vehicle-211": {
+        "name": "Western Blood Fever Sovereign",
+        "group": "Машины",
+        "x": -803.9,
+        "y": 1721,
+        "hash": "711877e10b4d6f1e"
+      },
+      "catalog-standout-vehicle-213": {
+        "name": "Airgator Kowaachobee Airboat",
+        "group": "Машины",
+        "x": -3813.9,
+        "y": 1645,
+        "hash": "9066292643dc5177"
+      },
+      "catalog-standout-vehicle-214": {
+        "name": "Declasse Tap-Tap Walton",
+        "group": "Машины",
+        "x": -957.9,
+        "y": 1583,
+        "hash": "4879508f99ca4a7b"
+      },
+      "catalog-standout-vehicle-215": {
+        "name": "Piccia Dragon Gate Furia",
+        "group": "Машины",
+        "x": 2024.1,
+        "y": 1577,
+        "hash": "f48197a52d12586e"
+      },
+      "catalog-standout-vehicle-216": {
+        "name": "Vapid Anarchist Dominator",
+        "group": "Машины",
+        "x": -445.9,
+        "y": 1572,
+        "hash": "245cee9f1ee9a636"
+      },
+      "catalog-standout-vehicle-217": {
+        "name": "Western Malibu Zombie Bobber",
+        "group": "Машины",
+        "x": 1837.1,
+        "y": 1569,
+        "hash": "daa7cc51832b4aba"
+      },
+      "catalog-standout-vehicle-218": {
+        "name": "Airgator Big Game Airboat",
+        "group": "Машины",
+        "x": -3305.9,
+        "y": 1506,
+        "hash": "833244323a4e5b84"
+      },
+      "catalog-standout-vehicle-219": {
+        "name": "Calder Dot Matrix Dibnah",
+        "group": "Машины",
+        "x": 434.1,
+        "y": 1487,
+        "hash": "f3ff11150b328109"
+      },
+      "catalog-standout-vehicle-220": {
+        "name": "Maibatsu Camo Caddy",
+        "group": "Машины",
+        "x": -3569.9,
+        "y": 1465,
+        "hash": "051a6a52055b8e7a"
+      },
+      "catalog-standout-vehicle-221": {
+        "name": "Dinka DIY Chavos",
+        "group": "Машины",
+        "x": -827.9,
+        "y": 1459,
+        "hash": "ea2d151d261a6d8a"
+      },
+      "catalog-standout-vehicle-222": {
+        "name": "Maibatsu Swampy Sal's Caddy",
+        "group": "Машины",
+        "x": -3325.9,
+        "y": 1390,
+        "hash": "ed9c399f9d41f3bb"
+      },
+      "catalog-standout-vehicle-223": {
+        "name": "Annis Venturas BLVD Elegy",
+        "group": "Машины",
+        "x": -670.5,
+        "y": 1382.9,
+        "hash": "c93a01229e25b6b2"
+      },
+      "catalog-standout-vehicle-224": {
+        "name": "Grotti Dolce Vita RSX",
+        "group": "Машины",
+        "x": 455.4,
+        "y": 1377.5,
+        "hash": "006dd51a71acd1c7"
+      },
+      "catalog-standout-vehicle-225": {
+        "name": "Vapid Peppermint Stanier",
+        "group": "Машины",
+        "x": -1077.9,
+        "y": 1248,
+        "hash": "a3105b047b797b47"
+      },
+      "catalog-standout-vehicle-226": {
+        "name": "Maibatsu Nugget Boomazoom",
+        "group": "Машины",
+        "x": 208.1,
+        "y": 1248,
+        "hash": "0b241abb43596bd4"
+      },
+      "catalog-standout-vehicle-227": {
+        "name": "Declasse Blue Silk Walton",
+        "group": "Машины",
+        "x": -1536.9,
+        "y": 1238,
+        "hash": "f70f1e14f486a6e5"
+      },
+      "catalog-standout-vehicle-228": {
+        "name": "Declasse Seafoam Picador",
+        "group": "Машины",
+        "x": 1786.1,
+        "y": 1223,
+        "hash": "c412917ab6121bd8"
+      },
+      "catalog-standout-vehicle-229": {
+        "name": "Pfister Pink Licorice Astron",
+        "group": "Машины",
+        "x": 516.2,
+        "y": 1163.8,
+        "hash": "8e2d2cab8b838997"
+      },
+      "catalog-standout-vehicle-230": {
+        "name": "Pfister Bubblegum Growler",
+        "group": "Машины",
+        "x": 511.7,
+        "y": 1159.7,
+        "hash": "9c364967a23e5140"
+      },
+      "catalog-standout-vehicle-231": {
+        "name": "Annis Chameleon Elegy",
+        "group": "Машины",
+        "x": 1490,
+        "y": 1147,
+        "hash": "5a87f3c89275b821"
+      },
+      "catalog-standout-vehicle-232": {
+        "name": "Übermacht Bareback Cypher",
+        "group": "Машины",
+        "x": -817.9,
+        "y": 1146,
+        "hash": "23cc1e175e297392"
+      },
+      "catalog-standout-vehicle-233": {
+        "name": "Vapid Kinetic Dominator",
+        "group": "Машины",
+        "x": -1184.9,
+        "y": 990,
+        "hash": "724b4017d1daf342"
+      },
+      "catalog-standout-vehicle-234": {
+        "name": "Nagasaki Bogskimmer Sea Sparrow",
+        "group": "Машины",
+        "x": -4227.9,
+        "y": 935,
+        "hash": "8b857ab07126c7c4"
+      },
+      "catalog-standout-vehicle-235": {
+        "name": "Progen Honeycomb Emerus",
+        "group": "Машины",
+        "x": -794.9,
+        "y": 871,
+        "hash": "276991b98ea0c39e"
+      },
+      "catalog-standout-vehicle-236": {
+        "name": "Pegassi Lipgloss Vitello",
+        "group": "Машины",
+        "x": -800.9,
+        "y": 870,
+        "hash": "6c54efe430bd5af9"
+      },
+      "catalog-standout-vehicle-237": {
+        "name": "Western DriveShaft Sovereign",
+        "group": "Машины",
+        "x": -6769.9,
+        "y": 841,
+        "hash": "8bb26a74c157721f"
+      },
+      "catalog-standout-vehicle-238": {
+        "name": "Brute Cherry Popper Boxville",
+        "group": "Машины",
+        "x": -428.9,
+        "y": 835,
+        "hash": "4645f09d074f8b9c"
+      },
+      "catalog-standout-vehicle-239": {
+        "name": "Bravado Acid Youga",
+        "group": "Машины",
+        "x": -6773.9,
+        "y": 832,
+        "hash": "c8f176ba52ee24a2"
+      },
+      "catalog-standout-vehicle-240": {
+        "name": "Pegassi Gold Rush Tempesta",
+        "group": "Машины",
+        "x": 2007.1,
+        "y": 813,
+        "hash": "aa87ddf4607a34ef"
+      },
+      "catalog-standout-vehicle-241": {
+        "name": "Übermacht Pop Art Cypher",
+        "group": "Машины",
+        "x": -300.9,
+        "y": 718,
+        "hash": "2c8c46680c53ac07"
+      },
+      "catalog-standout-vehicle-242": {
+        "name": "Principe Burnished Alvino",
+        "group": "Машины",
+        "x": 841.1,
+        "y": 464,
+        "hash": "dc711a92baa77f3b"
+      },
+      "catalog-standout-vehicle-243": {
+        "name": "Albany Narcos Cavalcade",
+        "group": "Машины",
+        "x": -179,
+        "y": 461,
+        "hash": "a40431378e882c6b"
+      },
+      "catalog-standout-vehicle-244": {
+        "name": "Tuff Millionaire BMX",
+        "group": "Машины",
+        "x": -1295.7,
+        "y": 450.6,
+        "hash": "d098e4b9f732dd57"
+      },
+      "catalog-standout-vehicle-246": {
+        "name": "Albany Cereza Manana",
+        "group": "Машины",
+        "x": 1946.1,
+        "y": 429,
+        "hash": "814ea194ab426f4b"
+      },
+      "catalog-standout-vehicle-247": {
+        "name": "Maibatsu Seashell Boomazoom",
+        "group": "Машины",
+        "x": 315.1,
+        "y": 386,
+        "hash": "da93ff670f8d6e95"
+      },
+      "catalog-standout-vehicle-248": {
+        "name": "Pegassi Dante's Vitello",
+        "group": "Машины",
+        "x": 606.1,
+        "y": 371,
+        "hash": "3b8e5d0cc6702003"
+      },
+      "catalog-standout-vehicle-249": {
+        "name": "Pfister Buttermilk Comet Retro",
+        "group": "Машины",
+        "x": -7436.9,
+        "y": 366,
+        "hash": "938772082a7c249d"
+      },
+      "catalog-standout-vehicle-250": {
+        "name": "Benefactor Fatstaks Dubsta",
+        "group": "Машины",
+        "x": 707.1,
+        "y": 337,
+        "hash": "2244f3f77da4e94b"
+      },
+      "catalog-standout-vehicle-251": {
+        "name": "Western Cultist Nightblade",
+        "group": "Машины",
+        "x": -2013.9,
+        "y": 317,
+        "hash": "1377b965c60c74c1"
+      },
+      "catalog-standout-vehicle-252": {
+        "name": "Maibatsu Party Girl Penumbra",
+        "group": "Машины",
+        "x": -6636.9,
+        "y": 218,
+        "hash": "dec2fb579dd6871b"
+      },
+      "catalog-standout-vehicle-253": {
+        "name": "Sirius Springtime Sungrazer",
+        "group": "Машины",
+        "x": -6855.3,
+        "y": 196.2,
+        "hash": "66358feee708e53c"
+      },
+      "catalog-standout-vehicle-254": {
+        "name": "Maibatsu Speedy Boomazoom",
+        "group": "Машины",
+        "x": -23.9,
+        "y": -10,
+        "hash": "7252dc1a06d6b27c"
+      },
+      "catalog-standout-vehicle-255": {
+        "name": "Lapwing Booty Bang Nimbus",
+        "group": "Машины",
+        "x": -2602.9,
+        "y": -61,
+        "hash": "b2b2cee58bc803c8"
+      },
+      "catalog-standout-vehicle-256": {
+        "name": "Buckingham Love Fist Shamal",
+        "group": "Машины",
+        "x": -2487.9,
+        "y": -92,
+        "hash": "849de28d708e30da"
+      },
+      "catalog-standout-vehicle-257": {
+        "name": "Vapid Citrus Ganado",
+        "group": "Машины",
+        "x": -5670.9,
+        "y": -97,
+        "hash": "609cf89552e4f333"
+      },
+      "catalog-standout-vehicle-258": {
+        "name": "Bravado Love Fist Youga",
+        "group": "Машины",
+        "x": -2476.9,
+        "y": -100,
+        "hash": "b850ce32089f25fc"
+      },
+      "catalog-standout-vehicle-259": {
+        "name": "Sirius Axanthic Transgressor",
+        "group": "Машины",
+        "x": -5984,
+        "y": -170,
+        "hash": "5399be3f09d186ff"
+      },
+      "catalog-standout-vehicle-260": {
+        "name": "Schyster Born Free Deviant",
+        "group": "Машины",
+        "x": -5988,
+        "y": -183,
+        "hash": "db1d0c38ea977841"
+      },
+      "catalog-standout-vehicle-261": {
+        "name": "Declasse Endurance Mamba GT",
+        "group": "Машины",
+        "x": -6013,
+        "y": -190.6,
+        "hash": "464575fcaf7db242"
+      },
+      "catalog-standout-vehicle-262": {
+        "name": "Reynolds Revival Kit Car",
+        "group": "Машины",
+        "x": -6013,
+        "y": -196.7,
+        "hash": "159b886da63e8460"
+      },
+      "catalog-standout-vehicle-263": {
+        "name": "Vapid Survivor Riata",
+        "group": "Машины",
+        "x": -6013,
+        "y": -202.7,
+        "hash": "df949fc921fc16b4"
+      },
+      "catalog-standout-vehicle-264": {
+        "name": "Vapid Jackals Caracara",
+        "group": "Машины",
+        "x": -6425.9,
+        "y": -200,
+        "hash": "d86e51937a1efc60"
+      },
+      "catalog-standout-vehicle-265": {
+        "name": "Buckingham Dragonfly Volatus",
+        "group": "Машины",
+        "x": -469.6,
+        "y": -241.5,
+        "hash": "b05fd13b44ef0f26"
+      },
+      "catalog-standout-vehicle-266": {
+        "name": "Buckingham Atlantic Volatus",
+        "group": "Машины",
+        "x": -1914.9,
+        "y": -345,
+        "hash": "22167b2d699bcb85"
+      },
+      "catalog-standout-vehicle-267": {
+        "name": "Declasse Flamingo Bobcat",
+        "group": "Машины",
+        "x": -7943.9,
+        "y": -554,
+        "hash": "c6ea3737ba4d432a"
+      },
+      "catalog-standout-vehicle-268": {
+        "name": "Grotti Preziosa Cheetah",
+        "group": "Машины",
+        "x": -55,
+        "y": -946,
+        "hash": "b3b4736f73d19e88"
+      },
+      "catalog-standout-vehicle-269": {
+        "name": "Übermacht Booty FCR 1000",
+        "group": "Машины",
+        "x": -1856.9,
+        "y": -1012,
+        "hash": "97dd262cdb950c3f"
+      },
+      "catalog-standout-vehicle-270": {
+        "name": "Calder Ocean Pearl CB69",
+        "group": "Машины",
+        "x": -586.9,
+        "y": -1157,
+        "hash": "5de88707f0b76d45"
+      },
+      "catalog-standout-vehicle-271": {
+        "name": "Pegassi Mojito Tempesta",
+        "group": "Машины",
+        "x": -358.9,
+        "y": -1212,
+        "hash": "6dc9fff1e68e8901"
+      },
+      "catalog-standout-vehicle-272": {
+        "name": "Pfister Gentrifier Comet",
+        "group": "Машины",
+        "x": -1458,
+        "y": -1295,
+        "hash": "7f0719d17ee83001"
+      },
+      "catalog-standout-vehicle-273": {
+        "name": "Calder Mosaic Dibnah",
+        "group": "Машины",
+        "x": 1588.1,
+        "y": -1668,
+        "hash": "ac4b0eb160570fc2"
+      },
+      "catalog-standout-vehicle-274": {
+        "name": "Principe Thicc Esskey",
+        "group": "Машины",
+        "x": -1713.8,
+        "y": -1764.3,
+        "hash": "c5a276ac0e6c5083"
+      },
+      "catalog-standout-vehicle-275": {
+        "name": "Albany Booty Bang Cavalcade",
+        "group": "Машины",
+        "x": -1023.9,
+        "y": -2679,
+        "hash": "8b43c61aa7324d71"
+      },
+      "catalog-standout-vehicle-276": {
+        "name": "Vapid Wyman's '67 Dominator Buggy",
+        "group": "Машины",
+        "x": -3987,
+        "y": -3002,
+        "hash": "1e0c3b20f7fbd949"
+      },
+      "catalog-standout-vehicle-277": {
+        "name": "Osprey Erotic Journey",
+        "group": "Машины",
+        "x": -4103.9,
+        "y": -3048,
+        "hash": "ea0c5e52822e7d81"
+      },
+      "catalog-standout-vehicle-278": {
+        "name": "Imponte Soaring Phoenix",
+        "group": "Машины",
+        "x": -5015,
+        "y": -3066.5,
+        "hash": "8ad424b7f83076e8"
+      },
+      "catalog-standout-vehicle-279": {
+        "name": "Nagasaki Azalea Street Blazer",
+        "group": "Машины",
+        "x": -4353.9,
+        "y": -3068,
+        "hash": "418f77020452ec42"
+      },
+      "catalog-standout-vehicle-280": {
+        "name": "Osprey DriveShaft Journey",
+        "group": "Машины",
+        "x": -4566.9,
+        "y": -3109,
+        "hash": "3f5f118e9eb7de24"
+      },
+      "catalog-standout-vehicle-281": {
+        "name": "Bravado King of Swing Youga",
+        "group": "Машины",
+        "x": -4023.9,
+        "y": -3144,
+        "hash": "71f5561b5a76f710"
+      },
+      "catalog-standout-vehicle-282": {
+        "name": "Vapid Rocket Slamvan",
+        "group": "Машины",
+        "x": -4580.3,
+        "y": -3225.2,
+        "hash": "2c77a7077f767e4b"
+      },
+      "catalog-standout-vehicle-283": {
+        "name": "Vapid Venomous Marshall",
+        "group": "Машины",
+        "x": -3154.9,
+        "y": -3486,
+        "hash": "9afe784f88c2ad1a"
+      },
+      "catalog-standout-vehicle-285": {
+        "name": "Lure Predator Cold Case L35P",
+        "group": "Машины",
+        "x": -4717.9,
+        "y": -3940,
+        "hash": "92cae42f6ac0525b"
+      },
+      "catalog-standout-vehicle-286": {
+        "name": "Lapwing Pussycat Mammatus",
+        "group": "Машины",
+        "x": -2811.9,
+        "y": -4498,
+        "hash": "d20a60099bb5d33c"
+      },
+      "catalog-standout-vehicle-287": {
+        "name": "Imponte Blazin' Phoenix",
+        "group": "Машины",
+        "x": -3080,
+        "y": -6636,
+        "hash": "c6d337339347a08b"
+      },
+      "catalog-unique-weapon-042": {
+        "name": "Donnie's Knife",
+        "group": "Оружие",
+        "x": -5141,
+        "y": -1811,
+        "hash": "5e077b84c9792ea4"
+      },
+      "catalog-unique-weapon-069": {
+        "name": "Gun Nut SMS-01",
+        "group": "Оружие",
+        "x": -2225,
+        "y": -5392,
+        "hash": "671b0e810ad0444e"
+      },
+      "catalog-unique-weapon-046": {
+        "name": "Woodhatch Longshot",
+        "group": "Оружие",
+        "x": -6757,
+        "y": -104,
+        "hash": "c44aef6707fbc94b"
+      },
+      "catalog-luxury-watch-016": {
+        "name": "B&G Ark Royal Ashore — Мариана",
+        "group": "Часы",
+        "x": -6653,
+        "y": -247,
+        "hash": "c29f51194209127b"
+      },
+      "catalog-unique-weapon-043": {
+        "name": "La Polilla Negra VF-G1",
+        "group": "Оружие",
+        "x": -4585,
+        "y": -2929,
+        "hash": "d53e47e0a7d73573"
+      },
+      "catalog-unique-weapon-044": {
+        "name": "The Guardian ES18",
+        "group": "Оружие",
+        "x": -1394,
+        "y": 206,
+        "hash": "74b8a27b26765f67"
+      },
+      "catalog-unique-weapon-048": {
+        "name": "Little Cuba Hind",
+        "group": "Оружие",
+        "x": -1220,
+        "y": 133,
+        "hash": "bd5cb4f06c5abcc6"
+      },
+      "catalog-unique-weapon-049": {
+        "name": "Pocketblast DSG",
+        "group": "Оружие",
+        "x": -2331,
+        "y": 1247,
+        "hash": "14a018c37554a0c2"
+      },
+      "catalog-unique-weapon-050": {
+        "name": "Nightmare KZ-59",
+        "group": "Оружие",
+        "x": -5978,
+        "y": 4551,
+        "hash": "ead222ee3dbb0bbc"
+      },
+      "catalog-unique-weapon-051": {
+        "name": "Shack Attack W-14",
+        "group": "Оружие",
+        "x": -5579,
+        "y": -1443,
+        "hash": "ef3e0225f088b555"
+      },
+      "catalog-unique-weapon-052": {
+        "name": "Firebreak SM-69",
+        "group": "Оружие",
+        "x": -3167,
+        "y": 6962,
+        "hash": "7de06d7733dfaa19"
+      },
+      "catalog-unique-weapon-053": {
+        "name": "Fincredible Laird 350",
+        "group": "Оружие",
+        "x": -4847.3,
+        "y": -3372.6,
+        "hash": "4ddc7cc10d51ea8c"
+      },
+      "catalog-unique-weapon-054": {
+        "name": "Mossy Mediator",
+        "group": "Оружие",
+        "x": -6436,
+        "y": -6349,
+        "hash": "13feeadd58fc8d26"
+      },
+      "catalog-unique-weapon-055": {
+        "name": "Star Spangled 556",
+        "group": "Оружие",
+        "x": -1797,
+        "y": -2475,
+        "hash": "8d3bf08adef71c34"
+      },
+      "catalog-unique-weapon-056": {
+        "name": "Bruiser Super400",
+        "group": "Оружие",
+        "x": -1262,
+        "y": 647,
+        "hash": "25f116664f0697e2"
+      },
+      "catalog-unique-weapon-057": {
+        "name": "Nitepower AZ1200",
+        "group": "Оружие",
+        "x": -2577,
+        "y": 1376,
+        "hash": "047eca69d1e8fd34"
+      },
+      "catalog-unique-weapon-058": {
+        "name": "Backdoor Hobo",
+        "group": "Оружие",
+        "x": -1131,
+        "y": 1320,
+        "hash": "b8bc889504778b5a"
+      },
+      "catalog-unique-weapon-059": {
+        "name": "Watcher Pro Moreland 850",
+        "group": "Оружие",
+        "x": -2025,
+        "y": 2814,
+        "hash": "40d09fa3ced10e9f"
+      },
+      "catalog-unique-weapon-060": {
+        "name": "Neon Sunset Type 9",
+        "group": "Оружие",
+        "x": -1367,
+        "y": -594,
+        "hash": "09b38fe9497e3190"
+      },
+      "catalog-unique-weapon-061": {
+        "name": "Moneymaker W-10",
+        "group": "Оружие",
+        "x": -1187,
+        "y": -1196,
+        "hash": "d41b793fee6316c3"
+      },
+      "catalog-unique-weapon-062": {
+        "name": "Honky Tonk Mustang .357",
+        "group": "Оружие",
+        "x": -1771,
+        "y": -2475,
+        "hash": "e011c1bc854add43"
+      },
+      "catalog-unique-weapon-063": {
+        "name": "Iron & Oak WCR-1",
+        "group": "Оружие",
+        "x": -270,
+        "y": 1846,
+        "hash": "2560baf938729a1d"
+      },
+      "catalog-unique-weapon-064": {
+        "name": "Rogue Alpha DRX",
+        "group": "Оружие",
+        "x": -667,
+        "y": 217,
+        "hash": "75b65f00692c011d"
+      },
+      "catalog-unique-weapon-065": {
+        "name": "Nite Raptor K17",
+        "group": "Оружие",
+        "x": -2551,
+        "y": 1376,
+        "hash": "942ab5d72ebff8ff"
+      },
+      "catalog-unique-weapon-066": {
+        "name": "Sand Storm ES9",
+        "group": "Оружие",
+        "x": -2335,
+        "y": -3401,
+        "hash": "56de6d1b9efd4523"
+      },
+      "catalog-unique-weapon-067": {
+        "name": "The Silver 1922",
+        "group": "Оружие",
+        "x": -2349,
+        "y": -3391,
+        "hash": "de1cc96fae08148e"
+      },
+      "catalog-unique-weapon-068": {
+        "name": "Dazzler DW-9",
+        "group": "Оружие",
+        "x": -244,
+        "y": 1846,
+        "hash": "d8e71f9951eb534f"
+      },
+      "catalog-weapon-spawn-105": {
+        "name": "Copperheads W-14",
+        "group": "Оружие",
+        "x": -910,
+        "y": 6906,
+        "hash": "c81d458d670908fc"
+      },
+      "catalog-unique-weapon-071": {
+        "name": "Brainwasher 1922",
+        "group": "Оружие",
+        "x": -5674,
+        "y": -1558,
+        "hash": "0dfd10f3d8ca60b5"
+      },
+      "catalog-luxury-watch-028": {
+        "name": "B&G Ark Royal — сейф в доме игрока в VR",
+        "group": "Часы",
+        "x": -2585,
+        "y": 4100,
+        "hash": "47c843e75be56fc7"
+      },
+      "catalog-standout-vehicle-295": {
+        "name": "Vapid Murica Dominator",
+        "group": "Машины из контейнеров",
+        "x": 499,
+        "y": -727,
+        "hash": "46eec7e36e2e5ff9"
+      },
+      "catalog-unique-weapon-079": {
+        "name": "Hunter's Laird 350",
+        "group": "Оружие",
+        "x": -4674,
+        "y": -3696.5,
+        "hash": "95a089a6052a3caa"
+      },
+      "catalog-unique-weapon-073": {
+        "name": "Mister Mangrove Laird 350",
+        "group": "Оружие",
+        "x": -3298,
+        "y": -5100,
+        "hash": "c4f1491595fa3021"
+      },
+      "catalog-unique-weapon-080": {
+        "name": "Midlife Crisis VF5",
+        "group": "Оружие",
+        "x": -4399,
+        "y": 5560,
+        "hash": "c922248b69881e6c"
+      },
+      "catalog-unique-weapon-082": {
+        "name": "Candy Suxxx Bat",
+        "group": "Оружие",
+        "x": -1052.5,
+        "y": -2673.9,
+        "hash": "5de9ae5226afb6f4"
+      },
+      "catalog-vehicle-spawn-124": {
+        "name": "Maibatsu Blue Drake Penumbra",
+        "group": "Машины из контейнеров",
+        "x": -6654,
+        "y": 2669,
+        "hash": "66578d11c80964d5"
+      },
+      "catalog-unique-weapon-076": {
+        "name": "Cursed Knife",
+        "group": "Оружие",
+        "x": 961,
+        "y": 6366,
+        "hash": "4431ab29505d7793"
+      },
+      "catalog-vehicle-spawn-098": {
+        "name": "Grotti Dolce Vita RSX",
+        "group": "Машины",
+        "x": -1170,
+        "y": -2501,
+        "hash": "4ab9fdb8b4e27cc0"
+      },
+      "catalog-unique-weapon-078": {
+        "name": "CPD Moreland 850",
+        "group": "Оружие",
+        "x": -6938,
+        "y": 197,
+        "hash": "fd8d4abece4dc77f"
+      },
+      "catalog-standout-vehicle-299": {
+        "name": "Albany Sunrise Emperor",
+        "group": "Машины",
+        "x": -394,
+        "y": 2245,
+        "hash": "15745192251ac90c"
+      },
+      "catalog-unique-weapon-083": {
+        "name": "Low Point Nipper .38",
+        "group": "Оружие",
+        "x": -1311,
+        "y": 442,
+        "hash": "9e4af3c8471a569d"
+      },
+      "catalog-vehicle-spawn-153": {
+        "name": "Invetero Coquette Classic (Raul's)",
+        "group": "Машины",
+        "x": -342,
+        "y": 1673,
+        "hash": "ce5ada7cc9284b13"
+      },
+      "catalog-vehicle-spawn-168": {
+        "name": "Maibatsu Sunset Sanchez",
+        "group": "Машины",
+        "x": -5230,
+        "y": 7135,
+        "hash": "0d04fdb87d845e88"
+      },
+      "catalog-unique-weapon-084": {
+        "name": "EJ's K17",
+        "group": "Оружие",
+        "x": -4814,
+        "y": 4899,
+        "hash": "432f04b4191fbc49"
+      },
+      "catalog-standout-vehicle-300": {
+        "name": "Buckingham Diamond Jubilee",
+        "group": "Машины",
+        "x": -7404,
+        "y": 372,
+        "hash": "58f194650f6d057f"
+      },
+      "catalog-unique-weapon-087": {
+        "name": "Brian's 1922",
+        "group": "Оружие",
+        "x": -2321,
+        "y": -3425,
+        "hash": "bceadb4dec36e323"
+      },
+      "catalog-unique-weapon-088": {
+        "name": "Furry DW-9",
+        "group": "Оружие",
+        "x": 750,
+        "y": 559,
+        "hash": "e6f38fac5988784e"
+      },
+      "catalog-standout-vehicle-302": {
+        "name": "Maibatsu Independence Boomazoom",
+        "group": "Машины",
+        "x": -2432,
+        "y": 4176,
+        "hash": "7649dfc843deda4f"
+      },
+      "catalog-luxury-watch-043": {
+        "name": "B&G Ark Royal Ashore (Silver) — южный пляж",
+        "group": "Часы",
+        "x": 1918,
+        "y": -1638,
+        "hash": "b3a8494bfae23686"
+      },
+      "catalog-unique-weapon-086": {
+        "name": "Raul's 1922",
+        "group": "Оружие",
+        "x": -336,
+        "y": 1673,
+        "hash": "7d6322697246a80d"
+      },
+      "catalog-standout-vehicle-301": {
+        "name": "Declasse Akane (Anime wrap)",
+        "group": "Машины",
+        "x": -6639,
+        "y": 82,
+        "hash": "664464548b0cc1b9"
+      },
+      "catalog-unique-weapon-089": {
+        "name": "Dumpster K17 MCD",
+        "group": "Оружие",
+        "x": -1384,
+        "y": -1199,
+        "hash": "6a93f625486ce300"
+      },
+      "catalog-unique-weapon-090": {
+        "name": "Gun Nut SMS-01",
+        "group": "Оружие",
+        "x": -3256.2,
+        "y": 4083,
+        "hash": "29ff1950e036e823"
+      },
+      "catalog-luxury-watch-044": {
+        "name": "Novak Argonaut",
+        "group": "Часы",
+        "x": -7450,
+        "y": 359,
+        "hash": "d532fb8312f1fee4"
+      },
+      "catalog-unique-weapon-092": {
+        "name": "DWNPLY's K17",
+        "group": "Оружие",
+        "x": 1976,
+        "y": 1166,
+        "hash": "9111cb0762bc92db"
+      },
+      "catalog-unique-weapon-094": {
+        "name": "Tyrone's W-10",
+        "group": "Оружие",
+        "x": -818,
+        "y": 1431,
+        "hash": "1b6ce318f1e068cb"
+      },
+      "catalog-vehicle-spawn-093": {
+        "name": "Emperor Vectre",
+        "group": "Машины",
+        "x": 64,
+        "y": 3721,
+        "hash": "181d8173d91bc508"
+      },
+      "catalog-scoop-container-005": {
+        "name": "Контейнер SCOOP — Wyman kit car",
+        "group": "Машины из контейнеров",
+        "x": -7752,
+        "y": 3174,
+        "hash": "dd4f1b7a50b8c3e2"
+      },
+      "catalog-scoop-container-136": {
+        "name": "Контейнер SCOOP — ’72 Cliffhanger",
+        "group": "Машины из контейнеров",
+        "x": -160,
+        "y": -927,
+        "hash": "6858c26c6ba20805"
+      },
+      "requested-fathom-fr36-28749-31114": {
+        "name": "Fathom FR36",
+        "group": "Машины",
+        "x": -2009.5,
+        "y": 827,
+        "hash": "35ac058c80aa1af5"
+      },
+      "requested-fathom-fr36-32286-27280": {
+        "name": "Fathom FR36",
+        "group": "Машины",
+        "x": -241,
+        "y": 2744,
+        "hash": "73e3860d460b0b27"
+      },
+      "requested-fathom-fr36-30771-40793": {
+        "name": "Fathom FR36",
+        "group": "Машины",
+        "x": -998.5,
+        "y": -4012.5,
+        "hash": "cafb8af3e04e5827"
+      },
+      "requested-fathom-fr36-32423-28769": {
+        "name": "Fathom FR36",
+        "group": "Машины",
+        "x": -172.5,
+        "y": 1999.5,
+        "hash": "0c2f3f094abe1b07"
+      },
+      "requested-fathom-fr36-19118-28447": {
+        "name": "Fathom FR36",
+        "group": "Машины",
+        "x": -6825,
+        "y": 2160.5,
+        "hash": "6d9fdb15739ff7a2"
+      },
+      "requested-fathom-fr36-19335-28186": {
+        "name": "Fathom FR36",
+        "group": "Машины",
+        "x": -6716.5,
+        "y": 2291,
+        "hash": "8e88979efc81f2c0"
+      },
+      "requested-fathom-fr36-30226-20200": {
+        "name": "Fathom FR36",
+        "group": "Машины",
+        "x": -1271,
+        "y": 6284,
+        "hash": "171c32252e03ff40"
+      },
+      "requested-karin-feroci-98-30717-30293": {
+        "name": "Karin ’98 Feroci",
+        "group": "Машины",
+        "x": -1025.5,
+        "y": 1237.5,
+        "hash": "e32db30b212c28b2"
+      },
+      "requested-karin-feroci-98-29968-31961": {
+        "name": "Karin ’98 Feroci",
+        "group": "Машины",
+        "x": -1400,
+        "y": 403.5,
+        "hash": "acb2c0610f49de36"
+      },
+      "requested-karin-feroci-98-30157-31919": {
+        "name": "Karin ’98 Feroci",
+        "group": "Машины",
+        "x": -1305.5,
+        "y": 424.5,
+        "hash": "9a284f0c322ace73"
+      },
+      "requested-karin-feroci-98-36380-31284": {
+        "name": "Karin ’98 Feroci",
+        "group": "Машины",
+        "x": 1806,
+        "y": 742,
+        "hash": "1f0b98b53503c0ac"
+      },
+      "requested-karin-feroci-98-19643-25872": {
+        "name": "Karin ’98 Feroci",
+        "group": "Машины",
+        "x": -6562.5,
+        "y": 3448,
+        "hash": "c0a2f0b5d6b587bd"
+      },
+      "requested-karin-feroci-98-30057-31665": {
+        "name": "Karin ’98 Feroci",
+        "group": "Машины",
+        "x": -1355.5,
+        "y": 551.5,
+        "hash": "2b7e1e19c462847e"
+      },
+      "requested-karin-feroci-98-30231-34024": {
+        "name": "Karin ’98 Feroci",
+        "group": "Машины",
+        "x": -1268.5,
+        "y": -628,
+        "hash": "3c91c6eddd779f5b"
+      },
+      "requested-emperor-vectre-35996-32167": {
+        "name": "Emperor Vectre",
+        "group": "Машины",
+        "x": 1614,
+        "y": 300.5,
+        "hash": "9c31f85a03061546"
+      },
+      "requested-emperor-vectre-29701-37053": {
+        "name": "Emperor Vectre",
+        "group": "Машины",
+        "x": -1533.5,
+        "y": -2142.5,
+        "hash": "a8e958449313853b"
+      },
+      "requested-emperor-vectre-29545-37024": {
+        "name": "Emperor Vectre",
+        "group": "Машины",
+        "x": -1611.5,
+        "y": -2128,
+        "hash": "c263de719a6cbf60"
+      },
+      "requested-emperor-vectre-29606-36916": {
+        "name": "Emperor Vectre",
+        "group": "Машины",
+        "x": -1581,
+        "y": -2074,
+        "hash": "d4ac64d0b947e02b"
+      },
+      "hair-barnacle-beauties": {
+        "name": "Barnacle Beauties",
+        "group": "Салоны красоты",
+        "x": -3194.667,
+        "y": -6706.667,
+        "hash": "9daa1d696ea18d28"
+      },
+      "hair-lori-scott": {
+        "name": "Lori Scott Hair & Beauty",
+        "group": "Салоны красоты",
+        "x": -4954.667,
+        "y": -3368,
+        "hash": "f5ce6f0858bb5834"
+      },
+      "hair-hair-by-clair": {
+        "name": "Hair By Clair",
+        "group": "Салоны красоты",
+        "x": -6933.333,
+        "y": 168,
+        "hash": "3ee5d7b810cdd0cd"
+      },
+      "hair-kurts": {
+        "name": "Kurt’s Barber Shop",
+        "group": "Салоны красоты",
+        "x": -2576,
+        "y": -3560,
+        "hash": "ae4d8bad432a0dec"
+      },
+      "hair-saras": {
+        "name": "Sara’s Unisex Salon",
+        "group": "Салоны красоты",
+        "x": -2560,
+        "y": -3421.333,
+        "hash": "4d7796996a9a2678"
+      },
+      "hair-au-courant": {
+        "name": "AU Courant",
+        "group": "Салоны красоты",
+        "x": -1194.667,
+        "y": -1757.333,
+        "hash": "5b4e98702ad16f03"
+      },
+      "hair-perez": {
+        "name": "Salon Pérez",
+        "group": "Салоны красоты",
+        "x": -1050.667,
+        "y": 152,
+        "hash": "705491d8be90984a"
+      },
+      "hair-bellissima": {
+        "name": "Bellissima Hair Salon",
+        "group": "Салоны красоты",
+        "x": -2805.333,
+        "y": 754.667,
+        "hash": "0924396014bbd609"
+      },
+      "hair-belle": {
+        "name": "Salon Belle",
+        "group": "Салоны красоты",
+        "x": -1296,
+        "y": 802.667,
+        "hash": "8dae0c802c03d4f6"
+      },
+      "hair-fabiolas": {
+        "name": "Fabiola’s Unisex Salon",
+        "group": "Салоны красоты",
+        "x": -1210.667,
+        "y": 1133.333,
+        "hash": "e442dbe81777661f"
+      },
+      "hair-crosstown": {
+        "name": "Crosstown Cutz",
+        "group": "Салоны красоты",
+        "x": -624,
+        "y": 1181.333,
+        "hash": "40a7d26f7a74b938"
+      },
+      "hair-clip-fade": {
+        "name": "Clip & Fade",
+        "group": "Салоны красоты",
+        "x": -288,
+        "y": 1794.667,
+        "hash": "63a6130c95e1a9b0"
+      },
+      "hair-onyx": {
+        "name": "Onyx Salon",
+        "group": "Салоны красоты",
+        "x": -157.333,
+        "y": 2189.333,
+        "hash": "dc2c61792f4e5ca6"
+      },
+      "hair-oomph": {
+        "name": "Oomph!",
+        "group": "Салоны красоты",
+        "x": 1914.667,
+        "y": 1621.333,
+        "hash": "123ce4bb414d9794"
+      },
+      "hair-gabriel": {
+        "name": "Gabriel Wexler",
+        "group": "Салоны красоты",
+        "x": 1861.333,
+        "y": 600,
+        "hash": "32dfc886a509ea98"
+      },
+      "hair-better-you": {
+        "name": "A Better You",
+        "group": "Салоны красоты",
+        "x": -1232,
+        "y": 2888,
+        "hash": "d444fd5733ec8784"
+      },
+      "hair-pearl": {
+        "name": "Pearl House Hair Salon",
+        "group": "Салоны красоты",
+        "x": -6330.667,
+        "y": 3288,
+        "hash": "38ab802a2c4e5e10"
+      },
+      "hair-starlings": {
+        "name": "Captain Starlings Barber Shop",
+        "group": "Салоны красоты",
+        "x": -2773.333,
+        "y": 4338.667,
+        "hash": "06c0c1b579e414bc"
+      },
+      "secret-ufo-road": {
+        "name": "НЛО — 1. Встреча на обочине",
+        "group": "Секреты и бонусы",
+        "x": -5624,
+        "y": 3600,
+        "hash": "cf079f0753f59180"
+      },
+      "secret-flush-qr": {
+        "name": "Последний смыв — 1. QR-плакат No Flushers",
+        "group": "Секреты и бонусы",
+        "x": -958,
+        "y": -4003,
+        "hash": "f7dbfb44b3f3f35a"
+      },
+      "secret-flush-waffles": {
+        "name": "Последний смыв — 2. Frank’s Waffles",
+        "group": "Секреты и бонусы",
+        "x": -1216,
+        "y": -1220,
+        "hash": "f85c5254e8f2a45a"
+      },
+      "secret-route-gps-61": {
+        "name": "Портал Vice City 2002 — Старт: радиобашня",
+        "group": "Секреты и бонусы",
+        "x": -2652,
+        "y": -6032,
+        "hash": "9120a83d1a0777cd"
+      },
+      "secret-route-gps-50": {
+        "name": "Портал Vice City 2002 — Подстанция 1 · Downtown",
+        "group": "Секреты и бонусы",
+        "x": -944,
+        "y": -646,
+        "hash": "2461878e4136e853"
+      },
+      "secret-route-gps-51": {
+        "name": "Портал Vice City 2002 — Подстанция 2 · Balsero",
+        "group": "Секреты и бонусы",
+        "x": -2711,
+        "y": 977,
+        "hash": "231a9dfc0793ae04"
+      },
+      "secret-route-gps-62": {
+        "name": "Портал Vice City 2002 — Подстанция 3 · Key Lento",
+        "group": "Секреты и бонусы",
+        "x": -2057,
+        "y": -5622,
+        "hash": "fbe5fc806fcb2ef2"
+      },
+      "secret-route-gps-45": {
+        "name": "Портал Vice City 2002 — Подстанция 4 · Север Vice Beach",
+        "group": "Секреты и бонусы",
+        "x": 1044,
+        "y": 2263,
+        "hash": "dfe5b9cf7f956d6b"
+      },
+      "secret-route-gps-52": {
+        "name": "Портал Vice City 2002 — Подстанция 5 · La Perle",
+        "group": "Секреты и бонусы",
+        "x": -598,
+        "y": 1547,
+        "hash": "42dcafeee45a3245"
+      },
+      "secret-route-gps-76": {
+        "name": "Портал Vice City 2002 — Подстанция 6 · Port Gellhorn",
+        "group": "Секреты и бонусы",
+        "x": -6488,
+        "y": 3475,
+        "hash": "9cc5565757003d1b"
+      },
+      "secret-route-gps-56": {
+        "name": "Портал Vice City 2002 — Подстанция 7 · Hamlet",
+        "group": "Секреты и бонусы",
+        "x": -2193,
+        "y": -3392,
+        "hash": "2c0aa73d38918d19"
+      },
+      "secret-route-gps-85": {
+        "name": "Портал Vice City 2002 — Подстанция 8 · Gloriana Key",
+        "group": "Секреты и бонусы",
+        "x": 727,
+        "y": -1358,
+        "hash": "a47581dcaaa87be5"
+      },
+      "secret-route-gps-57": {
+        "name": "Портал Vice City 2002 — Подстанция 9 · Запад Hamlet",
+        "group": "Секреты и бонусы",
+        "x": -2997,
+        "y": -3168,
+        "hash": "2f197cd4256f3e5d"
+      },
+      "secret-route-gps-75": {
+        "name": "Портал Vice City 2002 — Подстанция 10 · Port Gellhorn",
+        "group": "Секреты и бонусы",
+        "x": -6484,
+        "y": 2728,
+        "hash": "816c5124671773dd"
+      },
+      "secret-route-gps-55": {
+        "name": "Портал Vice City 2002 — Подстанция 11 · Hamlet",
+        "group": "Секреты и бонусы",
+        "x": -2829,
+        "y": -3588,
+        "hash": "51ee6b39555aec50"
+      },
+      "secret-route-gps-67": {
+        "name": "Портал Vice City 2002 — Подстанция 12 · Breakwater Quarry",
+        "group": "Секреты и бонусы",
+        "x": -3760,
+        "y": -1703,
+        "hash": "03fb9f2a0c8723a0"
+      },
+      "secret-route-gps-95": {
+        "name": "Портал Vice City 2002 — Финал: реактор 2",
+        "group": "Секреты и бонусы",
+        "x": -1585,
+        "y": -3610,
+        "hash": "71521a7886b448e4"
+      }
+    },
+    "secrets": {
+      "secret-berry": {
+        "name": "Клубника Кайла",
+        "hash": "f45c0815d6a8f4e9"
+      },
+      "secret-hell": {
+        "name": "Круги ада",
+        "hash": "d3fd9d1c569976d7"
+      },
+      "secret-ufo": {
+        "name": "НЛО: встреча → сон → лаборатория",
+        "hash": "e49389f3dcb606bf"
+      },
+      "secret-flush": {
+        "name": "Последний смыв",
+        "hash": "7cd4f01306bb9b83"
+      },
+      "secret-1010": {
+        "name": "Пять работ 1010 и секретный Cheetah",
+        "hash": "c9f85ed4e5f36c75"
+      },
+      "secret-growler": {
+        "name": "Ноутбук Буби и розовый Growler",
+        "hash": "93dc6254f5c593b1"
+      },
+      "secret-bunker": {
+        "name": "Президентские бункеры и танк",
+        "hash": "e1dd87bdc3cb73f2"
+      },
+      "secret-crab": {
+        "name": "Крабовая станция: три замка",
+        "hash": "b8335d4d05a7e83f"
+      },
+      "secret-tags": {
+        "name": "10 меток No Flusher → Thrax",
+        "hash": "3d6142bbd6444326"
+      },
+      "secret-portal": {
+        "name": "Портал в Vice City 2002",
+        "hash": "cee14591dce60431"
+      }
+    },
+    "bugs": {
+      "Перчатки Mall Rats": {
+        "name": "Перчатки Mall Rats",
+        "hash": "56c968aa326a07ef"
+      },
+      "Жёлтые перчатки химзащиты": {
+        "name": "Жёлтые перчатки химзащиты",
+        "hash": "cb591376134ff7d8"
+      },
+      "Маска с черепом — Skull Bandana": {
+        "name": "Маска с черепом — Skull Bandana",
+        "hash": "cc069223f9d3acbb"
+      },
+      "Сохранение миссионного костюма": {
+        "name": "Сохранение миссионного костюма",
+        "hash": "0853974bc0c1b739"
+      },
+      "Увеличение стоимости сумки": {
+        "name": "Увеличение стоимости сумки",
+        "hash": "aa07028cdf4d5faa"
+      },
+      "Apollo Aggregates — повторный сбор": {
+        "name": "Apollo Aggregates — повторный сбор",
+        "hash": "d30ae30e7c3600b5"
+      },
+      "Truffade Thrax Эндрю Ноуда": {
+        "name": "Truffade Thrax Эндрю Ноуда",
+        "hash": "01f9374b5f8ed195"
+      },
+      "Зависший счётчик сумок в багажнике": {
+        "name": "Зависший счётчик сумок в багажнике",
+        "hash": "0fe38ac4988ffcb6"
+      },
+      "Проход сквозь стены": {
+        "name": "Проход сквозь стены",
+        "hash": "dbffacbfec585f7b"
+      }
+    }
+  }
 }
