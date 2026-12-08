@@ -102,3 +102,10 @@ body aside .vr-rank-head:hover .vr-career-art{filter:drop-shadow(0 0 7px color-m
 @keyframes vr-metal-sweep{0%,14%{transform:translateX(0);opacity:0}20%{opacity:.9}49%{transform:translateX(245px);opacity:.85}55%,100%{transform:translateX(245px);opacity:0}}
 @keyframes vr-spark-flash{0%,12%,35%,100%{opacity:0;transform:scale(.3)}22%{opacity:.94;transform:scale(1.2)}28%{opacity:.45;transform:scale(.75)}}
 @media(prefers-reduced-motion:reduce){.vr-emblem-effects,.vr-emblem-sparks{display:none!important}.vr-emblem-sheen,.vr-emblem-sparks path{animation:none!important}body aside .vr-rank-head .vr-career-art{transition:none!important}}
+
+/* Wider crest viewport gives each successive shoulder feather room. */
+.vr-rank-emblem{aspect-ratio:136/132}
+body .vr-career-history{margin-top:12px;padding-top:9px}
+body .vr-career-history>summary{min-height:28px;line-height:1.4;padding:4px 0;margin:0}
+body .vr-career-history[open]>summary{margin-bottom:5px}
+body .vr-career-note{margin:7px 0 0!important;line-height:1.45}
