@@ -119,6 +119,176 @@
       ],
       "source": "https://gta6fashion.com/items/vc-narcos-cap",
       "image": "https://gta6fashion.com/frames/gf-13fd4a92.webp"
+    },
+    {
+      "id": "vice-city-manatees-jersey",
+      "name": "Футболка Vice City Manatees",
+      "en": "Vice City Manatees Jersey",
+      "who": [
+        "jason",
+        "lucia"
+      ],
+      "zone": "Верх",
+      "type": "Футбольные майки",
+      "price": 119,
+      "stores": [
+        {
+          "name": "Eris",
+          "region": "Даунтаун",
+          "price": 119
+        }
+      ],
+      "variants": [
+        {
+          "name": "Неоново-розовый",
+          "image": "https://gta6fashion.com/frames/gf-ac401bca.webp"
+        },
+        {
+          "name": "Чёрный",
+          "image": "https://gta6fashion.com/frames/gf-2b3499c1.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/vice-city-manatees-jersey",
+      "image": "https://gta6fashion.com/frames/gf-ac401bca.webp"
+    },
+    {
+      "id": "vice-city-flamingos-jersey",
+      "name": "Бейсбольная рубашка Vice City Flamingos",
+      "en": "Vice City Flamingos Jersey",
+      "who": [
+        "jason",
+        "lucia"
+      ],
+      "zone": "Верх",
+      "type": "Бейсбольные майки",
+      "price": 119,
+      "stores": [
+        {
+          "name": "Eris",
+          "region": "Даунтаун",
+          "price": 119
+        }
+      ],
+      "variants": [
+        {
+          "name": "Белый и ярко-розовый",
+          "image": "https://gta6fashion.com/frames/gf-91928f85.webp"
+        },
+        {
+          "name": "Чёрный и ярко-розовый",
+          "image": "https://gta6fashion.com/frames/gf-9fd42c08.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/vice-city-flamingos-jersey",
+      "image": "https://gta6fashion.com/frames/gf-91928f85.webp"
+    },
+    {
+      "id": "eris-origins-cutout-top",
+      "name": "Топ с вырезом Eris Origins",
+      "en": "Eris Origins Cutout Top",
+      "who": [
+        "lucia"
+      ],
+      "zone": "Верх",
+      "type": "Кроп-топы",
+      "price": 45,
+      "stores": [
+        {
+          "name": "Eris",
+          "region": "Даунтаун",
+          "price": 45
+        }
+      ],
+      "variants": [
+        {
+          "name": "Серый меланж",
+          "image": "https://gta6fashion.com/frames/gf-0a3f0994.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/eris-origins-cutout-top",
+      "image": "https://gta6fashion.com/frames/gf-0a3f0994.webp"
+    },
+    {
+      "id": "eris-origins-shorts",
+      "name": "Шорты Eris Origins",
+      "en": "Eris Origins Shorts",
+      "who": [
+        "lucia"
+      ],
+      "zone": "Шорты",
+      "type": "Спортивные шорты",
+      "price": 40,
+      "stores": [
+        {
+          "name": "Eris",
+          "region": "Даунтаун",
+          "price": 40
+        }
+      ],
+      "variants": [
+        {
+          "name": "Тёмно-красный",
+          "image": "https://gta6fashion.com/frames/gf-f2e9d4ed.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/eris-origins-shorts",
+      "image": "https://gta6fashion.com/frames/gf-f2e9d4ed.webp"
+    },
+    {
+      "id": "eris-strife-360-elite-lucia",
+      "name": "Кроссовки Eris Strife 360 Elite",
+      "en": "Eris Strife 360 Elite",
+      "who": [
+        "lucia"
+      ],
+      "zone": "Обувь",
+      "type": "Кроссовки",
+      "price": 225,
+      "stores": [
+        {
+          "name": "Eris",
+          "region": "Даунтаун",
+          "price": 225
+        }
+      ],
+      "variants": [
+        {
+          "name": "Тёмно-синий и чёрный",
+          "image": "https://gta6fashion.com/frames/gf-b051ed75.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/eris-strife-360-elite-lucia",
+      "image": "https://gta6fashion.com/frames/gf-b051ed75.webp"
+    },
+    {
+      "id": "eris-origins-leggings-jason",
+      "name": "Легинсы Eris Origins",
+      "en": "Eris Origins Leggings",
+      "who": [
+        "jason"
+      ],
+      "zone": "Брюки",
+      "type": "Легинсы",
+      "price": 57,
+      "stores": [
+        {
+          "name": "Eris",
+          "region": "Даунтаун",
+          "price": 57
+        }
+      ],
+      "variants": [
+        {
+          "name": "Серый меланж",
+          "image": "https://gta6fashion.com/frames/gf-44dbe88b.webp"
+        },
+        {
+          "name": "Тёмно-красный",
+          "image": "https://gta6fashion.com/frames/gf-79cdd26e.webp"
+        }
+      ],
+      "source": "https://gta6fashion.com/items/eris-origins-leggings-jason",
+      "image": "https://gta6fashion.com/frames/gf-44dbe88b.webp"
     }
   ]
 }

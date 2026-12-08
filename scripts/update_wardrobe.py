@@ -128,6 +128,16 @@ def main():
     except Exception as e:
         print("Source permission could not be verified; preserving catalog:",e)
         return
+    # Discover additional item URLs from a permitted sitemap, if provided.
+    try:
+        sitemap = get(policy,"sitemap.xml")
+        for loc in sitemap.find_all("loc"):
+            url = loc.get_text(strip=True)
+            path = urlsplit(url).path
+            if urlsplit(url).hostname == urlsplit(BASE).hostname and re.fullmatch(r"/items/[a-z0-9-]+/?", path):
+                pending.add(path.strip("/").split("/")[-1])
+    except Exception as e:
+        print("Sitemap unavailable:",e)
     for category in LISTS:
         try: pending.update(links(get(policy,"catalogue/"+category))-seen)
         except Exception as e: print("Discovery skipped",category,str(e))

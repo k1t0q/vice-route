@@ -7,6 +7,8 @@ for(const source of scripts)new vm.Script(source);
 const context=vm.createContext({window:{}});
 for(const script of scripts){vm.runInContext(script,context);if(context.window.GuideCore)break;}
 const G=context.window.GUIDE,C=context.window.GuideCore;
+// Legacy map images are now loaded on demand in the browser; load fixtures here.
+for(const [prefix,count] of [['modalMapTiles',6],['mapThumbTiles',2]])for(let i=1;i<=count;i++)vm.runInContext(readFileSync(new URL('../data/'+prefix+'-'+i+'.js',import.meta.url),'utf8'),context);
 const owners=['finds','gangs','missions','secretIndex'].flatMap(k=>G[k]);
 for(const group of ['finds','gangs','missions','secretIndex'])assert.equal(new Set(G[group].map(x=>x.id)).size,G[group].length,`${group}: duplicate IDs`);
 assert.equal(G.secretIndex.length,50);
