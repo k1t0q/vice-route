@@ -1233,7 +1233,7 @@ function appearanceHeroSelector(){
 }
 function appearanceChoices(){
  const arrow=(side)=>`<span class="appearance-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="${side==='left'?'m15 5-7 7 7 7':'m9 5 7 7-7 7'}"/></svg></span>`;
- if(appearanceIntro)return `<div class="appearance-switch appearance-choose" aria-label="Выбор персонажа"><button type="button" data-appearance-hero="jason" ${appearanceBusy?'disabled':''}>${arrow('left')}<span>Джейсон</span></button><button type="button" data-appearance-hero="lucia" ${appearanceBusy?'disabled':''}><span>Люсия</span>${arrow('right')}</button></div>`;
+ if(appearanceIntro)return `<div class="appearance-switch appearance-choose" aria-label="Выбор персонажа"><button type="button" data-appearance-hero="jason" ${appearanceBusy?'disabled':''}><span>Джейсон</span></button><button type="button" data-appearance-hero="lucia" ${appearanceBusy?'disabled':''}><span>Люсия</span></button></div>`;
  const other=appearanceHero==='jason'?'lucia':'jason',name=appearanceHero==='jason'?'Джейсон':'Люсия',otherName=other==='jason'?'Джейсон':'Люсия';
  return `<div class="appearance-switch appearance-identity"><span class="appearance-active-name">${name}</span><div class="appearance-identity-actions"><button type="button" data-appearance-home aria-label="Выбор персонажа" title="Выбор персонажа">${arrow('left')}<span>Все герои</span></button><button type="button" data-appearance-hero="${other}" ${appearanceBusy?'disabled':''}><span>${otherName}</span>${arrow('right')}</button></div></div>`;
 }
