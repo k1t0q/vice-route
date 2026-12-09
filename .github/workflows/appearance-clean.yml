@@ -1,0 +1,31 @@
+name: Clean appearance clips
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/appearance-clean.yml','scripts/clean_appearance.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare video processing
+        run: |
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          python -m pip install --quiet opencv-python-headless numpy
+      - name: Remove embedded names and stats without changing the camera
+        run: python scripts/clean_appearance.py assets/appearance assets/appearance
+      - name: Publish cleaned media
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/appearance/intro-clean.jpg assets/appearance/intro-clean-to-*.mp4 assets/appearance/*-to-clean-intro.mp4
+          git diff --cached --quiet && exit 0
+          git commit -m "Add cleaned appearance media with original framing"
+          git pull --rebase origin main
+          git push origin HEAD:main
