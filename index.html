@@ -740,6 +740,17 @@ body.appearance-view .appearance-workspace.is-reversing:not(.reverse-reveal) .ap
 body.appearance-view .appearance-workspace.is-reversing .appearance-catalog{transition:transform .28s cubic-bezier(.25,.75,.25,1)!important}
 body.appearance-view .appearance-workspace.is-intro:not(.is-transitioning) .appearance-switch button:focus-visible{outline:2px solid #fff8!important;outline-offset:-5px}
 
+</style><style id="vr-appearance-sync-v14">
+body.appearance-view .appearance-workspace.has-clean-media.is-intro:not(.is-transitioning) .appearance-switch.appearance-choose{grid-template-columns:minmax(0,30%) minmax(0,30%);padding:0 3%;box-sizing:border-box}
+body.appearance-view .appearance-workspace.has-clean-media.is-intro:not(.is-transitioning) .appearance-switch.appearance-choose button{display:flex!important;align-items:center!important;justify-content:center!important;gap:clamp(6px,.8vw,12px)!important;font-size:clamp(20px,3.2vw,54px)!important;font-weight:850!important;letter-spacing:-.055em!important;text-transform:uppercase!important;color:#fff!important;overflow:visible!important;text-shadow:0 2px 12px #26173055!important}
+body.appearance-view .appearance-workspace.has-clean-media.is-intro:not(.is-transitioning) .appearance-switch.appearance-choose button span{opacity:1!important;white-space:nowrap}
+body.appearance-view .appearance-workspace.has-clean-media.is-intro:not(.is-transitioning) .appearance-choose .appearance-arrow{width:clamp(18px,2vw,30px);height:clamp(18px,2vw,30px);min-width:clamp(18px,2vw,30px);background:#251b35a0;border:1px solid #fff4}
+body.appearance-view .appearance-workspace.has-clean-media.is-intro:not(.is-transitioning) .appearance-choose button:hover .appearance-arrow{background:#a55b91}
+body.appearance-view .appearance-workspace.is-synced:is(.is-transitioning,.is-reversing) .appearance-catalog{display:flex!important;visibility:visible!important;opacity:1!important;animation:none!important;transition:none!important;transform:translateX(var(--vr-panel-offset,0%))!important;will-change:transform}
+body.appearance-view .appearance-workspace.is-synced:is(.is-transitioning,.is-reversing) .appearance-catalog-controls,body.appearance-view .appearance-workspace.is-synced:is(.is-transitioning,.is-reversing) .appearance-catalog-scroll{opacity:1!important;visibility:visible!important}
+@media(max-width:760px){body.appearance-view .appearance-workspace.has-clean-media.is-intro:not(.is-transitioning) .appearance-switch.appearance-choose{grid-template-columns:1fr 1fr;padding:0}
+body.appearance-view .appearance-workspace.has-clean-media.is-intro:not(.is-transitioning) .appearance-switch.appearance-choose button{font-size:clamp(16px,5.5vw,24px)!important}
+body.appearance-view .appearance-workspace.is-synced:is(.is-transitioning,.is-reversing) .appearance-catalog{transform:translateY(var(--vr-panel-mobile-offset,0%))!important}}
 </style></head>
 <body class="collection-app"><div id="vr-startup" role="status" aria-live="polite"><div class="vr-boot-content"><svg class="vr-boot-art" viewBox="0 0 160 160" aria-hidden="true"><defs><linearGradient id="vr-boot-sun" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe4ae"/><stop offset=".6" stop-color="#ff91b4"/><stop offset="1" stop-color="#986ad5"/></linearGradient></defs><circle cx="80" cy="72" r="59" fill="url(#vr-boot-sun)"/><path d="M22 76h116m-113 10h110M30 96h100M39 106h82M53 116h54" stroke="#432442" stroke-width="4"/><path d="M9 123 34 113 66 116 84 108 123 114 150 125V140H9Z" fill="#141322"/><path d="M34 123q13-34 7-68L22 44 10 54 15 31 39 44 32 19 14 14 37 15 48 38 66 18 88 30 63 29 52 46 78 39 94 57 70 50 53 57 52 122ZM112 122q-7-21-3-37l-13-6-10 5 5-15 17 7 3-17 13 3-8 12 20-3 10 10-17-2-10 7 3 35Z" fill="#1a1529"/><path d="M64 123V87h12v36m2 0V75h11v48m3 0V94h9v29" fill="#30203c" stroke="#f6a0bc" stroke-width=".8"/></svg><strong class="vr-boot-title">VICE ROUTE</strong><span class="vr-boot-sub">ПУТЕВОДИТЕЛЬ ПО ЛЕОНИДЕ</span><div class="vr-boot-track" aria-hidden="true"></div><p id="vr-boot-status">Подготовка путеводителя…</p><button id="vr-boot-retry" type="button" hidden>Повторить загрузку</button><noscript>Для работы сайта необходимо включить JavaScript.</noscript></div></div><script>(function(){if(typeof document==='undefined')return;const el=document.getElementById('vr-startup'),msg=document.getElementById('vr-boot-status'),retry=document.getElementById('vr-boot-retry');const timer=setTimeout(()=>{if(!el.hidden){msg.textContent='Загрузка занимает больше времени, чем обычно.';retry.hidden=false}},12000);retry.onclick=()=>location.reload();window.VRBoot={ready(){clearTimeout(timer);el.hidden=true}}})();</script><div id="vr-career-toast" role="status" aria-live="polite" hidden></div><a class="skip-link" href="#main-content">К содержимому</a><aside><div class="vr-brand-row"><a class="brand vr-brand" href="#atlas" aria-label="VICE ROUTE — моя карта"><img src="assets/icons/vr-brand-v3.webp" alt="VICE ROUTE" width="400" height="89" decoding="async" fetchpriority="high"></a><button type="button" id="vr-career-head" class="vr-rank-head" data-view="achievements" aria-label="Карьерные награды"></button></div><div class="small muted">КОЛЛЕКЦИЯ ЛЕОНИДЫ</div><button id="mobile-menu" aria-expanded="false" aria-controls="main-nav">Меню</button><nav id="main-nav" aria-label="Разделы"><button class="nav" data-view="atlas"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2V5zm6-2v16m6-14v16"/></svg><span>Моя карта</span></button><button class="nav" data-view="missions"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10M7 3v4M16 10v4M7 17v4"/></svg><span>Миссии</span></button><button class="nav" data-view="tattoos"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20S3 14 3 8a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6-9 12-9 12zm-3-9h6m-3-3v6"/></svg><span>Внешность</span></button><button class="nav" data-view="secrets"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 3 6 6 1-4 5 1 6-6-3-6 3 1-6-4-5 6-1z"/></svg><span>Секреты</span></button><button class="nav" data-view="achievements"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v6a4 4 0 0 1-8 0zM8 5H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 2v5m-4 3h8m-6-3h4"/></svg><span>Достижения</span></button><button class="nav" data-view="news"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h4"/></svg><span>Обновления</span><i class="news-dot" id="news-dot" hidden></i></button></nav><button id="sync-open" aria-label="Синхронизация"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18H6a4 4 0 0 1-.7-7.9A7 7 0 0 1 19 9a4.5 4.5 0 0 1 0 9h-2M9 15l3-3 3 3m-3-3v9"/></svg><span>Связать устройства</span></button><div class="side-note"><span class="small mint">ТЕКУЩАЯ МИССИЯ</span><strong id="current-name"></strong><p id="current-chapter"></p><button id="continue" class="textbtn">Открыть памятку</button></div><div class="side-bottom"><button class="textbtn" data-view="audit">Источники и полнота</button><br><span id="site-updated-label">ОБНОВЛЕНО 08.12.2026</span></div></aside>
 <main id="main-content"><header><div><span class="small mint">ЛЕОНИДА / ПРОХОЖДЕНИЕ ЗАНОВО</span><h1>История идёт.<br><em>Находки остаются.</em></h1><p class="intro">Миссия за миссией. Что забрать, что закончить,<br>куда вернуться — до того, как закроется окно.</p><button class="open" id="hero-continue">Продолжить с текущей миссии</button></div><div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="grid"></div><div class="hero-type">VI<span>VICE CITY<br>FIELD NOTES</span></div></div></header>
@@ -1148,10 +1159,10 @@ function appearanceCard(t){
 }
 
 
-const appearanceMedia='assets/appearance/';
+const appearanceMedia='assets/appearance/';let appearanceCleanReady=false;const appearanceCleanPoster=new Image();appearanceCleanPoster.onload=()=>{appearanceCleanReady=true;const w=document.querySelector('.appearance-workspace');if(w&&appearanceIntro&&!appearanceBusy){const stage=w.querySelector('.appearance-stage');stage.querySelector('[data-hero-still]').src=appearanceCleanPoster.src;stage.classList.remove('is-playing');w.classList.add('has-clean-media')}};appearanceCleanPoster.src=appearanceMedia+'intro-clean.jpg';
 let appearanceBusy=false,appearanceMotionEpoch=0,appearanceResetScroll=false,appearanceIntro=true;
 function appearanceHeroSelector(){
- const portrait=appearanceIntro?'intro-hd.jpg':appearanceHero+'-hd.jpg';
+ const portrait=appearanceIntro?(appearanceCleanReady?'intro-clean.jpg':'intro-hd.jpg'):appearanceHero+'-hd.jpg';
  return `<div class="appearance-stage" aria-label="Персонажи"><div class="appearance-hero-scene"><img data-hero-still src="${appearanceMedia+portrait}" alt="" decoding="async" fetchpriority="high"><video data-hero-video muted playsinline webkit-playsinline preload="none" aria-hidden="true"></video></div></div>`;
 }
 function appearanceChoices(){
@@ -1161,7 +1172,7 @@ function appearanceChoices(){
  return `<div class="appearance-switch appearance-identity"><span class="appearance-active-name">${name}</span><div class="appearance-identity-actions"><button type="button" data-appearance-home aria-label="Выбор персонажа" title="Выбор персонажа">${arrow('left')}<span>Все герои</span></button><button type="button" data-appearance-hero="${other}" ${appearanceBusy?'disabled':''}><span>${otherName}</span>${arrow('right')}</button></div></div>`;
 }
 function appearanceShell(controls,content){
- return `<div class="appearance-workspace ${appearanceHero}${appearanceIntro?' is-intro':''}"><div class="appearance-tabs">${appearanceChoices()}</div>${appearanceHeroSelector()}<section class="appearance-catalog" ${appearanceIntro?'inert':''} aria-label="Каталог внешности"><div class="appearance-catalog-controls">${controls}</div><div class="appearance-catalog-scroll" tabindex="0" aria-label="Каталог внешности">${content}</div></section></div>`;
+ return `<div class="appearance-workspace ${appearanceHero}${appearanceIntro?' is-intro':''}${appearanceCleanReady?' has-clean-media':''}"><div class="appearance-tabs">${appearanceChoices()}</div>${appearanceHeroSelector()}<section class="appearance-catalog" ${appearanceIntro?'inert':''} aria-label="Каталог внешности"><div class="appearance-catalog-controls">${controls}</div><div class="appearance-catalog-scroll" tabindex="0" aria-label="Каталог внешности">${content}</div></section></div>`;
 }
 function prepareAppearanceIntro(host){
  if(!appearanceIntro)return;
@@ -1176,20 +1187,23 @@ function updateAppearanceContent(html){
  const scroll=old.querySelector('.appearance-catalog-scroll'),nextScroll=next.querySelector('.appearance-catalog-scroll');const focused=document.activeElement?.matches('[data-appearance-search]'),caret=focused?document.activeElement.selectionStart:null;old.querySelector('.appearance-catalog-controls').innerHTML=next.querySelector('.appearance-catalog-controls').innerHTML;if(focused){const input=old.querySelector('[data-appearance-search]');input?.focus({preventScroll:true});if(caret!==null)input?.setSelectionRange(caret,caret)}const pos=scroll.scrollTop;scroll.innerHTML=nextScroll.innerHTML;scroll.scrollTop=appearanceResetScroll?0:pos;appearanceResetScroll=false;
 }
 // Keep the same full-width camera for the poster, video and final frame.
-function appearancePlayClip(workspace,file,firstFrame,done,failed){
+function appearancePlayClip(workspace,file,firstFrame,done,failed,onFrame){
  const stage=workspace.querySelector('.appearance-stage'),scene=stage.querySelector('.appearance-hero-scene'),previous=scene.querySelector('[data-hero-video]');
  const video=previous.cloneNode(false);video.removeAttribute('data-hero-video');video.removeAttribute('src');video.muted=true;video.defaultMuted=true;video.playsInline=true;video.preload='auto';video.classList.add('appearance-next-video');scene.append(video);
- const epoch=appearanceMotionEpoch,active=()=>epoch===appearanceMotionEpoch&&workspace.isConnected;let started=false,finished=false,timer;
+ const epoch=appearanceMotionEpoch,active=()=>epoch===appearanceMotionEpoch&&workspace.isConnected;let started=false,finished=false,timer,frameId=0;
+ function stopFrame(){if(frameId){if(video.cancelVideoFrameCallback)video.cancelVideoFrameCallback(frameId);else cancelAnimationFrame(frameId);frameId=0}}
+ function tick(now,meta){if(finished||!active())return;onFrame?.(meta?.mediaTime??video.currentTime,video.duration);frameId=video.requestVideoFrameCallback?video.requestVideoFrameCallback(tick):requestAnimationFrame(tick)}
  function dispose(){video.pause();video.remove();if(active())failed()}
- function fail(){if(finished)return;finished=true;clearTimeout(timer);dispose()}
- function reveal(){if(started||finished||!active())return;started=true;video.classList.remove('appearance-next-video');video.setAttribute('data-hero-video','');previous.pause();previous.remove();stage.classList.add('is-playing');firstFrame?.()}
- function finish(){if(finished)return;if(!active()){finished=true;video.pause();video.remove();return}if(!started){fail();return}finished=true;clearTimeout(timer);video.pause();done(video)}
+ function fail(){if(finished)return;finished=true;clearTimeout(timer);stopFrame();dispose()}
+ function reveal(){if(started||finished||!active())return;started=true;video.classList.remove('appearance-next-video');video.setAttribute('data-hero-video','');previous.pause();previous.remove();stage.classList.add('is-playing');firstFrame?.();if(onFrame)tick(0,{mediaTime:video.currentTime})}
+ function finish(){if(finished)return;if(!active()){finished=true;stopFrame();video.pause();video.remove();return}if(!started){fail();return}finished=true;clearTimeout(timer);stopFrame();if(onFrame)onFrame(video.duration,video.duration);video.pause();done(video)}
  video.addEventListener('playing',()=>{if(video.requestVideoFrameCallback)video.requestVideoFrameCallback(reveal);else reveal()},{once:true});
  video.addEventListener('ended',finish,{once:true});video.addEventListener('error',fail,{once:true});video.src=appearanceMedia+file;timer=setTimeout(()=>started?finish():fail(),5500);video.play().catch(fail);
 }
+function appearancePanelFrame(workspace,hero,time,duration,reverse=false){if(!Number.isFinite(duration)||duration<=0)return;const t=reverse?duration-time:time;const start=hero==='jason'?.15:.22;const p=Math.max(0,Math.min(1,(t-start)/Math.max(.1,duration-start-.06)));const eased=p*p*(3-2*p);const offset=(1-eased)*101;workspace.style.setProperty('--vr-panel-offset',(hero==='lucia'?-offset:offset)+'%');workspace.style.setProperty('--vr-panel-mobile-offset',offset+'%')}
 function appearanceSettle(workspace,hero,video){
  appearanceHero=hero;appearanceIntro=false;appearanceBusy=false;appearanceZone='Все';appearanceQuery='';appearanceResetScroll=true;
- workspace.classList.remove('is-transitioning','motion-jason','motion-lucia','motion-panel','is-intro','is-reversing');workspace.classList.add('has-fixed-camera');
+ workspace.classList.remove('is-transitioning','motion-jason','motion-lucia','motion-panel','is-intro','is-reversing','is-synced');workspace.classList.add('has-fixed-camera');workspace.style.removeProperty('--vr-panel-offset');workspace.style.removeProperty('--vr-panel-mobile-offset');
  if(!video){const stage=workspace.querySelector('.appearance-stage');stage.classList.remove('is-playing');stage.querySelector('[data-hero-still]').src=appearanceMedia+hero+'-hd.jpg';workspace.classList.add('appearance-static-fallback')}else workspace.classList.remove('appearance-static-fallback');
  render();workspace.querySelector('.appearance-catalog').inert=false;
 }
@@ -1199,11 +1213,12 @@ function appearanceForward(workspace,to){
  const catalog=workspace.querySelector('.appearance-catalog');catalog.inert=true;
  workspace.querySelectorAll('[data-appearance-hero],[data-appearance-home]').forEach(n=>n.disabled=true);
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){appearanceSettle(workspace,to,null);return}
- appearancePlayClip(workspace,'intro-to-'+to+'.mp4',()=>workspace.classList.add('motion-panel'),v=>appearanceSettle(workspace,to,v),()=>appearanceSettle(workspace,to,null));
+ const clean=workspace.classList.contains('has-clean-media');if(clean){workspace.classList.add('is-synced');appearancePanelFrame(workspace,to,0,1.5)}
+ appearancePlayClip(workspace,(clean?'intro-clean-to-':'intro-to-')+to+'.mp4',()=>workspace.classList.add('motion-panel'),v=>appearanceSettle(workspace,to,v),()=>appearanceSettle(workspace,to,null),clean?(t,d)=>appearancePanelFrame(workspace,to,t,d):null);
 }
 function returnAppearanceIntro(next=null){
  const workspace=document.querySelector('.appearance-workspace');if(!workspace||appearanceBusy||appearanceIntro)return;
- const from=appearanceHero,epoch=++appearanceMotionEpoch;appearanceBusy=true;
+ const from=appearanceHero,epoch=++appearanceMotionEpoch,clean=workspace.classList.contains('has-clean-media');appearanceBusy=true;
  const active=()=>epoch===appearanceMotionEpoch&&workspace.isConnected;
  const stage=workspace.querySelector('.appearance-stage'),catalog=workspace.querySelector('.appearance-catalog');
  workspace.querySelectorAll('[data-appearance-hero],[data-appearance-home]').forEach(n=>n.disabled=true);
@@ -1211,7 +1226,7 @@ function returnAppearanceIntro(next=null){
  const finish=()=>{
   if(!active())return;
   appearanceIntro=true;appearanceBusy=false;appearanceQuery='';appearanceZone='Все';appearanceResetScroll=true;
-  workspace.classList.remove('is-reversing','reverse-reveal','is-transitioning','motion-panel','motion-jason','motion-lucia','appearance-static-fallback');
+  workspace.classList.remove('is-reversing','reverse-reveal','is-transitioning','motion-panel','motion-jason','motion-lucia','appearance-static-fallback','is-synced');workspace.style.removeProperty('--vr-panel-offset');workspace.style.removeProperty('--vr-panel-mobile-offset');
   render();if(next)requestAnimationFrame(()=>{if(active()&&!appearanceBusy)appearanceForward(workspace,next)});
  };
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1220,10 +1235,10 @@ function returnAppearanceIntro(next=null){
   // The game statistics are part of the video. Keep the populated catalog over
   // them until the reverse clip has reached its clean final frame.
   if(!video){
-   const still=stage.querySelector('[data-hero-still]'),poster=new Image();poster.src=appearanceMedia+'intro-hd.jpg';try{await poster.decode()}catch{}
+   const still=stage.querySelector('[data-hero-still]'),poster=new Image();poster.src=appearanceMedia+(clean?'intro-clean.jpg':'intro-hd.jpg');try{await poster.decode()}catch{}
    if(!active())return;still.src=poster.src;stage.classList.remove('is-playing');
   }
-  if(reduced){finish();return}
+  if(reduced||clean){finish();return}
   let completed=false;const complete=()=>{if(completed)return;completed=true;catalog.removeEventListener('transitionend',onEnd);finish()};
   const onEnd=e=>{if(e.target===catalog&&e.propertyName==='transform')complete()};
   catalog.addEventListener('transitionend',onEnd);
@@ -1231,7 +1246,8 @@ function returnAppearanceIntro(next=null){
  };
  if(reduced){revealIntro(null);return}
  workspace.classList.add('is-reversing','has-fixed-camera');
- appearancePlayClip(workspace,from+'-to-intro.mp4',()=>{},revealIntro,()=>revealIntro(null));
+ if(clean){workspace.classList.add('is-synced');appearancePanelFrame(workspace,from,0,1.5,true)}
+ appearancePlayClip(workspace,from+(clean?'-to-clean-intro.mp4':'-to-intro.mp4'),()=>{},revealIntro,()=>revealIntro(null),clean?(t,d)=>appearancePanelFrame(workspace,from,t,d,true):null);
 }
 function animateAppearanceHero(from,to){
  const workspace=document.querySelector('.appearance-workspace');if(!workspace||appearanceBusy||!['jason','lucia'].includes(to))return;
