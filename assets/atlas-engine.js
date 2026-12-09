@@ -34,17 +34,18 @@ function create(opts){
    p.el.hidden=false;p.el.style.cssText='';const icon=L.divIcon({className:'atlas-leaflet-pin',html:p.el,iconSize:[24,24],iconAnchor:[12,12]}),marker=L.marker(ll(p),{icon,keyboard:false,autoPanOnFocus:false,bubblingMouseEvents:false});
    const onClick=e=>click(e,()=>{const scale=current().scale,nearby=pins.filter(q=>Math.hypot(q.x-p.x,q.y-p.y)*scale<=12);if(nearby.length>1&&opts.onCluster)opts.onCluster([p.key,...nearby.filter(q=>q.key!==p.key).map(q=>q.key)]);else opts.onOpen(p.key)});
    p.el.addEventListener('click',onClick);const area=p.areaRadius?L.circle(ll(p),{radius:p.areaRadius,color:'#75d8c0',weight:2,dashArray:'6 5',fillOpacity:.08,interactive:false}).addTo(areas):null;markers.set(p.key,{marker,p,onClick,area});marker.addTo(map);return p;
-  });if(initialized){markers.get(selected)?.marker.setZIndexOffset(1000);update();}
+  });if(initialized){applyFocus();update();}
  }
  setPins(pins,selected);
  function current(){const center=map.getCenter();return{x:center.lng,y:-center.lat,scale:2**map.getZoom()}}
  // Keep every filtered place mounted. Panning and zooming only move the same
  // Leaflet nodes; no count bubbles or viewport-dependent regrouping.
  let highlighted;
- function update(){if(dead)return;if(highlighted!==selected){markers.get(highlighted)?.marker.setZIndexOffset(0);markers.get(selected)?.marker.setZIndexOffset(1000);highlighted=selected}el.classList.remove('is-moving');opts.onCamera?.(current())}
- map.on('movestart zoomstart',()=>el.classList.add('is-moving'));let updateFrame=0;function scheduleUpdate(){if(!updateFrame)updateFrame=requestAnimationFrame(()=>{updateFrame=0;update()})}map.on('moveend zoomend',scheduleUpdate);map.setView([-camera.y,camera.x],Math.log2(camera.scale),{animate:false});initialized=true;update();
+ function applyFocus(){const p=markers.get(selected)?.p;el.classList.toggle('vr-style-focus',!!p&&['tattoo','hair','shop'].some(c=>p.el.classList.contains(c)));for(const [key,entry] of markers){entry.p.el.classList.toggle('is-selected',key===selected);entry.marker.setZIndexOffset(key===selected?1000:0)}}
+ function update(){if(dead)return;if(highlighted!==selected){applyFocus();highlighted=selected}el.classList.remove('is-moving');opts.onCamera?.(current())}
+ map.on('movestart zoomstart',()=>el.classList.add('is-moving'));let updateFrame=0;function scheduleUpdate(){if(!updateFrame)updateFrame=requestAnimationFrame(()=>{updateFrame=0;update()})}map.on('moveend zoomend',scheduleUpdate);map.setView([-camera.y,camera.x],Math.log2(camera.scale),{animate:false});initialized=true;applyFocus();update();
  const resize=new ResizeObserver(()=>{map.invalidateSize({pan:false,debounceMoveend:true});map.setMinZoom(Math.log2(homeCamera(el.clientWidth,el.clientHeight).scale))});resize.observe(el);
- return{setPins,select(key){selected=key;update()},zoom:f=>map.setZoom(clamp(map.getZoom()+Math.log2(f),map.getMinZoom(),map.getMaxZoom()),{animate:true}),home(){const c=homeCamera(el.clientWidth,el.clientHeight);map.setView([-c.y,c.x],Math.log2(c.scale),{animate:false})},fly(target){const c=constrainCamera(target,el.clientWidth,el.clientHeight);map.setView([-c.y,c.x],Math.log2(c.scale),{animate:false})},camera:current,refresh:update,destroy(){dead=true;cancelAnimationFrame(updateFrame);resize.disconnect();for(const entry of markers.values())entry.p.el.removeEventListener('click',entry.onClick);map.off();map.remove()}};
+ return{setPins,select(key){selected=key;update()},zoom:f=>map.setZoom(clamp(map.getZoom()+Math.log2(f),map.getMinZoom(),map.getMaxZoom()),{animate:true}),home(){const c=homeCamera(el.clientWidth,el.clientHeight);map.setView([-c.y,c.x],Math.log2(c.scale),{animate:false})},fly(target){const c=constrainCamera(target,el.clientWidth,el.clientHeight);map.setView([-c.y,c.x],Math.log2(c.scale),{animate:false})},camera:current,refresh:update,destroy(){dead=true;el.classList.remove('vr-style-focus');cancelAnimationFrame(updateFrame);resize.disconnect();for(const entry of markers.values())entry.p.el.removeEventListener('click',entry.onClick);map.off();map.remove()}};
 }
 root.ViceAtlas={create,zoomAt,clusters,labelLayout,tileAddress,homeCamera,constrainCamera,maxScale};
 })(window);
