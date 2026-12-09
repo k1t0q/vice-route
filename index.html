@@ -582,6 +582,67 @@ body.appearance-view .appearance-workspace.is-intro .appearance-intro-portrait{w
 body.appearance-view .appearance-workspace.is-intro .appearance-hero-scene img,body.appearance-view .appearance-workspace.is-intro .appearance-hero-scene video{inset:0!important;width:100%!important;height:100%!important;transform:none!important;object-fit:contain!important;object-position:center!important}
 body.appearance-view .appearance-workspace:not(.is-intro) .appearance-stage .appearance-hero-scene img,body.appearance-view .appearance-workspace:not(.is-intro) .appearance-stage .appearance-hero-scene video{inset:0!important;width:100%!important;height:100%!important;transform:none!important;object-fit:contain!important;object-position:center!important}
 }
+</style><style id="vr-appearance-original-v7">
+body.appearance-view main>#content{margin-top:0!important;padding-top:0!important}
+body.appearance-view .appearance-workspace{background:#65456e;--hero-space:40%;isolation:isolate}
+body.appearance-view .appearance-workspace .appearance-stage{position:relative!important;inset:auto!important;grid-row:1;grid-column:1;justify-self:start;width:var(--hero-space)!important;height:100%!important;margin:0!important;background:#65456e;overflow:hidden}
+body.appearance-view .appearance-workspace.lucia .appearance-stage{justify-self:end}
+body.appearance-view .appearance-workspace .appearance-stage .appearance-hero-scene{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;visibility:visible!important}
+body.appearance-view .appearance-workspace .appearance-stage .appearance-hero-scene img,body.appearance-view .appearance-workspace .appearance-stage .appearance-hero-scene video{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:cover!important;object-position:center top!important;transform:none!important;filter:none!important}
+body.appearance-view .appearance-workspace .appearance-stage .appearance-hero-scene video{visibility:hidden;opacity:0}
+body.appearance-view .appearance-workspace .appearance-stage.is-playing .appearance-hero-scene video{visibility:visible;opacity:1}
+body.appearance-view .appearance-workspace .appearance-stage.is-playing .appearance-hero-scene img{visibility:visible!important}
+body.appearance-view .appearance-workspace.is-intro,body.appearance-view .appearance-workspace.is-transitioning{display:block!important;position:relative!important;height:100%!important}
+body.appearance-view .appearance-workspace.is-intro .appearance-stage,body.appearance-view .appearance-workspace.is-transitioning .appearance-stage{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
+body.appearance-view .appearance-workspace.is-intro .appearance-hero-scene img,body.appearance-view .appearance-workspace.is-intro .appearance-hero-scene video,body.appearance-view .appearance-workspace.is-transitioning .appearance-hero-scene img,body.appearance-view .appearance-workspace.is-transitioning .appearance-hero-scene video{object-fit:contain!important;object-position:center!important}
+body.appearance-view .appearance-workspace.is-intro .appearance-catalog,body.appearance-view .appearance-workspace.is-transitioning .appearance-catalog{display:none!important}
+body.appearance-view .appearance-workspace.is-intro .appearance-tabs{position:absolute!important;inset:0!important;padding:0!important;display:flex!important;align-items:center!important;transition:none!important}
+body.appearance-view .appearance-workspace.is-intro .appearance-switch{display:grid!important;grid-template-columns:30% 30%;justify-content:space-between;width:100%;height:100%;gap:0;pointer-events:none!important}
+body.appearance-view .appearance-workspace.is-intro .appearance-switch button{pointer-events:auto!important;display:block!important;width:100%!important;height:100%!important;min-height:0!important;background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important;transform:none!important;opacity:1!important;text-shadow:none!important}
+body.appearance-view .appearance-workspace.is-intro .appearance-switch button span{opacity:0}
+body.appearance-view .appearance-workspace.is-intro .appearance-switch button:focus-visible{outline:2px solid #fff;outline-offset:-8px}
+body.appearance-view .appearance-workspace.is-transitioning .appearance-tabs{visibility:hidden!important;pointer-events:none!important}
+body.appearance-view .appearance-workspace.is-arriving .appearance-catalog{animation:vrCatalogIn .28s ease-out both}
+@keyframes vrCatalogIn{from{opacity:0;translate:12px 0}to{opacity:1;translate:0 0}}
+body.appearance-view .appearance-workspace.is-arriving.lucia .appearance-catalog{animation-name:vrCatalogInLeft}
+@keyframes vrCatalogInLeft{from{opacity:0;translate:-12px 0}to{opacity:1;translate:0 0}}
+body.appearance-view .appearance-catalog{padding:12px 12px 10px!important;align-self:stretch!important;min-height:0!important}
+body.appearance-view .appearance-catalog-controls{padding:0!important;margin:0 0 6px!important}
+body.appearance-view .appearance-menu-row,body.appearance-view .appearance-filter-row{display:flex!important;align-items:stretch!important;flex-wrap:nowrap!important;gap:8px!important;margin:0 0 8px!important;padding:0!important}
+body.appearance-view .appearance-menu-row>* ,body.appearance-view .appearance-filter-row>*{margin:0!important;align-self:stretch!important;min-height:0!important}
+body.appearance-view .appearance-picker{border:0!important;border-top:0!important;background:transparent!important;padding:0!important;margin:0!important;min-width:0!important}
+body.appearance-view .appearance-picker summary,body.appearance-view .appearance-local-search,body.appearance-view .appearance-map-button,body.appearance-view .appearance-favorite-toggle{height:42px!important;min-height:42px!important;max-height:42px!important;box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center;margin:0!important;border-radius:9px!important}
+body.appearance-view .appearance-picker summary{justify-content:space-between!important;padding:0 12px!important}
+body.appearance-view .appearance-picker summary span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.appearance-view .appearance-menu-row .appearance-picker:first-child{flex:1 1 0!important}
+body.appearance-view .appearance-menu-row .appearance-picker:not(:first-child){flex:0 0 auto!important;min-width:112px!important}
+body.appearance-view .appearance-map-button{flex:0 0 auto!important;white-space:nowrap!important;padding:0 12px!important}
+body.appearance-view .appearance-filter-row .appearance-local-search{flex:1 1 0!important;min-width:0!important}
+body.appearance-view .appearance-filter-row .appearance-picker{flex:0 0 auto!important;min-width:112px!important;max-width:42%}
+body.appearance-view .appearance-filter-row .appearance-favorite-toggle{flex:0 0 42px!important;width:42px!important;padding:0!important}
+body.appearance-view .appearance-result-count{margin:4px 0 6px!important;line-height:1.3!important}
+body.appearance-view .appearance-catalog-scroll{padding-top:0!important}
+body.appearance-view .appearance-tabs .appearance-identity{padding:0!important}
+body.appearance-view .appearance-identity-actions button{height:42px!important;min-height:42px!important}
+@media(max-width:760px){
+ body.appearance-view .appearance-workspace:not(.is-intro):not(.is-transitioning){display:grid!important;grid-template-rows:clamp(155px,28dvh,240px) minmax(0,1fr)!important}
+ body.appearance-view .appearance-workspace:not(.is-intro):not(.is-transitioning) .appearance-stage{width:100%!important;height:100%!important;grid-row:1}
+ body.appearance-view .appearance-workspace:not(.is-intro):not(.is-transitioning) .appearance-stage .appearance-hero-scene img{object-fit:contain!important;object-position:center top!important}
+ body.appearance-view .appearance-workspace:not(.is-intro):not(.is-transitioning) .appearance-tabs{grid-row:1}
+ body.appearance-view .appearance-workspace.is-intro .appearance-hero-scene img{object-fit:cover!important;object-position:center!important}
+ body.appearance-view .appearance-workspace.is-transitioning .appearance-hero-scene video{object-fit:contain!important}
+ body.appearance-view .appearance-workspace.is-intro .appearance-tabs{align-items:flex-end!important;padding:0 12px max(18px,env(safe-area-inset-bottom))!important}
+ body.appearance-view .appearance-workspace.is-intro .appearance-switch{height:auto!important;grid-template-columns:1fr 1fr;gap:8px;pointer-events:auto!important}
+ body.appearance-view .appearance-workspace.is-intro .appearance-switch button{height:54px!important;background:#21172ed9!important;border:1px solid #fff4!important;border-radius:10px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:6px!important}
+ body.appearance-view .appearance-workspace.is-intro .appearance-switch button span{opacity:1}
+ body.appearance-view .appearance-catalog{padding:8px!important}
+ body.appearance-view .appearance-menu-row,body.appearance-view .appearance-filter-row{gap:5px!important;margin-bottom:6px!important}
+ body.appearance-view .appearance-menu-row .appearance-picker:not(:first-child),body.appearance-view .appearance-filter-row .appearance-picker{min-width:0!important}
+ body.appearance-view .appearance-picker summary{padding:0 8px!important;font-size:12px!important}
+ body.appearance-view .appearance-map-button{padding:0 8px!important;font-size:10px!important}
+ body.appearance-view .appearance-filter-row .appearance-favorite-toggle{flex-basis:40px!important;width:40px!important}
+}
+@media(prefers-reduced-motion:reduce){body.appearance-view .appearance-workspace.is-arriving .appearance-catalog{animation:none!important}}
 </style></head>
 <body class="collection-app"><div id="vr-startup" role="status" aria-live="polite"><div class="vr-boot-content"><svg class="vr-boot-art" viewBox="0 0 160 160" aria-hidden="true"><defs><linearGradient id="vr-boot-sun" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe4ae"/><stop offset=".6" stop-color="#ff91b4"/><stop offset="1" stop-color="#986ad5"/></linearGradient></defs><circle cx="80" cy="72" r="59" fill="url(#vr-boot-sun)"/><path d="M22 76h116m-113 10h110M30 96h100M39 106h82M53 116h54" stroke="#432442" stroke-width="4"/><path d="M9 123 34 113 66 116 84 108 123 114 150 125V140H9Z" fill="#141322"/><path d="M34 123q13-34 7-68L22 44 10 54 15 31 39 44 32 19 14 14 37 15 48 38 66 18 88 30 63 29 52 46 78 39 94 57 70 50 53 57 52 122ZM112 122q-7-21-3-37l-13-6-10 5 5-15 17 7 3-17 13 3-8 12 20-3 10 10-17-2-10 7 3 35Z" fill="#1a1529"/><path d="M64 123V87h12v36m2 0V75h11v48m3 0V94h9v29" fill="#30203c" stroke="#f6a0bc" stroke-width=".8"/></svg><strong class="vr-boot-title">VICE ROUTE</strong><span class="vr-boot-sub">ПУТЕВОДИТЕЛЬ ПО ЛЕОНИДЕ</span><div class="vr-boot-track" aria-hidden="true"></div><p id="vr-boot-status">Подготовка путеводителя…</p><button id="vr-boot-retry" type="button" hidden>Повторить загрузку</button><noscript>Для работы сайта необходимо включить JavaScript.</noscript></div></div><script>(function(){if(typeof document==='undefined')return;const el=document.getElementById('vr-startup'),msg=document.getElementById('vr-boot-status'),retry=document.getElementById('vr-boot-retry');const timer=setTimeout(()=>{if(!el.hidden){msg.textContent='Загрузка занимает больше времени, чем обычно.';retry.hidden=false}},12000);retry.onclick=()=>location.reload();window.VRBoot={ready(){clearTimeout(timer);el.hidden=true}}})();</script><div id="vr-career-toast" role="status" aria-live="polite" hidden></div><a class="skip-link" href="#main-content">К содержимому</a><aside><div class="vr-brand-row"><a class="brand vr-brand" href="#atlas" aria-label="VICE ROUTE — моя карта"><img src="assets/icons/vr-brand-v3.webp" alt="VICE ROUTE" width="400" height="89" decoding="async" fetchpriority="high"></a><button type="button" id="vr-career-head" class="vr-rank-head" data-view="achievements" aria-label="Карьерные награды"></button></div><div class="small muted">КОЛЛЕКЦИЯ ЛЕОНИДЫ</div><button id="mobile-menu" aria-expanded="false" aria-controls="main-nav">Меню</button><nav id="main-nav" aria-label="Разделы"><button class="nav" data-view="atlas"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2V5zm6-2v16m6-14v16"/></svg><span>Моя карта</span></button><button class="nav" data-view="missions"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10M7 3v4M16 10v4M7 17v4"/></svg><span>Миссии</span></button><button class="nav" data-view="tattoos"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20S3 14 3 8a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6-9 12-9 12zm-3-9h6m-3-3v6"/></svg><span>Внешность</span></button><button class="nav" data-view="secrets"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 3 6 6 1-4 5 1 6-6-3-6 3 1-6-4-5 6-1z"/></svg><span>Секреты</span></button><button class="nav" data-view="achievements"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v6a4 4 0 0 1-8 0zM8 5H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 2v5m-4 3h8m-6-3h4"/></svg><span>Достижения</span></button><button class="nav" data-view="news"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h4"/></svg><span>Обновления</span><i class="news-dot" id="news-dot" hidden></i></button></nav><button id="sync-open" aria-label="Синхронизация"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18H6a4 4 0 0 1-.7-7.9A7 7 0 0 1 19 9a4.5 4.5 0 0 1 0 9h-2M9 15l3-3 3 3m-3-3v9"/></svg><span>Связать устройства</span></button><div class="side-note"><span class="small mint">ТЕКУЩАЯ МИССИЯ</span><strong id="current-name"></strong><p id="current-chapter"></p><button id="continue" class="textbtn">Открыть памятку</button></div><div class="side-bottom"><button class="textbtn" data-view="audit">Источники и полнота</button><br><span id="site-updated-label">ОБНОВЛЕНО 08.12.2026</span></div></aside>
 <main id="main-content"><header><div><span class="small mint">ЛЕОНИДА / ПРОХОЖДЕНИЕ ЗАНОВО</span><h1>История идёт.<br><em>Находки остаются.</em></h1><p class="intro">Миссия за миссией. Что забрать, что закончить,<br>куда вернуться — до того, как закроется окно.</p><button class="open" id="hero-continue">Продолжить с текущей миссии</button></div><div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="grid"></div><div class="hero-type">VI<span>VICE CITY<br>FIELD NOTES</span></div></div></header>
@@ -987,7 +1048,8 @@ function appearanceCard(t){
 const appearanceMedia='assets/appearance/';
 let appearanceBusy=false,appearanceMotionEpoch=0,appearanceResetScroll=false,appearanceIntro=true;
 function appearanceHeroSelector(){
- return `<div class="appearance-stage" aria-label="Персонажи"><div class="appearance-intro-fallback" aria-hidden="true"><div class="appearance-intro-portrait jason"><img src="${appearanceMedia}jason.webp" alt="" width="960" height="446" decoding="async"></div><div class="appearance-intro-portrait lucia"><img src="${appearanceMedia}lucia.webp" alt="" width="960" height="446" decoding="async"></div></div><div class="appearance-hero-scene"><img data-hero-still src="${appearanceMedia+appearanceHero+'.webp'}" alt="" width="960" height="446" decoding="async"><video data-hero-video muted playsinline webkit-playsinline preload="none" aria-hidden="true" width="960" height="446"></video></div></div>`;
+ const portrait=appearanceIntro?'intro-hd.jpg':appearanceHero+'-hd.jpg';
+ return `<div class="appearance-stage" aria-label="Персонажи"><div class="appearance-hero-scene"><img data-hero-still src="${appearanceMedia+portrait}" alt="" decoding="async" fetchpriority="high"><video data-hero-video muted playsinline webkit-playsinline preload="none" aria-hidden="true"></video></div></div>`;
 }
 function appearanceChoices(){
  const arrow=(side)=>`<span class="appearance-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="${side==='left'?'m15 5-7 7 7 7':'m9 5 7 7-7 7'}"/></svg></span>`;
@@ -999,36 +1061,39 @@ function appearanceShell(controls,content){
  return `<div class="appearance-workspace ${appearanceHero}${appearanceIntro?' is-intro':''}"><div class="appearance-tabs">${appearanceChoices()}</div>${appearanceHeroSelector()}<section class="appearance-catalog" ${appearanceIntro?'inert':''} aria-label="Каталог внешности"><div class="appearance-catalog-controls">${controls}</div><div class="appearance-catalog-scroll" tabindex="0" aria-label="Каталог внешности">${content}</div></section></div>`;
 }
 function prepareAppearanceIntro(host){
- if(!appearanceIntro)return;const stage=host.querySelector('.appearance-stage'),video=stage?.querySelector('[data-hero-video]');if(!video||matchMedia('(max-width:760px)').matches||!video.canPlayType('video/webm; codecs="vp9"'))return;
- const visible=()=>stage.isConnected&&appearanceIntro&&!appearanceBusy;
- video.preload='auto';video.muted=true;
- video.addEventListener('loadedmetadata',()=>{if(visible()&&Number.isFinite(video.duration))video.currentTime=video.duration*.5},{once:true});
- video.addEventListener('seeked',()=>{if(visible()&&video.readyState>=2&&video.videoWidth>0){video.pause();stage.classList.add('is-playing')}},{once:true});video.addEventListener('error',()=>{if(visible())stage.classList.remove('is-playing')},{once:true});
- video.src=appearanceMedia+'jason-to-lucia.webm';video.load();
+ if(!appearanceIntro)return;
+ for(const hero of ['jason','lucia']){const image=new Image();image.src=appearanceMedia+hero+'-hd.jpg'}
 }
 function updateAppearanceContent(html){
  const host=$('#content'),old=host.querySelector(':scope>.appearance-workspace');if(!old){host.innerHTML=html;prepareAppearanceIntro(host);return}
  const template=document.createElement('template');template.innerHTML=html;const next=template.content.firstElementChild;
  if(!next?.classList.contains('appearance-workspace')){host.innerHTML=html;return}
- old.classList.toggle('is-intro',appearanceIntro);old.classList.toggle('jason',appearanceHero==='jason');old.classList.toggle('lucia',appearanceHero==='lucia');
+ old.classList.toggle('is-intro',appearanceIntro);const c=old.querySelector('.appearance-catalog');c.inert=appearanceIntro||appearanceBusy;old.classList.toggle('jason',appearanceHero==='jason');old.classList.toggle('lucia',appearanceHero==='lucia');
  old.querySelector('.appearance-tabs').innerHTML=next.querySelector('.appearance-tabs').innerHTML;
  const scroll=old.querySelector('.appearance-catalog-scroll'),nextScroll=next.querySelector('.appearance-catalog-scroll');const focused=document.activeElement?.matches('[data-appearance-search]'),caret=focused?document.activeElement.selectionStart:null;old.querySelector('.appearance-catalog-controls').innerHTML=next.querySelector('.appearance-catalog-controls').innerHTML;if(focused){const input=old.querySelector('[data-appearance-search]');input?.focus({preventScroll:true});if(caret!==null)input?.setSelectionRange(caret,caret)}const pos=scroll.scrollTop;scroll.innerHTML=nextScroll.innerHTML;scroll.scrollTop=appearanceResetScroll?0:pos;appearanceResetScroll=false;
 }
 function animateAppearanceHero(from,to){
  const workspace=document.querySelector('.appearance-workspace'),stage=workspace?.querySelector('.appearance-stage'),video=stage?.querySelector('[data-hero-video]'),still=stage?.querySelector('[data-hero-still]');
- if(!stage||!video||!still)return;
- const wasIntro=appearanceIntro,epoch=++appearanceMotionEpoch;appearanceBusy=true;let settled=false,timer,pending;
- const catalog=workspace.querySelector('.appearance-catalog');workspace.classList.add('is-transitioning');catalog.inert=true;
- const buttons=()=>document.querySelectorAll('[data-appearance-hero]').forEach(n=>n.disabled=appearanceBusy);buttons();
+ if(!stage||!video||!still||appearanceBusy)return;
+ const epoch=++appearanceMotionEpoch;appearanceBusy=true;let settled=false,timer;
+ const catalog=workspace.querySelector('.appearance-catalog');catalog.inert=true;
  const active=()=>epoch===appearanceMotionEpoch&&stage.isConnected;
- const finish=async()=>{if(settled)return;settled=true;clearTimeout(timer);if(!active())return;const target=appearanceMedia+to+'.webp';if(!still.src.endsWith(target)){const prepared=new Image();prepared.src=target;try{await prepared.decode()}catch{}if(!active())return;still.src=prepared.src;try{await still.decode()}catch{}}if(!active())return;stage.classList.remove('is-playing');stage.querySelectorAll('video').forEach(v=>v.pause());appearanceHero=to;appearanceIntro=false;appearanceZone='Все';appearanceBusy=false;appearanceLimit=48;appearanceResetScroll=true;render();requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!active())return;workspace.classList.remove('is-transitioning');catalog.inert=false;buttons()}))};
- let fallbackStarted=false;
- const fallback=async()=>{if(settled||fallbackStarted)return;fallbackStarted=true;clearTimeout(timer);if(pending&&pending!==video){pending.pause();pending.remove()}const img=new Image();img.src=appearanceMedia+to+'.webp';try{await img.decode()}catch{}if(!active())return;still.src=img.src;try{await still.decode()}catch{}if(!active())return;stage.classList.remove('is-playing');video.pause();if(!stage.querySelector('[data-hero-video]'))stage.querySelector('.appearance-hero-scene').append(video);finish()};
- if(matchMedia('(prefers-reduced-motion: reduce)').matches||!video.canPlayType('video/webm; codecs="vp9"')){fallback();return}
- const next=video.cloneNode(false);pending=next;next.removeAttribute('src');next.playsInline=true;next.defaultMuted=true;next.muted=true;next.style.visibility='hidden';next.style.zIndex='2';video.after(next);
- next.addEventListener('playing',()=>{const present=()=>{if(!active()||fallbackStarted){next.pause();next.remove();return}next.style.visibility='';next.style.zIndex='';stage.classList.add('is-playing');video.pause();video.remove()};if(next.requestVideoFrameCallback)next.requestVideoFrameCallback(present);else requestAnimationFrame(present)},{once:true});
- next.addEventListener('ended',()=>{if(!fallbackStarted)finish()},{once:true});next.addEventListener('error',fallback,{once:true});
- next.muted=true;next.src=appearanceMedia+(wasIntro?(to==='jason'?'lucia-to-jason':'jason-to-lucia'):from+'-to-'+to)+'.webm';timer=setTimeout(fallback,8000);if(wasIntro){next.preload='auto';next.addEventListener('loadedmetadata',()=>{if(!active()||fallbackStarted)return;if(Number.isFinite(next.duration)){next.addEventListener('seeked',()=>{if(active()&&!fallbackStarted)next.play().catch(fallback)},{once:true});next.currentTime=next.duration*.5}else next.play().catch(fallback)},{once:true});next.load()}else next.play().catch(fallback);
+ const target=appearanceMedia+to+'-hd.jpg',prepared=new Image();prepared.src=target;
+ const finish=async()=>{
+  if(settled)return;settled=true;clearTimeout(timer);try{await prepared.decode()}catch{}if(!active())return;
+  video.pause();appearanceHero=to;appearanceIntro=false;appearanceZone='Все';appearanceBusy=false;appearanceLimit=48;appearanceResetScroll=true;appearanceQuery='';
+  still.src=target;stage.classList.remove('is-playing');workspace.classList.remove('is-transitioning','is-intro');workspace.classList.add('is-arriving');
+  render();catalog.inert=false;
+  setTimeout(()=>{if(active())workspace.classList.remove('is-arriving')},320);
+ };
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches||!video.canPlayType('video/mp4')){finish();return}
+ workspace.classList.add('is-transitioning');workspace.querySelectorAll('[data-appearance-hero],[data-appearance-home]').forEach(n=>n.disabled=true);
+ if(!appearanceIntro)still.src=appearanceMedia+'intro-hd.jpg';
+ video.defaultMuted=true;video.muted=true;video.playsInline=true;
+ const reveal=()=>{if(active()&&!settled)stage.classList.add('is-playing')};
+ video.addEventListener('playing',()=>{if(video.requestVideoFrameCallback)video.requestVideoFrameCallback(reveal);else reveal()},{once:true});
+ video.addEventListener('ended',finish,{once:true});video.addEventListener('error',finish,{once:true});
+ video.src=appearanceMedia+'intro-to-'+to+'.mp4';timer=setTimeout(finish,5500);video.play().catch(finish);
 }
 
 const appearanceChevron='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m7 10 5 5 5-5"/></svg>';
@@ -1037,7 +1102,7 @@ function appearancePicker(label,options,attr,selected,search=false){
 }
 function appearanceSearchHtml(){return `<label class="appearance-local-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.2 15.2 4.3 4.3"/></svg><input type="text" data-appearance-search autocomplete="off" aria-label="Поиск внешности" placeholder="${appearanceMode==='salons'&&styleSection!=='clothes'?'Найти салон…':styleSection==='clothes'?'Найти одежду…':styleSection==='hair'?'Найти причёску…':'Найти татуировку…'}" value="${esc(appearanceQuery)}"><button type="button" data-appearance-clear aria-label="Очистить поиск">×</button></label>`}
 document.addEventListener('input',e=>{const n=e.target;if(n.matches('[data-appearance-search]')&&view==='tattoos'){appearanceQuery=n.value;appearanceLimit=48;appearanceResetScroll=true;render()}else if(n.matches('[data-appearance-option-search]')){const q=n.value.trim().toLowerCase();n.closest('details').querySelectorAll('.appearance-options button').forEach(b=>b.hidden=!b.textContent.toLowerCase().includes(q))}});
-document.addEventListener('click',e=>{if(view!=='tattoos')return;if(e.target.closest('[data-appearance-home]')&&!appearanceBusy){appearanceIntro=true;appearanceMotionEpoch++;$('#content').innerHTML='';render();return}document.querySelectorAll('.appearance-picker[open]').forEach(p=>{if(!p.contains(e.target))p.open=false});if(e.target.closest('[data-appearance-clear]')){appearanceQuery='';appearanceLimit=48;appearanceResetScroll=true;render();document.querySelector('[data-appearance-search]')?.focus()}});
+document.addEventListener('click',e=>{if(view!=='tattoos')return;if(e.target.closest('[data-appearance-home]')&&!appearanceBusy){appearanceIntro=true;appearanceMotionEpoch++;appearanceQuery='';appearanceZone='Все';appearanceResetScroll=true;$('#content').innerHTML='';render();return}document.querySelectorAll('.appearance-picker[open]').forEach(p=>{if(!p.contains(e.target))p.open=false});if(e.target.closest('[data-appearance-clear]')){appearanceQuery='';appearanceLimit=48;appearanceResetScroll=true;render();document.querySelector('[data-appearance-search]')?.focus()}});
 document.addEventListener('keydown',e=>{if(view==='tattoos'&&e.key==='Escape')document.querySelectorAll('.appearance-picker[open]').forEach(p=>{p.open=false;p.querySelector('summary').focus()})});
 function renderTattoos(){
  if(appearanceLastSection!==styleSection){appearanceZone='Все';appearanceLimit=48;appearanceQuery='';appearanceResetScroll=true;appearanceLastSection=styleSection}
