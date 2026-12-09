@@ -699,6 +699,42 @@ body.appearance-view .appearance-workspace.is-transitioning .appearance-catalog 
 .vr-atlas-pulse{width:28px;height:28px;pointer-events:none!important;border:2px solid #ff6fba;border-radius:9px;box-shadow:0 0 10px #ff70bc80}
 @keyframes vrPinkPulse{0%{transform:scale(.83);opacity:.95}80%,100%{transform:scale(1.65);opacity:0}}
 @media(prefers-reduced-motion:reduce){.atlas-viewport .atlas-pin.is-selected:after,.vr-atlas-pulse:after{animation:none;opacity:.4}}
+</style><style id="vr-camera-and-grid-v11">
+body.appearance-view .appearance-workspace .appearance-stage,body.appearance-view .appearance-workspace.lucia .appearance-stage,body.appearance-view .appearance-workspace.is-intro .appearance-stage,body.appearance-view .appearance-workspace.is-transitioning .appearance-stage{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;justify-self:stretch!important;overflow:hidden}
+body.appearance-view .appearance-workspace .appearance-stage .appearance-hero-scene img,body.appearance-view .appearance-workspace .appearance-stage .appearance-hero-scene video,body.appearance-view .appearance-workspace.is-intro:not(.is-transitioning) .appearance-stage .appearance-hero-scene img,body.appearance-view .appearance-workspace.is-transitioning.motion-jason .appearance-stage .appearance-hero-scene video,body.appearance-view .appearance-workspace.is-transitioning.motion-lucia .appearance-stage .appearance-hero-scene video{inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center center!important;mask-image:none!important;transform:none!important}
+body.appearance-view .appearance-workspace.is-intro:not(.is-transitioning) .appearance-stage .appearance-hero-scene:before{display:none!important}
+body.appearance-view .appearance-stage .appearance-hero-scene .appearance-next-video{opacity:0!important;visibility:hidden!important}
+body.appearance-view .appearance-stage.is-playing .appearance-hero-scene video[data-hero-video]{opacity:1!important;visibility:visible!important;z-index:2}
+body.appearance-view .appearance-workspace .appearance-catalog{position:absolute!important;inset:0 0 0 auto!important;width:60%!important;height:100%!important;z-index:10!important}
+body.appearance-view .appearance-workspace.lucia .appearance-catalog{inset:0 auto 0 0!important}
+body.appearance-view .appearance-workspace.is-reversing .appearance-catalog{transition:transform .28s ease!important}
+body.appearance-view .appearance-workspace.is-reversing.reverse-reveal .appearance-catalog{transform:translateX(101%)!important;pointer-events:none!important}
+body.appearance-view .appearance-workspace.lucia.is-reversing.reverse-reveal .appearance-catalog{transform:translateX(-101%)!important}
+body.appearance-view .appearance-workspace.is-reversing .appearance-tabs{visibility:hidden!important}
+body.appearance-view .appearance-workspace:not(.is-intro) .appearance-tabs{width:40%!important;padding:14px 16px!important;align-self:end;z-index:12}
+body.appearance-view .appearance-active-name{font-size:clamp(19px,2.25vw,36px)!important;letter-spacing:-.04em}
+body.appearance-view .appearance-identity-actions{gap:14px!important;flex-wrap:nowrap}
+body.appearance-view .appearance-identity-actions button{height:28px!important;min-height:28px!important;padding:2px 0!important;border:0!important;border-radius:0!important;background:transparent!important;font-size:12px!important;box-shadow:none!important;color:#fff!important}
+body.appearance-view .appearance-identity-actions button:hover{color:#f4b9d9!important}
+body.appearance-view .appearance-identity-actions .appearance-arrow{width:16px!important;height:16px!important;min-width:16px!important;background:none!important;border:none!important}
+body.appearance-view .appearance-identity-actions .appearance-arrow svg{width:13px;height:13px}
+body .glitch-grid,body .secret-chain-grid{align-items:stretch!important}
+body .glitch-grid>.patch-card,body .secret-chain-grid>.find{align-self:stretch!important;height:100%;min-height:0;display:flex;flex-direction:column;border:1px solid var(--line)!important;box-shadow:none!important}
+body .glitch-grid>.patch-card:first-child{border-color:var(--line)!important}
+body .glitch-grid>.patch-card>.alert{border:0!important;background:transparent!important;padding:0!important;color:var(--muted);font-size:12px;line-height:1.5;margin:7px 0 13px}
+body .glitch-grid>.patch-card>details{margin-top:auto!important;margin-bottom:0!important}
+body .secret-chain-grid>.find>.card-actions{margin-top:auto}
+body .vr-atlas-pulse{width:25px;height:25px;border-width:1px;box-shadow:0 0 5px #ff70bc65}
+body .vr-atlas-pulse:after{inset:-2px;border-width:1.5px}
+@media(max-width:760px){
+ body.appearance-view .appearance-workspace .appearance-stage .appearance-hero-scene img,body.appearance-view .appearance-workspace .appearance-stage .appearance-hero-scene video,body.appearance-view .appearance-workspace.is-intro:not(.is-transitioning) .appearance-stage .appearance-hero-scene img,body.appearance-view .appearance-workspace.is-transitioning.motion-jason .appearance-stage .appearance-hero-scene video,body.appearance-view .appearance-workspace.is-transitioning.motion-lucia .appearance-stage .appearance-hero-scene video{height:clamp(155px,28dvh,240px)!important;object-fit:cover!important;object-position:center top!important}
+ body.appearance-view .appearance-workspace:not(.is-intro) .appearance-tabs{position:absolute!important;inset:0 0 auto!important;width:100%!important;height:clamp(155px,28dvh,240px)!important;display:flex!important;align-items:flex-end!important;padding:7px 10px!important}
+ body.appearance-view .appearance-workspace .appearance-catalog,body.appearance-view .appearance-workspace.lucia .appearance-catalog{inset:auto 0 0!important;width:100%!important;height:calc(100% - clamp(155px,28dvh,240px))!important}
+ body.appearance-view .appearance-workspace.is-reversing.reverse-reveal .appearance-catalog,body.appearance-view .appearance-workspace.lucia.is-reversing.reverse-reveal .appearance-catalog{transform:translateY(101%)!important}
+ body.appearance-view .appearance-workspace.is-intro:not(.is-transitioning) .appearance-tabs{padding-bottom:18px!important}
+ body.appearance-view .appearance-workspace.is-intro:not(.is-transitioning) .appearance-stage .appearance-hero-scene{background:linear-gradient(#67496f,#845682)}
+ body .glitch-grid>.patch-card h3,body .glitch-grid>.patch-card .patch-meta{min-height:0}
+}
 </style></head>
 <body class="collection-app"><div id="vr-startup" role="status" aria-live="polite"><div class="vr-boot-content"><svg class="vr-boot-art" viewBox="0 0 160 160" aria-hidden="true"><defs><linearGradient id="vr-boot-sun" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe4ae"/><stop offset=".6" stop-color="#ff91b4"/><stop offset="1" stop-color="#986ad5"/></linearGradient></defs><circle cx="80" cy="72" r="59" fill="url(#vr-boot-sun)"/><path d="M22 76h116m-113 10h110M30 96h100M39 106h82M53 116h54" stroke="#432442" stroke-width="4"/><path d="M9 123 34 113 66 116 84 108 123 114 150 125V140H9Z" fill="#141322"/><path d="M34 123q13-34 7-68L22 44 10 54 15 31 39 44 32 19 14 14 37 15 48 38 66 18 88 30 63 29 52 46 78 39 94 57 70 50 53 57 52 122ZM112 122q-7-21-3-37l-13-6-10 5 5-15 17 7 3-17 13 3-8 12 20-3 10 10-17-2-10 7 3 35Z" fill="#1a1529"/><path d="M64 123V87h12v36m2 0V75h11v48m3 0V94h9v29" fill="#30203c" stroke="#f6a0bc" stroke-width=".8"/></svg><strong class="vr-boot-title">VICE ROUTE</strong><span class="vr-boot-sub">ПУТЕВОДИТЕЛЬ ПО ЛЕОНИДЕ</span><div class="vr-boot-track" aria-hidden="true"></div><p id="vr-boot-status">Подготовка путеводителя…</p><button id="vr-boot-retry" type="button" hidden>Повторить загрузку</button><noscript>Для работы сайта необходимо включить JavaScript.</noscript></div></div><script>(function(){if(typeof document==='undefined')return;const el=document.getElementById('vr-startup'),msg=document.getElementById('vr-boot-status'),retry=document.getElementById('vr-boot-retry');const timer=setTimeout(()=>{if(!el.hidden){msg.textContent='Загрузка занимает больше времени, чем обычно.';retry.hidden=false}},12000);retry.onclick=()=>location.reload();window.VRBoot={ready(){clearTimeout(timer);el.hidden=true}}})();</script><div id="vr-career-toast" role="status" aria-live="polite" hidden></div><a class="skip-link" href="#main-content">К содержимому</a><aside><div class="vr-brand-row"><a class="brand vr-brand" href="#atlas" aria-label="VICE ROUTE — моя карта"><img src="assets/icons/vr-brand-v3.webp" alt="VICE ROUTE" width="400" height="89" decoding="async" fetchpriority="high"></a><button type="button" id="vr-career-head" class="vr-rank-head" data-view="achievements" aria-label="Карьерные награды"></button></div><div class="small muted">КОЛЛЕКЦИЯ ЛЕОНИДЫ</div><button id="mobile-menu" aria-expanded="false" aria-controls="main-nav">Меню</button><nav id="main-nav" aria-label="Разделы"><button class="nav" data-view="atlas"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2V5zm6-2v16m6-14v16"/></svg><span>Моя карта</span></button><button class="nav" data-view="missions"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10M7 3v4M16 10v4M7 17v4"/></svg><span>Миссии</span></button><button class="nav" data-view="tattoos"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20S3 14 3 8a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6-9 12-9 12zm-3-9h6m-3-3v6"/></svg><span>Внешность</span></button><button class="nav" data-view="secrets"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 3 6 6 1-4 5 1 6-6-3-6 3 1-6-4-5 6-1z"/></svg><span>Секреты</span></button><button class="nav" data-view="achievements"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v6a4 4 0 0 1-8 0zM8 5H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 2v5m-4 3h8m-6-3h4"/></svg><span>Достижения</span></button><button class="nav" data-view="news"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h4"/></svg><span>Обновления</span><i class="news-dot" id="news-dot" hidden></i></button></nav><button id="sync-open" aria-label="Синхронизация"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18H6a4 4 0 0 1-.7-7.9A7 7 0 0 1 19 9a4.5 4.5 0 0 1 0 9h-2M9 15l3-3 3 3m-3-3v9"/></svg><span>Связать устройства</span></button><div class="side-note"><span class="small mint">ТЕКУЩАЯ МИССИЯ</span><strong id="current-name"></strong><p id="current-chapter"></p><button id="continue" class="textbtn">Открыть памятку</button></div><div class="side-bottom"><button class="textbtn" data-view="audit">Источники и полнота</button><br><span id="site-updated-label">ОБНОВЛЕНО 08.12.2026</span></div></aside>
 <main id="main-content"><header><div><span class="small mint">ЛЕОНИДА / ПРОХОЖДЕНИЕ ЗАНОВО</span><h1>История идёт.<br><em>Находки остаются.</em></h1><p class="intro">Миссия за миссией. Что забрать, что закончить,<br>куда вернуться — до того, как закроется окно.</p><button class="open" id="hero-continue">Продолжить с текущей миссии</button></div><div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="grid"></div><div class="hero-type">VI<span>VICE CITY<br>FIELD NOTES</span></div></div></header>
@@ -1117,7 +1153,7 @@ function appearanceChoices(){
  const arrow=(side)=>`<span class="appearance-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="${side==='left'?'m15 5-7 7 7 7':'m9 5 7 7-7 7'}"/></svg></span>`;
  if(appearanceIntro)return `<div class="appearance-switch appearance-choose" aria-label="Выбор персонажа"><button type="button" data-appearance-hero="jason" ${appearanceBusy?'disabled':''}>${arrow('left')}<span>Джейсон</span></button><button type="button" data-appearance-hero="lucia" ${appearanceBusy?'disabled':''}><span>Люсия</span>${arrow('right')}</button></div>`;
  const other=appearanceHero==='jason'?'lucia':'jason',name=appearanceHero==='jason'?'Джейсон':'Люсия',otherName=other==='jason'?'Джейсон':'Люсия';
- return `<div class="appearance-switch appearance-identity"><span class="appearance-active-name">${name}</span><div class="appearance-identity-actions"><button type="button" data-appearance-home aria-label="Выбор персонажа" title="Выбор персонажа">${arrow('left')}<span>Выбор героя</span></button><button type="button" data-appearance-hero="${other}" ${appearanceBusy?'disabled':''}><span>${otherName}</span>${arrow('right')}</button></div></div>`;
+ return `<div class="appearance-switch appearance-identity"><span class="appearance-active-name">${name}</span><div class="appearance-identity-actions"><button type="button" data-appearance-home aria-label="Выбор персонажа" title="Выбор персонажа">${arrow('left')}<span>Все герои</span></button><button type="button" data-appearance-hero="${other}" ${appearanceBusy?'disabled':''}><span>${otherName}</span>${arrow('right')}</button></div></div>`;
 }
 function appearanceShell(controls,content){
  return `<div class="appearance-workspace ${appearanceHero}${appearanceIntro?' is-intro':''}"><div class="appearance-tabs">${appearanceChoices()}</div>${appearanceHeroSelector()}<section class="appearance-catalog" ${appearanceIntro?'inert':''} aria-label="Каталог внешности"><div class="appearance-catalog-controls">${controls}</div><div class="appearance-catalog-scroll" tabindex="0" aria-label="Каталог внешности">${content}</div></section></div>`;
@@ -1134,38 +1170,51 @@ function updateAppearanceContent(html){
  old.querySelector('.appearance-tabs').innerHTML=next.querySelector('.appearance-tabs').innerHTML;
  const scroll=old.querySelector('.appearance-catalog-scroll'),nextScroll=next.querySelector('.appearance-catalog-scroll');const focused=document.activeElement?.matches('[data-appearance-search]'),caret=focused?document.activeElement.selectionStart:null;old.querySelector('.appearance-catalog-controls').innerHTML=next.querySelector('.appearance-catalog-controls').innerHTML;if(focused){const input=old.querySelector('[data-appearance-search]');input?.focus({preventScroll:true});if(caret!==null)input?.setSelectionRange(caret,caret)}const pos=scroll.scrollTop;scroll.innerHTML=nextScroll.innerHTML;scroll.scrollTop=appearanceResetScroll?0:pos;appearanceResetScroll=false;
 }
-function returnAppearanceIntro(){
+// Keep the same full-width camera for the poster, video and final frame.
+function appearancePlayClip(workspace,file,firstFrame,done,failed){
+ const stage=workspace.querySelector('.appearance-stage'),scene=stage.querySelector('.appearance-hero-scene'),previous=scene.querySelector('[data-hero-video]');
+ const video=previous.cloneNode(false);video.removeAttribute('data-hero-video');video.removeAttribute('src');video.muted=true;video.defaultMuted=true;video.playsInline=true;video.preload='auto';video.classList.add('appearance-next-video');scene.append(video);
+ const epoch=appearanceMotionEpoch,active=()=>epoch===appearanceMotionEpoch&&workspace.isConnected;let started=false,finished=false,timer;
+ function dispose(){video.pause();video.remove();if(active())failed()}
+ function fail(){if(finished)return;finished=true;clearTimeout(timer);dispose()}
+ function reveal(){if(started||finished||!active())return;started=true;video.classList.remove('appearance-next-video');video.setAttribute('data-hero-video','');previous.pause();previous.remove();stage.classList.add('is-playing');firstFrame?.()}
+ function finish(){if(finished)return;if(!active()){finished=true;video.pause();video.remove();return}if(!started){fail();return}finished=true;clearTimeout(timer);video.pause();done(video)}
+ video.addEventListener('playing',()=>{if(video.requestVideoFrameCallback)video.requestVideoFrameCallback(reveal);else reveal()},{once:true});
+ video.addEventListener('ended',finish,{once:true});video.addEventListener('error',fail,{once:true});video.src=appearanceMedia+file;timer=setTimeout(()=>started?finish():fail(),5500);video.play().catch(fail);
+}
+function appearanceSettle(workspace,hero,video){
+ appearanceHero=hero;appearanceIntro=false;appearanceBusy=false;appearanceZone='Все';appearanceQuery='';appearanceResetScroll=true;
+ workspace.classList.remove('is-transitioning','motion-jason','motion-lucia','motion-panel','is-intro','is-reversing');workspace.classList.add('has-fixed-camera');
+ if(!video){const stage=workspace.querySelector('.appearance-stage');stage.classList.remove('is-playing');stage.querySelector('[data-hero-still]').src=appearanceMedia+hero+'-hd.jpg';workspace.classList.add('appearance-static-fallback')}else workspace.classList.remove('appearance-static-fallback');
+ render();workspace.querySelector('.appearance-catalog').inert=false;
+}
+function appearanceForward(workspace,to){
+ appearanceBusy=true;appearanceHero=to;appearanceZone='Все';appearanceQuery='';appearanceResetScroll=true;
+ workspace.classList.remove('is-reversing','appearance-static-fallback','motion-panel','motion-jason','motion-lucia');workspace.classList.add('is-transitioning','motion-'+to,'has-fixed-camera');render();
+ const catalog=workspace.querySelector('.appearance-catalog');catalog.inert=true;
+ workspace.querySelectorAll('[data-appearance-hero],[data-appearance-home]').forEach(n=>n.disabled=true);
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){appearanceSettle(workspace,to,null);return}
+ appearancePlayClip(workspace,'intro-to-'+to+'.mp4',()=>workspace.classList.add('motion-panel'),v=>appearanceSettle(workspace,to,v),()=>appearanceSettle(workspace,to,null));
+}
+function returnAppearanceIntro(next=null){
  const workspace=document.querySelector('.appearance-workspace');if(!workspace||appearanceBusy||appearanceIntro)return;
- const epoch=++appearanceMotionEpoch;appearanceBusy=true;
- const finish=()=>{if(epoch!==appearanceMotionEpoch||!workspace.isConnected)return;appearanceIntro=true;appearanceBusy=false;appearanceQuery='';appearanceZone='Все';appearanceResetScroll=true;$('#content').innerHTML='';render()};
- if(matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return}
- const preview=document.createElement('div');preview.className='appearance-return-preview';preview.setAttribute('aria-hidden','true');const img=new Image();img.src=appearanceMedia+'intro-hd.jpg';preview.append(img);workspace.append(preview);
- const buttons=workspace.querySelectorAll('[data-appearance-hero],[data-appearance-home]');buttons.forEach(n=>n.disabled=true);workspace.querySelector('.appearance-catalog').inert=true;
- const begin=()=>{if(epoch!==appearanceMotionEpoch||!workspace.isConnected)return;requestAnimationFrame(()=>requestAnimationFrame(()=>{if(epoch!==appearanceMotionEpoch||!workspace.isConnected)return;workspace.classList.add('is-returning');setTimeout(finish,460)}))};
- if(img.complete&&img.naturalWidth)begin();else{img.addEventListener('load',begin,{once:true});img.addEventListener('error',finish,{once:true});setTimeout(()=>{if(!workspace.classList.contains('is-returning')&&!img.naturalWidth)finish()},900)}
+ const from=appearanceHero;appearanceMotionEpoch++;appearanceBusy=true;
+ workspace.querySelectorAll('[data-appearance-hero],[data-appearance-home]').forEach(n=>n.disabled=true);
+ workspace.querySelector('.appearance-catalog').inert=true;
+ const finish=(video)=>{
+  appearanceIntro=true;appearanceBusy=false;appearanceQuery='';appearanceZone='Все';appearanceResetScroll=true;
+  workspace.classList.remove('is-reversing','is-transitioning','motion-panel','motion-jason','motion-lucia','appearance-static-fallback');
+  const stage=workspace.querySelector('.appearance-stage');if(!video){stage.classList.remove('is-playing');stage.querySelector('[data-hero-still]').src=appearanceMedia+'intro-hd.jpg'}
+  render();if(next)requestAnimationFrame(()=>{if(workspace.isConnected&&!appearanceBusy)appearanceForward(workspace,next)});
+ };
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){finish(null);return}
+ workspace.classList.add('is-reversing','has-fixed-camera');
+ appearancePlayClip(workspace,from+'-to-intro.mp4',()=>workspace.classList.add('reverse-reveal'),v=>{workspace.classList.remove('reverse-reveal');finish(v)},()=>{workspace.classList.remove('reverse-reveal');finish(null)});
 }
 function animateAppearanceHero(from,to){
- const workspace=document.querySelector('.appearance-workspace'),stage=workspace?.querySelector('.appearance-stage'),oldVideo=stage?.querySelector('[data-hero-video]'),still=stage?.querySelector('[data-hero-still]');
- if(!stage||!oldVideo||!still||appearanceBusy||!['jason','lucia'].includes(to))return;
- const epoch=++appearanceMotionEpoch,wasIntro=appearanceIntro;appearanceBusy=true;let settled=false,timer,started=false;
- const catalog=workspace.querySelector('.appearance-catalog'),active=()=>epoch===appearanceMotionEpoch&&stage.isConnected;
- const target=appearanceMedia+to+'-hd.jpg',prepared=new Image();prepared.src=target;
- const video=oldVideo.cloneNode(false);oldVideo.pause();oldVideo.replaceWith(video);video.removeAttribute('src');
- const finish=async()=>{
-  if(settled)return;settled=true;clearTimeout(timer);
-  try{await prepared.decode()}catch{}if(!active()){video.pause();return}
-  video.pause();appearanceHero=to;appearanceIntro=false;appearanceZone='Все';appearanceBusy=false;appearanceLimit=48;appearanceResetScroll=true;appearanceQuery='';
-  still.src=target;stage.classList.remove('is-playing');workspace.classList.remove('is-transitioning','motion-jason','motion-lucia','motion-panel','is-intro');workspace.classList.add('is-arriving');
-  render();catalog.inert=false;setTimeout(()=>{if(active())workspace.classList.remove('is-arriving')},320);
- };
- if(matchMedia('(prefers-reduced-motion: reduce)').matches||!video.canPlayType('video/mp4')){finish();return}
- catalog.inert=true;workspace.classList.add('is-transitioning','motion-'+to);appearanceHero=to;appearanceZone='Все';appearanceQuery='';appearanceResetScroll=true;render();workspace.querySelectorAll('[data-appearance-hero],[data-appearance-home]').forEach(n=>n.disabled=true);
- if(!wasIntro)still.src=appearanceMedia+'intro-hd.jpg';
- video.defaultMuted=true;video.muted=true;video.playsInline=true;video.preload='auto';
- const reveal=()=>{if(!active()||settled||started)return;started=true;stage.classList.add('is-playing');workspace.classList.add('motion-panel')};
- video.addEventListener('playing',()=>{if(video.requestVideoFrameCallback)video.requestVideoFrameCallback(reveal);else reveal()},{once:true});
- video.addEventListener('ended',finish,{once:true});video.addEventListener('error',finish,{once:true});
- video.src=appearanceMedia+'intro-to-'+to+'.mp4';timer=setTimeout(finish,4200);video.play().catch(finish);
+ const workspace=document.querySelector('.appearance-workspace');if(!workspace||appearanceBusy||!['jason','lucia'].includes(to))return;
+ if(!appearanceIntro){returnAppearanceIntro(to);return}
+ appearanceMotionEpoch++;appearanceForward(workspace,to);
 }
 
 const appearanceChevron='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m7 10 5 5 5-5"/></svg>';

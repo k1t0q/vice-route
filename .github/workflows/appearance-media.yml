@@ -1,0 +1,26 @@
+name: Build reverse character clips
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/appearance-media.yml','assets/appearance/intro-to-*.mp4']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  reverse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reverse original H264 transitions without changing framing
+        run: |
+          set -eu
+          for hero in jason lucia; do
+            ffmpeg -hide_banner -loglevel error -y -i "assets/appearance/intro-to-${hero}.mp4" -vf reverse -an -c:v libx264 -crf 18 -preset fast -pix_fmt yuv420p -movflags +faststart "assets/appearance/${hero}-to-intro.mp4"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/appearance/jason-to-intro.mp4 assets/appearance/lucia-to-intro.mp4
+          git diff --cached --quiet && exit 0
+          git commit -m "Add exact reverse character transition clips"
+          git pull --rebase origin main
+          git push origin HEAD:main
