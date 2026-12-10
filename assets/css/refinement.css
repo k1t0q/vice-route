@@ -92,3 +92,7 @@ body #content .tracker-grid .tracker-card .mission-actions .check{flex:1;width:a
 body #content .tracker-grid .tracker-card .mission-actions .vr-bookmark{height:auto;min-height:40px}
 body.mission-list-view #content .tracker-grid>.tracker-card{grid-template-columns:minmax(0,1fr) 155px}
 @media(max-width:760px){.vr-global-open{display:none}.vr-global-open kbd{display:none}body.collection-app aside.menu-open .vr-global-open{display:flex}#vr-global-dialog{padding:12px}.vr-bookmark{min-height:44px;width:44px;height:44px;flex-basis:44px}body.mission-list-view #content .tracker-grid>.tracker-card{grid-template-columns:minmax(0,1fr) 136px}body.mission-list-view #content .tracker-grid .tracker-card .mission-actions .check{padding:4px;gap:4px}body.mission-list-view #content .tracker-grid .tracker-card .mission-actions .vr-bookmark{flex-basis:34px;width:34px}}
+
+/* Maintain navigation in the mobile menu without changing its header height. */
+body.collection-app nav .vr-global-open{width:100%;margin-top:4px}
+@media(max-width:760px){body.collection-app aside.menu-open nav .vr-global-open{display:flex;min-height:44px}body.collection-app nav .vr-global-open kbd{display:none}}
