@@ -32,6 +32,20 @@ try{
    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2);
    assert(!overflow,view+' horizontal overflow at '+width);
   }
+  // Both map themes and retained filters across navigation.
+  await page.goto(base+'#atlas');await page.locator('.atlas-shell').waitFor();
+  const theme=page.locator('[data-atlas-theme]');
+  const wasDark=await theme.getAttribute('aria-pressed');
+  await theme.click();
+  assert.notEqual(await theme.getAttribute('aria-pressed'),wasDark,'map theme did not switch');
+  assert.equal(await page.locator('.atlas-shell').evaluate(el=>el.classList.contains('atlas-night')),wasDark!=='true');
+  await theme.click();
+  assert.equal(await theme.getAttribute('aria-pressed'),wasDark,'map theme did not restore');
+  await page.goto(base+'#missions');
+  assert.equal(await page.locator('#mission-status').inputValue(),'Все','mission filter lost after navigation');
+  assert(await page.locator('[data-mission="prologue"]').isChecked(),'mission progress lost after navigation');
+  await page.goto(base+'#achievements');
+  assert.equal(await page.locator('#achievement-status').inputValue(),'max','achievement filter lost after navigation');
   if(width===1920){const result=await page.evaluate(async()=>{const paths=[...new Set([...window.VICE_TATTOOS.items.map(x=>x.image),...window.VICE_BEAUTY.items.filter(x=>x.part==='hair').map(x=>x.image)])];const failures=[];for(let i=0;i<paths.length;i+=12)await Promise.all(paths.slice(i,i+12).map(async src=>{const img=new Image();img.src=src;try{await img.decode();if(img.naturalWidth<1||img.naturalHeight<1)failures.push(src)}catch{failures.push(src)}}));return {checked:paths.length,failures}});assert.deepEqual(result.failures,[]);console.log('Decoded local appearance photos:',result.checked)}
   assert.deepEqual(errors,[]);console.log('PASS V2 interface '+width+'x'+height);await page.close()
  }
