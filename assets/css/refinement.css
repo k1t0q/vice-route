@@ -1,0 +1,63 @@
+/* VICE ROUTE 2.0 — design tokens and shared refinement. Legacy motion rules are deliberately untouched. */
+@font-face{font-family:"Golos Text";src:url("../fonts/GolosText.ttf") format("truetype");font-weight:400 900;font-style:normal;font-display:swap}
+:root{--vr-space-1:4px;--vr-space-2:8px;--vr-space-3:12px;--vr-space-4:16px;--vr-space-5:24px;--vr-card-radius:12px;--vr-control-radius:8px;--vr-photo-radius:8px;--vr-ui-font:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;--vr-gradient:linear-gradient(90deg,#a78bfa,#ee9dc6)}
+body.collection-app:not(.appearance-view){font-family:var(--vr-ui-font);font-size:14px;line-height:1.5}
+body.collection-app:not(.appearance-view) .small{letter-spacing:normal}
+body.collection-app:not(.appearance-view) :is(.tracker-meta,.en,.tracker-group-count){font-size:12px;line-height:1.4;letter-spacing:normal}
+body.collection-app:not(.appearance-view) .nav{gap:12px;font-size:13px}
+body.collection-app .nav-icon{width:20px;height:20px;flex:none}
+body.collection-app:not(.appearance-view) .mission-overview-heading h2{font-size:26px;line-height:1.2;font-weight:700;letter-spacing:-.025em}
+body.collection-app:not(.appearance-view) .mission-overview-count{font-size:12px;line-height:1.4;font-variant-numeric:tabular-nums}
+body.collection-app:not(.appearance-view) #content .tracker-card h3{font-size:16px;line-height:1.35;margin:5px 0 2px}
+body.collection-app:not(.appearance-view) #content .tracker-card h3 .textbtn{min-height:0;padding:0;display:inline;line-height:inherit}
+body.collection-app:not(.appearance-view) #content .tracker-goal{font-size:14px;line-height:1.5;margin:8px 0}
+body.collection-app:not(.appearance-view) #content .tracker-grid>.tracker-card{gap:8px;border-radius:var(--vr-card-radius)}
+body.collection-app:not(.appearance-view) #content .tracker-thumb{border-radius:var(--vr-photo-radius)}
+body.collection-app:not(.appearance-view) #content .tracker-card .badge{font-size:11px;line-height:1.35;white-space:normal;overflow-wrap:anywhere}
+.vr-missing-preview{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--muted);font-size:12px;font-weight:400}
+.vr-missing-preview svg{width:30px;height:30px;opacity:.6}
+.vr-layout-switch{display:flex;gap:4px;align-items:center;margin-left:auto;flex:none}
+body.missions-view .mission-text-tabs .vr-layout-switch button{display:grid;place-items:center;width:32px;height:32px;min-height:32px;padding:6px;border:1px solid transparent;background:transparent;border-radius:7px;color:var(--muted)}
+body.missions-view .mission-text-tabs .vr-layout-switch button[aria-pressed=true]{background:var(--control-selected,#2b2639);color:var(--mint);border-color:var(--control-selected-border,#756594)}
+.vr-layout-switch svg{width:18px;height:18px}
+body.mission-list-view #content .tracker-grid{grid-template-columns:minmax(0,1fr);gap:6px}
+body.mission-list-view #content .tracker-grid>.tracker-card{display:grid!important;grid-template-columns:minmax(0,1fr) 118px;gap:8px 14px;align-items:center!important;padding:10px 12px}
+body.mission-list-view #content .tracker-grid .tracker-thumb{display:none}
+body.mission-list-view #content .tracker-card .tracker-goal{display:none}
+body.mission-list-view #content .tracker-grid .tracker-card>div:not(.mission-actions){min-width:0}
+body.mission-list-view #content .tracker-grid .tracker-card .mission-actions{margin:0}
+body.mission-list-view #content .tracker-grid .tracker-card .mission-actions .check{min-height:40px}
+body.news-view #mission-top,body.achievements-view #mission-top{display:grid;gap:8px;margin:0 0 12px}
+body.news-view .mission-overview-heading,body.achievements-view .mission-overview-heading{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+body.news-view main>.section-head,body.achievements-view main>.section-head{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%);margin:0!important;padding:0!important;pointer-events:none}
+body.collection-app:is(.news-view,.achievements-view) main>.toolbar{display:grid!important;grid-template-columns:minmax(0,1fr);border:0!important;background:transparent!important;padding:0!important;gap:8px!important;box-shadow:none!important}
+body.collection-app.achievements-view main>.toolbar{grid-template-columns:190px minmax(0,1fr)}
+body.collection-app:is(.news-view,.achievements-view) main>.toolbar #chapters[hidden]{display:none!important}
+body.collection-app:is(.news-view,.achievements-view) main>.toolbar label.search{height:38px!important;min-height:38px!important;border-radius:8px!important}
+#achievement-status{width:100%;min-width:0;min-height:38px;height:38px;font:inherit;font-size:13px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 10px;color-scheme:dark}
+body.news-view #mission-top .news-tabs{display:flex;flex-wrap:wrap;gap:24px;margin:0;padding:0;border-bottom:1px solid var(--line)}
+body.news-view #mission-top .news-tabs .pill{flex:0 1 auto;position:relative;min-width:0;min-height:38px;padding:7px 1px 9px!important;border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;color:var(--muted);font-size:13px}
+body.news-view #mission-top .news-tabs .pill.selected{color:var(--text)!important}
+body.news-view #mission-top .news-tabs .pill.selected::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--mint);border-radius:2px}
+body.news-view #mission-top .news-game-label{display:inline-flex;gap:4px;flex-direction:row}
+.vr-news-changes{margin:0 0 8px;padding-left:17px;font-size:13px;line-height:1.5}
+.vr-news-changes li+li{margin-top:5px}
+#modal.vr-find-detail:not(.vr-photo-dialog) #modal-body>.find{background:transparent;border:0;box-shadow:none;padding:0;margin:0;min-width:0}
+#modal.vr-find-detail #modal-body>.find>.take-label{display:none}
+#modal.vr-find-detail #modal-body>.find>.dialog-title{margin:8px 42px 12px 0;font-size:22px;line-height:1.25}
+#modal.vr-find-detail #modal-body>.find>.card-badges{padding-right:38px}
+#modal.vr-find-detail #modal-body>.find>.bottom{position:sticky;bottom:-1px;background:var(--panel);padding:10px 0 2px;margin-top:12px;border-top:1px solid var(--line);z-index:2}
+#modal.vr-find-detail #modal-body>.find .photo-open{border-radius:var(--vr-photo-radius)}
+@media(max-width:760px){
+body.collection-app:not(.appearance-view) .mission-overview-heading h2{font-size:22px}
+body.collection-app.achievements-view main>.toolbar{grid-template-columns:minmax(0,1fr)}
+body.news-view #mission-top .news-tabs{gap:14px}
+body.news-view #mission-top .news-tabs .pill{font-size:12px;white-space:normal}
+body.missions-view .mission-text-tabs{gap:10px}
+body.missions-view .mission-text-tabs .pill{font-size:11px}
+.vr-layout-switch{gap:2px}
+body.missions-view .mission-text-tabs .vr-layout-switch button{width:30px;min-height:36px}
+body.mission-list-view #content .tracker-grid>.tracker-card{grid-template-columns:minmax(0,1fr) 94px;padding:8px}
+body.mission-list-view #content .tracker-grid .tracker-card .mission-actions .check{font-size:11px;padding:5px;min-height:44px}
+}
+@media(max-width:360px){body.missions-view .mission-text-tabs{flex-wrap:wrap;gap:4px 10px}.vr-layout-switch{margin-left:auto}}
