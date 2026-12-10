@@ -162,3 +162,19 @@ body :is(.safety-panel,.next-safety) .vr-chapter-check-rows .safety-row label in
 #modal-body .mission-reward .photo-gallery{margin:2px 0 4px}
 #modal-body .mission-reward-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px}
 #modal-body .mission-reward-actions .check{margin-left:auto}
+
+/* Mission dialogs keep the goal, safety checks and finds in reading order. */
+#modal-body .tracker-dialog-image{max-height:250px;object-fit:cover;object-position:center 42%}
+#modal-body .mission-reward{min-width:0;align-self:stretch}
+#modal-body .mission-reward .photo-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}
+#modal-body .mission-reward .item-photo{margin:0;min-width:0}
+#modal-body .mission-reward .item-photo img{height:150px;max-height:150px;object-fit:cover}
+#modal-body .mission-reward .item-photo figcaption{font-size:11px;line-height:1.35}
+#modal-body .mission-reward .mission-find-more{margin:0;border-top:1px solid var(--line)}
+#modal-body .mission-reward .mission-find-more summary{cursor:pointer;padding:8px 0;font-size:12px}
+#modal-body .mission-reward .deadline{margin:0}
+#modal-body .mission-extra{margin:14px 0;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+#modal-body .mission-extra summary{cursor:pointer;padding:12px 0;font-size:13px;font-weight:650;color:var(--text)}
+#modal-body .mission-extra[open]{padding-bottom:12px}
+#modal-body .mission-extra .mission-meta{margin:10px 0}
+@media(max-width:760px){#modal-body .tracker-dialog-image{max-height:180px}#modal-body .mission-reward .item-photo img{height:130px;max-height:130px}}
