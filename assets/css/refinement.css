@@ -1,7 +1,11 @@
 /* VICE ROUTE 2.0 — design tokens and shared refinement. Legacy motion rules are deliberately untouched. */
 @font-face{font-family:"Golos Text";src:url("../fonts/GolosText.ttf") format("truetype");font-weight:400 900;font-style:normal;font-display:swap}
 :root{--vr-space-1:4px;--vr-space-2:8px;--vr-space-3:12px;--vr-space-4:16px;--vr-space-5:24px;--vr-card-radius:12px;--vr-control-radius:8px;--vr-photo-radius:8px;--vr-ui-font:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;--vr-gradient:linear-gradient(90deg,#a78bfa,#ee9dc6)}
-body.collection-app:not(.appearance-view){font-family:var(--vr-ui-font);font-size:14px;line-height:1.5}
+body.collection-app{font-family:var(--vr-ui-font);font-size:14px;line-height:1.5}
+/* The appearance workspace uses the same Cyrillic face without changing its layout or motion. */
+body.collection-app :is(button,input,select,textarea){font-family:inherit}
+body.collection-app :is(button,a,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid #d6b9f4;outline-offset:3px}
+body.collection-app :is(.tracker-card,.find,.patch-card,.atlas-card-host){min-width:0;overflow-wrap:break-word}
 body.collection-app:not(.appearance-view) .small{letter-spacing:normal}
 body.collection-app:not(.appearance-view) :is(.tracker-meta,.en,.tracker-group-count){font-size:12px;line-height:1.4;letter-spacing:normal}
 body.collection-app:not(.appearance-view) .nav{gap:12px;font-size:13px}
