@@ -160,7 +160,7 @@ body :is(.safety-panel,.next-safety) .vr-chapter-check-rows .safety-row label in
 #modal-body .mission-reward-head h3{margin:0;font-size:17px}
 #modal-body .mission-reward p{margin:0;line-height:1.45}
 #modal-body .mission-reward .photo-gallery{margin:2px 0 4px}
-#modal-body .mission-reward-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px}
+#modal-body .mission-reward-actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:4px}
 #modal-body .mission-reward-actions .check{margin-left:auto}
 
 /* Mission dialogs keep the goal, safety checks and finds in reading order. */
