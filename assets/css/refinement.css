@@ -173,5 +173,5 @@ body :is(.safety-panel,.next-safety) .vr-chapter-check-rows .safety-row label in
 @media(max-width:760px){#modal-body .tracker-dialog-image{max-height:180px}#modal-body .mission-reward .item-photo img{height:130px;max-height:130px}}
 
 /* Missing verified photographs use a branded, readable placeholder. */
-body.collection-app .photo-missing,body.collection-app .tracker-media-missing{background:radial-gradient(circle at 18% 25%,rgba(185,104,211,.13),transparent 42%),linear-gradient(145deg,#211b2a,#17171d);border:1px dashed #62516f;color:#bcb3c8}
+body.collection-app .photo-missing{background:radial-gradient(circle at 18% 25%,rgba(185,104,211,.13),transparent 42%),linear-gradient(145deg,#211b2a,#17171d);border:1px dashed #62516f;color:#bcb3c8}
 body.collection-app .photo-missing .media-symbol{color:#c7a2dc;font-size:22px;line-height:1}
