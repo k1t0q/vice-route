@@ -258,3 +258,10 @@ body.collection-app .tracker-thumb .vr-missing-preview svg{color:#b59acb}
 #modal-body .mission-notes textarea{width:100%;min-height:80px}
 #modal-body .mission-complete{margin:16px 0 8px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 #modal-body .mission-complete .check{font-weight:700}
+
+#modal-body .mission-reward{grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;row-gap:4px}
+#modal-body .mission-reward-head{grid-column:1;min-width:0}
+#modal-body .mission-reward-actions{grid-column:2;grid-row:1;justify-content:flex-end;flex-wrap:nowrap;min-height:38px}
+#modal-body .mission-reward-detail{grid-column:1/-1;width:100%}
+#modal-body .mission-reward>.find-risk{grid-column:1/-1}
+@media(max-width:560px){#modal-body .mission-reward{grid-template-columns:minmax(0,1fr)}#modal-body .mission-reward-actions{grid-column:1;grid-row:auto}#modal-body .mission-reward-detail{grid-column:1}}
