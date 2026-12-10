@@ -29,7 +29,7 @@ const root=path.resolve(__dirname,'..');
  const combinedIds=await page.locator('[data-card-mission]').evaluateAll(els=>els.map(e=>e.dataset.cardMission));assert.equal(new Set(combinedIds).size,combinedIds.length,'combined list has no duplicate missions');
  await page.locator('[data-type="Побочное"]').tap();
  await page.locator('[data-card-mission] h3 [data-open]').first().tap();assert(await page.locator('#modal').isVisible());await page.locator('#close').tap();
- await page.locator('[data-type="Сюжет"]').tap();await page.locator('[data-ch="1"]').tap();
+ await page.locator('[data-type="Сюжет"]').tap();await page.locator('#mission-chapter').selectOption('1');
  const ids=await page.locator('[data-card-mission]').evaluateAll(els=>els.map(e=>e.dataset.cardMission));assert(ids.length>0);assert(await page.evaluate(ids=>ids.every(id=>GUIDE.missions.find(m=>m.id===id).ch===1),ids));
  await page.locator('#mobile-menu').tap();assert(await page.locator('nav [data-view="missions"]').isVisible());await page.locator('nav [data-view="atlas"]').tap();
  assert.equal(await page.locator('[data-atlas-select^="mission:"]').count(),0,'missions remain excluded from map');
