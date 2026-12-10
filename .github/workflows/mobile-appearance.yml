@@ -2,7 +2,7 @@ name: Mobile appearance browser checks
 on:
   push:
     branches: [main]
-    paths: ['index.html','tests/mobile-appearance.mjs','.github/workflows/mobile-appearance.yml']
+    paths: ['index.html','assets/css/refinement.css','assets/atlas-v2.css','tests/mobile-appearance.mjs','.github/workflows/mobile-appearance.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,7 +15,7 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-save --package-lock=false playwright
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install chromium
       - run: |
           python3 -m http.server 8765 --bind 127.0.0.1 &
           node tests/mobile-appearance.mjs
