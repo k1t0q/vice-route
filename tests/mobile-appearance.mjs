@@ -23,4 +23,19 @@ try{
   assert.equal(media.length,0,'no hero media network requests on mobile');
   console.log('PASS mobile catalog '+width+'x'+height);await page.close();
  }
+
+ for(const [width,height] of [[390,844],[320,568]]){
+  const page=await browser.newPage({viewport:{width,height},isMobile:true,hasTouch:true});
+  await page.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:8765/')?r.continue():r.abort());
+  await page.goto('http://127.0.0.1:8765/#atlas');
+  await page.locator('#vr-startup').waitFor({state:'hidden',timeout:30000});
+  await page.locator('[data-atlas-pin]').first().waitFor();
+  await page.locator('[data-atlas-pin]').first().evaluate(el=>el.click());
+  await page.locator('.atlas-card-host').waitFor({state:'visible'});
+  const box=await page.evaluate(()=>{const card=document.querySelector('.atlas-card-host').getBoundingClientRect(),map=document.querySelector('.atlas-viewport').getBoundingClientRect();return {top:card.top,bottom:card.bottom,height:card.height,mapTop:map.top,mapBottom:map.bottom,mapHeight:map.height}});
+  assert(box.top>=box.mapTop-2,'map card stays inside map');
+  assert(box.bottom<=box.mapBottom+2,'map card bottom stays inside map');
+  assert(box.height<=box.mapHeight*.56+4,'map remains visible above card');
+  console.log('PASS mobile map card '+width+'x'+height);await page.close();
+ }
 }finally{await browser.close()}
