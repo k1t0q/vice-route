@@ -114,10 +114,14 @@ body.collection-app nav .vr-global-open{width:100%;margin-top:4px}
 #vr-sidebar-toggle svg{width:18px;height:18px}
 body.collection-app>aside .vr-brand-row{min-height:44px}
 body.collection-app>aside #main-nav .nav{padding-left:8px}
+body.collection-app>aside .vr-rail-icon{display:none}
 body.collection-app.vr-sidebar-collapsed>aside{width:72px!important;padding:24px 8px!important}
 body.collection-app.vr-sidebar-collapsed>main{margin-left:72px!important}
 body.collection-app.vr-sidebar-collapsed aside .vr-brand-row{display:flex!important;justify-content:center;width:100%;gap:0}
-body.collection-app.vr-sidebar-collapsed aside .vr-brand{display:none}
+body.collection-app.vr-sidebar-collapsed aside .vr-brand{display:grid;place-items:center;width:100%;min-height:44px}
+body.collection-app.vr-sidebar-collapsed aside .vr-brand img:not(.vr-rail-icon){display:none}
+body.collection-app.vr-sidebar-collapsed aside .vr-brand .vr-rail-icon{display:block;width:40px;height:40px;object-fit:contain}
+body.collection-app.vr-sidebar-collapsed aside #vr-career-head{display:none!important}
 body.collection-app.vr-sidebar-collapsed aside>.small,body.collection-app.vr-sidebar-collapsed .side-note,body.collection-app.vr-sidebar-collapsed .side-bottom{display:none!important}
 body.collection-app.vr-sidebar-collapsed #vr-sidebar-toggle{align-self:center;margin:6px 0 0}
 body.collection-app.vr-sidebar-collapsed #vr-sidebar-toggle svg{transform:scaleX(-1)}
