@@ -315,20 +315,22 @@ body.atlas-view main>#filters::-webkit-scrollbar{display:none!important;width:0!
 body.atlas-view #filters :is(.atlas-sidebar-filters,.atlas-category-options,.atlas-filter-group,.atlas-filter-group-items,.atlas-secret-children){max-height:none;overflow:visible;scrollbar-width:none!important}
 body.atlas-view #filters .atlas-filter-group-items[hidden],body.atlas-view #filters .atlas-secret-children[hidden]{display:none!important}
 /* Stable counter and action columns, including expandable parent categories. */
-body.atlas-view #filters :is(.atlas-only-row,.atlas-secret-master){display:grid;grid-template-columns:minmax(0,1fr) 42px 18px;gap:3px;align-items:center;min-width:0}
-body.atlas-view #filters :is(.atlas-only-row,.atlas-secret-master)>.atlas-category-option{grid-column:1;display:grid;grid-template-columns:18px 23px minmax(0,1fr) 47px;gap:5px;align-items:center;padding:5px 0;min-width:0}
+body.atlas-view #filters :is(.atlas-only-row,.atlas-secret-master){display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:5px;align-items:center;min-width:0;width:100%}
+body.atlas-view #filters .atlas-secret-master{grid-template-columns:minmax(0,1fr) 48px 16px;column-gap:4px}
+body.atlas-view #filters :is(.atlas-only-row,.atlas-secret-master)>.atlas-category-option{grid-column:1;display:grid;grid-template-columns:18px 23px minmax(0,1fr) 52px;gap:5px;align-items:center;padding:5px 0;min-width:0}
 body.atlas-view #filters :is(.atlas-only-row,.atlas-secret-master)>.atlas-category-option>.atlas-filter-name{overflow-wrap:normal;word-break:normal;min-width:0}
 body.atlas-view #filters .atlas-filter-total{grid-column:4;justify-self:end;text-align:right;white-space:nowrap;font-size:11px;font-variant-numeric:tabular-nums;min-width:0}
-body.atlas-view #filters :is(.atlas-only-row,.atlas-secret-master)>.atlas-only-button{grid-column:2;width:42px;min-width:0;margin:0;padding:3px 1px;justify-self:stretch}
-body.atlas-view #filters .atlas-secret-master>.atlas-secret-expand{grid-column:3;width:18px;min-width:0;justify-self:end;margin:0}
-body.atlas-view #filters .atlas-secret-children .atlas-only-row{grid-template-columns:minmax(0,1fr) 42px 18px}
-body.atlas-view #filters .atlas-secret-children .atlas-category-option{grid-template-columns:18px minmax(0,1fr) 47px}
+body.atlas-view #filters :is(.atlas-only-row,.atlas-secret-master)>.atlas-only-button{grid-column:2;width:48px;min-width:0;margin:0;padding:3px 2px;justify-self:stretch}
+body.atlas-view #filters .atlas-secret-master>.atlas-secret-expand{grid-column:3;width:16px;min-width:0;justify-self:end;margin:0}
+body.atlas-view #filters .atlas-secret-children .atlas-only-row{grid-template-columns:minmax(0,1fr) 48px}
+body.atlas-view #filters .atlas-secret-children .atlas-category-option{grid-template-columns:18px minmax(0,1fr) 52px}
+body.atlas-view #filters .atlas-secret-children .atlas-category-option:not(:has(.atlas-filter-total)){grid-template-columns:18px minmax(0,1fr)}
 body.atlas-view #filters .atlas-secret-children .atlas-filter-total{grid-column:3}
 body.atlas-view #filters .atlas-secret-children .atlas-filter-name{grid-column:2}
 @media(max-width:760px){body.atlas-view #filters :is(.atlas-only-row,.atlas-secret-master)>.atlas-category-option{gap:4px}body.atlas-view #filters .atlas-secret-expand{min-height:40px}}
 </style><style>body .secret-index-grid .photo-gallery{width:100%;margin:3px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}body .secret-index-grid .photo-gallery:has(>figure:only-child){grid-template-columns:minmax(0,1fr)}body .secret-index-grid .item-photo{margin:0;min-width:0}body .secret-index-grid .photo-open{width:100%;height:145px;min-height:0;overflow:hidden}body .secret-index-grid .photo-open img{width:100%;height:100%;object-fit:contain}body .secret-index-grid figcaption{font-size:10px;line-height:1.3}</style><style id="atlas-row-highlight-spacing">
 body.atlas-view #filters :is(.atlas-only-row,.atlas-secret-master){padding:2px 4px;border:1px solid transparent;border-radius:8px;box-sizing:border-box}
-body.atlas-view #filters :is(.atlas-only-row,.atlas-secret-master)>.atlas-category-option{padding:5px 3px;border-color:transparent!important;background:transparent!important;border-radius:6px}
+body.atlas-view #filters :is(.atlas-only-row,.atlas-secret-master)>.atlas-category-option{padding:5px 0;border-color:transparent!important;background:transparent!important;border-radius:6px}
 body.atlas-view #filters :is(.atlas-only-row,.atlas-secret-master):has(.atlas-only-button.is-solo){background:#24212e;border-color:#514660}
 @media(hover:hover) and (pointer:fine){
 body.atlas-view #filters :is(.atlas-only-row,.atlas-secret-master):hover{background:#24212d;border-color:#393344}
