@@ -1,0 +1,50 @@
+name: Smooth desktop character turns
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/appearance-smooth.yml'
+      - 'assets/appearance/intro-clean-to-*.mp4'
+      - '!assets/appearance/intro-clean-to-*-60.mp4'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: appearance-smooth
+  cancel-in-progress: true
+jobs:
+  interpolate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install FFmpeg
+        run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+      - name: Interpolate existing turns to 60 fps
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd assets/appearance
+          for hero in jason lucia; do
+            input="intro-clean-to-${hero}.mp4"
+            output="intro-clean-to-${hero}-60.mp4"
+            duration=$(ffprobe -v error -select_streams v:0 -show_entries stream=duration -of default=nw=1:nk=1 "$input")
+            echo "$hero original duration: $duration"
+            ffmpeg -hide_banner -loglevel error -y -i "$input" -vf "tpad=stop_mode=clone:stop_duration=0.15,minterpolate=fps=60:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,trim=duration=$duration" -an -c:v libx264 -preset fast -crf 18 -pix_fmt yuv420p -movflags +faststart "$output"
+            ffmpeg -hide_banner -loglevel error -y -i "$output" -vf reverse -an -c:v libx264 -preset fast -crf 18 -pix_fmt yuv420p -movflags +faststart "${hero}-to-clean-intro-60.mp4"
+            for clip in "$output" "${hero}-to-clean-intro-60.mp4"; do
+              rate=$(ffprobe -v error -select_streams v:0 -show_entries stream=avg_frame_rate -of default=nw=1:nk=1 "$clip")
+              test "$rate" = "60/1"
+              ffprobe -v error -select_streams v:0 -show_entries stream=width,height,avg_frame_rate,duration,nb_frames -of json "$clip"
+            done
+          done
+          printf '{"version":1,"fps":60}\n' > smooth-v1.json
+      - name: Publish new clips without modifying originals
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/appearance/*-60.mp4 assets/appearance/smooth-v1.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Add motion-interpolated 60 fps character transitions"
+          git pull --rebase origin main
+          git push origin HEAD:main
