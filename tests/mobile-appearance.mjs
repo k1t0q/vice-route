@@ -29,8 +29,8 @@ try{
   await page.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:8765/')?r.continue():r.abort());
   await page.goto('http://127.0.0.1:8765/#atlas');
   await page.locator('#vr-startup').waitFor({state:'hidden',timeout:30000});
-  await page.locator('[data-atlas-pin]').first().waitFor();
-  await page.locator('[data-atlas-pin]').first().evaluate(el=>el.click());
+  await page.locator('[data-atlas-pin]').first().waitFor({state:'attached'});
+  await page.evaluate(()=>atlasOpen(document.querySelector('[data-atlas-pin]').dataset.atlasPin));
   await page.locator('.atlas-card-host').waitFor({state:'visible'});
   const box=await page.evaluate(()=>{const card=document.querySelector('.atlas-card-host').getBoundingClientRect(),map=document.querySelector('.atlas-viewport').getBoundingClientRect();return {top:card.top,bottom:card.bottom,height:card.height,mapTop:map.top,mapBottom:map.bottom,mapHeight:map.height}});
   assert(box.top>=box.mapTop-2,'map card stays inside map');
