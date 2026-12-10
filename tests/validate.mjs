@@ -248,3 +248,22 @@ console.log('Passed: structured chapter checks, unique existing IDs and consiste
 
 assert(!G.safety[2].items.includes('alvan-glasses'),'optional investigation must not be a chapter deadline');
 assert(G.missions.find(m=>m.id==='side172').items.includes('alvan-glasses'),'investigation retains its own reminder');
+
+const preClub=C.upcomingSafety(at(route[route.findIndex(m=>m.id==='m117')-1].id),G);
+assert.equal(preClub.next.id,'m117');
+assert(!preClub.jobs.includes('m120')&&!preClub.active.some(w=>w.todo.includes('m120')));
+assert(!preClub.before.includes('jack-sheepe')&&!preClub.during.includes('francisco'));
+const postClub=at('m117'),pc=C.upcomingSafety(postClub,G);
+assert(pc.active.some(w=>w.todo.includes('m120')));
+postClub.missions.m120=true;
+assert(!C.upcomingSafety(postClub,G).active.some(w=>w.todo.includes('m120')));
+assert(C.upcomingSafety(postClub,G).active.some(w=>w.todo.includes('mf-felipe-gift')));
+const planPower=C.missionSafetyPlan(at('m135'),G,G.missions.find(m=>m.id==='m137'));
+assert(planPower.jobs.includes('m120')&&!planPower.before.includes('felipe'));
+const planAirport=C.missionSafetyPlan(at('m143'),G,G.missions.find(m=>m.id==='m144'));
+assert(planAirport.during.includes('francisco')&&!planAirport.before.includes('jack-sheepe'));
+assert(!html.includes('html=chapterSafety('));
+console.log('Passed: automatic mission-specific checks, availability windows and no chapter-wide panel.');
+
+assert(!G.missions.find(m=>m.id==='m120').items.includes('felipe'));
+assert(G.missions.find(m=>m.id==='mf-felipe-gift').items.includes('felipe'));
