@@ -1,8 +1,8 @@
 name: Validate VICE ROUTE
 on:
   push:
-    branches: [main, 'fix/verified-location-pins', 'fix/glitches-guide', 'fix/russian-sources', 'fix/personal-map', 'fix/catalog-expansion', 'fix/career-rewards', 'fix/career-polish', 'fix/career-finish', 'fix/legend-emblem-v4', 'fix/rank-wing-progression', 'fix/mobile-spacing-locked-rank', 'fix/chapter-safety-russian', 'fix/chapter-check-row-alignment', 'fix/automatic-mission-checks', 'fix/mission-photo-completion', 'fix/compact-map-controls']
-    paths: ['index.html','assets/**','server/**','data/**','tests/**','.github/workflows/validate.yml']
+    branches: [main, 'fix/verified-location-pins', 'fix/glitches-guide', 'fix/russian-sources', 'fix/personal-map', 'fix/catalog-expansion', 'fix/career-rewards', 'fix/career-polish', 'fix/career-finish', 'fix/legend-emblem-v4', 'fix/rank-wing-progression', 'fix/mobile-spacing-locked-rank', 'fix/chapter-safety-russian', 'fix/chapter-check-row-alignment', 'fix/automatic-mission-checks', 'fix/mission-photo-completion', 'fix/compact-map-controls', 'fix/persistent-photo-cache']
+    paths: ['index.html','map-cache-sw.js','assets/**','server/**','data/**','tests/**','.github/workflows/validate.yml']
   workflow_dispatch:
 permissions:
   contents: read

@@ -32,3 +32,17 @@ let response,pending=[];listeners.fetch({request:{url:'https://example.test/vice
 response=null;listeners.fetch({request:{url:'https://example.test/vice-route/index.html',method:'GET'},respondWith:p=>response=p});assert.equal(response,null,'HTML updates must not be trapped by the map cache');
 const files=JSON.parse(readFileSync(new URL('../data/map-cache-manifest.json',import.meta.url),'utf8'));assert.equal(new Set(files.map(f=>f.path)).size,files.length);for(const file of files){assert(/^assets\/(map|map-hd)\/[^/]+\.webp$/.test(file.path));assert.equal(statSync(new URL('../'+file.path,import.meta.url)).size,file.bytes)}
 console.log('Passed: persistent map and prepared tiles survive reopening, cache never evicts, quota/storage failures remain usable, worker saves sources and rasters, service worker leaves HTML untouched.');
+
+// Photos use a stable cache independent of map releases and do not block guide updates.
+const photoListeners={},photoScope={location:{href:'https://example.test/vice-route/map-cache-sw.js?map=day-test&photos=1',origin:'https://example.test'},addEventListener:(name,fn)=>photoListeners[name]=fn,skipWaiting(){},clients:{claim(){}}};
+let photoNetwork=0,failPhoto=false,now=1000000000;
+vm.runInNewContext(readFileSync(new URL('../map-cache-sw.js',import.meta.url),'utf8'),{self:photoScope,caches,URL,Response,Headers,Date:{now:()=>now},fetch:async()=>{photoNetwork++;if(failPhoto)throw Error('offline');return new Response('photo-'+photoNetwork,{headers:{'Content-Type':'image/webp'}})}});
+async function photoRequest(path){let response,pending=[];photoListeners.fetch({request:{url:'https://example.test/vice-route/'+path,method:'GET',headers:new Headers()},respondWith:p=>response=p,waitUntil:p=>pending.push(p)});if(!response)return null;const result=await response;await Promise.all(pending);return result.text()}
+const photo='assets/mission-photos/m120.webp';
+assert.equal(await photoRequest(photo),'photo-1');assert.equal(await photoRequest(photo),'photo-1');assert.equal(photoNetwork,1,'warm photo must not use network');
+const photoStore=await caches.open('vice-route-photos-v1');assert(await photoStore.match('https://example.test/vice-route/'+photo));
+now+=25*60*60*1000;assert.equal(await photoRequest(photo),'photo-1','stale image displays immediately');assert.equal(photoNetwork,2);assert.equal(await photoRequest(photo),'photo-2','background refresh replaces image');
+now+=25*60*60*1000;failPhoto=true;assert.equal(await photoRequest(photo),'photo-2','offline photo remains available');
+for(const p of ['index.html','data/mission-media.js','assets/appearance/hero.mp4','assets/atlas-cache.js'])assert.equal(await photoRequest(p),null,p+' must not be cached');
+failPhoto=false;quota=true;assert.equal(await photoRequest('assets/beauty/new.webp'),'photo-4','quota errors do not block uncached photos');quota=false;
+console.log('Passed: persistent photo cache, immediate warm hits, daily background refresh, offline fallback, quota handling and no HTML/data/video interception.');
