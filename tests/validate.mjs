@@ -245,3 +245,6 @@ assert(badDriver.dependencyIds.includes('m117'));assert(!badDriver.dependencyIds
 assert(badDriver.routeOrder<G.missions.find(m=>m.id==='m137').routeOrder);
 assert(G.chapterSafetyGroups[4].some(x=>x.anchor==='m137'&&x.phase==='before'&&x.jobs.includes('m120')));
 console.log('Passed: structured chapter checks, unique existing IDs and consistent Bad Driver deadline.');
+
+assert(!G.safety[2].items.includes('alvan-glasses'),'optional investigation must not be a chapter deadline');
+assert(G.missions.find(m=>m.id==='side172').items.includes('alvan-glasses'),'investigation retains its own reminder');
