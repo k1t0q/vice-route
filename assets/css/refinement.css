@@ -96,3 +96,22 @@ body.mission-list-view #content .tracker-grid>.tracker-card{grid-template-column
 /* Maintain navigation in the mobile menu without changing its header height. */
 body.collection-app nav .vr-global-open{width:100%;margin-top:4px}
 @media(max-width:760px){body.collection-app aside.menu-open nav .vr-global-open{display:flex;min-height:44px}body.collection-app nav .vr-global-open kbd{display:none}}
+
+/* Optional compact rail; mobile keeps its established menu. */
+#vr-sidebar-toggle{display:none}
+@media(min-width:1101px){
+#vr-sidebar-toggle{display:grid;place-items:center;align-self:flex-end;width:32px;height:30px;min-height:30px;padding:5px;border:1px solid var(--line);border-radius:7px;background:transparent;color:var(--muted);margin:6px 0 0}
+#vr-sidebar-toggle svg{width:18px;height:18px}
+body.collection-app.vr-sidebar-collapsed>aside{width:72px!important;padding:12px 8px!important}
+body.collection-app.vr-sidebar-collapsed>main{margin-left:72px!important}
+body.collection-app.vr-sidebar-collapsed aside .vr-brand-row{display:flex!important;justify-content:center;width:100%;gap:0}
+body.collection-app.vr-sidebar-collapsed aside .vr-brand{display:none}
+body.collection-app.vr-sidebar-collapsed aside>.small,body.collection-app.vr-sidebar-collapsed .side-note,body.collection-app.vr-sidebar-collapsed .side-bottom{display:none!important}
+body.collection-app.vr-sidebar-collapsed #vr-sidebar-toggle{align-self:center;margin:8px 0}
+body.collection-app.vr-sidebar-collapsed #vr-sidebar-toggle svg{transform:scaleX(-1)}
+body.collection-app.vr-sidebar-collapsed nav{margin-top:10px;gap:6px}
+body.collection-app.vr-sidebar-collapsed nav .nav,body.collection-app.vr-sidebar-collapsed #vr-global-open,body.collection-app.vr-sidebar-collapsed #sync-open{display:flex!important;align-items:center;justify-content:center;min-width:0;width:100%;padding:10px 0!important;gap:0!important}
+body.collection-app.vr-sidebar-collapsed nav .nav>span,body.collection-app.vr-sidebar-collapsed #vr-global-open>span,body.collection-app.vr-sidebar-collapsed #vr-global-open kbd,body.collection-app.vr-sidebar-collapsed #sync-open>span{display:none}
+body.collection-app.vr-sidebar-collapsed nav .nav{position:relative}
+body.collection-app.vr-sidebar-collapsed nav .news-dot{position:absolute;top:6px;right:7px}
+}
