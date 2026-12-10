@@ -24,6 +24,7 @@ body.collection-app:not(.appearance-view) #content .tracker-card .badge{font-siz
 .vr-missing-preview{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--muted);font-size:12px;font-weight:400}
 .vr-missing-preview svg{width:30px;height:30px;opacity:.6}
 .vr-layout-switch{display:flex;gap:4px;align-items:center;margin-left:auto;flex:none}
+body.missions-view .mission-text-tabs .vr-layout-switch{align-self:stretch;align-items:flex-end;padding-bottom:1px}
 body.missions-view .mission-text-tabs .vr-layout-switch button{display:grid;place-items:center;width:32px;height:32px;min-height:32px;padding:6px;border:1px solid transparent;background:transparent;border-radius:7px;color:var(--muted)}
 body.missions-view .mission-text-tabs .vr-layout-switch button[aria-pressed=true]{background:var(--control-selected,#2b2639);color:var(--mint);border-color:var(--control-selected-border,#756594)}
 .vr-layout-switch svg{width:18px;height:18px}
