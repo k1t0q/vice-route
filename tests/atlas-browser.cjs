@@ -21,7 +21,7 @@ const root=path.resolve(__dirname,'..');
  assert(!(await page.locator('.atlas-results').isVisible()),'places list panel must be removed from the map UI');
  await page.locator('[data-atlas-select="find:assassin"]').evaluate(el=>el.click());
  await page.locator('.atlas-card-host .find').waitFor();
- assert(await page.locator('.atlas-card-host').evaluate(el=>el.offsetTop<30),'mobile card opens near top');
+ assert(await page.locator('.atlas-card-host').evaluate(el=>{const card=el.getBoundingClientRect(),map=el.closest('.atlas-shell').getBoundingClientRect();return card.left>=map.left&&card.right<=map.right&&card.bottom<=map.bottom&&card.height<=map.height*.62+2}),'mobile card stays within map as a bottom sheet');
  await page.locator('[data-atlas-close]').tap();
  const viewport=await page.locator('.atlas-viewport').boundingBox();
  const point={x:viewport.x+viewport.width/2,y:viewport.y+viewport.height/2};
