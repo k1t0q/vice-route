@@ -1,7 +1,15 @@
 {
   "schema": 1,
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "entries": [
+    {
+      "kind": "secret",
+      "title": "Секреты и инструкции",
+      "summary": "Добавлено: Красный комбинезон Scared Shit",
+      "view": "secrets",
+      "date": "2026-12-10",
+      "id": "auto-607c21933024536a"
+    },
     {
       "kind": "bug",
       "title": "Баги и хитрости",
@@ -3902,6 +3910,10 @@
       }
     },
     "secrets": {
+      "secret-scared-shit-coveralls": {
+        "name": "Красный комбинезон Scared Shit",
+        "hash": "ae7724bc4511796b"
+      },
       "secret-berry": {
         "name": "Клубника Кайла",
         "hash": "f45c0815d6a8f4e9"
