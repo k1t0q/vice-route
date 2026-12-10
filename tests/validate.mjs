@@ -185,7 +185,7 @@ assert(html.includes('data-secret-section')&&!html.includes('class="nav" data-vi
 // Exhaustive provenance and category coverage for every current map marker.
 // Focused routes deliberately show even previously completed steps and ignore unrelated filters.
 const routeScope=vm.createContext({G,state:{items:{ufo:'done'}},category:['Машины'],findOnly:'Не найдено',query:'',atlasSelection:{kind:'find',id:'ufo'},mediaOwner:(kind,id)=>G.finds.find(f=>f.id===id)});
-for(const name of ['atlasRows','activeSecretRoute','routeNumber'])vm.runInContext(html.match(new RegExp('function '+name+'\\([^\\n]+'))[0],routeScope);
+for(const name of ['atlasRowsBase','atlasRows','hideoutRows','activeSecretRoute','routeNumber'])vm.runInContext(html.match(new RegExp('function '+name+'\\([^\\n]+'))[0],routeScope);
 assert.equal(vm.runInContext('JSON.stringify(atlasRows().map(r=>[r.o.id,routeNumber(r.o.id)]))',routeScope),JSON.stringify([['secret-ufo-road',1],['ufo',5]]));
 vm.runInContext("atlasSelection={kind:'find',id:'flush'}",routeScope);
 assert.equal(vm.runInContext('JSON.stringify(atlasRows().map(r=>r.o.id))',routeScope),JSON.stringify(G.secretRoutes['secret-flush']));
@@ -195,7 +195,7 @@ for(const ids of Object.values(G.secretRoutes)){assert.equal(new Set(ids).size,i
 console.log('Passed: focused route isolation, UFO step 5, ordered flush route, filter restoration and canonical route IDs.');
 // Salon filters use existing stable catalogue IDs and remain separate from player progress.
 const salonScope=vm.createContext({G,window:context.window,state:{items:{}},category:[],atlasSecretSelection:null,atlasSalonSelection:{},atlasSoloPrevious:null,atlasSelection:null,findOnly:'Все',query:'',atlasSalonCategories:['Тату-салоны','Салоны красоты'],atlasSalonExpanded:new Set(),atlasSecretCategory:'Секреты и бонусы',esc:String,atlasIcon:()=>'<svg/>'});
-for(const name of ['atlasRows','atlasSelectedCategories','atlasSalonOptions','atlasSalonSelected','atlasSalonSet','atlasSalonFilterHtml','atlasSoloActive','atlasSoloApply','atlasSoloRestore','atlasSoloButton'])vm.runInContext(html.match(new RegExp('function '+name+'\\([^\\n]+'))[0],salonScope);
+for(const name of ['atlasRowsBase','atlasRows','hideoutRows','atlasSelectedCategories','atlasSalonOptions','atlasSalonSelected','atlasSalonSet','atlasSalonFilterHtml','atlasSoloActive','atlasSoloApply','atlasSoloRestore','atlasSoloButton'])vm.runInContext(html.match(new RegExp('function '+name+'\\([^\\n]+'))[0],salonScope);
 vm.runInContext(`
 const t=atlasSalonOptions(atlasSalonCategories[0]),h=atlasSalonOptions(atlasSalonCategories[1]);
 atlasSalonSet(atlasSalonCategories[0],new Set([t[0].id]));
