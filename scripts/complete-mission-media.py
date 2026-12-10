@@ -63,6 +63,79 @@ def load_secondary():
 
 # These two page/hero pairs were manually checked against the actual guide and image.
 MANUAL={'m23':('https://gamemapa.com/ru/gta-6/tools/missions/buy-flowers/','https://media.gamemapa.com/art/gta-6/missions/buy-flowers.webp'),'m120':('https://gamemapa.com/ru/gta-6/tools/missions/bad-driver/','https://media.gamemapa.com/art/gta-6/missions/bad-driver.webp')}
+ # Final hand-checked image/page pairs. Phone tasks use actual in-game UI, never invented frames.
+MANUAL_MORE={
+  "m118": [
+    "https://www.watchpreviously.com/news/gta-6-walkthrough/pay-abes-fee/",
+    "https://www.watchpreviously.com/news/gta-6-walkthrough/assets/pay-abes-fee-request.jpg",
+    "Previously / GTA6Heists · платёж главы 4"
+  ],
+  "m157": [
+    "https://allthings.how/gta-6-pay-abes-fee/",
+    "https://static.allthings.how/wp-content/uploads/2026/12/03-d145s-abe-amount-buck-em.webp",
+    "All Things How · платёж главы 5"
+  ],
+  "m122": [
+    "https://metaforge.app/gta-6/gta-6-photo-shoot-walkthrough",
+    "https://static.metaforge.app/posts/gta-6/img-1795756966264-owo3u0",
+    "MetaForge · получение подарка"
+  ],
+  "mf-felipe-gift": [
+    "https://metaforge.app/gta-6/gta-6-bad-driver-find-felipe-walkthrough",
+    "https://static.metaforge.app/posts/gta-6/img-1795756849912-ealqbt",
+    "MetaForge · получение подарка"
+  ],
+  "m128": [
+    "https://clutchbase.app/gta6/guides/gta-6-call-nate",
+    "https://clutchbase.app/images/gta6/guides/gta-6-call-nate/reminders-nate-call.webp",
+    "Clutchbase / Sirloin · экран звонка"
+  ],
+  "m131": [
+    "https://clutchbase.app/gta6/guides/gta-6-call-nate",
+    "https://clutchbase.app/images/gta6/guides/gta-6-call-nate/nate-rings.webp",
+    "Clutchbase / Sirloin · звонок Нейта"
+  ],
+  "m133": [
+    "https://allthings.how/gta-6-chapter-4-missions-list/",
+    "https://static.allthings.how/wp-content/uploads/2026/12/16-rafas-kidnapping-card.webp",
+    "All Things How · экран задания"
+  ],
+  "m142": [
+    "https://clutchbase.app/gta6/guides/gta-6-heist-plans-in-place",
+    "https://clutchbase.app/images/gta6/guides/gta-6-heist-plans-in-place/story-tab-heist-plans-in-place.webp",
+    "Clutchbase / Trophygamers · экран задания"
+  ],
+  "m147": [
+    "https://clutchbase.app/gta6/guides/gta-6-call-valentina-back",
+    "https://clutchbase.app/images/gta6/guides/gta-6-call-valentina-back/dialing-valentina.webp",
+    "Clutchbase / Sirloin · звонок Валентине"
+  ],
+  "m94": [
+    "https://allthings.how/gta-6-chapter-3-missions-list/",
+    "https://static.allthings.how/wp-content/uploads/2026/11/01-story-list-rauls-next-job.webp",
+    "All Things How · экран задания"
+  ],
+  "side164": [
+    "https://heistatlas.com/ru/database/missions/check-in-with-kenton/",
+    "https://heistatlas.com/_astro/check-in-with-kenton.CSfczHcd_ZSJVvD.webp",
+    "HeistAtlas / xMari"
+  ],
+  "side175": [
+    "https://howtovideogame.com/gta-6-bret-target-decks/",
+    "https://howtovideogame.com/wp-content/uploads/2026/11/gta-6-bret-target-decks-capture-1.webp",
+    "How To Video Game · экран охотничьего задания"
+  ],
+  "side180": [
+    "https://gamemapa.com/ru/gta-6/tools/strangers/pay-the-cellerica-fee/",
+    "https://media.gamemapa.com/art/gta-6/strangers/pay-the-cellerica-fee.webp",
+    "GameMapa / GTABase"
+  ],
+  "side187": [
+    "https://heistatlas.com/ru/database/missions/yasmanis-bank-jobs/",
+    "https://heistatlas.com/_astro/yasmanis-bank-jobs.DMi8-3xB_Z7FyAj.webp",
+    "HeistAtlas / LunarGaming · пример банковского задания"
+  ]
+}
 def fetch(url,referer=None,cap=12_000_000):
     hdr=dict(HEAD)
     if referer:hdr['Referer']=referer
@@ -133,6 +206,12 @@ def lookup_town(m,ns):
 def lookup(m,index):
     ns=names(m)
     urls=[]
+    if m['id'] in MANUAL_MORE:
+        pg,u,credit=MANUAL_MORE[m['id']]
+        try:
+            raw,size,final=get_image(u,pg)
+            return m['id'],raw,size,final,pg,credit
+        except Exception as e: print('manual exact image unavailable',m['id'],str(e)[:160],flush=True)
     if m['id'] in MANUAL:
         pg,u=MANUAL[m['id']]
         try:

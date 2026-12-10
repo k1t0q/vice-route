@@ -272,6 +272,6 @@ assert(G.missions.find(m=>m.id==='mf-felipe-gift').items.includes('felipe'));
 for(const [id,p] of Object.entries(context.window.VICE_MISSION_MEDIA||{})){
  const m=G.missions.find(x=>x.id===id);assert(m&&m.trackerImage===p.path&&m.trackerImageKind==='mission',id);
  assert(/^assets\/mission-photos\/[a-z0-9-]+\.webp$/.test(p.path),id);
- assert(['https://gamemapa.com/ru/gta-6/tools/missions/','https://grandsix.gg/ru/walkthrough/','https://paradrew.com/ru/gta-6/walkthrough/','https://gtatown.com/ru/track/missions/'].some(url=>p.page.startsWith(url)),id);
+ assert(['https://gamemapa.com/ru/gta-6/tools/missions/','https://grandsix.gg/ru/walkthrough/','https://paradrew.com/ru/gta-6/walkthrough/','https://gtatown.com/ru/track/missions/','https://gamemapa.com/ru/gta-6/tools/strangers/','https://heistatlas.com/ru/database/missions/','https://clutchbase.app/gta6/guides/','https://allthings.how/gta-6-','https://www.watchpreviously.com/news/gta-6-walkthrough/','https://metaforge.app/gta-6/','https://howtovideogame.com/gta-6-'].some(url=>p.page.startsWith(url)),id);
  const bytes=readFileSync(new URL('../'+p.path,import.meta.url));assert.equal(bytes.subarray(0,4).toString(),'RIFF',id);assert.equal(bytes.subarray(8,12).toString(),'WEBP',id);
 }
