@@ -264,3 +264,6 @@ const planAirport=C.missionSafetyPlan(at('m143'),G,G.missions.find(m=>m.id==='m1
 assert(planAirport.during.includes('francisco')&&!planAirport.before.includes('jack-sheepe'));
 assert(!html.includes('html=chapterSafety('));
 console.log('Passed: automatic mission-specific checks, availability windows and no chapter-wide panel.');
+
+assert(!G.missions.find(m=>m.id==='m120').items.includes('felipe'));
+assert(G.missions.find(m=>m.id==='mf-felipe-gift').items.includes('felipe'));
