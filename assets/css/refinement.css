@@ -25,7 +25,7 @@ body.collection-app:not(.appearance-view) #content .tracker-card .badge{font-siz
 .vr-missing-preview svg{width:30px;height:30px;opacity:.6}
 .vr-layout-switch{display:flex;gap:4px;align-items:center;margin-left:auto;flex:none}
 body.missions-view .mission-text-tabs .vr-layout-switch{align-self:stretch;align-items:flex-end;padding-bottom:1px}
-body.missions-view .mission-text-tabs .vr-layout-switch button{display:grid;place-items:center;width:32px;height:32px;min-height:32px;padding:6px;border:1px solid transparent;background:transparent;border-radius:7px;color:var(--muted)}
+body.missions-view .mission-text-tabs .vr-layout-switch button{display:grid;place-items:center;width:32px;height:32px;min-height:32px;padding:6px;border:1px solid transparent;background:transparent;border-radius:7px;color:var(--muted);transform:translateY(-4px)}
 body.missions-view .mission-text-tabs .vr-layout-switch button[aria-pressed=true]{background:var(--control-selected,#2b2639);color:var(--mint);border-color:var(--control-selected-border,#756594)}
 .vr-layout-switch svg{width:18px;height:18px}
 body.mission-list-view #content .tracker-grid{grid-template-columns:minmax(0,1fr);gap:6px}
@@ -111,6 +111,6 @@ body.collection-app nav .vr-global-open{width:100%;margin-top:4px}
 /* Fixed sidebar; the former collapsed preference is ignored without touching saved progress. */
 body.collection-app>aside .vr-brand-row{min-height:44px}
 body.collection-app>aside #main-nav .nav{padding-left:8px}
-body.collection-app>aside .vr-sidebar-caption{font-size:11px;line-height:1.2;letter-spacing:.02em;white-space:nowrap;margin-top:6px}
+body.collection-app>aside .vr-sidebar-caption{font-size:11px;line-height:1.2;letter-spacing:.02em!important;white-space:nowrap;margin-top:6px}
 @media(max-width:1100px){body.collection-app>aside .vr-sidebar-caption{display:none}}
 @media(min-width:761px){body.collection-app:not(.atlas-view):not(.appearance-view)>main{max-width:none}}
