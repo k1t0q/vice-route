@@ -216,3 +216,20 @@ body.collection-app .tracker-thumb .vr-missing-preview svg{color:#b59acb}
  body.atlas-view .atlas-shell .atlas-card-host:not(.route-card) .photo-gallery figure{margin-bottom:8px}
  body.atlas-view .atlas-shell .atlas-card-host:not(.route-card) .item-photo figcaption{font-size:11px;line-height:1.4}
 }
+
+/* Salon browsing shows places first, with one quiet visual cue per place. */
+.appearance-catalog-scroll .beauty-salon-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:10px}
+.appearance-catalog-scroll .beauty-salon-tile{position:relative;display:flex;min-width:0;min-height:138px;padding:0!important;overflow:hidden;border-radius:12px}
+.appearance-catalog-scroll .beauty-salon-main{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;width:100%;min-width:0;min-height:138px;padding:10px 56px 10px 10px;border:0;background:transparent;text-align:left;color:var(--text)}
+.appearance-catalog-scroll .beauty-salon-main:hover{background:#ffffff08}
+.appearance-catalog-scroll .beauty-salon-cover{display:block;width:104px;height:118px;overflow:hidden;border-radius:8px;background:linear-gradient(145deg,#292232,#17151d)}
+.appearance-catalog-scroll .beauty-salon-cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 26%}
+.appearance-catalog-scroll .beauty-salon-cover .photo-missing{display:grid;place-items:center;width:100%;height:100%}
+.appearance-catalog-scroll .beauty-salon-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0;gap:5px}
+.appearance-catalog-scroll .beauty-salon-region{font-size:11px;color:#baabd1;line-height:1.3}
+.appearance-catalog-scroll .beauty-salon-copy strong{font-size:16px;line-height:1.25;overflow-wrap:anywhere}
+.appearance-catalog-scroll .beauty-salon-copy .salon-original-name{margin:0;font-size:11px;line-height:1.3;color:var(--muted);overflow-wrap:anywhere}
+.appearance-catalog-scroll .beauty-salon-count{margin-top:5px;color:#d7b5ee;font-size:12px;font-weight:650}
+.appearance-catalog-scroll .beauty-salon-map{position:absolute;right:10px;bottom:11px;z-index:1;padding:5px!important;font-size:11px!important;white-space:nowrap}
+@media(max-width:1050px){.appearance-catalog-scroll .beauty-salon-grid{grid-template-columns:1fr}}
+@media(max-width:760px){.appearance-catalog-scroll .beauty-salon-main{grid-template-columns:88px minmax(0,1fr);min-height:118px;padding:9px 55px 9px 9px}.appearance-catalog-scroll .beauty-salon-tile{min-height:118px}.appearance-catalog-scroll .beauty-salon-cover{width:88px;height:100px}}
