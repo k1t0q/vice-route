@@ -249,7 +249,7 @@ console.log('Passed: structured chapter checks, unique existing IDs and consiste
 assert(!G.safety[2].items.includes('alvan-glasses'),'optional investigation must not be a chapter deadline');
 assert(G.missions.find(m=>m.id==='side172').items.includes('alvan-glasses'),'investigation retains its own reminder');
 
-const preClub=C.upcomingSafety(at('m116'),G);
+const preClub=C.upcomingSafety(at(route[route.findIndex(m=>m.id==='m117')-1].id),G);
 assert.equal(preClub.next.id,'m117');
 assert(!preClub.jobs.includes('m120')&&!preClub.active.some(w=>w.todo.includes('m120')));
 assert(!preClub.before.includes('jack-sheepe')&&!preClub.during.includes('francisco'));

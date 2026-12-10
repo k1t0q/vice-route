@@ -7,7 +7,7 @@ try {
   const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.route('https://**/*',r=>r.abort());
   await page.goto('http://127.0.0.1:8765/#missions');
   await page.locator('#vr-startup').waitFor({state:'hidden',timeout:30000});
-  await page.evaluate(()=>{const r=GuideCore.storyRoute(GUIDE),missions=Object.fromEntries(r.slice(0,r.findIndex(m=>m.id==='m116')+1).map(m=>[m.id,true]));for(const id of ['m121','m136'])missions[id]=true;localStorage.setItem('vice-route-v1',JSON.stringify({missions,items:{}}))});
+  await page.evaluate(()=>{const r=GuideCore.storyRoute(GUIDE),missions=Object.fromEntries(r.slice(0,r.findIndex(m=>m.id==='m117')).map(m=>[m.id,true]));for(const id of ['m121','m136'])missions[id]=true;localStorage.setItem('vice-route-v1',JSON.stringify({missions,items:{}}))});
   await page.reload();await page.locator('#vr-startup').waitFor({state:'hidden',timeout:30000});
   await page.locator('#mission-chapter').selectOption('4');
   const panel=page.locator('#content > .next-safety');
