@@ -208,7 +208,7 @@ body.collection-app .tracker-thumb .vr-missing-preview svg{color:#b59acb}
 
 /* Mobile map place card: a bottom sheet that leaves the map visible. */
 @media(max-width:760px){
- body.atlas-view .atlas-shell .atlas-card-host:not([hidden]):not(.route-card){inset:auto 8px 8px 8px!important;width:auto!important;max-height:min(56%,520px)!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;border-radius:16px!important;box-shadow:0 -8px 30px #0009!important;overscroll-behavior:contain}
+ body.atlas-view .atlas-shell .atlas-card-host:not([hidden]):not(.route-card){inset:auto 8px 8px 8px!important;margin:0!important;box-sizing:border-box!important;width:auto!important;max-height:min(56%,520px)!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;border-radius:16px!important;box-shadow:0 -8px 30px #0009!important;overscroll-behavior:contain}
  body.atlas-view .atlas-shell .atlas-card-host:not(.route-card) .atlas-card-top{position:sticky;top:0;min-height:46px;padding:7px 10px;z-index:5}
  body.atlas-view .atlas-shell .atlas-card-host:not(.route-card) .find{padding:11px 13px!important}
  body.atlas-view .atlas-shell .atlas-card-host:not(.route-card) .find h3{font-size:18px;line-height:1.25;margin:8px 0 10px}
