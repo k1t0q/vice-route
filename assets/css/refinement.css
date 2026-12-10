@@ -107,32 +107,9 @@ body.mission-list-view #content .tracker-grid>.tracker-card{grid-template-column
 body.collection-app nav .vr-global-open{width:100%;margin-top:4px}
 @media(max-width:760px){body.collection-app aside.menu-open nav .vr-global-open{display:flex;min-height:44px}body.collection-app nav .vr-global-open kbd{display:none}}
 
-/* Optional compact rail; mobile keeps its established menu. */
-#vr-sidebar-toggle{display:none}
-.vr-sidebar-caption-row{display:none}
-@media(min-width:1101px){
-.vr-sidebar-caption-row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:34px;margin-top:6px}
-.vr-sidebar-caption-row>.small{font-size:11px;line-height:1.2;letter-spacing:.02em;white-space:nowrap}
-#vr-sidebar-toggle{display:grid;place-items:center;flex:none;width:32px;height:30px;min-height:30px;padding:5px;border:1px solid var(--line);border-radius:7px;background:transparent;color:var(--muted);margin:0}
-#vr-sidebar-toggle svg{width:18px;height:18px}
+/* Fixed sidebar; the former collapsed preference is ignored without touching saved progress. */
 body.collection-app>aside .vr-brand-row{min-height:44px}
 body.collection-app>aside #main-nav .nav{padding-left:8px}
-body.collection-app>aside .vr-rail-icon{display:none}
-body.collection-app.vr-sidebar-collapsed>aside{width:72px!important;padding:24px 8px!important}
-body.collection-app.vr-sidebar-collapsed>main{margin-left:72px!important}
-body.collection-app.vr-sidebar-collapsed aside .vr-brand-row{display:flex!important;justify-content:center;width:100%;gap:0}
-body.collection-app.vr-sidebar-collapsed aside .vr-brand{display:grid;place-items:center;width:100%;min-height:44px}
-body.collection-app.vr-sidebar-collapsed aside .vr-brand img:not(.vr-rail-icon){display:none}
-body.collection-app.vr-sidebar-collapsed aside .vr-brand .vr-rail-icon{display:block;width:40px;height:40px;object-fit:contain}
-body.collection-app.vr-sidebar-collapsed aside #vr-career-head{display:none!important}
-body.collection-app.vr-sidebar-collapsed .vr-sidebar-caption-row{justify-content:center}
-body.collection-app.vr-sidebar-collapsed .vr-sidebar-caption-row>.small{display:none}
-body.collection-app.vr-sidebar-collapsed aside>.small,body.collection-app.vr-sidebar-collapsed .side-note,body.collection-app.vr-sidebar-collapsed .side-bottom{display:none!important}
-body.collection-app.vr-sidebar-collapsed #vr-sidebar-toggle{margin:0}
-body.collection-app.vr-sidebar-collapsed #vr-sidebar-toggle svg{transform:scaleX(-1)}
-body.collection-app.vr-sidebar-collapsed nav{margin-top:14px;gap:4px}
-body.collection-app.vr-sidebar-collapsed nav .nav,body.collection-app.vr-sidebar-collapsed #vr-global-open,body.collection-app.vr-sidebar-collapsed #sync-open{display:flex!important;align-items:center;justify-content:center;min-width:0;width:100%;padding:10px 0!important;gap:0!important}
-body.collection-app.vr-sidebar-collapsed nav .nav>span,body.collection-app.vr-sidebar-collapsed #vr-global-open>span,body.collection-app.vr-sidebar-collapsed #vr-global-open kbd,body.collection-app.vr-sidebar-collapsed #sync-open>span{display:none}
-body.collection-app.vr-sidebar-collapsed nav .nav{position:relative}
-body.collection-app.vr-sidebar-collapsed nav .news-dot{position:absolute;top:6px;right:7px}
-}
+body.collection-app>aside .vr-sidebar-caption{font-size:11px;line-height:1.2;letter-spacing:.02em;white-space:nowrap;margin-top:6px}
+@media(max-width:1100px){body.collection-app>aside .vr-sidebar-caption{display:none}}
+@media(min-width:761px){body.collection-app:not(.atlas-view):not(.appearance-view)>main{max-width:none}}
