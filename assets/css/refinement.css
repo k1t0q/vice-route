@@ -239,3 +239,22 @@ body.collection-app .tracker-thumb .vr-missing-preview svg{color:#b59acb}
 .appearance-catalog-scroll .beauty-salon-count{font-size:11px;padding-right:52px}
 .appearance-catalog-scroll .beauty-salon-map{bottom:10px;right:8px}
 @media(max-width:760px){.appearance-catalog-scroll .beauty-salon-main{padding-right:9px}}
+
+/* Mission details: one reading path with compact safety, checklist, and optional references. */
+#modal-body .mission-goal{margin:12px 0 14px;padding:0 0 0 12px;border-left:2px solid #ab8ad2;background:transparent}
+#modal-body .mission-goal span{font-size:11px;letter-spacing:.04em}
+#modal-body .mission-goal p{margin:4px 0 0;font-size:14px;line-height:1.5}
+#modal-body .mission-safety-brief{display:grid;gap:5px;margin:16px 0;padding:12px 14px;border:1px solid #695340;border-left:3px solid #d7a76e;border-radius:9px;background:#211b1a}
+#modal-body .mission-safety-brief h3{margin:0 0 2px;font-size:14px;line-height:1.35}
+#modal-body .mission-safety-brief p{margin:0;font-size:12px;line-height:1.5;color:#d3c8c0}
+#modal-body .mission-safety-brief .mission-warning{padding-top:6px;margin-top:4px;border-top:1px solid #ffffff19;color:#e5bd84}
+#modal-body .mission-safety-brief .vr-chapter-check-rows{margin:5px 0}
+#modal-body .mission-reward{border-radius:9px}
+#modal-body .mission-reward-actions{justify-content:flex-end}
+#modal-body .mission-reward-actions .check{margin-left:0}
+#modal-body .mission-notes{margin:12px 0;border-top:1px solid var(--line)}
+#modal-body .mission-notes>summary{cursor:pointer;padding:12px 2px;color:var(--muted);font-size:13px}
+#modal-body .mission-notes .notes-label{display:block;margin:0 0 12px}
+#modal-body .mission-notes textarea{width:100%;min-height:80px}
+#modal-body .mission-complete{margin:16px 0 8px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#modal-body .mission-complete .check{font-weight:700}
