@@ -1,0 +1,21 @@
+import {readFileSync,existsSync} from 'node:fs';
+import {strict as assert} from 'node:assert';
+import vm from 'node:vm';
+import {resolve} from 'node:path';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const html=read('index.html'),scripts=[...html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)].map(m=>{const src=m[1].match(/\bsrc="([^"]+)"/);return src?read(src[1].split('?')[0]):m[2]});
+const ctx=vm.createContext({window:{}});
+for(const code of scripts){vm.runInContext(code,ctx);if(ctx.window.GuideCore)break}
+const {GUIDE:g,GuideCore:c,VICE_TATTOOS:t,VICE_BEAUTY:b,VICE_PHOTOS:cache}=ctx.window;
+const validLocal=p=>typeof p==='string'&&p.startsWith('assets/')&&existsSync(resolve(p));
+const hair=b.items.filter(i=>i.part==='hair');
+assert.equal(hair.length,190);
+assert(t.items.every(i=>validLocal(i.image)),'missing local tattoo media');
+assert(hair.every(i=>validLocal(i.image)),'missing local hairstyle media');
+const all=g.missions,without=all.filter(m=>!m.trackerImage);
+const unresolved=all.filter(m=>m.trackerImage&&!validLocal(cache?.[m.trackerImage]||m.trackerImage));
+console.log(JSON.stringify({missions:all.length,missionPreviews:all.length-without.length,missingMissionPreviews:without.map(m=>({id:m.id,title:m.title})),previewsWithoutLocalCache:unresolved.map(m=>({id:m.id,title:m.title})),tattooRecords:t.items.length,hairstyles:hair.length,tattooSalons:Object.keys(t.salons).length,hairSalons:b.salons.length},null,2));
+const chain=g.secrets[0],egg=g.secretIndex[0],saved=['mission:'+all[0].id,'secret-chain:'+chain.id,'secret:'+egg.id];
+const cleaned=c.cleanState({items:{},missions:{},queue:saved},g);assert.deepEqual(Array.from(cleaned.queue),saved,'new saved items survive old progress format');
+assert(html.includes('vr-global-dialog')&&html.includes('data-mission-layout')&&html.includes('achievement-status'));
+console.log('PASS local media availability and saved-item compatibility. Game accuracy is not asserted.');

@@ -19,6 +19,7 @@ jobs:
       - run: node tests/validate.mjs
       - run: node tests/cloud-sync.mjs
       - run: node tests/career.mjs
+      - run: node tests/v2-media.mjs
       - run: node tests/progress-compat.mjs
         env:
           PREVIOUS_REVISION: ${{ github.event.before }}
