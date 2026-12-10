@@ -175,3 +175,7 @@ body :is(.safety-panel,.next-safety) .vr-chapter-check-rows .safety-row label in
 /* Missing verified photographs use a branded, readable placeholder. */
 body.collection-app .photo-missing{background:radial-gradient(circle at 18% 25%,rgba(185,104,211,.13),transparent 42%),linear-gradient(145deg,#211b2a,#17171d);border:1px dashed #62516f;color:#bcb3c8}
 body.collection-app .photo-missing .media-symbol{color:#c7a2dc;font-size:22px;line-height:1}
+
+body.collection-app .tracker-thumb:has(.vr-missing-preview){background:radial-gradient(circle at 22% 20%,rgba(178,88,191,.12),transparent 42%),linear-gradient(145deg,#211b29,#17171d);border:1px solid #332b3b}
+body.collection-app .tracker-thumb .vr-missing-preview{color:#aaa2b4}
+body.collection-app .tracker-thumb .vr-missing-preview svg{color:#b59acb}
