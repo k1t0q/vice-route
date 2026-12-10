@@ -5,6 +5,14 @@
     {
       "kind": "secret",
       "title": "Секреты и инструкции",
+      "summary": "Уточнено: Портал в Vice City 2002",
+      "view": "secrets",
+      "date": "2026-12-10",
+      "id": "auto-7954592e98541edb"
+    },
+    {
+      "kind": "secret",
+      "title": "Секреты и инструкции",
       "summary": "Добавлено: Красный комбинезон Scared Shit",
       "view": "secrets",
       "date": "2026-12-10",
@@ -3952,7 +3960,7 @@
       },
       "secret-portal": {
         "name": "Портал в Vice City 2002",
-        "hash": "cee14591dce60431"
+        "hash": "92f365fe65a54147"
       }
     },
     "bugs": {
