@@ -17,6 +17,7 @@ ALIASES={'m22':['Pick Up Groceries'],'side190':['Dale Mamba'],'side191':['Mansio
 # Secondary Russian walkthrough indexes, with images attributed to the exact mission.
 GRAND='https://grandsix.gg/ru/walkthrough/'
 PARA='https://paradrew.com/ru/gta-6/walkthrough/'
+TOWN='https://gtatown.com/ru/track/missions/'
 ALIASES.update({'side165':['Maritime Disputes'],'side168':['Skunk Apeology 101'],'side170':['Advanced Skunk Apeonomics'],'side185':["Yasmani's Payday Loans Jobs"],'side202':['Passing the Torch'],'side203':['Backseat Pilot'],'side204':["Pete's Deliveries: Southpoint Airfield"],'side205':["Pete's Deliveries: Avery Allen & Co."],'side212':['Dodo, Rise!'],'side201':['The AudaCity'],'m133':['Rafa',"Rafa's Kidnapping"]})
 SECONDARY={}
 def load_secondary():
@@ -24,6 +25,7 @@ def load_secondary():
         try:
             soup,pg=page(url)
             count=0
+            if url==PARA:print('Paradrew sample image metadata:',[(i.get('alt','')[:80],(i.get('data-src') or i.get('src') or '')[:180],i.parent.name) for i in soup.select('img[alt]') if i.get('alt')][:12],flush=True)
             for img in soup.select('img[alt]'):
                 alt=img.get('alt','').strip()
                 title=re.split(r'\s+[—–]\s+',alt,maxsplit=1)[0].strip()
@@ -38,13 +40,22 @@ def load_secondary():
                         if len(heads)==1 and heads[0].get_text(' ',strip=True)==title:ok=True;break
                         if len(heads)>1:break
                         node=node.parent
+                    # The site sometimes renders a card title as a sibling or a nested link.
+                    # Exact image alt and exact title in the nearby card are sufficient.
+                    if not ok:
+                        node=img.parent
+                        for _ in range(5):
+                            if node is None:break
+                            if any(norm(title)==norm(x.get_text(' ',strip=True)) for x in node.select('h2,h3,h4,a,button,strong') if x.get_text(' ',strip=True)):ok=True;break
+                            if len(node.select('img'))>3:break
+                            node=node.parent
                     if not ok:continue
                 src=img.get('data-src') or img.get('data-lazy-src') or img.get('src') or ''
                 if not src or src.startswith('data:'):continue
                 u=urljoin(pg,src);parts=urlsplit(u)
                 if parts.scheme!='https' or any(x in u.lower() for x in ('placeholder','default','logo','avatar','sprite','/characters/','/contacts/')):continue
                 if url==GRAND and (parts.hostname!='grandsix.gg' or '/images/missions/' not in parts.path):continue
-                if url==PARA and not ('mission' in parts.path.lower() or 'walkthrough' in parts.path.lower() or 'gta6' in parts.path.lower()):continue
+                if url==PARA and parts.hostname not in ('paradrew.com','www.paradrew.com','cdn.paradrew.com','images.paradrew.com','static.metaforge.app'):continue
                 if not norm(title) and not title:continue
                 SECONDARY.setdefault(norm(title),[]).append((u,pg,credit,title));count+=1
             print('Indexed',credit,count,'exact mission-labelled photos',flush=True)
@@ -92,6 +103,33 @@ def valid_candidate(img,ns,pg,host):
         if 'mission' not in path and 'walkthrough' not in path and not alt:continue
         return url
     return None
+def lookup_town(m,ns):
+    slugs=[n.replace(' ','-') for n in ns]
+    if m['id']=='m118':slugs=['pay-abes-fee-chapter-4','pay-abes-fee']
+    if m['id']=='m157':slugs=['pay-abes-fee-chapter-5']
+    for sl in slugs:
+        try:
+            soup,pg=page(TOWN+sl)
+            if not pg.startswith(TOWN):continue
+            heading=soup.find('h1')
+            if not heading or not title_ok(heading.get_text(' ',strip=True),ns):continue
+            if m['id'] in ('m118','m157'):
+                chapter='Глава '+str(m['ch'])
+                if chapter not in soup.get_text(' ',strip=True):continue
+            for img in soup.select('img[alt]'):
+                alt=norm(img.get('alt',''))
+                # GTA Town screenshots are explicitly named and attributed to their footage.
+                if not any(a and alt.startswith(a+' ') for a in ns):continue
+                rawurl=img.get('data-src') or img.get('data-lazy-src') or img.get('src') or ''
+                url=urljoin(pg,rawurl);parts=urlsplit(url)
+                if parts.scheme!='https' or parts.hostname!='gtatown.com' or '/img/frames/missions/' not in parts.path:continue
+                try:
+                    raw,size,final=get_image(url,pg)
+                    return m['id'],raw,size,final,pg,'GTA Town · игровой кадр'
+                except Exception:continue
+        except Exception:continue
+    return None
+
 def lookup(m,index):
     ns=names(m)
     urls=[]
@@ -113,6 +151,8 @@ def lookup(m,index):
                 raw,size,final=get_image(u,pg)
                 return m['id'],raw,size,final,pg,credit
             except Exception:continue
+    town=lookup_town(m,ns)
+    if town:return town
     for n in ns:
         for link in index.get(n,[]):
             if link not in urls:urls.append(link)
