@@ -105,13 +105,12 @@ vm.runInContext("category=['Машины','Машины из контейнер�
 assert.equal(vm.runInContext('atlasRows().length',atlasScope),G.finds.filter(f=>f.catalogActive&&['Машины','Машины из контейнеров'].includes(f.catalogGroup)).length,'combined car/container filter must be a union');
 vm.runInContext("category=[]",atlasScope);assert.equal(vm.runInContext('atlasRows().length',atlasScope),0,'no checked categories must hide every marker');
 
-const shopsScope=vm.createContext({window:{}});vm.runInContext(readFileSync(new URL('../data/clothing-map.js',import.meta.url),'utf8'),shopsScope);
-const shopRows=shopsScope.window.VICE_CLOTHING_MAP;
-assert.equal(shopRows.length,70);assert.equal(new Set(shopRows.map(s=>s.id)).size,70);assert(shopRows.every(s=>s.browseOnly&&s.catalogGroup==='Магазины одежды'&&Number.isFinite(s.catalogMap.x)&&Number.isFinite(s.catalogMap.y)));
-atlasScope.window=shopsScope.window;vm.runInContext("category=['Магазины одежды'];query='';findOnly='Все'",atlasScope);assert.equal(vm.runInContext('atlasRows().length',atlasScope),70);
-vm.runInContext("findOnly='Найдено'",atlasScope);assert.equal(vm.runInContext('atlasRows().length',atlasScope),0);
-assert(!G.finds.some(f=>shopRows.some(s=>s.id===f.id)),'shops must not alter tracked progress');
-console.log('Passed: 70 community clothing store markers, separate from progress.');
+assert(!html.includes('src="data/clothing-map.js'),'clothing map must not be loaded');
+assert(!html.includes("['clothes','Одежда']"),'clothing catalog must not be visible');
+vm.runInContext("category=['Магазины одежды'];query='';findOnly='Все'",atlasScope);assert.equal(vm.runInContext('atlasRows().length',atlasScope),0,'removed clothing shops must not appear on map');
+assert(G.secrets.some(s=>s.id==='secret-scared-shit-coveralls'),'unique bonus costume retained in secrets');
+assert(html.includes('id="vr-back-to-top"'),'long list return-to-top control');
+console.log('Passed: clothing removal, bonus costume and return-to-top control.');
 console.log('Passed: 11 character galleries, 490 local images, map tiles, atlas categories and search.');
 
 const vehicleMedia=context.window.VICE_VEHICLE_MEDIA;
