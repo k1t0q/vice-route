@@ -37,7 +37,7 @@ body.mission-list-view #content .tracker-grid .tracker-card .mission-actions{mar
 body.mission-list-view #content .tracker-grid .tracker-card .mission-actions .check{min-height:40px}
 body.news-view #mission-top,body.achievements-view #mission-top{display:grid;gap:8px;margin:0 0 12px}
 body.news-view .mission-overview-heading,body.achievements-view .mission-overview-heading{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-body.collection-app:is(.news-view,.achievements-view) #mission-top .mission-overview-heading h2{margin:0;font-size:23px;line-height:1.2}
+body.collection-app:is(.news-view,.achievements-view) #mission-top .mission-overview-heading h2{margin:0;font-size:26px;line-height:1.2}
 body.collection-app:is(.news-view,.achievements-view) #mission-top .mission-overview-count{align-self:baseline}
 body.news-view main>.section-head,body.achievements-view main>.section-head{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%);margin:0!important;padding:0!important;pointer-events:none}
 body.collection-app:is(.news-view,.achievements-view) main>.toolbar{display:grid!important;grid-template-columns:minmax(0,1fr);border:0!important;background:transparent!important;padding:0!important;gap:8px!important;box-shadow:none!important}
@@ -60,6 +60,7 @@ body.news-view #mission-top .news-game-label{display:inline-flex;gap:4px;flex-di
 #modal.vr-find-detail #modal-body>.find .photo-open{border-radius:var(--vr-photo-radius)}
 @media(max-width:760px){
 body.collection-app:not(.appearance-view) .mission-overview-heading h2{font-size:22px}
+body.collection-app:is(.news-view,.achievements-view) #mission-top .mission-overview-heading h2{font-size:22px}
 body.collection-app.achievements-view main>.toolbar{grid-template-columns:minmax(0,1fr)}
 body.news-view #mission-top .news-tabs{gap:14px}
 body.news-view #mission-top .news-tabs .pill{font-size:12px;white-space:normal}
