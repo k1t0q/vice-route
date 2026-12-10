@@ -284,3 +284,5 @@ body .atlas-shell .atlas-toolbox .atlas-controls button[aria-pressed=true]{color
 
 /* Hideout map layer: same size as existing markers. */
 body .atlas-pin.hideout{background:#f4ce65;color:#24211b}body .atlas-filter-symbol.hideout{color:#eaca70}body .hideout-loot-link{margin:0 0 6px 26px;font-size:12px}body .hideout-backlink{display:flex;align-items:center;gap:7px;margin:10px 0;white-space:normal;text-align:left}body .hideout-backlink svg{width:18px;height:18px;flex:none;color:#d4ae45}
+
+body .atlas-pin.hideout.is-found{background:#748a88}body .atlas-pin.hideout.is-partial:after{content:'';position:absolute;right:-2px;bottom:-2px;width:10px;height:10px;border-radius:50%;border:1px solid #f4ce65;background:linear-gradient(90deg,#f4ce65 50%,#2c2823 50%)}body .atlas-filter-symbol.hideout{background:#f4ce65;color:#24211b}.hideout-filters{display:grid;gap:6px;padding:8px 0}.hideout-filters label{display:grid;gap:4px;color:var(--muted);font-size:12px}.hideout-filters select{width:100%;min-width:0;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px}

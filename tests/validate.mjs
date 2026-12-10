@@ -91,9 +91,10 @@ for(const f of G.finds.filter(f=>f.cat==='Тату-салоны')){
 for(const t of ink.items){const bytes=readFileSync(new URL('../'+t.image,import.meta.url));assert.equal(bytes.subarray(0,4).toString(),'RIFF',t.id);assert.equal(bytes.subarray(8,12).toString(),'WEBP',t.id)}
 for(const key of ink.mapTiles)assert(readFileSync(new URL('../assets/map/3-'+key+'.webp',import.meta.url)).length>0,key);
 assert(ink.mapTiles.includes('3-3'),'central map tile must not be dropped');
-const atlasScope=vm.createContext({G,state:{items:{}},category:'Все',findOnly:'Все',query:'',atlasSelection:null});
-vm.runInContext(html.match(/function atlasRows\(\)\{[\s\S]*?(?=\nfunction renderAtlas)/)[0],atlasScope);
+const atlasScope=vm.createContext({lootKey:(g,i)=>'loot:'+g.id+':'+i,G,state:{items:{},missions:{}},window:context.window,view:'atlas',category:'Все',findOnly:'Все',query:'',atlasSelection:null});
+vm.runInContext(html.match(/function hideoutLootDone\(g,i\)\{[\s\S]*?(?=\nfunction renderAtlas)/)[0],atlasScope);
 assert(vm.runInContext("atlasRows().every(r=>r.kind!=='mission'&&r.cat!=='Задание')",atlasScope),'missions on atlas');
+vm.runInContext("category='Притоны'",atlasScope);assert.equal(vm.runInContext('atlasRows().length',atlasScope),41);assert.equal(G.gangs.length,40);for(const [key,id] of Object.entries(context.window.VICE_HIDEOUT_LINKS)){const [,gid,n]=key.split(':');assert(G.gangs.find(g=>g.id===gid)?.loot[+n]);assert(G.finds.some(f=>f.id===id),id)}
 vm.runInContext("category='Тату-салоны'",atlasScope);
 assert.equal(vm.runInContext('atlasRows().length',atlasScope),11);
 vm.runInContext("query='Blood Sugar'",atlasScope);
