@@ -265,3 +265,17 @@ body.collection-app .tracker-thumb .vr-missing-preview svg{color:#b59acb}
 #modal-body .mission-reward-detail{grid-column:1/-1;width:100%}
 #modal-body .mission-reward>.find-risk{grid-column:1/-1}
 @media(max-width:560px){#modal-body .mission-reward{grid-template-columns:minmax(0,1fr)}#modal-body .mission-reward-actions{grid-column:1;grid-row:auto}#modal-body .mission-reward-detail{grid-column:1}}
+
+.atlas-tools-toggle,.atlas-tool-label{display:none}
+@media(max-width:760px){
+body .atlas-shell .atlas-toolbox{position:absolute;top:8px;right:8px;z-index:9;max-width:calc(100% - 16px)}
+body .atlas-shell .atlas-tools-toggle{display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:11px;margin-left:auto;border:1px solid #49414f;border-radius:12px;background:#1c1a22;color:#e3d6f5;box-shadow:0 3px 12px #0005}
+body .atlas-shell .atlas-tools-toggle svg{width:22px;height:22px}
+body .atlas-shell .atlas-toolbox:not(.is-open) .atlas-controls{display:none!important}
+body .atlas-shell .atlas-toolbox.is-open .atlas-controls{position:relative!important;inset:auto!important;display:grid!important;grid-template-columns:1fr 1fr;width:min(290px,calc(100vw - 42px));max-height:calc(100dvh - 220px);overflow:auto;gap:4px;padding:7px!important;margin-top:6px;border:1px solid #49414f;border-radius:12px;background:#1c1a22;box-shadow:0 8px 24px #0008}
+body .atlas-shell .atlas-toolbox .atlas-controls button{display:flex!important;align-items:center;justify-content:flex-start;gap:9px;width:100%!important;height:auto!important;min-height:44px!important;padding:10px!important;border:0!important;border-radius:7px;background:transparent!important;text-align:left}
+body .atlas-shell .atlas-toolbox .atlas-controls button:nth-child(n+3){grid-column:1/-1}
+body .atlas-shell .atlas-toolbox .atlas-controls button svg{width:20px!important;height:20px!important;flex:none}
+body .atlas-shell .atlas-toolbox .atlas-tool-label{display:block;font-size:12px;line-height:1.35;color:inherit}
+body .atlas-shell .atlas-toolbox .atlas-controls button[aria-pressed="true"]{background:#65517c55!important}
+}
