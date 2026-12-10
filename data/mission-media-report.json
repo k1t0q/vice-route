@@ -1,172 +1,77 @@
 {
   "total": 203,
-  "new": 19,
-  "verifiedAdded": 91,
-  "remaining": 14,
+  "new": 14,
+  "verifiedAdded": 105,
+  "remaining": 0,
   "rows": [
     {
       "id": "m118",
       "title": "Заплатить Эйбу",
-      "status": "missing"
+      "status": "mission-image"
     },
     {
       "id": "m122",
       "title": "Подарок Дре’Куана",
-      "status": "missing"
+      "status": "mission-image"
     },
     {
       "id": "m128",
       "title": "Позвонить Нейту",
-      "status": "missing"
+      "status": "mission-image"
     },
     {
       "id": "m131",
       "title": "Нейт свяжется с вами",
-      "status": "missing"
+      "status": "mission-image"
     },
     {
       "id": "m133",
       "title": "Похищение Рафы",
-      "status": "missing"
-    },
-    {
-      "id": "m136",
-      "title": "Вам звонят бесплатно…",
       "status": "mission-image"
     },
     {
       "id": "m142",
       "title": "План ограбления готов",
-      "status": "missing"
+      "status": "mission-image"
     },
     {
       "id": "m147",
       "title": "Перезвонить Валентине",
-      "status": "missing"
+      "status": "mission-image"
     },
     {
       "id": "m157",
       "title": "Оплатить услуги Эйба",
-      "status": "missing"
-    },
-    {
-      "id": "m54",
-      "title": "Поставщик обезболивающих",
-      "status": "mission-image"
-    },
-    {
-      "id": "m80",
-      "title": "Зашифрованный жёсткий диск",
       "status": "mission-image"
     },
     {
       "id": "m94",
       "title": "Следующее дело Рауля",
-      "status": "missing"
+      "status": "mission-image"
     },
     {
       "id": "mf-felipe-gift",
       "title": "Забрать подарок Фелипе",
-      "status": "missing"
+      "status": "mission-image"
     },
     {
       "id": "side164",
       "title": "Вернуться к Кентону",
-      "status": "portrait"
-    },
-    {
-      "id": "side172",
-      "title": "Пропавший человек",
-      "status": "mission-image"
-    },
-    {
-      "id": "side174",
-      "title": "Забрать подарок Мозеса",
       "status": "mission-image"
     },
     {
       "id": "side175",
       "title": "Охотничьи колоды Брета",
-      "status": "missing"
-    },
-    {
-      "id": "side178",
-      "title": "Машины для Уаймана",
       "status": "mission-image"
     },
     {
       "id": "side180",
       "title": "Оплатить взнос Cellerica",
-      "status": "missing"
+      "status": "mission-image"
     },
     {
       "id": "side187",
       "title": "Банки Яссани",
-      "status": "missing"
-    },
-    {
-      "id": "side196",
-      "title": "Неизвестный каскадёр",
-      "status": "mission-image"
-    },
-    {
-      "id": "side197",
-      "title": "Испытание шинами",
-      "status": "mission-image"
-    },
-    {
-      "id": "side198",
-      "title": "Увольняйся, продавай дом",
-      "status": "mission-image"
-    },
-    {
-      "id": "side199",
-      "title": "Трюки AudaCity",
-      "status": "mission-image"
-    },
-    {
-      "id": "side200",
-      "title": "Поймать кита",
-      "status": "mission-image"
-    },
-    {
-      "id": "side201",
-      "title": "Аудасити",
-      "status": "mission-image"
-    },
-    {
-      "id": "side202",
-      "title": "Последняя миля: передать эстафету",
-      "status": "mission-image"
-    },
-    {
-      "id": "side203",
-      "title": "Последняя миля: пилот с заднего сиденья",
-      "status": "mission-image"
-    },
-    {
-      "id": "side204",
-      "title": "Доставки Пита: Southpoint Airfield",
-      "status": "mission-image"
-    },
-    {
-      "id": "side205",
-      "title": "Доставки Пита: Avery Allen & Co.",
-      "status": "mission-image"
-    },
-    {
-      "id": "side206",
-      "title": "Доставить посылки",
-      "status": "mission-image"
-    },
-    {
-      "id": "side207",
-      "title": "Последний смыв",
-      "status": "mission-image"
-    },
-    {
-      "id": "side213",
-      "title": "Алая заря",
       "status": "mission-image"
     }
   ]
