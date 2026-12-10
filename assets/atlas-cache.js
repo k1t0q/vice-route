@@ -5,7 +5,7 @@ const scriptURL=typeof document!=='undefined'?document.currentScript?.src:null;
 const version=()=>String(root.GUIDE?.mapMeta?.version||'day-bb19216b1685').replace(/[^a-zA-Z0-9_-]/g,'');
 const name=()=>'vice-route-map-'+version();
 const resolve=path=>new URL(path,document.baseURI).href;
-const workerURL=()=>new URL('atlas-cache-worker.js',scriptURL||resolve('assets/atlas-cache.js')).href;
+const workerURL=()=>new URL('atlas-cache-worker.js?v=20261210-idle1',scriptURL||resolve('assets/atlas-cache.js')).href;
 const nativeKey=(z,x,y)=>resolve('assets/map-prepared/'+version()+'/v1/'+z+'/'+x+'/'+y+'.png');
 let opened,worker,started=false,workerFailed=false,writable=true,lastPause=0,status,encoding=0,registration;
 const photoPath=/^assets\/(?:photos|mission-photos|beauty|tattoos|appearance|vehicles|catalog|responsive|icons)\/(?:[^/]+\/)*[^/]+\.(?:webp|avif|png|jpe?g|gif)$/i;
