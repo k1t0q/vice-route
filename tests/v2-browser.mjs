@@ -23,7 +23,7 @@ try{
   await page.reload();await page.locator('#vr-startup').waitFor({state:'hidden'});
   assert(await page.locator('[data-mission="prologue"]').isChecked());
   assert(await page.evaluate(()=>JSON.parse(localStorage.getItem('vice-route-v1')).queue.includes('mission:prologue')));
-  if(width>=1101){await page.locator('#vr-sidebar-toggle').click();assert(await page.locator('body.vr-sidebar-collapsed').count());await page.locator('#vr-sidebar-toggle').click()}
+  if(width>=1101){assert.equal(await page.locator('#vr-sidebar-toggle').count(),0,'removed sidebar toggle returned');assert(await page.locator('#main-nav').isVisible())}
   for(const view of ['secrets','achievements','news']){
    await page.goto(base+'#'+view);await page.locator('#vr-startup').waitFor({state:'hidden'});
    assert(await page.locator('#mission-top').isVisible(),view+' heading');
