@@ -233,3 +233,9 @@ body.collection-app .tracker-thumb .vr-missing-preview svg{color:#b59acb}
 .appearance-catalog-scroll .beauty-salon-map{position:absolute;right:10px;bottom:11px;z-index:1;padding:5px!important;font-size:11px!important;white-space:nowrap}
 @media(max-width:1050px){.appearance-catalog-scroll .beauty-salon-grid{grid-template-columns:1fr}}
 @media(max-width:760px){.appearance-catalog-scroll .beauty-salon-main{grid-template-columns:88px minmax(0,1fr);min-height:118px;padding:9px 55px 9px 9px}.appearance-catalog-scroll .beauty-salon-tile{min-height:118px}.appearance-catalog-scroll .beauty-salon-cover{width:88px;height:100px}}
+
+.appearance-catalog-scroll .beauty-salon-main{padding-right:10px}
+.appearance-catalog-scroll .beauty-salon-region{padding-right:56px}
+.appearance-catalog-scroll .beauty-salon-count{font-size:11px;padding-right:52px}
+.appearance-catalog-scroll .beauty-salon-map{bottom:10px;right:8px}
+@media(max-width:760px){.appearance-catalog-scroll .beauty-salon-main{padding-right:9px}}
