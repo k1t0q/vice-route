@@ -6,7 +6,7 @@ for(const [,attrs,body] of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)
  const src=attrs.match(/\bsrc="([^"]+)"/);
  if(!src && !body.includes('window.GUIDE')&&!body.includes('GuideCore'))continue;
  if(!src&&body.includes('window.vicePhoto=function'))continue;
- vm.runInContext(src?readFileSync(src[1],'utf8'):body,ctx);
+ vm.runInContext(src?readFileSync(src[1].split('?')[0],'utf8'):body,ctx);
  if(ctx.window.GuideCore)break;
 }
 const g=ctx.window.GUIDE;

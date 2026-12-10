@@ -1,0 +1,35 @@
+name: Complete missing mission photos
+on:
+  push:
+    branches: ['fix/mission-photo-completion']
+    paths: ['scripts/complete-mission-media.py','.github/workflows/mission-media.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  media:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow requests beautifulsoup4
+      - run: node scripts/export-mission-media.mjs
+      - run: python scripts/complete-mission-media.py
+      - run: node tests/validate.mjs && node tests/progress-compat.mjs
+      - run: |
+          git config user.name "vice-route mission media"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/mission-media.js data/mission-media-report.json
+          if test -d assets/mission-photos; then git add assets/mission-photos; fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Add validated local mission previews"
+            git push origin HEAD:fix/mission-photo-completion
+          fi

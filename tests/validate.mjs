@@ -267,3 +267,11 @@ console.log('Passed: automatic mission-specific checks, availability windows and
 
 assert(!G.missions.find(m=>m.id==='m120').items.includes('felipe'));
 assert(G.missions.find(m=>m.id==='mf-felipe-gift').items.includes('felipe'));
+
+// Mission photos are matched by existing stable mission IDs, and new media is always local.
+for(const [id,p] of Object.entries(context.window.VICE_MISSION_MEDIA||{})){
+ const m=G.missions.find(x=>x.id===id);assert(m&&m.trackerImage===p.path&&m.trackerImageKind==='mission',id);
+ assert(/^assets\/mission-photos\/[a-z0-9-]+\.webp$/.test(p.path),id);
+ assert(p.page.startsWith('https://gamemapa.com/ru/gta-6/tools/missions/'),id);
+ const bytes=readFileSync(new URL('../'+p.path,import.meta.url));assert.equal(bytes.subarray(0,4).toString(),'RIFF',id);assert.equal(bytes.subarray(8,12).toString(),'WEBP',id);
+}
