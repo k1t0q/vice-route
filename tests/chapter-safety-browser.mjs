@@ -14,14 +14,14 @@ try {
   assert.equal(await page.locator('[data-chapter-check]').count(),0);
   assert.equal(await panel.locator('h3').innerText(),'Работа в охране клуба');
   assert.equal(await panel.locator('[data-open="m120"],[data-find="francisco"],[data-find="jack-sheepe"]').count(),0);
-  await page.locator('[data-card-mission="m117"] input[data-mission="m117"]').check();
+  await page.locator('[data-card-mission="m117"] input[data-mission="m117"]').click();
   const modal=page.locator('#modal .next-safety');
   await modal.waitFor();
   assert(await modal.locator('[data-open="m120"]').isVisible());
   assert.equal(await modal.locator('[data-find="francisco"],[data-find="jack-sheepe"]').count(),0);
   const stats=await modal.locator('.safety-row').evaluateAll(rows=>rows.map(r=>{const l=r.querySelector('label'),b=r.querySelector('button'),s=r.querySelector('.safety-kind'),rr=r.getBoundingClientRect(),lr=l.getBoundingClientRect(),br=b.getBoundingClientRect();return {height:rr.height,labelHeight:lr.height,border:getComputedStyle(l).borderTopWidth,bg:getComputedStyle(l).backgroundColor,kindMin:getComputedStyle(s).minHeight,centerDiff:Math.abs((lr.top+lr.bottom-br.top-br.bottom)/2)}}));
   assert(stats.length&&stats.every(s=>s.border==='0px'&&s.bg==='rgba(0, 0, 0, 0)'&&Math.abs(s.labelHeight-44)<1&&s.kindMin==='0px'&&s.centerDiff<1.5),JSON.stringify(stats));
-  await modal.locator('[data-mission="m120"]').check();
+  await modal.locator('[data-mission="m120"]').click();
   assert.equal(await modal.locator('[data-mission="m120"]').count(),0);
   assert(await modal.locator('[data-open="mf-felipe-gift"]').isVisible());
   assert.deepEqual(errors,[]);console.log('PASS automatic reminders '+width+'px '+JSON.stringify(stats));await page.close();
