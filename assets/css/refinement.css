@@ -281,3 +281,6 @@ body .atlas-shell .atlas-toolbox .atlas-controls button[aria-pressed=true]{color
 @media(hover:hover){body .atlas-shell .atlas-toolbox .atlas-controls button:hover{background:#ffffff12!important}}
 @media(max-width:760px){body .atlas-shell .atlas-toolbox .atlas-controls [data-atlas-zoom]{display:none!important}body .atlas-shell .atlas-toolbox .atlas-controls [data-atlas-home]{border-top:0!important}}
 @media(prefers-reduced-motion:reduce){body .atlas-shell .atlas-toolbox .atlas-controls,body .atlas-shell .atlas-tools-toggle,body .atlas-shell .atlas-tools-toggle svg{transition:none!important}}
+
+/* Hideout map layer: same size as existing markers. */
+body .atlas-pin.hideout{background:#f4ce65;color:#24211b}body .atlas-filter-symbol.hideout{color:#eaca70}body .hideout-loot-link{margin:0 0 6px 26px;font-size:12px}body .hideout-backlink{display:flex;align-items:center;gap:7px;margin:10px 0;white-space:normal;text-align:left}body .hideout-backlink svg{width:18px;height:18px;flex:none;color:#d4ae45}
