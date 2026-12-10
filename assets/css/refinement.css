@@ -109,8 +109,11 @@ body.collection-app nav .vr-global-open{width:100%;margin-top:4px}
 
 /* Optional compact rail; mobile keeps its established menu. */
 #vr-sidebar-toggle{display:none}
+.vr-sidebar-caption-row{display:none}
 @media(min-width:1101px){
-#vr-sidebar-toggle{display:grid;place-items:center;align-self:flex-end;width:32px;height:30px;min-height:30px;padding:5px;border:1px solid var(--line);border-radius:7px;background:transparent;color:var(--muted);margin:6px 0 0}
+.vr-sidebar-caption-row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:34px;margin-top:6px}
+.vr-sidebar-caption-row>.small{font-size:11px;line-height:1.2;letter-spacing:.02em;white-space:nowrap}
+#vr-sidebar-toggle{display:grid;place-items:center;flex:none;width:32px;height:30px;min-height:30px;padding:5px;border:1px solid var(--line);border-radius:7px;background:transparent;color:var(--muted);margin:0}
 #vr-sidebar-toggle svg{width:18px;height:18px}
 body.collection-app>aside .vr-brand-row{min-height:44px}
 body.collection-app>aside #main-nav .nav{padding-left:8px}
@@ -122,8 +125,10 @@ body.collection-app.vr-sidebar-collapsed aside .vr-brand{display:grid;place-item
 body.collection-app.vr-sidebar-collapsed aside .vr-brand img:not(.vr-rail-icon){display:none}
 body.collection-app.vr-sidebar-collapsed aside .vr-brand .vr-rail-icon{display:block;width:40px;height:40px;object-fit:contain}
 body.collection-app.vr-sidebar-collapsed aside #vr-career-head{display:none!important}
+body.collection-app.vr-sidebar-collapsed .vr-sidebar-caption-row{justify-content:center}
+body.collection-app.vr-sidebar-collapsed .vr-sidebar-caption-row>.small{display:none}
 body.collection-app.vr-sidebar-collapsed aside>.small,body.collection-app.vr-sidebar-collapsed .side-note,body.collection-app.vr-sidebar-collapsed .side-bottom{display:none!important}
-body.collection-app.vr-sidebar-collapsed #vr-sidebar-toggle{align-self:center;margin:6px 0 0}
+body.collection-app.vr-sidebar-collapsed #vr-sidebar-toggle{margin:0}
 body.collection-app.vr-sidebar-collapsed #vr-sidebar-toggle svg{transform:scaleX(-1)}
 body.collection-app.vr-sidebar-collapsed nav{margin-top:14px;gap:4px}
 body.collection-app.vr-sidebar-collapsed nav .nav,body.collection-app.vr-sidebar-collapsed #vr-global-open,body.collection-app.vr-sidebar-collapsed #sync-open{display:flex!important;align-items:center;justify-content:center;min-width:0;width:100%;padding:10px 0!important;gap:0!important}
