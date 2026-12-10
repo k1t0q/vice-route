@@ -227,3 +227,21 @@ await import('./atlas-webgl.mjs');
 await import('./map-cache.mjs');
 
 await import('./beauty.mjs');
+
+
+// Chapter-safety presentation must never create new progress IDs or duplicate checks.
+assert.equal(Object.keys(G.chapterSafetyGroups).length,5);
+for(const [ch,groups] of Object.entries(G.chapterSafetyGroups)){
+ const f=new Set(),j=new Set(),d=G.safety[ch];
+ for(const group of groups){
+  if(group.anchor)assert(G.missions.some(m=>m.id===group.anchor),group.anchor);
+  if(group.after)assert(G.missions.some(m=>m.id===group.after),group.after);
+  for(const id of group.items||[]){assert(d.items.includes(id),ch+' unexpected safety item '+id);assert(!f.has(id),ch+' duplicate safety item '+id);f.add(id)}
+  for(const id of group.jobs||[]){assert(d.jobs.includes(id),ch+' unexpected safety job '+id);assert(!j.has(id),ch+' duplicate safety job '+id);j.add(id)}
+ }
+}
+const badDriver=G.missions.find(m=>m.id==='m120');
+assert(badDriver.dependencyIds.includes('m117'));assert(!badDriver.dependencyIds.includes('m137'));
+assert(badDriver.routeOrder<G.missions.find(m=>m.id==='m137').routeOrder);
+assert(G.chapterSafetyGroups[4].some(x=>x.anchor==='m137'&&x.phase==='before'&&x.jobs.includes('m120')));
+console.log('Passed: structured chapter checks, unique existing IDs and consistent Bad Driver deadline.');
