@@ -34,6 +34,15 @@ try{
   assert(box.top>=box.mapTop-2,'map card stays inside map');
   assert(box.bottom<=box.mapBottom+2,'map card bottom stays inside map');
   assert(box.height<=box.mapHeight*.56+4,'map remains visible above card');
+  await page.locator('[data-atlas-close]').click();
+  const toggle=page.locator('[data-atlas-tools-toggle]');
+  await toggle.click();
+  assert.equal(await toggle.getAttribute('aria-expanded'),'true');
+  await page.locator('[data-atlas-zoom="1"]').click();
+  assert.equal(await toggle.getAttribute('aria-expanded'),'true','zoom keeps tools available');
+  await page.locator('.atlas-viewport').dispatchEvent('pointerdown');
+  assert.equal(await toggle.getAttribute('aria-expanded'),'false');
+  assert.equal(await page.locator('#atlas-tools-panel').isVisible(),false,'closed tools do not cover map');
   console.log('PASS mobile map card '+width+'x'+height);await page.close();
  }
 }finally{await browser.close()}
