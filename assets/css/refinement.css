@@ -192,3 +192,16 @@ body.collection-app .tracker-thumb .vr-missing-preview svg{color:#b59acb}
 #modal-body :is(.mission-stages,.mission-tips)[open]{padding-bottom:12px}
 #modal-body .mission-stages .quest-stages{margin:0;padding:0;border:0;background:transparent}
 #modal-body .mission-stages .quest-stages>h3{display:none}
+
+/* Mission finds show the decision and completion control first. */
+#modal-body .mission-reward{gap:6px;padding:12px 14px}
+#modal-body .mission-reward-head h3{font-size:15px}
+#modal-body .mission-reward-actions{margin:0;min-height:34px}
+#modal-body .mission-reward-detail{border-top:1px solid var(--line);margin-top:3px}
+#modal-body .mission-reward-detail>summary{cursor:pointer;padding:10px 0;color:var(--muted);font-size:12px;list-style:none}
+#modal-body .mission-reward-detail>summary::-webkit-details-marker{display:none}
+#modal-body .mission-reward-detail>summary:after{content:'⌄';float:right;color:var(--muted);font-size:16px;line-height:1}
+#modal-body .mission-reward-detail[open]>summary:after{transform:rotate(180deg)}
+#modal-body .mission-reward-detail>p{margin:8px 0}
+#modal-body .mission-reward-detail .photo-gallery{margin:10px 0}
+#modal-body .mission-reward-detail .deadline{margin:6px 0}
