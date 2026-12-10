@@ -1138,7 +1138,7 @@ function cleanState(input,guide){
  const findIds=new Set(guide.finds.map(x=>x.id)); const missionIds=new Set(guide.missions.map(x=>x.id));const gangIds=new Set(guide.gangs.map(x=>'gang-'+x.id));const stageIds=new Set(guide.missions.flatMap(m=>(m.stages||[]).map(s=>'stage:'+m.id+':'+s.id)));
  for(const [k,v] of Object.entries(input.items))if(findIds.has(k)&&['todo','done','skip'].includes(v))items[k]=v;
  for(const f of guide.finds)if(f.legacySecretMark&&!(f.id in items)&&input.missions[f.legacySecretMark]===true)items[f.id]='done';
- for(const [k,v] of Object.entries(input.missions))if((missionIds.has(k)||gangIds.has(k)||stageIds.has(k)||/^(secret-|loot:)/.test(k))&&typeof v==='boolean')missions[k]=v;
+ for(const [k,v] of Object.entries(input.missions))if((missionIds.has(k)||gangIds.has(k)||stageIds.has(k)||/^(secret-|loot:|extra-)/.test(k))&&typeof v==='boolean')missions[k]=v;
  for(const m of guide.missions)for(const stage of m.stages||[])if(stage.findId&&findIds.has(stage.findId)&&!(stage.findId in items)&&missions['stage:'+m.id+':'+stage.id]===true)items[stage.findId]='done';
  for(const [k,v] of Object.entries(input.counters||{})){const c=[...guide.collections,...guide.cardSets].find(c=>c.id===k);if(c&&Number.isInteger(v)&&v>=0&&v<=c.total)counters[k]=v}
  for(const [k,v] of Object.entries(input.notes||{}))if(typeof v==='string'&&v.length<=5000)notes[k]=v;
