@@ -14,6 +14,42 @@ def norm(s):
     return ' '.join(re.findall(r'[a-z0-9]+',s))
 def slug(s):return norm(s).replace(' ','-')
 ALIASES={'m22':['Pick Up Groceries'],'side190':['Dale Mamba'],'side191':['Mansion Thrax'],'side192':['Delivery Day'],'side193':['Collect the Tempesta'],'side195':['Spin On This'],'m133':['Rafa','Rafa’s Kidnapping'],'m145':['Tie Up Loose Ends'],'m147':['Call Valentina Back'],'m157':[], 'mf-felipe-gift':["Collect Felipe's Gift"]}
+# Secondary Russian walkthrough indexes, with images attributed to the exact mission.
+GRAND='https://grandsix.gg/ru/walkthrough/'
+PARA='https://paradrew.com/ru/gta-6/walkthrough/'
+ALIASES.update({'side165':['Maritime Disputes'],'side168':['Skunk Apeology 101'],'side170':['Advanced Skunk Apeonomics'],'side185':["Yasmani's Payday Loans Jobs"],'side202':['Passing the Torch'],'side203':['Backseat Pilot'],'side204':["Pete's Deliveries: Southpoint Airfield"],'side205':["Pete's Deliveries: Avery Allen & Co."],'side212':['Dodo, Rise!'],'side201':['The AudaCity'],'m133':['Rafa',"Rafa's Kidnapping"]})
+SECONDARY={}
+def load_secondary():
+    for url,credit in [(GRAND,'GrandSix'),(PARA,'Paradrew')]:
+        try:
+            soup,pg=page(url)
+            count=0
+            for img in soup.select('img[alt]'):
+                alt=img.get('alt','').strip()
+                title=re.split(r'\s+[—–]\s+',alt,maxsplit=1)[0].strip()
+                if not title:continue
+                if url==GRAND and not ('скриншот из игры' in alt.casefold() or 'сцена из игры' in alt.casefold()):continue
+                # On Paradrew require a nearby mission heading that confirms this exact alt.
+                if url==PARA:
+                    node=img.parent;ok=False
+                    for _ in range(5):
+                        if node is None:break
+                        heads=node.select('h2,h3,h4')
+                        if len(heads)==1 and heads[0].get_text(' ',strip=True)==title:ok=True;break
+                        if len(heads)>1:break
+                        node=node.parent
+                    if not ok:continue
+                src=img.get('data-src') or img.get('data-lazy-src') or img.get('src') or ''
+                if not src or src.startswith('data:'):continue
+                u=urljoin(pg,src);parts=urlsplit(u)
+                if parts.scheme!='https' or any(x in u.lower() for x in ('placeholder','default','logo','avatar','sprite','/characters/','/contacts/')):continue
+                if url==GRAND and (parts.hostname!='grandsix.gg' or '/images/missions/' not in parts.path):continue
+                if url==PARA and not ('mission' in parts.path.lower() or 'walkthrough' in parts.path.lower() or 'gta6' in parts.path.lower()):continue
+                if not norm(title) and not title:continue
+                SECONDARY.setdefault(norm(title),[]).append((u,pg,credit,title));count+=1
+            print('Indexed',credit,count,'exact mission-labelled photos',flush=True)
+        except Exception as e:print('Secondary index unavailable',credit,str(e)[:160],flush=True)
+
 # These two page/hero pairs were manually checked against the actual guide and image.
 MANUAL={'m23':('https://gamemapa.com/ru/gta-6/tools/missions/buy-flowers/','https://media.gamemapa.com/art/gta-6/missions/buy-flowers.webp'),'m120':('https://gamemapa.com/ru/gta-6/tools/missions/bad-driver/','https://media.gamemapa.com/art/gta-6/missions/bad-driver.webp')}
 def fetch(url,referer=None,cap=12_000_000):
@@ -65,6 +101,18 @@ def lookup(m,index):
             raw,size,final=get_image(u,pg)
             return m['id'],raw,size,final,pg,'GameMapa / GTABase'
         except Exception as e: print('manual unavailable',m['id'],str(e)[:160],flush=True)
+    # For same-title errands in different chapters, a list image is not enough.
+    if m['id'] not in ('m118','m157'):
+        entries=[]
+        for n in ns:entries.extend(SECONDARY.get(n,[]))
+        # Russian-localized exact title may not have Latin letters; compare actual Unicode alt too.
+        if m['title']:
+            entries.extend(e for vals in SECONDARY.values() for e in vals if e[3].casefold()==m['title'].casefold())
+        for u,pg,credit,title in entries:
+            try:
+                raw,size,final=get_image(u,pg)
+                return m['id'],raw,size,final,pg,credit
+            except Exception:continue
     for n in ns:
         for link in index.get(n,[]):
             if link not in urls:urls.append(link)
@@ -101,6 +149,7 @@ try:
         if n and u.startswith(BASE) and u!=BASE and '?' not in u:index.setdefault(n,[]).append(u)
     print('Indexed Russian mission guide links:',len(index),flush=True)
 except Exception as e:print('Index unavailable:',str(e)[:200],flush=True)
+load_secondary()
 existing=INPUT['existing'];result=dict(existing);report=[];seen_hash={p.get('sha256') for p in existing.values()}
 target=[m for m in INPUT['missions'] if not m['image'] or m['kind']=='character']
 with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:

@@ -272,6 +272,6 @@ assert(G.missions.find(m=>m.id==='mf-felipe-gift').items.includes('felipe'));
 for(const [id,p] of Object.entries(context.window.VICE_MISSION_MEDIA||{})){
  const m=G.missions.find(x=>x.id===id);assert(m&&m.trackerImage===p.path&&m.trackerImageKind==='mission',id);
  assert(/^assets\/mission-photos\/[a-z0-9-]+\.webp$/.test(p.path),id);
- assert(p.page.startsWith('https://gamemapa.com/ru/gta-6/tools/missions/'),id);
+ assert(['https://gamemapa.com/ru/gta-6/tools/missions/','https://grandsix.gg/ru/walkthrough/','https://paradrew.com/ru/gta-6/walkthrough/'].some(url=>p.page.startsWith(url)),id);
  const bytes=readFileSync(new URL('../'+p.path,import.meta.url));assert.equal(bytes.subarray(0,4).toString(),'RIFF',id);assert.equal(bytes.subarray(8,12).toString(),'WEBP',id);
 }
