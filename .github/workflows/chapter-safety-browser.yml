@@ -1,7 +1,7 @@
 name: Chapter safety browser checks
 on:
   push:
-    branches: [main, 'fix/chapter-check-row-alignment']
+    branches: [main, 'fix/chapter-check-row-alignment', 'fix/automatic-mission-checks']
     paths: ['index.html','assets/css/**','assets/controls.css','tests/chapter-safety-browser.mjs','.github/workflows/chapter-safety-browser.yml']
   workflow_dispatch:
 permissions:
