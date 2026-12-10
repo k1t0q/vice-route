@@ -186,3 +186,9 @@ body.collection-app .tracker-thumb .vr-missing-preview svg{color:#b59acb}
 #modal-body .mission-photo[open]{padding-bottom:12px}
 #modal-body .mission-photo .tracker-dialog-image{display:block;max-height:420px;object-fit:contain;margin:0 auto}
 #modal-body .mission-photo .tracker-photo-credit{margin-top:5px}
+
+#modal-body :is(.mission-stages,.mission-tips){margin:12px 0;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+#modal-body :is(.mission-stages,.mission-tips)>summary{cursor:pointer;padding:11px 0;font-size:13px;font-weight:650;color:var(--text)}
+#modal-body :is(.mission-stages,.mission-tips)[open]{padding-bottom:12px}
+#modal-body .mission-stages .quest-stages{margin:0;padding:0;border:0;background:transparent}
+#modal-body .mission-stages .quest-stages>h3{display:none}
