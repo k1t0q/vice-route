@@ -179,3 +179,10 @@ body.collection-app .photo-missing .media-symbol{color:#c7a2dc;font-size:22px;li
 body.collection-app .tracker-thumb:has(.vr-missing-preview){background:radial-gradient(circle at 22% 20%,rgba(178,88,191,.12),transparent 42%),linear-gradient(145deg,#211b29,#17171d);border:1px solid #332b3b}
 body.collection-app .tracker-thumb .vr-missing-preview{color:#aaa2b4}
 body.collection-app .tracker-thumb .vr-missing-preview svg{color:#b59acb}
+
+/* Mission photos remain available without dominating the initial checklist. */
+#modal-body .mission-photo{margin:12px 0;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+#modal-body .mission-photo summary{cursor:pointer;padding:11px 0;font-size:13px;font-weight:650;color:var(--text)}
+#modal-body .mission-photo[open]{padding-bottom:12px}
+#modal-body .mission-photo .tracker-dialog-image{display:block;max-height:420px;object-fit:contain;margin:0 auto}
+#modal-body .mission-photo .tracker-photo-credit{margin-top:5px}
