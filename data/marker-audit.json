@@ -1,14 +1,14 @@
 {
-  "checked": "2026-12-08",
+  "checked": "2026-12-11",
   "scope": "All active catalogue entries, including linked secret route points; previous audit records retained. Coordinates from saved map snapshots and current published listings, not in-game visits.",
   "method": "Coordinates compared to current public map records. Shared GTADB provenance is not independent confirmation. No in-game testing claimed.",
   "summary": {
     "source-match": 520,
-    "no-coordinate": 14,
-    "place-only": 21,
+    "no-coordinate": 12,
+    "place-only": 23,
     "duplicate": 1,
     "active": 555,
-    "mapped": 541,
+    "mapped": 543,
     "missingPhotos": [
       "strawberry",
       "ufo",
@@ -30,8 +30,6 @@
       "salon-hyper",
       "salon-inkomplete",
       "salon-twa",
-      "watch-ashore-navy-chrono",
-      "watch-gene",
       "catalog-luxury-watch-028",
       "hair-barnacle-beauties",
       "hair-lori-scott",
@@ -112,6 +110,11 @@
       "url": "https://gta6gps.com/map/places/satanist-couple",
       "retrieved": "2026-12-08",
       "description": "Encounter marker, not the nearby van."
+    },
+    "neon-watch-area": {
+      "url": "https://gta6neonmap.com/ru/places/luxury-watch/",
+      "retrieved": "2026-12-11",
+      "description": "Две точки сообщества со статусом «Не проверено»; сохранены только как ориентиры, не как точные места подбора."
     }
   },
   "rows": [
@@ -3482,9 +3485,22 @@
     {
       "id": "watch-ashore-navy-chrono",
       "group": "Часы",
-      "status": "no-coordinate",
-      "evidence": [],
-      "hasPhoto": false
+      "status": "place-only",
+      "evidence": [
+        {
+          "source": "neon-watch-area",
+          "id": "p2-watch-04-ashore-chrono-ravella",
+          "name": "B&G Ark Royal Ashore Chronograph (Navy)",
+          "x": -6846,
+          "y": -51,
+          "category": "luxury-watch"
+        }
+      ],
+      "hasPhoto": true,
+      "map": {
+        "x": -6846,
+        "y": -51
+      }
     },
     {
       "id": "watch-argonaut-steel",
@@ -3929,9 +3945,22 @@
     {
       "id": "watch-gene",
       "group": "Часы",
-      "status": "no-coordinate",
-      "evidence": [],
-      "hasPhoto": false
+      "status": "place-only",
+      "evidence": [
+        {
+          "source": "neon-watch-area",
+          "id": "p2-watch-34-haute-grandeur-gene",
+          "name": "Novak Laurent Haute Grandeur (Platinum & Lacquered Red)",
+          "x": 1745,
+          "y": 520,
+          "category": "luxury-watch"
+        }
+      ],
+      "hasPhoto": true,
+      "map": {
+        "x": 1745,
+        "y": 520
+      }
     },
     {
       "id": "catalog-standout-vehicle-004",
