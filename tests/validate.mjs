@@ -100,8 +100,8 @@ assert.equal(vm.runInContext('atlasRows().length',atlasScope),11);
 vm.runInContext("query='Blood Sugar'",atlasScope);
 assert.equal(vm.runInContext('atlasRows().length',atlasScope),1);
 
-vm.runInContext("category=['Оружие','Часы'];query=''",atlasScope);
-assert.equal(vm.runInContext('atlasRows().length',atlasScope),G.finds.filter(f=>f.catalogActive&&['Оружие','Часы'].includes(f.catalogGroup)).length,'combined weapon/watch filter must be a union');
+vm.runInContext("category=['Оружие в мире','Оружие в магазинах','Часы'];query=''",atlasScope);
+assert.equal(vm.runInContext('atlasRows().length',atlasScope),G.finds.filter(f=>f.catalogActive&&['Оружие в мире','Оружие в магазинах','Часы'].includes(f.catalogGroup)).length,'combined weapon/watch filter must be a union');
 vm.runInContext("category=['Машины','Машины из контейнеров']",atlasScope);
 assert.equal(vm.runInContext('atlasRows().length',atlasScope),G.finds.filter(f=>f.catalogActive&&['Машины','Машины из контейнеров'].includes(f.catalogGroup)).length,'combined car/container filter must be a union');
 vm.runInContext("category=[]",atlasScope);assert.equal(vm.runInContext('atlasRows().length',atlasScope),0,'no checked categories must hide every marker');
@@ -149,7 +149,7 @@ for(const [id,p] of Object.entries(placesContext.window.VICE_PLACE_MEDIA)){
 console.log('Passed: 10 additional local gameplay photographs with source captions.');
 
 const catalog=context.window.VICE_CATALOG;
-assert.equal(catalog.groups.length,11);for(const group of ['Мотоциклы','Воздушный транспорт','Водный транспорт','Велосипеды','Секреты и бонусы'])assert(catalog.groups.includes(group),group);
+assert.equal(catalog.groups.length,12);for(const group of ['Мотоциклы','Воздушный транспорт','Водный транспорт','Велосипеды','Секреты и бонусы'])assert(catalog.groups.includes(group),group);
 assert.equal(new Set(catalog.rows.map(r=>r.id)).size,catalog.rows.length,'duplicate collection IDs');
 assert(catalog.rows.length>=500,'expanded collection missing');
 assert(catalog.rows.every(r=>catalog.groups.includes(r.catalogGroup)),'unrequested category returned');
@@ -276,3 +276,11 @@ for(const [id,p] of Object.entries(context.window.VICE_MISSION_MEDIA||{})){
  assert(['https://gamemapa.com/ru/gta-6/tools/missions/','https://grandsix.gg/ru/walkthrough/','https://paradrew.com/ru/gta-6/walkthrough/','https://gtatown.com/ru/track/missions/','https://gamemapa.com/ru/gta-6/tools/strangers/','https://heistatlas.com/ru/database/missions/','https://clutchbase.app/gta6/guides/','https://allthings.how/gta-6-','https://www.watchpreviously.com/news/gta-6-walkthrough/','https://metaforge.app/gta-6/','https://howtovideogame.com/gta-6-'].some(url=>p.page.startsWith(url)),id);
  const bytes=readFileSync(new URL('../'+p.path,import.meta.url));assert.equal(bytes.subarray(0,4).toString(),'RIFF',id);assert.equal(bytes.subarray(8,12).toString(),'WEBP',id);
 }
+
+// Weapon shops retain the existing per-item identifiers and group only map pins.
+const shopWeapons=G.finds.filter(f=>f.catalogActive&&f.catalogGroup==='Оружие в магазинах');
+assert.equal(shopWeapons.length,18);assert.equal(new Set(shopWeapons.map(f=>f.weaponShop)).size,16);
+assert.equal(G.finds.filter(f=>f.catalogActive&&f.catalogGroup==='Оружие в мире').length,112);
+assert.equal(shopWeapons.filter(f=>f.weaponShop==='phils').length,2);
+assert.equal(shopWeapons.filter(f=>f.weaponShop==='black-eagle').length,2);
+assert(shopWeapons.every(f=>f.catalogMap&&f.weaponShopName));
