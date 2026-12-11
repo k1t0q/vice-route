@@ -1,0 +1,288 @@
+{
+  "source": "https://www.youtube.com/watch?v=XCcMITZ0f_k",
+  "author": "tato",
+  "reviewed": "2026-12-11",
+  "frameSize": [
+    320,
+    180
+  ],
+  "frameIntervalSeconds": 2,
+  "excluded": [
+    {
+      "timestampSeconds": 162,
+      "reason": "The source labels a convertible as Picador, but the model identification is disputed and does not match the verified Picador."
+    }
+  ],
+  "models": [
+    {
+      "id": "video-speedo",
+      "name": "Vapid Speedo",
+      "frame": 1
+    },
+    {
+      "id": "video-outlaw",
+      "name": "Mer-Can Outlaw",
+      "frame": 3
+    },
+    {
+      "id": "video-growler",
+      "name": "Pfister Growler",
+      "frame": 6
+    },
+    {
+      "id": "video-allander",
+      "name": "Karin Allander",
+      "frame": 9
+    },
+    {
+      "id": "video-woodland",
+      "name": "Schyster Woodland",
+      "frame": 11
+    },
+    {
+      "id": "community-16",
+      "name": "Karin ’85 Futo",
+      "frame": 13
+    },
+    {
+      "id": "community-8",
+      "name": "Vapid ’70 Reclaimer",
+      "frame": 16
+    },
+    {
+      "id": "video-apoc",
+      "name": "Übermacht APOC",
+      "frame": 18
+    },
+    {
+      "id": "community-25",
+      "name": "Bravado ’79 Youga XL",
+      "frame": 21
+    },
+    {
+      "id": "community-30",
+      "name": "Ocelot Jugular",
+      "frame": 23
+    },
+    {
+      "id": "video-pmp-700",
+      "name": "Schyster PMP 700",
+      "frame": 26
+    },
+    {
+      "id": "community-12",
+      "name": "Bravado Gauntlet Hellfire",
+      "frame": 28
+    },
+    {
+      "id": "video-impaler-sz",
+      "name": "Declasse ’95 Impaler SZ",
+      "frame": 31
+    },
+    {
+      "id": "video-shifter",
+      "name": "Vapid Shifter",
+      "frame": 33
+    },
+    {
+      "id": "community-3",
+      "name": "BF ’77 Bandito",
+      "frame": 36
+    },
+    {
+      "id": "rancher",
+      "name": "Declasse ’86 Rancher",
+      "frame": 38
+    },
+    {
+      "id": "video-baller-std",
+      "name": "Gallivanter Baller ST-D",
+      "frame": 41
+    },
+    {
+      "id": "video-vstr",
+      "name": "Albany V-STR",
+      "frame": 43
+    },
+    {
+      "id": "video-rumpo",
+      "name": "Vapid Rumpo",
+      "frame": 48
+    },
+    {
+      "id": "video-stanier-g2",
+      "name": "Vapid Stanier G2",
+      "frame": 51
+    },
+    {
+      "id": "video-vitello",
+      "name": "Pegassi Vitello",
+      "frame": 53
+    },
+    {
+      "id": "community-5",
+      "name": "Vapid Dominator ASP",
+      "frame": 56
+    },
+    {
+      "id": "video-schafter-s",
+      "name": "Benefactor Schafter S",
+      "frame": 58
+    },
+    {
+      "id": "community-31",
+      "name": "Benefactor Dubsta",
+      "frame": 61
+    },
+    {
+      "id": "community-9",
+      "name": "Übermacht Cypher",
+      "frame": 63
+    },
+    {
+      "id": "video-picador",
+      "name": "Declasse ’72 Picador",
+      "frame": 66
+    },
+    {
+      "id": "community-20",
+      "name": "Canis Mesa",
+      "frame": 68
+    },
+    {
+      "id": "video-rebla-gts",
+      "name": "Übermacht Rebla GTS",
+      "frame": 71
+    },
+    {
+      "id": "kamacho",
+      "name": "Canis Kamacho",
+      "frame": 73
+    },
+    {
+      "id": "community-28",
+      "name": "Obey Animus",
+      "frame": 76
+    },
+    {
+      "id": "community-4",
+      "name": "Declasse Yosemite 1500",
+      "frame": 78
+    },
+    {
+      "id": "video-dominator-buggy",
+      "name": "Vapid ’67 Dominator Buggy",
+      "frame": 83
+    },
+    {
+      "id": "video-arcturius",
+      "name": "Dundreary ’93 Arcturius",
+      "frame": 86
+    },
+    {
+      "id": "video-reclaimer",
+      "name": "Vapid Reclaimer",
+      "frame": 88
+    },
+    {
+      "id": "banshee",
+      "name": "Bravado Banshee",
+      "frame": 91
+    },
+    {
+      "id": "community-13",
+      "name": "Sandking 350",
+      "frame": 93
+    },
+    {
+      "id": "community-36",
+      "name": "Benefactor Schutzen",
+      "frame": 96
+    },
+    {
+      "id": "community-11",
+      "name": "Vapid Riata",
+      "frame": 98
+    },
+    {
+      "id": "community-35",
+      "name": "Karin ’98 Feroci",
+      "frame": 101
+    },
+    {
+      "id": "community-1",
+      "name": "Annis ’90 Elegy",
+      "frame": 103
+    },
+    {
+      "id": "video-transgressor",
+      "name": "Sirius ’67 Transgressor",
+      "frame": 106
+    },
+    {
+      "id": "video-akane",
+      "name": "Declasse Akane",
+      "frame": 108
+    },
+    {
+      "id": "video-rebel-84",
+      "name": "Karin ’84 Rebel",
+      "frame": 111
+    },
+    {
+      "id": "stanier",
+      "name": "Vapid ’55 Stanier",
+      "frame": 113
+    },
+    {
+      "id": "community-7",
+      "name": "Invetero ’64 Coquette",
+      "frame": 116
+    },
+    {
+      "id": "community-0",
+      "name": "Declasse ’98 Burrito",
+      "frame": 121
+    },
+    {
+      "id": "video-thrax",
+      "name": "Truffade Thrax",
+      "frame": 123
+    },
+    {
+      "id": "video-carbonizzare",
+      "name": "Grotti Carbonizzare",
+      "frame": 126
+    },
+    {
+      "id": "video-windsor-drop",
+      "name": "Buckingham Windsor Drop",
+      "frame": 128
+    },
+    {
+      "id": "video-sentinel-85",
+      "name": "Übermacht ’85 Sentinel",
+      "frame": 131
+    },
+    {
+      "id": "video-comet-s2",
+      "name": "Pfister Comet S2",
+      "frame": 133
+    },
+    {
+      "id": "furia",
+      "name": "Piccia Furia",
+      "frame": 136
+    },
+    {
+      "id": "caracara",
+      "name": "Vapid Caracara 4x4",
+      "frame": 138
+    },
+    {
+      "id": "video-stanier",
+      "name": "Vapid Stanier",
+      "frame": 141
+    }
+  ]
+}
