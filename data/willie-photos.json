@@ -1751,6 +1751,18 @@
       "mediaKind": "video-storyboard",
       "frameIndex": 13,
       "checked": "2026-12-11"
+    },
+    {
+      "id": "community-22",
+      "name": "Imponte ’77 Phoenix",
+      "source": "https://www.youtube.com/watch?v=_nl_DeXjFPo",
+      "path": "assets/willie/community-22-video.webp",
+      "credit": "Gameplay recording: MLC Studios; game © Rockstar Games",
+      "width": 320,
+      "height": 180,
+      "mediaKind": "video-storyboard",
+      "frameIndex": 24,
+      "checked": "2026-12-11"
     }
   ]
 }
