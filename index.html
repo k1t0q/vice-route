@@ -1114,6 +1114,15 @@ body.appearance-view #content .appearance-workspace .appearance-identity-actions
 
 (function(g){const photosVerified={"gps-52":["https://gta6neonmap.com/img/ref/points/egg-t-1780.webp","https://gta6neonmap.com/en/places/easter-egg/05-lpl-substation-p/","Панель подстанции 5"],"gps-67":["https://gta6neonmap.com/img/ref/points/egg-t-1787.webp","https://gta6neonmap.com/en/places/easter-egg/12-lpl-substation-y/","Подъезд к подстанции 12 (ориентир)"]};for(const x of g.secretIndex||[]){const p=photosVerified[x.id];if(!p||x.photos?.length)continue;x.photos=[{url:p[0],source:p[1],caption:p[2],alt:x.title}];x.photoKind='place';}})(window.GUIDE);
 
+// Link photos to matching route stages after all Easter egg media has loaded.
+(function(g){
+ const newPhotos={"gps-64":["egg-find-alien-abduction-quest-part-3-bunker.webp","Лаборатория — финальная часть цепочки похищения пришельцами."],"gps-87":["egg-find-alien-abduction-quest-part-1-abandoned-car.webp","Пример брошенной машины из события НЛО; место встречи может меняться."],"gps-83":["egg-find-pentagram-ritual-in-a-capri-warehouse.webp","Ритуал с пентаграммой на складе в Capri."]};
+ const base="https://gta6neonmap.com/img/ref/points/",source='https://gta6neonmap.com/ru/places/easter-egg/';
+ for(const e of g.secretIndex||[]){const p=newPhotos[e.id];if(p&&!e.photos?.length){e.photos=[{url:base+p[0],source,caption:p[1],alt:e.title}];e.photoKind='place';e.photoStatus='ready'}}
+ const ids=[["secret-route-gps-61","gps-61"],["secret-route-gps-50","gps-50"],["secret-route-gps-51","gps-51"],["secret-route-gps-62","gps-62"],["secret-route-gps-45","gps-45"],["secret-route-gps-52","gps-52"],["secret-route-gps-76","gps-76"],["secret-route-gps-56","gps-56"],["secret-route-gps-85","gps-85"],["secret-route-gps-57","gps-57"],["secret-route-gps-75","gps-75"],["secret-route-gps-55","gps-55"],["secret-route-gps-67","gps-67"],["secret-route-gps-95","gps-95"],["ufo","gps-64"]];
+ for(const [id,eggId] of ids){const f=g.finds.find(x=>x.id===id),e=g.secretIndex.find(x=>x.id===eggId);if(!f||!e?.photos?.length)continue;const fm=f.catalogMap||f.map||f.onlineMap,em=e.map;if(!fm||!em||fm.x!==em.x||fm.y!==em.y)continue;f.photos=e.photos.map(p=>({...p,url:window.vicePhoto(p.url),alt:f.name}));f.photoKind='place';f.photoStatus='ready'}
+})(window.GUIDE);
+
 // Transport categories use model names and collection metadata, never location words.
 (function(g,c){
  const groups=['Мотоциклы','Воздушный транспорт','Водный транспорт','Велосипеды'];
