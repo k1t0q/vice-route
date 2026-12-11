@@ -1,0 +1,87 @@
+{
+  "checked": "2026-12-11",
+  "credit": "Screenshots © Rockstar Games; source publications recorded per image.",
+  "photos": [
+    {
+      "id": "banshee",
+      "name": "Bravado Banshee",
+      "url": "https://assetsio.gnwcdn.com/GTA-6-One-Eyed-Willie's-Mystery-Paint-Jobs---Bravado-Banshee.png?width=1600&quality=90&format=jpg",
+      "source": "https://www.eurogamer.net/gta-6-one-eyed-willies-mystery-paint-jobs",
+      "path": "assets/willie/banshee-main.webp",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "id": "caracara",
+      "name": "Vapid Caracara 4x4",
+      "url": "https://assetsio.gnwcdn.com/GTA-6-One-Eyed-Willie's-Mystery-Paint-Jobs---Vapid-Caracara-4x4.png?width=1600&quality=90&format=jpg",
+      "source": "https://www.eurogamer.net/gta-6-one-eyed-willies-mystery-paint-jobs",
+      "path": "assets/willie/caracara-main.webp",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "id": "furia",
+      "name": "Piccia Furia",
+      "url": "https://assetsio.gnwcdn.com/GTA-6-One-Eyed-Willie's-Mystery-Paint-Jobs---Piccia-Furia.png?width=1600&quality=90&format=jpg",
+      "source": "https://www.eurogamer.net/gta-6-one-eyed-willies-mystery-paint-jobs",
+      "path": "assets/willie/furia-main.webp",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "id": "stanier",
+      "name": "Vapid ’55 Stanier",
+      "url": "https://assetsio.gnwcdn.com/GTA-6-One-Eyed-Willie's-Mystery-Paint-Jobs---Vapid-Stanier.png?width=1600&quality=90&format=jpg",
+      "source": "https://www.eurogamer.net/gta-6-one-eyed-willies-mystery-paint-jobs",
+      "path": "assets/willie/stanier-main.webp",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "id": "rancher",
+      "name": "Declasse ’86 Rancher",
+      "url": "https://assetsio.gnwcdn.com/GTA-6-One-Eyed-Willie's-Mystery-Paint-Jobs---Declasse-86-Rancher.png?width=1600&quality=90&format=jpg",
+      "source": "https://www.eurogamer.net/gta-6-one-eyed-willies-mystery-paint-jobs",
+      "path": "assets/willie/rancher-main.webp",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "id": "community-31",
+      "name": "Benefactor Dubsta",
+      "url": "https://cdn.mos.cms.futurecdn.net/ZsgKX9QKD7cNxNATGYp8RK-1200-80.jpg",
+      "source": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-one-eyed-willies/",
+      "path": "assets/willie/community-31-main.webp",
+      "width": 1200,
+      "height": 675
+    },
+    {
+      "id": "greta",
+      "name": "BF Greta",
+      "url": "https://cdn.mos.cms.futurecdn.net/3Ym7XaLHsxEhiuSMwRVVUK-1200-80.jpg",
+      "source": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-one-eyed-willies/",
+      "path": "assets/willie/greta-main.webp",
+      "width": 1200,
+      "height": 675
+    },
+    {
+      "id": "lovline",
+      "name": "Vapid Lovline",
+      "url": "https://cdn.mos.cms.futurecdn.net/zvosDcQmQUKNXa3UnhaqZK-1200-80.jpg",
+      "source": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-one-eyed-willies/",
+      "path": "assets/willie/lovline-main.webp",
+      "width": 1200,
+      "height": 675
+    },
+    {
+      "id": "kamacho",
+      "name": "Canis Gunrunner Kamacho",
+      "url": "https://vicetide.com/images/editorial/gta-6-willies-creations-mystery-paint.webp",
+      "source": "https://vicetide.com/guides/gta-6-willies-creations-mystery-paint",
+      "path": "assets/willie/kamacho-main.webp",
+      "width": 1200,
+      "height": 676
+    }
+  ]
+}
