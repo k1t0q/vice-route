@@ -73,6 +73,24 @@
       "path": "assets/willie/lovline-main.webp",
       "width": 1200,
       "height": 675
+    },
+    {
+      "id": "community-12",
+      "name": "Bravado Gauntlet Hellfire",
+      "path": "assets/willie/hellfire-main.webp",
+      "url": "https://tposegaming.com/wp-content/uploads/2026/12/willies-finished-gauntlet-hellfire-1024x576.webp",
+      "source": "https://tposegaming.com/gta-6-liveries/",
+      "width": 1024,
+      "height": 576
+    },
+    {
+      "id": "bobcat-500",
+      "name": "Vapid ’55 Bobcat 500",
+      "path": "assets/willie/bobcat-500-main.webp",
+      "url": "https://meowdb.com/gta6/media/footage/pp-mystery-paint-job.webp",
+      "source": "https://meowdb.com/gta6/paint-and-plates",
+      "width": 640,
+      "height": 360
     }
   ]
 }
