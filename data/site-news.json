@@ -157,7 +157,7 @@
     "markers": {
       "revolver": {
         "name": "Ride Free H&L .38",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -1993,
         "y": 3942,
         "hash": "fb60af3f1f6d51c4"
@@ -206,7 +206,7 @@
       },
       "gutterball": {
         "name": "Gutterball Moreland 850",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -6382,
         "y": 3226,
         "hash": "f95c34b92227080e"
@@ -248,28 +248,28 @@
       },
       "coldwar": {
         "name": "Cold War 556",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -5698,
         "y": -1572,
         "hash": "5a9a1e2009c77171"
       },
       "monty": {
         "name": "Monty's 1922",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": 421,
         "y": 1437,
         "hash": "73311f7e43f5f72e"
       },
       "francisco": {
         "name": "Francisco's LMG 6",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -1232,
         "y": 1667,
         "hash": "6724f0d1e3b0b133"
       },
       "pete": {
         "name": "Pete's KZ-59",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -782,
         "y": 4391,
         "hash": "ee2347409d5968ec"
@@ -318,7 +318,7 @@
       },
       "crab": {
         "name": "Crabshack VF5",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -3975.1,
         "y": -4083,
         "hash": "35af4f174e5860f5"
@@ -367,126 +367,126 @@
       },
       "swamp": {
         "name": "Swamp Bait Akulus",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -3571.1,
         "y": -4078.4,
         "hash": "82f1863ba9202395"
       },
       "huntsman": {
         "name": "Cruel Huntsman's SM-69",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -3562,
         "y": -4078,
         "hash": "09790f59476a6a84"
       },
       "hunter": {
         "name": "Hunter's Laird 350",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -2763,
         "y": -3839,
         "hash": "6cc804d4132b91e4"
       },
       "hobo": {
         "name": "Marabunta Grande Hobo",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -2513,
         "y": -3615,
         "hash": "88f145e2533327f1"
       },
       "conspiracist": {
         "name": "Conspiracist Type 9 SMG",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -2403.5,
         "y": 1185.4,
         "hash": "36dcaac8df3c8b6f"
       },
       "blackeagle": {
         "name": "Black Eagle Import Kalinga",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -2593,
         "y": 1378,
         "hash": "78ca728d928b42cf"
       },
       "assassin": {
         "name": "Assassin Nipper .38",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -5552,
         "y": -6730,
         "hash": "65df190974079edd"
       },
       "smugglergun": {
         "name": "Smuggler Gorse 425",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -6121,
         "y": -5884,
         "hash": "bdf5a8c489151928"
       },
       "drugmule": {
         "name": "Drug Mule KZ-59",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -7471,
         "y": -5339,
         "hash": "f1f5300cff65b4a7"
       },
       "deadringer": {
         "name": "Deadringer 1922",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -2212,
         "y": 7969,
         "hash": "04cff5f4e49678f2"
       },
       "moneybag": {
         "name": "Money Bag 1922",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -2198.8,
         "y": 7972.1,
         "hash": "0256500effc4cc3d"
       },
       "martha": {
         "name": "Martha's 1922 Pistol",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -3561,
         "y": 8142,
         "hash": "80e47dbb731d1db4"
       },
       "couch": {
         "name": "Couch Potato Mustang .357",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -6459,
         "y": 3681,
         "hash": "752dd3327d00480a"
       },
       "stoner": {
         "name": "Stoner K17 MCD",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -2807.9,
         "y": 4511,
         "hash": "fd41af9eec4adb53"
       },
       "cargo": {
         "name": "Cargo H&L .38",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": 882,
         "y": -340,
         "hash": "428bba2aa5785e59"
       },
       "unpacked": {
         "name": "Unpacked Comshot 12",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -2856,
         "y": -6248,
         "hash": "47729fff5f362412"
       },
       "turnt": {
         "name": "Turnt Nipper .38",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -7364,
         "y": -704,
         "hash": "cb48ad9a87716c41"
       },
       "killtelligence": {
         "name": "Killtelligence SM-69",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -2787,
         "y": 7382,
         "hash": "da353adb12ea144a"
@@ -528,7 +528,7 @@
       },
       "jack-sheepe": {
         "name": "Jack Sheepe H&L .38",
-        "group": "Оружие",
+        "group": "Оружие в магазинах",
         "x": -3298,
         "y": 4241,
         "hash": "ad77fc73f8ff368d"
@@ -1151,14 +1151,14 @@
       },
       "alvan-ff50": {
         "name": "Island Poacher FF-50",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -2780,
         "y": 8966,
         "hash": "388e335c1b7c9493"
       },
       "alvan-nipper": {
         "name": "Mahi Nipper .38",
-        "group": "Оружие",
+        "group": "Оружие в магазинах",
         "x": -2140,
         "y": -5537,
         "hash": "183d6a69f2b90539"
@@ -1585,14 +1585,14 @@
       },
       "catalog-weapon-spawn-013": {
         "name": "Kingfishers Laird 350",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -3012,
         "y": -4131,
         "hash": "5e98f360f5c0807c"
       },
       "catalog-weapon-spawn-014": {
         "name": "Kingfishers W-22",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -4493,
         "y": -4442,
         "hash": "3cc9da888969b834"
@@ -1606,14 +1606,14 @@
       },
       "catalog-weapon-spawn-020": {
         "name": "Black Eagle Import M306 TMR",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -2611,
         "y": 1384,
         "hash": "1ec81e1428a96a98"
       },
       "catalog-weapon-spawn-021": {
         "name": "Darknite Drifter",
-        "group": "Оружие",
+        "group": "Оружие в магазинах",
         "x": -6750.6,
         "y": 4036.3,
         "hash": "fb9492908bec2291"
@@ -1669,14 +1669,14 @@
       },
       "catalog-weapon-spawn-033": {
         "name": "Buntosaurus Bat",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -4457,
         "y": 3900,
         "hash": "9f3713395395d72f"
       },
       "catalog-weapon-spawn-035": {
         "name": "Redneck W-22",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -3826,
         "y": 7460,
         "hash": "bddc14fd0d0cc05b"
@@ -1690,7 +1690,7 @@
       },
       "catalog-weapon-spawn-037": {
         "name": "Cockroach Xtreme 556 Assault Rifle",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -949.8,
         "y": -935,
         "hash": "99d6f81cb5571e30"
@@ -1739,7 +1739,7 @@
       },
       "catalog-weapon-spawn-048": {
         "name": "Scrapper VF5C",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -6849,
         "y": 3991,
         "hash": "9ab52e8e93638c80"
@@ -1788,7 +1788,7 @@
       },
       "catalog-weapon-spawn-051": {
         "name": "Convict Kalinga .50",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -4973,
         "y": 2104,
         "hash": "b4c5b0888509d8e2"
@@ -1830,14 +1830,14 @@
       },
       "catalog-weapon-spawn-057": {
         "name": "Chromium W-10",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -787.7,
         "y": 1710.7,
         "hash": "2a9971b2843efbac"
       },
       "catalog-weapon-spawn-059": {
         "name": "Spangled Vatra",
-        "group": "Оружие",
+        "group": "Оружие в магазинах",
         "x": -1726,
         "y": 431,
         "hash": "06d262b2eecbebc4"
@@ -1858,7 +1858,7 @@
       },
       "catalog-weapon-spawn-060": {
         "name": "Guardia Brothers VF5",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -1557,
         "y": 600.1,
         "hash": "ff2dda38e304382c"
@@ -1872,21 +1872,21 @@
       },
       "catalog-weapon-spawn-062": {
         "name": "Kolt & Associates Vatra",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -6489,
         "y": 3556,
         "hash": "9f03fefbfcb0b75e"
       },
       "catalog-weapon-spawn-063": {
         "name": "La Polilla Negra KZ-59",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -5398,
         "y": -3111,
         "hash": "6695f685fe54ef2d"
       },
       "catalog-weapon-spawn-064": {
         "name": "Zodiac Nipper .38",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": 1806,
         "y": 606,
         "hash": "cb9c5032ce7efc3a"
@@ -1907,21 +1907,21 @@
       },
       "catalog-weapon-spawn-069": {
         "name": "Double Cross Vatra (Heavy SMG)",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -7172,
         "y": -2420,
         "hash": "2fac156bbcd9406c"
       },
       "catalog-weapon-spawn-070": {
         "name": "Kolt & Associates 556",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -6360.4,
         "y": 4314.1,
         "hash": "85c486ca4982e1f3"
       },
       "catalog-weapon-spawn-073": {
         "name": "Kingfishers Akulus",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -3494,
         "y": -4518.6,
         "hash": "8253175fcc756531"
@@ -1935,14 +1935,14 @@
       },
       "catalog-weapon-spawn-075": {
         "name": "Kingpin Heathen",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": 486.1,
         "y": 1212.4,
         "hash": "bf970297ab8bac51"
       },
       "catalog-weapon-spawn-077": {
         "name": "Explorer's Knife",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -4559,
         "y": 2695,
         "hash": "33b880d4f910471f"
@@ -1970,7 +1970,7 @@
       },
       "catalog-unique-weapon-001": {
         "name": "Basher Gorse 425",
-        "group": "Оружие",
+        "group": "Оружие в магазинах",
         "x": -6338,
         "y": 3396,
         "hash": "cc2c74628aca287e"
@@ -1991,210 +1991,210 @@
       },
       "catalog-unique-weapon-037": {
         "name": "Vice City Heathen",
-        "group": "Оружие",
+        "group": "Оружие в магазинах",
         "x": 1684,
         "y": 1369,
         "hash": "85c7d47b9e714d37"
       },
       "catalog-unique-weapon-003": {
         "name": "Quarter Mile ES9",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": 129.4,
         "y": 360.4,
         "hash": "74601e9642ce86a5"
       },
       "catalog-unique-weapon-004": {
         "name": "PTT Youngin$ K17",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -1680.4,
         "y": -1967.6,
         "hash": "93bc61fafc7be3b4"
       },
       "catalog-unique-weapon-005": {
         "name": "San4San K17",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -391,
         "y": 1923.6,
         "hash": "e612d17c66ffab41"
       },
       "catalog-unique-weapon-006": {
         "name": "Hellspawn Comshot 12",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -4859,
         "y": 5109,
         "hash": "e6223ab89fd76e6a"
       },
       "catalog-unique-weapon-008": {
         "name": "The Patriarch DRX",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -2934,
         "y": 6613,
         "hash": "afc11770538169e6"
       },
       "catalog-unique-weapon-009": {
         "name": "Lyle's H&L .38",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -4010.3,
         "y": 8294.7,
         "hash": "26192c20cc038030"
       },
       "catalog-unique-weapon-010": {
         "name": "Dirty Drifter",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -3889,
         "y": 8388,
         "hash": "7bf1852eab70b4ea"
       },
       "catalog-unique-weapon-011": {
         "name": "Little Friend W-10",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": 1915,
         "y": 417,
         "hash": "17c600257fa3a0aa"
       },
       "catalog-unique-weapon-013": {
         "name": "Twin's Laird 350",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -2630,
         "y": 6810,
         "hash": "6e15a4f75d983d07"
       },
       "catalog-unique-weapon-014": {
         "name": "IAA SMS-01",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": 1489,
         "y": 2617,
         "hash": "e5a45a216286c3a6"
       },
       "catalog-unique-weapon-015": {
         "name": "Internal Affairs FF-SR",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": 1604,
         "y": 2539,
         "hash": "94f0a2bd27a64c87"
       },
       "catalog-unique-weapon-016": {
         "name": "FIB SM-69",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": 1688,
         "y": 2314,
         "hash": "7efe23e2d062b3a0"
       },
       "catalog-unique-weapon-018": {
         "name": "Tallaloko Knife",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -1878,
         "y": 7022,
         "hash": "c2a64ddc4d9c8d7a"
       },
       "catalog-unique-weapon-019": {
         "name": "Shark Knife",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -3320,
         "y": 9172,
         "hash": "6f4b0971443438cc"
       },
       "catalog-unique-weapon-020": {
         "name": "Mercenary LMG 6",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": 880,
         "y": -220,
         "hash": "57b12e3334162269"
       },
       "catalog-unique-weapon-021": {
         "name": "Soldier's Combat Knife",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -6632,
         "y": -1720,
         "hash": "50ca4a312bdaca43"
       },
       "catalog-unique-weapon-023": {
         "name": "Marabunta Grande Type 9",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -1335,
         "y": 7145,
         "hash": "bbfe0f74cedea816"
       },
       "catalog-unique-weapon-024": {
         "name": "Eris Fresh DSG",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -1680,
         "y": -1791.5,
         "hash": "0eee978fd436c052"
       },
       "catalog-unique-weapon-025": {
         "name": "Chronic Vatra",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -5315,
         "y": -1144,
         "hash": "762edcda46b4957e"
       },
       "catalog-unique-weapon-026": {
         "name": "San4San Gorse 425",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -1310,
         "y": 722,
         "hash": "0edff2b151ef32fb"
       },
       "catalog-unique-weapon-027": {
         "name": "Final Chapter Shortstraw",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -2783,
         "y": 4062,
         "hash": "43955703d07b5948"
       },
       "catalog-unique-weapon-028": {
         "name": "Throttler Verro",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -1172,
         "y": 3747,
         "hash": "04ca67cd8d5318d9"
       },
       "catalog-unique-weapon-029": {
         "name": "Hostile Super400",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -4922,
         "y": -2522,
         "hash": "306faf9c117e0e5a"
       },
       "catalog-unique-weapon-030": {
         "name": "Final Chapter KVGA-12",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -2995,
         "y": 3988,
         "hash": "dbe3cbae5d675de4"
       },
       "catalog-unique-weapon-031": {
         "name": "Clunker 556",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -6524,
         "y": 4325.5,
         "hash": "308e5211c467e54c"
       },
       "catalog-unique-weapon-032": {
         "name": "GRX 556",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -2318,
         "y": 717,
         "hash": "6787284d60443cdb"
       },
       "catalog-unique-weapon-033": {
         "name": "Marabunta Grande KZ-59",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -2492,
         "y": -3355,
         "hash": "00ed2ebe24da63d5"
       },
       "catalog-unique-weapon-034": {
         "name": "San4San KZ-59",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -1240,
         "y": 1227,
         "hash": "8dd3ce18f41b3f4d"
       },
       "catalog-unique-weapon-035": {
         "name": "Guardia Brothers FRA",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -1103,
         "y": 414,
         "hash": "b9c2f023d04190ec"
@@ -2208,7 +2208,7 @@
       },
       "catalog-unique-weapon-038": {
         "name": "Gun Nut SMS-01",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -2771.5,
         "y": -6491.9,
         "hash": "8ce588f96414f111"
@@ -2222,14 +2222,14 @@
       },
       "catalog-unique-weapon-039": {
         "name": "Donnie's H&L .38",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -2685.5,
         "y": -6056.6,
         "hash": "9692f6aec185b0e6"
       },
       "catalog-unique-weapon-040": {
         "name": "President Russo's Pistol",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": 160,
         "y": 5296,
         "hash": "6d8231f9e7499ede"
@@ -3174,21 +3174,21 @@
       },
       "catalog-unique-weapon-042": {
         "name": "Donnie's Knife",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -5141,
         "y": -1811,
         "hash": "5e077b84c9792ea4"
       },
       "catalog-unique-weapon-069": {
         "name": "Gun Nut SMS-01",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -2225,
         "y": -5392,
         "hash": "671b0e810ad0444e"
       },
       "catalog-unique-weapon-046": {
         "name": "Woodhatch Longshot",
-        "group": "Оружие",
+        "group": "Оружие в магазинах",
         "x": -6757,
         "y": -104,
         "hash": "c44aef6707fbc94b"
@@ -3202,175 +3202,175 @@
       },
       "catalog-unique-weapon-043": {
         "name": "La Polilla Negra VF-G1",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -4585,
         "y": -2929,
         "hash": "d53e47e0a7d73573"
       },
       "catalog-unique-weapon-044": {
         "name": "The Guardian ES18",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -1394,
         "y": 206,
         "hash": "74b8a27b26765f67"
       },
       "catalog-unique-weapon-048": {
         "name": "Little Cuba Hind",
-        "group": "Оружие",
+        "group": "Оружие в магазинах",
         "x": -1220,
         "y": 133,
         "hash": "bd5cb4f06c5abcc6"
       },
       "catalog-unique-weapon-049": {
         "name": "Pocketblast DSG",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -2331,
         "y": 1247,
         "hash": "14a018c37554a0c2"
       },
       "catalog-unique-weapon-050": {
         "name": "Nightmare KZ-59",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -5978,
         "y": 4551,
         "hash": "ead222ee3dbb0bbc"
       },
       "catalog-unique-weapon-051": {
         "name": "Shack Attack W-14",
-        "group": "Оружие",
+        "group": "Оружие в магазинах",
         "x": -5579,
         "y": -1443,
         "hash": "ef3e0225f088b555"
       },
       "catalog-unique-weapon-052": {
         "name": "Firebreak SM-69",
-        "group": "Оружие",
+        "group": "Оружие в магазинах",
         "x": -3167,
         "y": 6962,
         "hash": "7de06d7733dfaa19"
       },
       "catalog-unique-weapon-053": {
         "name": "Fincredible Laird 350",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -4847.3,
         "y": -3372.6,
         "hash": "4ddc7cc10d51ea8c"
       },
       "catalog-unique-weapon-054": {
         "name": "Mossy Mediator",
-        "group": "Оружие",
+        "group": "Оружие в магазинах",
         "x": -6436,
         "y": -6349,
         "hash": "13feeadd58fc8d26"
       },
       "catalog-unique-weapon-055": {
         "name": "Star Spangled 556",
-        "group": "Оружие",
+        "group": "Оружие в магазинах",
         "x": -1797,
         "y": -2475,
         "hash": "8d3bf08adef71c34"
       },
       "catalog-unique-weapon-056": {
         "name": "Bruiser Super400",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -1262,
         "y": 647,
         "hash": "25f116664f0697e2"
       },
       "catalog-unique-weapon-057": {
         "name": "Nitepower AZ1200",
-        "group": "Оружие",
+        "group": "Оружие в магазинах",
         "x": -2577,
         "y": 1376,
         "hash": "047eca69d1e8fd34"
       },
       "catalog-unique-weapon-058": {
         "name": "Backdoor Hobo",
-        "group": "Оружие",
+        "group": "Оружие в магазинах",
         "x": -1131,
         "y": 1320,
         "hash": "b8bc889504778b5a"
       },
       "catalog-unique-weapon-059": {
         "name": "Watcher Pro Moreland 850",
-        "group": "Оружие",
+        "group": "Оружие в магазинах",
         "x": -2025,
         "y": 2814,
         "hash": "40d09fa3ced10e9f"
       },
       "catalog-unique-weapon-060": {
         "name": "Neon Sunset Type 9",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -1367,
         "y": -594,
         "hash": "09b38fe9497e3190"
       },
       "catalog-unique-weapon-061": {
         "name": "Moneymaker W-10",
-        "group": "Оружие",
+        "group": "Оружие в магазинах",
         "x": -1187,
         "y": -1196,
         "hash": "d41b793fee6316c3"
       },
       "catalog-unique-weapon-062": {
         "name": "Honky Tonk Mustang .357",
-        "group": "Оружие",
+        "group": "Оружие в магазинах",
         "x": -1771,
         "y": -2475,
         "hash": "e011c1bc854add43"
       },
       "catalog-unique-weapon-063": {
         "name": "Iron & Oak WCR-1",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -270,
         "y": 1846,
         "hash": "2560baf938729a1d"
       },
       "catalog-unique-weapon-064": {
         "name": "Rogue Alpha DRX",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -667,
         "y": 217,
         "hash": "75b65f00692c011d"
       },
       "catalog-unique-weapon-065": {
         "name": "Nite Raptor K17",
-        "group": "Оружие",
+        "group": "Оружие в магазинах",
         "x": -2551,
         "y": 1376,
         "hash": "942ab5d72ebff8ff"
       },
       "catalog-unique-weapon-066": {
         "name": "Sand Storm ES9",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -2335,
         "y": -3401,
         "hash": "56de6d1b9efd4523"
       },
       "catalog-unique-weapon-067": {
         "name": "The Silver 1922",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -2349,
         "y": -3391,
         "hash": "de1cc96fae08148e"
       },
       "catalog-unique-weapon-068": {
         "name": "Dazzler DW-9",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -244,
         "y": 1846,
         "hash": "d8e71f9951eb534f"
       },
       "catalog-weapon-spawn-105": {
         "name": "Copperheads W-14",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -910,
         "y": 6906,
         "hash": "c81d458d670908fc"
       },
       "catalog-unique-weapon-071": {
         "name": "Brainwasher 1922",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -5674,
         "y": -1558,
         "hash": "0dfd10f3d8ca60b5"
@@ -3391,28 +3391,28 @@
       },
       "catalog-unique-weapon-079": {
         "name": "Hunter's Laird 350",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -4674,
         "y": -3696.5,
         "hash": "95a089a6052a3caa"
       },
       "catalog-unique-weapon-073": {
         "name": "Mister Mangrove Laird 350",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -3298,
         "y": -5100,
         "hash": "c4f1491595fa3021"
       },
       "catalog-unique-weapon-080": {
         "name": "Midlife Crisis VF5",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -4399,
         "y": 5560,
         "hash": "c922248b69881e6c"
       },
       "catalog-unique-weapon-082": {
         "name": "Candy Suxxx Bat",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -1052.5,
         "y": -2673.9,
         "hash": "5de9ae5226afb6f4"
@@ -3426,7 +3426,7 @@
       },
       "catalog-unique-weapon-076": {
         "name": "Cursed Knife",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": 961,
         "y": 6366,
         "hash": "4431ab29505d7793"
@@ -3440,7 +3440,7 @@
       },
       "catalog-unique-weapon-078": {
         "name": "CPD Moreland 850",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -6938,
         "y": 197,
         "hash": "fd8d4abece4dc77f"
@@ -3454,7 +3454,7 @@
       },
       "catalog-unique-weapon-083": {
         "name": "Low Point Nipper .38",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -1311,
         "y": 442,
         "hash": "9e4af3c8471a569d"
@@ -3475,7 +3475,7 @@
       },
       "catalog-unique-weapon-084": {
         "name": "EJ's K17",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -4814,
         "y": 4899,
         "hash": "432f04b4191fbc49"
@@ -3489,14 +3489,14 @@
       },
       "catalog-unique-weapon-087": {
         "name": "Brian's 1922",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -2321,
         "y": -3425,
         "hash": "bceadb4dec36e323"
       },
       "catalog-unique-weapon-088": {
         "name": "Furry DW-9",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": 750,
         "y": 559,
         "hash": "e6f38fac5988784e"
@@ -3517,7 +3517,7 @@
       },
       "catalog-unique-weapon-086": {
         "name": "Raul's 1922",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -336,
         "y": 1673,
         "hash": "7d6322697246a80d"
@@ -3531,14 +3531,14 @@
       },
       "catalog-unique-weapon-089": {
         "name": "Dumpster K17 MCD",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -1384,
         "y": -1199,
         "hash": "6a93f625486ce300"
       },
       "catalog-unique-weapon-090": {
         "name": "Gun Nut SMS-01",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -3256.2,
         "y": 4083,
         "hash": "29ff1950e036e823"
@@ -3552,14 +3552,14 @@
       },
       "catalog-unique-weapon-092": {
         "name": "DWNPLY's K17",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": 1976,
         "y": 1166,
         "hash": "9111cb0762bc92db"
       },
       "catalog-unique-weapon-094": {
         "name": "Tyrone's W-10",
-        "group": "Оружие",
+        "group": "Оружие в мире",
         "x": -818,
         "y": 1431,
         "hash": "1b6ce318f1e068cb"
