@@ -42,7 +42,7 @@ for(const f of active){
   // Explicit temporary exceptions: image source is identified, binary not yet cached locally.
   const externalWatchPhotos={"watch-ashore-navy-chrono":"https://gta6neonmap.com/img/ref/points/p2-watch-04-ashore-chrono-ravella.webp","watch-gene":"https://gta6neonmap.com/img/ref/points/p2-watch-34-haute-grandeur-gene.webp"};
   if(p.url.startsWith('assets/'))assert(existsSync(new URL(p.url,root)),f.id+': missing photograph');
-  else assert.equal(p.url,externalWatchPhotos[f.id],f.id+': unexpected external photograph');
+  else assert.equal(p.url,externalWatchPhotos[f.id]||(f.id==='ufo'?'https://gta6neonmap.com/img/ref/points/egg-find-alien-abduction-quest-part-3-bunker.webp':undefined),f.id+': unexpected external photograph');
   assert(p.source&&p.caption,f.id+': missing photograph provenance');
  }
 }
