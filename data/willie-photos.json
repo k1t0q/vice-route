@@ -702,6 +702,1055 @@
       "mediaKind": "video-storyboard",
       "timestampSeconds": 282,
       "checked": "2026-12-11"
+    },
+    {
+      "id": "willie-dundreary-landstalker-xl",
+      "name": "Dundreary Landstalker XL",
+      "source": "https://www.youtube.com/watch?v=lnBC0rVJNIQ",
+      "credit": "Gameplay recording: Hazzii; game © Rockstar Games",
+      "path": "assets/willie/willie-dundreary-landstalker-xl-views.webp",
+      "width": 303,
+      "height": 180,
+      "mediaKind": "video-storyboard-contact-sheet",
+      "sourceFrameSize": [
+        101,
+        180
+      ],
+      "frameIndices": [
+        15,
+        18,
+        21
+      ],
+      "timestampSeconds": [
+        14.71,
+        17.65,
+        20.59
+      ],
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "willie-obey-tailgater-s",
+      "name": "Obey Tailgater S",
+      "source": "https://www.youtube.com/watch?v=lnBC0rVJNIQ",
+      "credit": "Gameplay recording: Hazzii; game © Rockstar Games",
+      "path": "assets/willie/willie-obey-tailgater-s-views.webp",
+      "width": 303,
+      "height": 180,
+      "mediaKind": "video-storyboard-contact-sheet",
+      "sourceFrameSize": [
+        101,
+        180
+      ],
+      "frameIndices": [
+        36,
+        39,
+        45
+      ],
+      "timestampSeconds": [
+        35.29,
+        38.24,
+        44.12
+      ],
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "willie-dundreary-65-chino",
+      "name": "Dundreary ’65 Chino",
+      "source": "https://www.youtube.com/watch?v=lnBC0rVJNIQ",
+      "credit": "Gameplay recording: Hazzii; game © Rockstar Games",
+      "path": "assets/willie/willie-dundreary-65-chino-views.webp",
+      "width": 303,
+      "height": 180,
+      "mediaKind": "video-storyboard-contact-sheet",
+      "sourceFrameSize": [
+        101,
+        180
+      ],
+      "frameIndices": [
+        60,
+        63,
+        69
+      ],
+      "timestampSeconds": [
+        58.82,
+        61.76,
+        67.65
+      ],
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "willie-albany-85-emperor",
+      "name": "Albany ’85 Emperor",
+      "source": "https://www.youtube.com/watch?v=lnBC0rVJNIQ",
+      "credit": "Gameplay recording: Hazzii; game © Rockstar Games",
+      "path": "assets/willie/willie-albany-85-emperor-views.webp",
+      "width": 303,
+      "height": 180,
+      "mediaKind": "video-storyboard-contact-sheet",
+      "sourceFrameSize": [
+        101,
+        180
+      ],
+      "frameIndices": [
+        87,
+        93,
+        96
+      ],
+      "timestampSeconds": [
+        85.29,
+        91.18,
+        94.12
+      ],
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "willie-coil-raiden",
+      "name": "Coil Raiden",
+      "source": "https://www.youtube.com/watch?v=qFsc7_TBmbo",
+      "credit": "Gameplay recording: Hazzii; game © Rockstar Games",
+      "path": "assets/willie/willie-coil-raiden-views.webp",
+      "width": 303,
+      "height": 180,
+      "mediaKind": "video-storyboard-contact-sheet",
+      "sourceFrameSize": [
+        101,
+        180
+      ],
+      "frameIndices": [
+        12,
+        15,
+        21
+      ],
+      "timestampSeconds": [
+        11.87,
+        14.84,
+        20.77
+      ],
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "community-15",
+      "name": "Bravado ’95 Bison 900",
+      "source": "https://www.youtube.com/watch?v=qFsc7_TBmbo",
+      "credit": "Gameplay recording: Hazzii; game © Rockstar Games",
+      "path": "assets/willie/community-15-views.webp",
+      "width": 303,
+      "height": 180,
+      "mediaKind": "video-storyboard-contact-sheet",
+      "sourceFrameSize": [
+        101,
+        180
+      ],
+      "frameIndices": [
+        36,
+        39,
+        42
+      ],
+      "timestampSeconds": [
+        35.6,
+        38.57,
+        41.54
+      ],
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "willie-pegassi-96-infernus",
+      "name": "Pegassi ’96 Infernus",
+      "source": "https://www.youtube.com/watch?v=qFsc7_TBmbo",
+      "credit": "Gameplay recording: Hazzii; game © Rockstar Games",
+      "path": "assets/willie/willie-pegassi-96-infernus-views.webp",
+      "width": 303,
+      "height": 180,
+      "mediaKind": "video-storyboard-contact-sheet",
+      "sourceFrameSize": [
+        101,
+        180
+      ],
+      "frameIndices": [
+        75,
+        81,
+        84
+      ],
+      "timestampSeconds": [
+        74.18,
+        80.11,
+        83.08
+      ],
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "willie-declasse-vigero-zx-convertible",
+      "name": "Declasse Vigero ZX Convertible",
+      "source": "https://www.youtube.com/watch?v=GjrPe38vqjw",
+      "credit": "Gameplay recording: Hazzii; game © Rockstar Games",
+      "path": "assets/willie/willie-declasse-vigero-zx-convertible-views.webp",
+      "width": 303,
+      "height": 180,
+      "mediaKind": "video-storyboard-contact-sheet",
+      "sourceFrameSize": [
+        101,
+        180
+      ],
+      "frameIndices": [
+        9,
+        15,
+        18
+      ],
+      "timestampSeconds": [
+        8.8,
+        14.67,
+        17.61
+      ],
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "community-21",
+      "name": "Invetero Coquette",
+      "source": "https://www.youtube.com/watch?v=xa9gLTZtzNI",
+      "credit": "Gameplay recording: Hazzii; game © Rockstar Games",
+      "path": "assets/willie/community-21-views.webp",
+      "width": 303,
+      "height": 180,
+      "mediaKind": "video-storyboard-contact-sheet",
+      "sourceFrameSize": [
+        101,
+        180
+      ],
+      "frameIndices": [
+        54,
+        60,
+        63
+      ],
+      "timestampSeconds": [
+        53.39,
+        59.32,
+        62.28
+      ],
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "willie-declasse-20-impaler",
+      "name": "Declasse ’20 Impaler",
+      "source": "https://www.youtube.com/watch?v=xa9gLTZtzNI",
+      "credit": "Gameplay recording: Hazzii; game © Rockstar Games",
+      "path": "assets/willie/willie-declasse-20-impaler-views.webp",
+      "width": 303,
+      "height": 180,
+      "mediaKind": "video-storyboard-contact-sheet",
+      "sourceFrameSize": [
+        101,
+        180
+      ],
+      "frameIndices": [
+        75,
+        81,
+        84
+      ],
+      "timestampSeconds": [
+        74.15,
+        80.08,
+        83.05
+      ],
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "willie-albany-cavalcade-xl",
+      "name": "Albany Cavalcade XL",
+      "source": "https://www.youtube.com/watch?v=ynvjXtSnxc8",
+      "credit": "Gameplay recording: Hazzii; game © Rockstar Games",
+      "path": "assets/willie/willie-albany-cavalcade-xl-views.webp",
+      "width": 303,
+      "height": 180,
+      "mediaKind": "video-storyboard-contact-sheet",
+      "sourceFrameSize": [
+        101,
+        180
+      ],
+      "frameIndices": [
+        16,
+        19,
+        22
+      ],
+      "timestampSeconds": [
+        15.56,
+        18.48,
+        21.4
+      ],
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "willie-bravado-dorado",
+      "name": "Bravado Dorado",
+      "source": "https://www.youtube.com/watch?v=ynvjXtSnxc8",
+      "credit": "Gameplay recording: Hazzii; game © Rockstar Games",
+      "path": "assets/willie/willie-bravado-dorado-views.webp",
+      "width": 303,
+      "height": 180,
+      "mediaKind": "video-storyboard-contact-sheet",
+      "sourceFrameSize": [
+        101,
+        180
+      ],
+      "frameIndices": [
+        40,
+        43,
+        46
+      ],
+      "timestampSeconds": [
+        38.9,
+        41.82,
+        44.74
+      ],
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "willie-declasse-81-walton",
+      "name": "Declasse ’81 Walton",
+      "source": "https://www.youtube.com/watch?v=ynvjXtSnxc8",
+      "credit": "Gameplay recording: Hazzii; game © Rockstar Games",
+      "path": "assets/willie/willie-declasse-81-walton-views.webp",
+      "width": 303,
+      "height": 180,
+      "mediaKind": "video-storyboard-contact-sheet",
+      "sourceFrameSize": [
+        101,
+        180
+      ],
+      "frameIndices": [
+        59,
+        61,
+        65
+      ],
+      "timestampSeconds": [
+        57.38,
+        59.33,
+        63.22
+      ],
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "willie-declasse-granger",
+      "name": "Declasse Granger",
+      "source": "https://www.youtube.com/watch?v=e2gxM02ENoo",
+      "credit": "Gameplay recording: Hazzii; game © Rockstar Games",
+      "path": "assets/willie/willie-declasse-granger-views.webp",
+      "width": 303,
+      "height": 180,
+      "mediaKind": "video-storyboard-contact-sheet",
+      "sourceFrameSize": [
+        101,
+        180
+      ],
+      "frameIndices": [
+        36,
+        39,
+        45
+      ],
+      "timestampSeconds": [
+        35.64,
+        38.61,
+        44.55
+      ],
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "willie-bravado-bison-1800",
+      "name": "Bravado Bison 1800",
+      "source": "https://www.youtube.com/watch?v=e2gxM02ENoo",
+      "credit": "Gameplay recording: Hazzii; game © Rockstar Games",
+      "path": "assets/willie/willie-bravado-bison-1800-views.webp",
+      "width": 303,
+      "height": 180,
+      "mediaKind": "video-storyboard-contact-sheet",
+      "sourceFrameSize": [
+        101,
+        180
+      ],
+      "frameIndices": [
+        60,
+        63,
+        69
+      ],
+      "timestampSeconds": [
+        59.4,
+        62.37,
+        68.31
+      ],
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "willie-bravado-bison",
+      "name": "Bravado Bison",
+      "source": "https://www.youtube.com/watch?v=e2gxM02ENoo",
+      "credit": "Gameplay recording: Hazzii; game © Rockstar Games",
+      "path": "assets/willie/willie-bravado-bison-views.webp",
+      "width": 303,
+      "height": 180,
+      "mediaKind": "video-storyboard-contact-sheet",
+      "sourceFrameSize": [
+        101,
+        180
+      ],
+      "frameIndices": [
+        87,
+        90,
+        93
+      ],
+      "timestampSeconds": [
+        86.13,
+        89.1,
+        92.07
+      ],
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "willie-annis-95-hellion",
+      "name": "Annis ’95 Hellion",
+      "source": "https://www.youtube.com/watch?v=_V4fresf-fI",
+      "credit": "Gameplay recording: Hazzii; game © Rockstar Games",
+      "path": "assets/willie/willie-annis-95-hellion-views.webp",
+      "width": 303,
+      "height": 180,
+      "mediaKind": "video-storyboard-contact-sheet",
+      "sourceFrameSize": [
+        101,
+        180
+      ],
+      "frameIndices": [
+        12,
+        15,
+        18
+      ],
+      "timestampSeconds": [
+        11.75,
+        14.68,
+        17.62
+      ],
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "willie-bravado-19-buffalo",
+      "name": "Bravado ’19 Buffalo",
+      "source": "https://www.youtube.com/watch?v=_V4fresf-fI",
+      "credit": "Gameplay recording: Hazzii; game © Rockstar Games",
+      "path": "assets/willie/willie-bravado-19-buffalo-views.webp",
+      "width": 303,
+      "height": 180,
+      "mediaKind": "video-storyboard-contact-sheet",
+      "sourceFrameSize": [
+        101,
+        180
+      ],
+      "frameIndices": [
+        33,
+        39,
+        42
+      ],
+      "timestampSeconds": [
+        32.31,
+        38.18,
+        41.12
+      ],
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "community-19",
+      "name": "Karin Contender",
+      "source": "https://www.youtube.com/watch?v=FtldAKTHR40",
+      "credit": "Gameplay recording: Hazzii; game © Rockstar Games",
+      "path": "assets/willie/community-19-views.webp",
+      "width": 303,
+      "height": 180,
+      "mediaKind": "video-storyboard-contact-sheet",
+      "sourceFrameSize": [
+        101,
+        180
+      ],
+      "frameIndices": [
+        12,
+        18,
+        21
+      ],
+      "timestampSeconds": [
+        11.88,
+        17.82,
+        20.79
+      ],
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "willie-pfister-88-comet",
+      "name": "Pfister ’88 Comet",
+      "source": "https://www.youtube.com/watch?v=FtldAKTHR40",
+      "credit": "Gameplay recording: Hazzii; game © Rockstar Games",
+      "path": "assets/willie/willie-pfister-88-comet-views.webp",
+      "width": 303,
+      "height": 180,
+      "mediaKind": "video-storyboard-contact-sheet",
+      "sourceFrameSize": [
+        101,
+        180
+      ],
+      "frameIndices": [
+        39,
+        42,
+        48
+      ],
+      "timestampSeconds": [
+        38.6,
+        41.57,
+        47.51
+      ],
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "community-27",
+      "name": "Nagasaki SFB 1000",
+      "source": "https://www.youtube.com/watch?v=FtldAKTHR40",
+      "credit": "Gameplay recording: Hazzii; game © Rockstar Games",
+      "path": "assets/willie/community-27-views.webp",
+      "width": 303,
+      "height": 180,
+      "mediaKind": "video-storyboard-contact-sheet",
+      "sourceFrameSize": [
+        101,
+        180
+      ],
+      "frameIndices": [
+        63,
+        69,
+        72
+      ],
+      "timestampSeconds": [
+        62.36,
+        68.3,
+        71.27
+      ],
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "willie-pegassi-tempesta",
+      "name": "Pegassi Tempesta",
+      "source": "https://www.youtube.com/watch?v=FtldAKTHR40",
+      "credit": "Gameplay recording: Hazzii; game © Rockstar Games",
+      "path": "assets/willie/willie-pegassi-tempesta-views.webp",
+      "width": 303,
+      "height": 180,
+      "mediaKind": "video-storyboard-contact-sheet",
+      "sourceFrameSize": [
+        101,
+        180
+      ],
+      "frameIndices": [
+        84,
+        87,
+        93
+      ],
+      "timestampSeconds": [
+        83.14,
+        86.11,
+        92.05
+      ],
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "willie-vapid-montagne",
+      "name": "Vapid Montagne",
+      "source": "https://www.youtube.com/watch?v=ib3sWVXU6L4",
+      "credit": "Gameplay recording: Hazzii; game © Rockstar Games",
+      "path": "assets/willie/willie-vapid-montagne-views.webp",
+      "width": 303,
+      "height": 180,
+      "mediaKind": "video-storyboard-contact-sheet",
+      "sourceFrameSize": [
+        101,
+        180
+      ],
+      "frameIndices": [
+        33,
+        36,
+        42
+      ],
+      "timestampSeconds": [
+        32.33,
+        35.27,
+        41.14
+      ],
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "willie-vapid-montagne-pickup",
+      "name": "Vapid Montagne Pickup",
+      "source": "https://www.youtube.com/watch?v=ib3sWVXU6L4",
+      "credit": "Gameplay recording: Hazzii; game © Rockstar Games",
+      "path": "assets/willie/willie-vapid-montagne-pickup-views.webp",
+      "width": 303,
+      "height": 180,
+      "mediaKind": "video-storyboard-contact-sheet",
+      "sourceFrameSize": [
+        101,
+        180
+      ],
+      "frameIndices": [
+        60,
+        63,
+        69
+      ],
+      "timestampSeconds": [
+        58.78,
+        61.71,
+        67.59
+      ],
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "willie-grotti-95-cheetah",
+      "name": "Grotti ’95 Cheetah",
+      "source": "https://www.youtube.com/watch?v=ib3sWVXU6L4",
+      "credit": "Gameplay recording: Hazzii; game © Rockstar Games",
+      "path": "assets/willie/willie-grotti-95-cheetah-views.webp",
+      "width": 303,
+      "height": 180,
+      "mediaKind": "video-storyboard-contact-sheet",
+      "sourceFrameSize": [
+        101,
+        180
+      ],
+      "frameIndices": [
+        84,
+        87,
+        93
+      ],
+      "timestampSeconds": [
+        82.29,
+        85.22,
+        91.1
+      ],
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "willie-dinka-sugoi",
+      "name": "Dinka Sugoi",
+      "source": "https://www.youtube.com/watch?v=I2MZZnIjN8g",
+      "credit": "Gameplay recording: Hazzii; game © Rockstar Games",
+      "path": "assets/willie/willie-dinka-sugoi-views.webp",
+      "width": 303,
+      "height": 180,
+      "mediaKind": "video-storyboard-contact-sheet",
+      "sourceFrameSize": [
+        101,
+        180
+      ],
+      "frameIndices": [
+        12,
+        15,
+        18
+      ],
+      "timestampSeconds": [
+        11.87,
+        14.84,
+        17.8
+      ],
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "willie-vapid-sandking-xl",
+      "name": "Vapid Sandking XL",
+      "source": "https://www.youtube.com/watch?v=I2MZZnIjN8g",
+      "credit": "Gameplay recording: Hazzii; game © Rockstar Games",
+      "path": "assets/willie/willie-vapid-sandking-xl-views.webp",
+      "width": 303,
+      "height": 180,
+      "mediaKind": "video-storyboard-contact-sheet",
+      "sourceFrameSize": [
+        101,
+        180
+      ],
+      "frameIndices": [
+        75,
+        78,
+        84
+      ],
+      "timestampSeconds": [
+        74.18,
+        77.14,
+        83.08
+      ],
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "willie-declasse-80-impaler",
+      "name": "Declasse ’80 Impaler",
+      "source": "https://www.youtube.com/watch?v=TiEK8j4edLA",
+      "credit": "Gameplay recording: Hazzii; game © Rockstar Games",
+      "path": "assets/willie/willie-declasse-80-impaler-views.webp",
+      "width": 303,
+      "height": 180,
+      "mediaKind": "video-storyboard-contact-sheet",
+      "sourceFrameSize": [
+        101,
+        180
+      ],
+      "frameIndices": [
+        33,
+        36,
+        42
+      ],
+      "timestampSeconds": [
+        32.54,
+        35.5,
+        41.42
+      ],
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "willie-vapid-lowline",
+      "name": "Vapid Lowline",
+      "source": "https://www.youtube.com/watch?v=TiEK8j4edLA",
+      "credit": "Gameplay recording: Hazzii; game © Rockstar Games",
+      "path": "assets/willie/willie-vapid-lowline-views.webp",
+      "width": 303,
+      "height": 180,
+      "mediaKind": "video-storyboard-contact-sheet",
+      "sourceFrameSize": [
+        101,
+        180
+      ],
+      "frameIndices": [
+        54,
+        60,
+        63
+      ],
+      "timestampSeconds": [
+        53.25,
+        59.17,
+        62.12
+      ],
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "willie-karin-asterope-gz",
+      "name": "Karin Asterope GZ",
+      "source": "https://www.youtube.com/watch?v=cawLUduSWJ4",
+      "credit": "Gameplay recording: Hazzii; game © Rockstar Games",
+      "path": "assets/willie/willie-karin-asterope-gz-views.webp",
+      "width": 303,
+      "height": 180,
+      "mediaKind": "video-storyboard-contact-sheet",
+      "sourceFrameSize": [
+        101,
+        180
+      ],
+      "frameIndices": [
+        30,
+        36,
+        39
+      ],
+      "timestampSeconds": [
+        29.67,
+        35.6,
+        38.57
+      ],
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "willie-benefactor-xls",
+      "name": "Benefactor XLS",
+      "source": "https://www.youtube.com/watch?v=j_c4LplQoDU",
+      "credit": "Gameplay recording: Hazzii; game © Rockstar Games",
+      "path": "assets/willie/willie-benefactor-xls-views.webp",
+      "width": 303,
+      "height": 180,
+      "mediaKind": "video-storyboard-contact-sheet",
+      "sourceFrameSize": [
+        101,
+        180
+      ],
+      "frameIndices": [
+        15,
+        21,
+        24
+      ],
+      "timestampSeconds": [
+        14.81,
+        20.73,
+        23.69
+      ],
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "willie-willard-transient",
+      "name": "Willard Transient",
+      "source": "https://www.youtube.com/watch?v=j_c4LplQoDU",
+      "credit": "Gameplay recording: Hazzii; game © Rockstar Games",
+      "path": "assets/willie/willie-willard-transient-views.webp",
+      "width": 303,
+      "height": 180,
+      "mediaKind": "video-storyboard-contact-sheet",
+      "sourceFrameSize": [
+        101,
+        180
+      ],
+      "frameIndices": [
+        45,
+        48,
+        51
+      ],
+      "timestampSeconds": [
+        44.42,
+        47.38,
+        50.34
+      ],
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "willie-emperor-sultan",
+      "name": "Emperor Sultan",
+      "source": "https://www.youtube.com/watch?v=C--svMabaKU",
+      "credit": "Gameplay recording: Hazzii; game © Rockstar Games",
+      "path": "assets/willie/willie-emperor-sultan-views.webp",
+      "width": 303,
+      "height": 180,
+      "mediaKind": "video-storyboard-contact-sheet",
+      "sourceFrameSize": [
+        101,
+        180
+      ],
+      "frameIndices": [
+        33,
+        39,
+        42
+      ],
+      "timestampSeconds": [
+        32.1,
+        37.93,
+        40.85
+      ],
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "willie-albany-primo",
+      "name": "Albany Primo",
+      "source": "https://www.youtube.com/watch?v=C--svMabaKU",
+      "credit": "Gameplay recording: Hazzii; game © Rockstar Games",
+      "path": "assets/willie/willie-albany-primo-views.webp",
+      "width": 303,
+      "height": 180,
+      "mediaKind": "video-storyboard-contact-sheet",
+      "sourceFrameSize": [
+        101,
+        180
+      ],
+      "frameIndices": [
+        57,
+        60,
+        66
+      ],
+      "timestampSeconds": [
+        55.44,
+        58.36,
+        64.19
+      ],
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "community-6",
+      "name": "Declasse ’72 Tulip",
+      "source": "https://www.youtube.com/watch?v=I2YcYNLD5jQ",
+      "credit": "Gameplay recording: Hazzii; game © Rockstar Games",
+      "path": "assets/willie/community-6-views.webp",
+      "width": 303,
+      "height": 180,
+      "mediaKind": "video-storyboard-contact-sheet",
+      "sourceFrameSize": [
+        101,
+        180
+      ],
+      "frameIndices": [
+        63,
+        66,
+        72
+      ],
+      "timestampSeconds": [
+        62.19,
+        65.15,
+        71.08
+      ],
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "willie-vapid-montagne-xl",
+      "name": "Vapid Montagne XL",
+      "source": "https://www.youtube.com/watch?v=ZZDHN5uHNUg",
+      "credit": "Gameplay recording: Hazzii; game © Rockstar Games",
+      "path": "assets/willie/willie-vapid-montagne-xl-views.webp",
+      "width": 303,
+      "height": 180,
+      "mediaKind": "video-storyboard-contact-sheet",
+      "sourceFrameSize": [
+        101,
+        180
+      ],
+      "frameIndices": [
+        18,
+        21,
+        27
+      ],
+      "timestampSeconds": [
+        17.8,
+        20.76,
+        26.69
+      ],
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "willie-dinka-85-blista",
+      "name": "Dinka ’85 Blista",
+      "source": "https://www.youtube.com/watch?v=ZZDHN5uHNUg",
+      "credit": "Gameplay recording: Hazzii; game © Rockstar Games",
+      "path": "assets/willie/willie-dinka-85-blista-views.webp",
+      "width": 303,
+      "height": 180,
+      "mediaKind": "video-storyboard-contact-sheet",
+      "sourceFrameSize": [
+        101,
+        180
+      ],
+      "frameIndices": [
+        45,
+        51,
+        57
+      ],
+      "timestampSeconds": [
+        44.49,
+        50.42,
+        56.35
+      ],
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "willie-bravado-sojourn",
+      "name": "Bravado Sojourn",
+      "source": "https://www.youtube.com/watch?v=ZZDHN5uHNUg",
+      "credit": "Gameplay recording: Hazzii; game © Rockstar Games",
+      "path": "assets/willie/willie-bravado-sojourn-views.webp",
+      "width": 303,
+      "height": 180,
+      "mediaKind": "video-storyboard-contact-sheet",
+      "sourceFrameSize": [
+        101,
+        180
+      ],
+      "frameIndices": [
+        72,
+        78,
+        81
+      ],
+      "timestampSeconds": [
+        71.18,
+        77.11,
+        80.08
+      ],
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "willie-declasse-84-bobcat-xl",
+      "name": "Declasse ’84 Bobcat XL",
+      "source": "https://www.youtube.com/watch?v=IFprhRGNsWw",
+      "credit": "Gameplay recording: Hazzii; game © Rockstar Games",
+      "path": "assets/willie/willie-declasse-84-bobcat-xl-views.webp",
+      "width": 303,
+      "height": 180,
+      "mediaKind": "video-storyboard-contact-sheet",
+      "sourceFrameSize": [
+        101,
+        180
+      ],
+      "frameIndices": [
+        15,
+        18,
+        24
+      ],
+      "timestampSeconds": [
+        14.58,
+        17.49,
+        23.32
+      ],
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "willie-declasse-84-rancher",
+      "name": "Declasse ’84 Rancher",
+      "source": "https://www.youtube.com/watch?v=kPAkldzabHM",
+      "credit": "Gameplay recording: Hazzii; game © Rockstar Games",
+      "path": "assets/willie/willie-declasse-84-rancher-views.webp",
+      "width": 303,
+      "height": 180,
+      "mediaKind": "video-storyboard-contact-sheet",
+      "sourceFrameSize": [
+        101,
+        180
+      ],
+      "frameIndices": [
+        15,
+        18,
+        21
+      ],
+      "timestampSeconds": [
+        14.54,
+        17.45,
+        20.35
+      ],
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "community-29",
+      "name": "Progen Emerus",
+      "source": "https://www.youtube.com/watch?v=kPAkldzabHM",
+      "credit": "Gameplay recording: Hazzii; game © Rockstar Games",
+      "path": "assets/willie/community-29-views.webp",
+      "width": 303,
+      "height": 180,
+      "mediaKind": "video-storyboard-contact-sheet",
+      "sourceFrameSize": [
+        101,
+        180
+      ],
+      "frameIndices": [
+        48,
+        51,
+        54
+      ],
+      "timestampSeconds": [
+        46.52,
+        49.43,
+        52.34
+      ],
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "community-24",
+      "name": "Maibatsu ’97 Penumbra FF",
+      "source": "https://www.youtube.com/watch?v=_lfHoFdqH64",
+      "credit": "Gameplay recording: MLC Studios; game © Rockstar Games",
+      "path": "assets/willie/community-24-video.webp",
+      "width": 320,
+      "height": 180,
+      "mediaKind": "video-storyboard",
+      "frameIndex": 16,
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "willie-vapid-65-dominator",
+      "name": "Vapid ’65 Dominator",
+      "source": "https://www.youtube.com/watch?v=r2km0a9OYS8",
+      "credit": "Gameplay recording: MLC Studios; game © Rockstar Games",
+      "path": "assets/willie/willie-vapid-65-dominator-video.webp",
+      "width": 320,
+      "height": 180,
+      "mediaKind": "video-storyboard",
+      "frameIndex": 13,
+      "checked": "2026-12-11"
     }
   ]
 }

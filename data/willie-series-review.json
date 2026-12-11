@@ -1,0 +1,384 @@
+{
+  "checked": "2026-12-11",
+  "author": "Hazzii",
+  "composition": "Three unscaled gameplay views per vehicle, from public video storyboard frames. Existing larger photographs retained.",
+  "models": [
+    {
+      "video": "lnBC0rVJNIQ",
+      "name": "Dundreary Landstalker XL",
+      "frameIndices": [
+        15,
+        18,
+        21
+      ]
+    },
+    {
+      "video": "lnBC0rVJNIQ",
+      "name": "Obey Tailgater S",
+      "frameIndices": [
+        36,
+        39,
+        45
+      ]
+    },
+    {
+      "video": "lnBC0rVJNIQ",
+      "name": "Dundreary ’65 Chino",
+      "frameIndices": [
+        60,
+        63,
+        69
+      ]
+    },
+    {
+      "video": "lnBC0rVJNIQ",
+      "name": "Albany ’85 Emperor",
+      "frameIndices": [
+        87,
+        93,
+        96
+      ]
+    },
+    {
+      "video": "qFsc7_TBmbo",
+      "name": "Coil Raiden",
+      "frameIndices": [
+        12,
+        15,
+        21
+      ]
+    },
+    {
+      "video": "qFsc7_TBmbo",
+      "name": "Bravado ’95 Bison 900",
+      "frameIndices": [
+        36,
+        39,
+        42
+      ]
+    },
+    {
+      "video": "qFsc7_TBmbo",
+      "name": "Pegassi ’96 Infernus",
+      "frameIndices": [
+        75,
+        81,
+        84
+      ]
+    },
+    {
+      "video": "GjrPe38vqjw",
+      "name": "Declasse Vigero ZX Convertible",
+      "frameIndices": [
+        9,
+        15,
+        18
+      ]
+    },
+    {
+      "video": "xa9gLTZtzNI",
+      "name": "Invetero Coquette",
+      "frameIndices": [
+        54,
+        60,
+        63
+      ]
+    },
+    {
+      "video": "xa9gLTZtzNI",
+      "name": "Declasse ’20 Impaler",
+      "frameIndices": [
+        75,
+        81,
+        84
+      ]
+    },
+    {
+      "video": "ynvjXtSnxc8",
+      "name": "Albany Cavalcade XL",
+      "frameIndices": [
+        16,
+        19,
+        22
+      ]
+    },
+    {
+      "video": "ynvjXtSnxc8",
+      "name": "Bravado Dorado",
+      "frameIndices": [
+        40,
+        43,
+        46
+      ]
+    },
+    {
+      "video": "ynvjXtSnxc8",
+      "name": "Declasse ’81 Walton",
+      "frameIndices": [
+        59,
+        61,
+        65
+      ]
+    },
+    {
+      "video": "e2gxM02ENoo",
+      "name": "Declasse Granger",
+      "frameIndices": [
+        36,
+        39,
+        45
+      ]
+    },
+    {
+      "video": "e2gxM02ENoo",
+      "name": "Bravado Bison 1800",
+      "frameIndices": [
+        60,
+        63,
+        69
+      ]
+    },
+    {
+      "video": "e2gxM02ENoo",
+      "name": "Bravado Bison",
+      "frameIndices": [
+        87,
+        90,
+        93
+      ]
+    },
+    {
+      "video": "_V4fresf-fI",
+      "name": "Annis ’95 Hellion",
+      "frameIndices": [
+        12,
+        15,
+        18
+      ]
+    },
+    {
+      "video": "_V4fresf-fI",
+      "name": "Bravado ’19 Buffalo",
+      "frameIndices": [
+        33,
+        39,
+        42
+      ]
+    },
+    {
+      "video": "FtldAKTHR40",
+      "name": "Karin Contender",
+      "frameIndices": [
+        12,
+        18,
+        21
+      ]
+    },
+    {
+      "video": "FtldAKTHR40",
+      "name": "Pfister ’88 Comet",
+      "frameIndices": [
+        39,
+        42,
+        48
+      ]
+    },
+    {
+      "video": "FtldAKTHR40",
+      "name": "Nagasaki SFB 1000",
+      "frameIndices": [
+        63,
+        69,
+        72
+      ]
+    },
+    {
+      "video": "FtldAKTHR40",
+      "name": "Pegassi Tempesta",
+      "frameIndices": [
+        84,
+        87,
+        93
+      ]
+    },
+    {
+      "video": "ib3sWVXU6L4",
+      "name": "Vapid Montagne",
+      "frameIndices": [
+        33,
+        36,
+        42
+      ]
+    },
+    {
+      "video": "ib3sWVXU6L4",
+      "name": "Vapid Montagne Pickup",
+      "frameIndices": [
+        60,
+        63,
+        69
+      ]
+    },
+    {
+      "video": "ib3sWVXU6L4",
+      "name": "Grotti ’95 Cheetah",
+      "frameIndices": [
+        84,
+        87,
+        93
+      ]
+    },
+    {
+      "video": "I2MZZnIjN8g",
+      "name": "Dinka Sugoi",
+      "frameIndices": [
+        12,
+        15,
+        18
+      ]
+    },
+    {
+      "video": "I2MZZnIjN8g",
+      "name": "Vapid Sandking XL",
+      "frameIndices": [
+        75,
+        78,
+        84
+      ]
+    },
+    {
+      "video": "TiEK8j4edLA",
+      "name": "Declasse ’80 Impaler",
+      "frameIndices": [
+        33,
+        36,
+        42
+      ]
+    },
+    {
+      "video": "TiEK8j4edLA",
+      "name": "Vapid Lowline",
+      "frameIndices": [
+        54,
+        60,
+        63
+      ]
+    },
+    {
+      "video": "cawLUduSWJ4",
+      "name": "Karin Asterope GZ",
+      "frameIndices": [
+        30,
+        36,
+        39
+      ]
+    },
+    {
+      "video": "j_c4LplQoDU",
+      "name": "Benefactor XLS",
+      "frameIndices": [
+        15,
+        21,
+        24
+      ]
+    },
+    {
+      "video": "j_c4LplQoDU",
+      "name": "Willard Transient",
+      "frameIndices": [
+        45,
+        48,
+        51
+      ]
+    },
+    {
+      "video": "C--svMabaKU",
+      "name": "Emperor Sultan",
+      "frameIndices": [
+        33,
+        39,
+        42
+      ]
+    },
+    {
+      "video": "C--svMabaKU",
+      "name": "Albany Primo",
+      "frameIndices": [
+        57,
+        60,
+        66
+      ]
+    },
+    {
+      "video": "I2YcYNLD5jQ",
+      "name": "Declasse ’72 Tulip",
+      "frameIndices": [
+        63,
+        66,
+        72
+      ]
+    },
+    {
+      "video": "ZZDHN5uHNUg",
+      "name": "Vapid Montagne XL",
+      "frameIndices": [
+        18,
+        21,
+        27
+      ]
+    },
+    {
+      "video": "ZZDHN5uHNUg",
+      "name": "Dinka ’85 Blista",
+      "frameIndices": [
+        45,
+        51,
+        57
+      ]
+    },
+    {
+      "video": "ZZDHN5uHNUg",
+      "name": "Bravado Sojourn",
+      "frameIndices": [
+        72,
+        78,
+        81
+      ]
+    },
+    {
+      "video": "IFprhRGNsWw",
+      "name": "Declasse ’84 Bobcat XL",
+      "frameIndices": [
+        15,
+        18,
+        24
+      ]
+    },
+    {
+      "video": "kPAkldzabHM",
+      "name": "Declasse ’84 Rancher",
+      "frameIndices": [
+        15,
+        18,
+        21
+      ]
+    },
+    {
+      "video": "kPAkldzabHM",
+      "name": "Progen Emerus",
+      "frameIndices": [
+        48,
+        51,
+        54
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "video": "M-heqFyt-Gg",
+      "model": "Classique ’68 Stallion",
+      "reason": "Very small letterboxed gameplay area; insufficient useful detail for the gallery."
+    }
+  ],
+  "landscapeSource": "https://www.youtube.com/watch?v=_lfHoFdqH64"
+}
