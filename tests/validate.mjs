@@ -284,3 +284,15 @@ assert.equal(G.finds.filter(f=>f.catalogActive&&f.catalogGroup==='Оружие �
 assert.equal(shopWeapons.filter(f=>f.weaponShop==='phils').length,2);
 assert.equal(shopWeapons.filter(f=>f.weaponShop==='black-eagle').length,2);
 assert(shopWeapons.every(f=>f.catalogMap&&f.weaponShopName));
+
+// Regression: extra hideout progress must survive serialization, import and undo.
+const smallFarm=G.hideoutExtras.find(x=>x.id==='small-weed-farm');
+assert(smallFarm,'small weed farm missing');
+const farmKey='extra-'+smallFarm.id;
+const farmState=C.cleanState({items:{},missions:{[farmKey]:true}},G);
+assert.equal(farmState.missions[farmKey],true);
+const farmUndo=C.changeMarks(farmState,[['missions',farmKey,false]]);
+assert.equal(farmState.missions[farmKey],false);
+C.revertMarks(farmState,farmUndo);
+assert.equal(C.cleanState(JSON.parse(JSON.stringify(farmState)),G).missions[farmKey],true);
+console.log('Passed: extra hideout save/import and undo regression');
