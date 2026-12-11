@@ -1,7 +1,19 @@
 {
   "schema": 1,
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "entries": [
+    {
+      "kind": "map",
+      "title": "Изменения карты",
+      "summary": "Новых меток: 2",
+      "points": [
+        "watch-ashore-navy-chrono",
+        "watch-gene"
+      ],
+      "view": "atlas",
+      "date": "2026-12-11",
+      "id": "auto-9b5915bfd816fdbf"
+    },
     {
       "kind": "secret",
       "title": "Секреты и инструкции",
@@ -1354,6 +1366,13 @@
         "y": -2926,
         "hash": "f78d2a4545362cfc"
       },
+      "watch-ashore-navy-chrono": {
+        "name": "B&G Ark Royal Ashore Chronograph (Navy)",
+        "group": "Часы",
+        "x": -6846,
+        "y": -51,
+        "hash": "0a39a5680099c864"
+      },
       "watch-argonaut-steel": {
         "name": "Novak Laurent Argonaut (Steel)",
         "group": "Часы",
@@ -1507,6 +1526,13 @@
         "x": -942,
         "y": 7102,
         "hash": "d25f03ad859a400d"
+      },
+      "watch-gene": {
+        "name": "Novak Laurent Haute Grandeur (Platinum & Lacquered Red)",
+        "group": "Часы",
+        "x": 1745,
+        "y": 520,
+        "hash": "3cb1486b1c9b2df0"
       },
       "catalog-standout-vehicle-004": {
         "name": "Bravado Alpha Bison",
