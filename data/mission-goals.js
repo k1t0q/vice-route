@@ -208,3 +208,141 @@ const goals={
 };
 for(const m of g.missions)if(goals[m.id])m.goal=goals[m.id];
 })(window.GUIDE);
+
+// Decision and reward audit — 2026-12-14. Keep mission and progress IDs intact.
+(function(g){const updates={
+  "side196": {
+    "warning": "Для продолжения цепочки обязательно передай контактные данные инженеру AudaCity (Give Details) после первого трюка.",
+    "tips": [
+      "С главы 3 проверь объявление в вестибюле Bayside Apartments. Затем отправляйся в парк на юге Ocean Beach.",
+      "В конце согласись передать данные инженеру. Через несколько игровых дней придёт следующий вызов."
+    ],
+    "requires": [
+      "Глава 3; объявление в Bayside Apartments"
+    ],
+    "auditSource": "https://gtascoop.com/walkthrough/the-unknown-stuntman/"
+  },
+  "side197": {
+    "warning": "На встречу в La Perle приезжай тем же героем, которым начал цепочку.",
+    "requires": [
+      "Неизвестный каскадёр; дождаться сообщения инженера"
+    ],
+    "auditSource": "https://gtaexp.com/guides/missions/gta-6-unknown-stuntman-papa-audacity"
+  },
+  "side198": {
+    "warning": "Уникальный AudaCity Sandking можно оставить или продать. Для коллекции не продавай его: проверь регистрацию и сохранение в гараже.",
+    "reward": "AudaCity Sandking; при продаже более $10 000 по данным PowerPyx",
+    "auditSource": "https://www.powerpyx.com/gta-6-quit-your-job-sell-your-house-help-papa-audacity-walkthrough"
+  },
+  "side199": {
+    "tips": [
+      "Продолжай каскадёрские испытания после предыдущего задания. Монеты DCTY начисляются за участие; докупать их не нужно."
+    ],
+    "auditSource": "https://www.gtadaily.ai/guides/gta-6-papa-audacity-missions-walkthrough-the-unknown-stuntman-trial-by-tire-and-quit-your-job-sell-your-house/"
+  },
+  "side200": {
+    "warning": "Перед следующей миссией «Аудасити» сделай отдельное ручное сохранение: там единственное окно продажи DCTY.",
+    "auditSource": "https://www.gtabase.com/gta-6/strangers/the-audacity"
+  },
+  "side201": {
+    "warning": "НЕ ПРОПУСТИ ПРОДАЖУ DCTY: сразу после посадки вертолёта остановись, открой DacityCoin → Sell. При курсе $5,05 продай все 5 000 монет ($25 250) ДО подъёма по лестнице к мотоциклу. После финального трюка курс обнулится.",
+    "tips": [
+      "Сделай ручное сохранение до вечеринки в Neo Paloma Apartments.",
+      "В лифте продажа открывается при $4,47: это $22 350 за 5 000 DCTY. Если хочешь максимум, пока не продавай.",
+      "Сразу после полёта на вертолёте проверь курс. При $5,05 продай все монеты и убедись, что деньги зачислены. Не жди сцены у мотоцикла.",
+      "Если курс уже $4,47 и не уверен, что успеешь позже, безопаснее продать в лифте, чем потерять всё. Купить дополнительные монеты нельзя."
+    ],
+    "reward": "До $25 250 при своевременной продаже; $0 при пропуске окна",
+    "requires": [
+      "Поймать кита; дождаться приглашения на запуск"
+    ],
+    "auditSource": "https://gta6.house/guides/gta-6-the-audacity-mission-dacitycoin-sell"
+  },
+  "m19": {
+    "warning": "Пощади Арнольда (или дождись, пока он уплывёт): в главе 4 это может принести $10 000 и сохранит более сдержанный криминальный профиль. Убийство лишает этой выплаты.",
+    "auditSource": "https://gtadojo.com/guides/should-you-kill-or-spare-arnold"
+  },
+  "m29": {
+    "warning": "На вопрос о накоплениях выбери Saved Cash («Накопленные деньги»): отказ банка одинаков в обоих вариантах, но этот ответ улучшает отношения с Люсией.",
+    "auditSource": "https://thegameswiki.com/gta6/wiki/choices-and-consequences"
+  },
+  "swamped": {
+    "extra": "При разговоре с Люсией не пропусти возможность рассказать об уходе Брайана на покой: это улучшает отношения и помогает избежать ссоры в «Перезагрузке».",
+    "auditSource": "https://thegameswiki.com/gta6/wiki/choices-and-consequences"
+  },
+  "m70": {
+    "warning": "Согласись помочь Фрэнки с выступлением, если хочешь более спокойное ограбление. Отказ добавляет таймер и полицейскую погоню.",
+    "auditSource": "https://thegameswiki.com/gta6/wiki/choices-and-consequences"
+  },
+  "m73": {
+    "warning": "Выбор Pure (чистый товар) позволяет избежать спора с покупателем. При Cut (разбавленный товар) согласие на половину цены предотвращает конфликт; итоговая награда миссии, по гайду, не меняется.",
+    "auditSource": "https://thegameswiki.com/gta6/wiki/choices-and-consequences"
+  },
+  "m74": {
+    "warning": "Передай статуэтку Халифаксу, чтобы получить уникальные часы Crowex. Если отказался, перезвони ему до конца главы 3. В последней встрече пощада помогает сохранить сдержанный профиль; не забудь забрать тайник и ’32 Hustler.",
+    "auditSource": "https://www.powerpyx.com/gta-6-dubious-provenance-visit-the-antique-store-walkthrough/"
+  },
+  "m101": {
+    "warning": "Откажись участвовать в съёмке, если важны отношения с Люсией: участие снижает их. Доведи тренировку вскрытия сейфа до конца и забери Gil’s Kalinga .50 и деньги.",
+    "auditSource": "https://thegameswiki.com/gta6/wiki/choices-and-consequences"
+  },
+  "m102": {
+    "extra": "Не сбрасывай Монти до сообщения о полном завершении допроса: раннее решение может уменьшить доход от ограбления. Забери уникальный пистолет в комнате фотосъёмки.",
+    "auditSource": "https://thegameswiki.com/gta6/wiki/choices-and-consequences"
+  },
+  "m109": {
+    "extra": "Для идеального ограбления проверь сбор всех 10 крупных пачек денег в хранилище; пропуск даже одной может изменить сценарий эвакуации и исход Николь. Сделай сохранение до старта.",
+    "auditSource": "https://www.videogameschronicle.com/guide/gta-6-the-cartel-heist-walkthrough-save-nicole-perfect-ending/"
+  },
+  "m82": {
+    "warning": "Если хочешь сохранить Кайла (Красного Халка) в мире, пощади его. За убийство дают $5 000, но Кайл исчезает навсегда. Перед выбором сохранись.",
+    "auditSource": "https://thegameswiki.com/gta6/wiki/choices-and-consequences"
+  },
+  "side170": {
+    "warning": "Перед выбором сохранись. Денежная награда возможна за выстрел в Мангрова; источники называют $5 000–10 000. Другие исходы без денежного бонуса. Уникальную Mister Mangrove Laird 350 не забудь сохранить.",
+    "auditSource": "https://www.powerpyx.com/gta-6-help-kirk-find-mr-mangrove-walkthrough/"
+  },
+  "side180": {
+    "warning": "Взнос Энди $5 000 нужен для продолжения цепочки Cellerica за Люсию. Это не немедленная награда; по гайдам взнос возвращается в финале.",
+    "reward": "Расход $5 000; возврат в конце цепочки по опубликованным гайдам",
+    "auditSource": "https://www.gtabase.com/gta-6/strangers/pay-the-cellerica-fee"
+  },
+  "side183": {
+    "warning": "Заверши цепочку Энди до конца: проверь возврат первоначального взноса и итоговую награду в BuckMe.",
+    "auditSource": "https://gta6.house/guides/gta-6-cellerica-initiation-fee-andy"
+  },
+  "m121": {
+    "warning": "Не плати Эдди ради прибыли: это обман. В гайдах фигурируют разные суммы ($20 000 и $50 000), выплаты не гарантированы. Отказ позволяет сохранить деньги. Приглашение временное — выполни при появлении.",
+    "tips": [
+      "Приезжай один. Сохранись до встречи.",
+      "Откажись от вложения, если не хочешь терять деньги. Если заперли на крыше, используй предусмотренный игрой выход на мотоцикле."
+    ],
+    "reward": "Гарантированной прибыли нет",
+    "auditSource": "https://www.gtabase.com/gta-6/missions/attend-eddie-acostas-party"
+  },
+  "m123": {
+    "warning": "Предложение Нейта о стероидах — однократный выбор внешности/тренировок Люсии. Согласие упрощает упражнения. Гайды расходятся о постоянстве эффекта и пределе силы при отказе; сохранись до миссии. До старта закончи совместные прогулки, если это важно.",
+    "auditSource": "https://www.gtabase.com/gta-6/articles/how-to-get-steroids-in-gta-6-and-are-they-worth-it"
+  },
+  "m120": {
+    "extra": "Пощада Фелипе открывает получение уникальной Declasse ’80 Impaler через отдельное поручение. Убийство даёт $20 000 вместо машины. Для коллекции выбирай пощаду.",
+    "auditSource": "https://thegameswiki.com/gta6/wiki/choices-and-consequences"
+  },
+  "m147": {
+    "warning": "Сделай ручное сохранение до звонка Валентине. После него не запускай «Закат» через стойку Y Hotel, пока не закончишь срочные дела главы 4.",
+    "auditSource": "https://gta6briefing.com/guides/gta-6-missables"
+  },
+  "side208": {
+    "warning": "Перед выбором уйти или остаться в бункере Фредди сохранись. Если важен уникальный Dubsta, по ряду прохождений его дают за решение остаться. Сведения о денежной выплате расходятся; не рассчитывай на конкретную сумму.",
+    "reward": "По разным прохождениям: денежная награда или Benefactor Dubsta; точная зависимость спорная",
+    "auditSource": "https://www.gtabase.com/gta-6/strangers/retest-freddies-defenses"
+  },
+  "side207": {
+    "extra": "Проверь получение постоянного повышения выносливости по завершении цепочки доктора Мерла.",
+    "auditSource": "https://whofinished.com/en/guides/gta-6-stats"
+  },
+  "m149": {
+    "extra": "В сцене с Маттиа бездействие считается более профессиональным выбором; попытка выстрелить в него ухудшает криминальный профиль. Это не меняет исход сцены.",
+    "auditSource": "https://thegameswiki.com/gta6/wiki/choices-and-consequences"
+  }
+};for(const [id,p] of Object.entries(updates)){const m=g.missions.find(x=>x.id===id);if(!m)throw Error('Missing mission '+id);const {extra,auditSource,...v}=p;Object.assign(m,v);if(extra)m.warning=[m.warning,extra].filter(Boolean).join(' ');if(p.warning||extra)m.criticalSummary=m.warning;if(auditSource)m.decisionSource=auditSource;}})(window.GUIDE);
