@@ -29,6 +29,23 @@ function registerCache(){
  root.navigator.storage?.persist?.().catch(()=>{});
  return registration;
 }
+// Warm the local photo catalog once per browser, without blocking map interaction.
+let photoJob=null,photoPauseUntil=0;
+const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+function preloadPhotos(data){
+ if(photoJob||!root.caches||!root.navigator?.onLine)return photoJob;
+ photoJob=(async()=>{
+  await sleep(2200);
+  const base=new URL('./',document.baseURI),urls=new Set(),seen=new WeakSet();
+  function add(value){try{const u=new URL(value,base);if(u.origin===base.origin&&u.pathname.startsWith(base.pathname)&&photoPath.test(u.pathname.slice(base.pathname.length)))urls.add(u.href)}catch{}}
+  function visit(value){if(typeof value==='string'){if(value.startsWith('assets/'))add(value);return}if(!value||typeof value!=='object'||seen.has(value))return;seen.add(value);for(const v of Object.values(value))visit(v)}
+  visit(root.VICE_PHOTOS);visit(data);
+  const store=await root.caches.open('vice-route-photos-v1'),saved=new Set((await store.keys()).map(r=>r.url)),pending=[...urls].filter(u=>!saved.has(u));let cursor=0;
+  async function lane(){while(cursor<pending.length){while(document.hidden||Date.now()<photoPauseUntil||root.navigator.connection?.saveData)await sleep(800);const url=pending[cursor++];try{const response=await fetch(url,{cache:'force-cache',priority:'low'});if(response.ok&&/^image\//i.test(response.headers.get('content-type')||'')){const headers=new Headers(response.headers);headers.set('x-vice-cached-at',String(Date.now()));headers.delete('content-encoding');headers.delete('content-length');await store.put(url,new Response(response.body,{headers}))}}catch{}await sleep(160)}}
+  await Promise.all([lane(),lane()]);
+ })().catch(()=>{}).finally(()=>{photoJob=null});
+ return photoJob;
+}
 const saving=new Set();
 function cache(){return opened||(opened=Promise.resolve().then(()=>root.caches?.open(name())).catch(()=>null))}
 async function match(key){try{return await (await cache())?.match(key)}catch{return null}}
@@ -45,7 +62,7 @@ function saveTile(z,x,y,bitmap){
  createImageBitmap(bitmap).then(copy=>{try{worker.postMessage({type:'tile',key,bitmap:copy},[copy])}catch{copy.close();saving.delete(key);encoding--}}).catch(()=>{saving.delete(key);encoding--});
 }
 function show(){const caption=typeof document!=='undefined'&&document.querySelector('.atlas-caption');if(!caption||!status)return;let text=caption.querySelector('[data-map-cache-status]');if(status.ready){text?.remove();return}if(!text){text=document.createElement('small');text.dataset.mapCacheStatus='';text.className='atlas-cache-status';caption.append(text)}text.textContent=status.failed?'Не удалось сохранить карту':status.finished?'Карта сохранена частично':('Сохраняю карту · '+Math.round(status.percent||0)+'%')}
-function pause(){const now=Date.now();if(worker&&now-lastPause>200){lastPause=now;worker.postMessage({type:'pause',until:now+1200})}}
+function pause(){const now=Date.now();photoPauseUntil=now+1200;if(worker&&now-lastPause>200){lastPause=now;worker.postMessage({type:'pause',until:now+1200})}}
 function start(viewport){
  show();if(viewport&&!viewport.dataset.mapCacheBound){viewport.dataset.mapCacheBound='1';viewport.addEventListener('pointerdown',pause,{passive:true});viewport.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')pause()},{passive:true});viewport.addEventListener('wheel',pause,{passive:true})}
  if(started)return;started=true;
@@ -57,7 +74,7 @@ function start(viewport){
   try{worker=new root.Worker(workerURL());worker.onmessage=e=>{if(e.data.type==='saved'){saving.delete(e.data.key);encoding=Math.max(0,encoding-1)}else if(e.data.type==='status'){status=e.data;if(status.failed)writable=false;show()}};worker.onerror=()=>{workerFailed=true;saving.clear();encoding=0;worker.terminate()};worker.postMessage({type:'start',cache:name(),manifest:resolve('data/map-cache-manifest.json'),base:resolve('./')});document.addEventListener('visibilitychange',()=>worker?.postMessage({type:'visible',visible:!document.hidden}))}catch{workerFailed=true}
  });
 }
-root.ViceMapCache={fetch:fetchFile,readTile,saveTile,start,pause};
+root.ViceMapCache={fetch:fetchFile,readTile,saveTile,start,pause,preloadPhotos};
 // Register even when opening a mission, appearance or secrets deep link directly.
 registerCache();
 })(window);
