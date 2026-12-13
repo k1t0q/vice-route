@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-11",
+  "updated": "2026-12-13",
   "entries": [
     {
       "kind": "map",
@@ -161,6 +161,20 @@
     }
   ],
   "research": [
+    {
+      "id": "research-starlet-liberty-city-postcard",
+      "date": "2026-12-08",
+      "title": "Открытка из Либерти-Сити в мотеле Starlet",
+      "summary": "В офисе мотеля Starlet за стойкой, в почтовой ячейке 107, находится открытка Greetings From Liberty City. Во второй главе офис открыт; позднее доступ ограничен. Награды нет, связь с будущей GTA не подтверждена. Сведения GTA6 LIFE и GTA6 Secrets совпадают; координаты в системе VICE ROUTE не сверены.",
+      "source": "https://gta6-life.com/en/guides/gta-6-liberty-city-postcard/"
+    },
+    {
+      "id": "research-ocean-view-in-the-beginning",
+      "date": "2026-12-08",
+      "title": "Ocean View — отсылка к Vice City и скрытый трофей",
+      "summary": "Гайд VGC описывает бар на крыше отеля Ocean View в районе Ocean Beach: через боковой вход и лифт попасть на крышу, заказать Apple Martini и выпить. Награда — бронзовый трофей In The Beginning…; условия также описаны GTA6 Secrets. Точные координаты для нашей карты не сверены. Это ранее известная игровая пасхалка, новая для раздела проверки.",
+      "source": "https://www.videogameschronicle.com/guide/gta-6-in-the-beginning-trophy-achievement-guide/"
+    },
     {
       "id": "research-dawson-dam-water-control",
       "date": "2026-12-07",
