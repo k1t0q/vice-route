@@ -18,12 +18,15 @@ jobs:
       - run: npx playwright install --with-deps chromium webkit
       - run: |
           python3 -m http.server 8765 --bind 127.0.0.1 &
-          node tests/atlas-v2-preview-browser.mjs
-          node tests/atlas-v2-preview.mjs
-          node tests/career.mjs
-          node tests/v2-browser.mjs
-          node tests/chapter-safety-browser.mjs
-          node tests/mobile-appearance.mjs
+          set +e
+          failed=0
+          node tests/career.mjs || failed=1
+          node tests/v2-browser.mjs || failed=1
+          node tests/chapter-safety-browser.mjs || failed=1
+          node tests/mobile-appearance.mjs || failed=1
+          node tests/atlas-v2-preview-browser.mjs || failed=1
+          node tests/atlas-v2-preview.mjs || failed=1
+          exit "$failed"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
