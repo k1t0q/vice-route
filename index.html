@@ -2849,4 +2849,45 @@ body .atlas-shell .atlas-toolbox .atlas-controls{width:100%!important;min-width:
 body .atlas-shell .atlas-toolbox .atlas-controls button{width:100%!important;min-width:0!important;max-width:100%!important;height:34px!important;min-height:34px!important;border-top:0!important;border-radius:7px!important;margin:0!important}
 body .atlas-shell .atlas-toolbox .atlas-tools-toggle{width:100%;margin:0}
 @media(max-width:760px){body.atlas-view #filters .atlas-filter-group-items{contain:layout;transition:none!important}body.atlas-view #content .vr-atlas-bottom-bar{width:calc(100% - 16px)!important}body.atlas-view.vr-atlas-full-mobile .atlas-shell .atlas-toolbox{top:max(8px,env(safe-area-inset-top))!important;right:max(8px,env(safe-area-inset-right))!important}}
+</style><style id="vr-atlas-filter-right-checks">
+body.atlas-view #filters :is(.atlas-only-row,.atlas-secret-master){
+ --vr-filter-icon:23px;--vr-filter-count:48px;--vr-filter-solo:24px;--vr-filter-check:18px;--vr-filter-gap:4px;
+ display:grid!important;grid-template-columns:var(--vr-filter-icon) minmax(0,1fr) var(--vr-filter-count) var(--vr-filter-solo) var(--vr-filter-check)!important;
+ grid-template-areas:"symbol name total solo check";gap:var(--vr-filter-gap)!important;align-items:center;padding:2px 0!important;min-width:0
+}
+body.atlas-view #filters .atlas-secret-master{
+ grid-template-columns:var(--vr-filter-icon) minmax(0,1fr) 16px var(--vr-filter-count) var(--vr-filter-solo) var(--vr-filter-check)!important;
+ grid-template-areas:"symbol name expand total solo check"
+}
+body.atlas-view #filters .atlas-secret-children .atlas-only-row{
+ grid-template-columns:minmax(0,1fr) var(--vr-filter-count) var(--vr-filter-solo) var(--vr-filter-check)!important;
+ grid-template-areas:"name total solo check"
+}
+body.atlas-view #filters .atlas-secret-children .atlas-only-row:not(:has(.atlas-filter-total)){
+ grid-template-columns:minmax(0,1fr) var(--vr-filter-solo) var(--vr-filter-check)!important;
+ grid-template-areas:"name solo check"
+}
+body.atlas-view #filters :is(.atlas-only-row,.atlas-secret-master)>.atlas-category-option{
+ grid-column:1/-1!important;grid-row:1!important;grid-template-columns:inherit!important;grid-template-areas:inherit!important;
+ column-gap:var(--vr-filter-gap)!important;align-items:center;min-width:0;width:100%;box-sizing:border-box;
+ padding:5px 0!important;margin:0!important;border:0!important
+}
+body.atlas-view #filters :is(.atlas-only-row,.atlas-secret-master)>.atlas-category-option>.atlas-filter-symbol{grid-area:symbol}
+body.atlas-view #filters :is(.atlas-only-row,.atlas-secret-master)>.atlas-category-option>.atlas-filter-name{grid-area:name;min-width:0}
+body.atlas-view #filters :is(.atlas-only-row,.atlas-secret-master)>.atlas-category-option>.atlas-filter-total{grid-area:total;justify-self:end;white-space:nowrap}
+body.atlas-view #filters :is(.atlas-only-row,.atlas-secret-master)>.atlas-category-option>input[type=checkbox]{
+ grid-area:check;justify-self:end;align-self:center;width:var(--vr-filter-check)!important;height:var(--vr-filter-check)!important;min-width:var(--vr-filter-check)!important;margin:0!important
+}
+body.atlas-view #filters :is(.atlas-only-row,.atlas-secret-master)>.atlas-only-button{
+ grid-area:solo!important;position:relative;z-index:1;width:100%!important;min-width:0!important;min-height:32px;justify-self:stretch;align-self:center;margin:0!important
+}
+body.atlas-view #filters .atlas-secret-master>.atlas-secret-expand{
+ grid-area:expand!important;position:relative;z-index:1;width:100%!important;min-width:0!important;justify-self:stretch;align-self:center;margin:0!important
+}
+@media(max-width:760px){
+ body.atlas-view #filters :is(.atlas-only-row,.atlas-secret-master){--vr-filter-icon:23px;--vr-filter-count:52px;--vr-filter-solo:27px;--vr-filter-check:23px;--vr-filter-gap:5px}
+ body.atlas-view #filters :is(.atlas-only-row,.atlas-secret-master)>.atlas-only-button{min-height:44px}
+ body.atlas-view #filters .atlas-secret-master>.atlas-secret-expand{min-height:44px}
+}
+@media(max-width:360px){body.atlas-view #filters :is(.atlas-only-row,.atlas-secret-master){--vr-filter-count:46px;--vr-filter-gap:3px}}
 </style></body></html>
