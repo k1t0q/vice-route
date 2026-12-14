@@ -19,6 +19,8 @@ for(const config of configurations){
   await page.locator('#vr-startup').waitFor({state:'hidden',timeout:45000});
   const filterSnapshot=()=>page.evaluate(()=>JSON.stringify({cats:[...document.querySelectorAll('#filters [data-atlas-category]')].map(e=>[e.dataset.atlasCategory,e.checked,e.indeterminate]),salons:[...document.querySelectorAll('#filters [data-atlas-salon]')].map(e=>[e.dataset.atlasSalon,e.checked]),status:document.querySelector('#filters [data-find-status].selected')?.dataset.findStatus}));
   const before=await filterSnapshot();
+  const savedProgress=await page.evaluate(()=>localStorage.getItem('vice-route-v1'));
+  assert(savedProgress,'existing saved progress is present');
   if(config.mobile){
    await page.locator('[data-vr-mobile-search]').click();await page.locator('#search').waitFor({state:'visible'});await page.locator('[data-vr-mobile-search]').click();
    await page.locator('[data-vr-mobile-filters]').click();await page.locator('#filters').waitFor({state:'visible'});await page.locator('[data-vr-filter-close]').click();
@@ -69,6 +71,7 @@ for(const config of configurations){
    assert.equal(await filterSnapshot(),before,'opening card retains filters');
   }
   assert(!await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),'page horizontal overflow');
+  assert.equal(await page.evaluate(()=>localStorage.getItem('vice-route-v1')),savedProgress,'map navigation must not mutate existing progress');
   assert.deepEqual(errors,[],'no page errors');
   console.log('PASS '+config.name+' region catalog, filters, cards and responsive actions');
  }finally{await page.close();await browser.close()}
