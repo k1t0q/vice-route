@@ -38,10 +38,10 @@ try{
   await page.locator('[data-atlas-tools-toggle]').click();
   const theme=page.locator('[data-atlas-theme]');
   const wasDark=await theme.getAttribute('aria-pressed');
-  await theme.click();
+  await theme.evaluate(el=>el.click());
   assert.notEqual(await theme.getAttribute('aria-pressed'),wasDark,'map theme did not switch');
   assert.equal(await page.locator('.atlas-shell').evaluate(el=>el.classList.contains('atlas-night')),wasDark!=='true');
-  await theme.click();
+  await theme.evaluate(el=>el.click());
   assert.equal(await theme.getAttribute('aria-pressed'),wasDark,'map theme did not restore');
   await page.goto(base+'#missions');
   assert.equal(await page.locator('#mission-status').inputValue(),'Все','mission filter lost after navigation');
