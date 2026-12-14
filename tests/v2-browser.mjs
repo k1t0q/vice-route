@@ -12,7 +12,8 @@ try{
   await page.locator('[data-mission-layout="list"]').click();assert(await page.locator('body.mission-list-view').count());
   assert.equal(await page.locator('.tracker-card .tracker-thumb').first().isVisible(),false);
   await page.locator('[data-mission-layout="cards"]').click();
-  assert(await page.locator('.tracker-card .tracker-thumb').first().isVisible());
+  assert(await page.locator('.tracker-card').first().isVisible(),'mission cards remain visible');
+  assert.equal(await page.locator('.tracker-card .tracker-thumb:visible').count(),0,'mission cards have no photo thumbnails');
   if(mobile)await page.locator('#mobile-menu').click();
   await page.locator('#vr-global-open').click();await page.locator('#vr-global-query').fill('Пролог');
   await page.locator('[data-vr-global-result="mission:prologue"]').waitFor();

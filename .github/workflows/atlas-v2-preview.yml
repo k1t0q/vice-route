@@ -1,7 +1,7 @@
 name: Atlas V2 preview browser gate
 on:
   push:
-    branches: [atlas-v2-preview, atlas-v2-refinement]
+    branches: [atlas-v2-preview, atlas-v2-refinement, atlas-v2-ci-followup]
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,6 +20,10 @@ jobs:
           python3 -m http.server 8765 --bind 127.0.0.1 &
           node tests/atlas-v2-preview-browser.mjs
           node tests/atlas-v2-preview.mjs
+          node tests/career.mjs
+          node tests/v2-browser.mjs
+          node tests/chapter-safety-browser.mjs
+          node tests/mobile-appearance.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
