@@ -7,6 +7,7 @@ for(const [engine,browserType,dimensions] of [['Chromium',chromium,[[1366,768],[
   const mobile=width<=760,page=await browser.newPage({viewport:{width,height},isMobile:mobile,hasTouch:mobile,deviceScaleFactor:1});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.route('https://**/*',r=>r.abort());
   await page.goto(base);await page.locator('.vr-atlas-bottom-bar').waitFor({timeout:40000});
+  await page.locator('#vr-startup').waitFor({state:'hidden',timeout:45000});
   if(mobile)await page.locator('[data-vr-mobile-filters]').click();
   await page.locator('.vr-filter-head').waitFor({state:'visible'});await page.screenshot({path:'atlas-v2-filter-'+engine+'-'+width+'.png'});
   assert.match(await page.locator('.vr-filter-pin-count').textContent(),/На карте\s+\d/);
@@ -18,9 +19,18 @@ for(const [engine,browserType,dimensions] of [['Chromium',chromium,[[1366,768],[
   await page.locator('[data-vr-filter-all]').click();assert.equal(await check.isChecked(),true);
   await page.locator('[data-vr-filter-restore]').click();assert.equal(await check.isChecked(),false);
   await page.locator('[data-vr-filter-all]').click();
-  await group.evaluate((n,mobile)=>n.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,button:0,pointerId:1,clientX:40,clientY:40,isPrimary:true,pointerType:mobile?'touch':'mouse'})),mobile);
-  await page.waitForFunction(()=>{const s=JSON.parse(localStorage.getItem('vice-route:atlas-filter-selection-v1'));return Array.isArray(s.category)&&s.category.includes('Медитации')&&!s.category.includes('Часы')},{},{timeout:5000});
-  await group.evaluate(n=>n.dispatchEvent(new PointerEvent('pointerup',{bubbles:true,button:0,pointerId:1,clientX:40,clientY:40})));
+  await group.scrollIntoViewIfNeeded();
+  const bounds=await group.boundingBox();assert(bounds,'group hold target visible');
+  const x=bounds.x+bounds.width/2,y=bounds.y+bounds.height/2;
+  if(mobile){
+   await group.evaluate((n,{x,y})=>{const event=new Event('touchstart',{bubbles:true,cancelable:true});Object.defineProperty(event,'touches',{value:[{identifier:1,clientX:x,clientY:y,target:n}]});n.dispatchEvent(event)},{x,y});
+  }else{await page.mouse.move(x,y);await page.mouse.down()}
+  try{
+   await page.waitForFunction(()=>{const s=JSON.parse(localStorage.getItem('vice-route:atlas-filter-selection-v1'));return Array.isArray(s.category)&&s.category.includes('Медитации')&&!s.category.includes('Часы')},{},{timeout:5000,polling:100});
+  }catch(error){console.error(engine+' '+width+' hold snapshot:',await page.evaluate(()=>localStorage.getItem('vice-route:atlas-filter-selection-v1')));throw error}
+  finally{
+   if(mobile){await page.evaluate(()=>document.dispatchEvent(new Event('touchend',{bubbles:true})))}else{await page.mouse.up()}
+  }
   const selected=await page.evaluate(()=>JSON.parse(localStorage.getItem('vice-route:atlas-filter-selection-v1')).category);
   assert(Array.isArray(selected)&&selected.includes('Медитации')&&!selected.includes('Часы'),'hold isolates the group');
   await page.locator('[data-vr-filter-restore]').click();
