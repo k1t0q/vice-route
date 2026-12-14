@@ -21,5 +21,21 @@ jobs:
       - run: node tests/career.mjs
       - run: node tests/v2-media.mjs
       - run: node tests/progress-compat.mjs
+        if: always()
         env:
           PREVIOUS_REVISION: ${{ github.event.before }}
+      - name: Check pre-existing catalog validation on base revision
+        if: failure() && github.ref_name == 'wyman-vehicle-checklist'
+        run: |
+          git worktree add --detach /tmp/vice-route-baseline 98191f066624a35edd86e561a58a845116e97690
+          (cd /tmp/vice-route-baseline && node tests/validate.mjs) || true
+      - name: Wyman browser dependencies
+        if: always() && github.ref_name == 'wyman-vehicle-checklist'
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+      - name: Wyman browser regression
+        if: always() && github.ref_name == 'wyman-vehicle-checklist'
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 &
+          node tests/wyman-browser.mjs
