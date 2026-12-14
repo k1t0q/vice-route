@@ -2248,8 +2248,13 @@ body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-gri
    if(n===actions){if(n.children.length)backFooter.append(n);continue}
    if(willie&&n.tagName==='BUTTON'){const b=n;b.querySelector('h3')?.remove();scroll.append(b);continue}
    if(n.tagName==='DIALOG'){card.append(n);continue}
-   if(n.tagName==='DETAILS')n.open=true;
    scroll.append(n);
+  }
+  for(const d of [...scroll.querySelectorAll('details')]){
+   const section=el('section','vr-secret-expanded-section');for(const cls of d.classList)section.classList.add(cls);
+   const summary=d.querySelector(':scope>summary');if(summary){const h=el('h4','vr-secret-expanded-heading');const label=summary.cloneNode(true);label.querySelectorAll('svg').forEach(n=>n.remove());h.append(...label.childNodes);section.append(h)}
+   for(const node of [...d.childNodes])if(node!==summary)section.append(node);
+   d.replaceWith(section);
   }
   back.append(head,scroll,backFooter);inner.append(front,back);card.prepend(inner);card.classList.add('vr-secret-flip');card.dataset.flipKey=key;setFace(card,flipped.has(key));
  }
@@ -2291,4 +2296,12 @@ body.secrets-view #content .vr-secret-back-scroll .vr-secret-map-pending small{f
 body.secrets-view #content .vr-secret-back-scroll details>summary{margin:0!important;min-height:38px!important;padding:8px 10px!important}
 body.secrets-view #content .vr-secret-back-scroll details[open]>summary{margin-bottom:5px!important}
 body.secrets-view #content .vr-secret-back-scroll :is(.steps,.alert,.community-guide-body){margin:4px 0!important;min-height:0!important}
+</style><style id="vr-secret-expanded-content">
+body.secrets-view #content .vr-secret-back-scroll .vr-secret-expanded-section{display:flex!important;flex-direction:column;align-items:stretch;gap:6px;min-width:0;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;flex-shrink:0}
+body.secrets-view #content .vr-secret-back-scroll .vr-secret-expanded-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:700;line-height:1.35;color:var(--text);margin:4px 0 0!important;padding:8px 0 4px!important;border-top:1px solid var(--line)}
+body.secrets-view #content .vr-secret-back-scroll .vr-secret-expanded-heading small{font-size:11px;color:var(--muted);font-weight:500}
+body.secrets-view #content .vr-secret-back-scroll .vr-secret-expanded-section>.community-guide-body{display:flex!important;flex-direction:column;gap:6px;padding:0!important;margin:0!important}
+body.secrets-view #content .vr-secret-back-scroll .vr-secret-expanded-section>.stat-meditation-grid{display:grid!important}
+body.secrets-view #content .vr-secret-back-scroll .vr-secret-expanded-section>p{margin:0!important;padding:0!important}
+body.secrets-view #content .vr-secret-back-scroll .vr-secret-expanded-section .steps{margin:0!important;padding-left:20px!important}
 </style></body></html>
