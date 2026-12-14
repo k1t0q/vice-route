@@ -1,7 +1,8 @@
 name: Atlas V2 preview browser gate
 on:
   push:
-    branches: [atlas-v2-preview, atlas-v2-refinement]
+    branches: [main, atlas-v2-preview, atlas-v2-refinement]
+    paths: ['index.html', 'assets/atlas-v2.css', 'assets/css/refinement.css', 'tests/atlas-v2-preview*.mjs', '.github/workflows/atlas-v2-preview.yml']
   workflow_dispatch:
 permissions:
   contents: read
