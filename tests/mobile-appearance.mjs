@@ -39,7 +39,7 @@ try{
   await toggle.click();
   assert.equal(await toggle.getAttribute('aria-expanded'),'true');
   assert.equal(await page.locator('[data-atlas-zoom="1"]:visible').count(),0,'mobile zoom buttons remain hidden');
-  await page.locator('.atlas-viewport').dispatchEvent('pointerdown');
+  await page.locator('.atlas-viewport').dispatchEvent('pointerdown',{bubbles:true});
   assert.equal(await toggle.getAttribute('aria-expanded'),'false');
   assert.equal(await page.locator('#atlas-tools-panel').isVisible(),false,'closed tools do not cover map');
   console.log('PASS mobile map card '+width+'x'+height);await page.close();
