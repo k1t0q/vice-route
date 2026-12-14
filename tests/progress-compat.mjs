@@ -47,3 +47,15 @@ assert.equal(C.cleanState(restoredStealth,G).missions[key],false);
 C.revertMarks(restoredStealth,undo);assert.equal(restoredStealth.missions[key],true);
 assert.equal(C.cleanState({items:{},missions:{'personal:stealth:invalid-id':true}},G).missions['personal:stealth:invalid-id'],undefined);
 console.log('Passed: independent stealth marks, persistence and undo for '+hideouts.length+' hideouts');
+
+const hideoutFns=['hideoutLootComplete','hideoutDone'].map(name=>{const line=html.split('\n').find(l=>l.startsWith('function '+name+'('));assert(line,'Missing '+name);return line}).join('\n');
+const gang=G.gangs.find(g=>g.loot.length>0),challenge='personal:stealth:'+gang.id,marks={missions:{}};
+const hideoutContext=vm.createContext({state:marks,hideoutLootDone:(g,i)=>!!marks.missions['loot:'+g.id+':'+i]});
+vm.runInContext(hideoutFns,hideoutContext);
+assert.equal(hideoutContext.hideoutDone(gang),false);
+marks.missions[challenge]=true;assert.equal(hideoutContext.hideoutDone(gang),false,'Stealth alone must not finish loot');
+delete marks.missions[challenge];gang.loot.forEach((_,i)=>marks.missions['loot:'+gang.id+':'+i]=true);
+assert.equal(hideoutContext.hideoutLootComplete(gang),true);assert.equal(hideoutContext.hideoutDone(gang),false,'Loot alone must remain outstanding');
+marks.missions[challenge]=true;assert.equal(hideoutContext.hideoutDone(gang),true);
+marks.missions[challenge]=false;assert.equal(hideoutContext.hideoutDone(gang),false);assert.equal(hideoutContext.hideoutLootComplete(gang),true);
+console.log('Passed: hideouts require both loot and stealth completion');
