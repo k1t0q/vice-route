@@ -2239,8 +2239,7 @@ body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-gri
   for(const n of nodes)if(n.matches('.badge,.secret-card-badges,.patch-meta'))meta.append(n.cloneNode(true));
   if(!meta.children.length)meta.textContent=willie?'Работы Вилли':'Секрет';
   const cover=image?image.cloneNode(true):el('div','vr-secret-cover-missing');if(image){cover.className='vr-secret-cover';cover.removeAttribute('id');cover.loading='lazy'}else cover.textContent='Фото уточняется';
-  front.append(meta,cover,heading);
-  const desc=card.querySelector(':scope>p');if(desc)front.append(desc.cloneNode(true));else front.append(el('p','vr-secret-empty-description'));
+  const copy=el('div','vr-secret-front-copy');copy.append(heading);const desc=card.querySelector(':scope>p');if(desc)copy.append(desc.cloneNode(true));front.append(meta,cover,copy);
   const actions=card.querySelector(':scope>.card-actions,:scope>.secret-index-actions');
   if(actions){const quick=el('div','card-actions');for(const n of [...actions.children])if(n.matches('.check,[data-vr-bookmark]')||n.querySelector('[data-vr-bookmark]'))quick.append(n);if(quick.children.length)footer.append(quick)}
   footer.append(turn('Подробнее'));front.append(footer);
@@ -2275,4 +2274,21 @@ body.secrets-view #content .vr-secret-front>p{min-height:0!important;height:auto
 body.secrets-view #content .vr-secret-front-footer{grid-row:5;min-height:0!important;height:44px!important;margin:0!important;align-self:end}
 body.secrets-view #content .vr-secret-back-scroll{overflow:auto!important;min-height:0!important;flex:1 1 0!important}
 @media(max-width:760px){body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid,.willie-grid)>article.vr-secret-flip{--vr-flip-height:390px}}
+</style><style id="vr-secret-flip-compact-copy">
+body.secrets-view #content .vr-secret-flip .vr-secret-front{grid-template-rows:44px minmax(0,1fr) 76px 44px!important;gap:6px!important}
+body.secrets-view #content .vr-secret-front-copy{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:5px;min-height:0;min-width:0;overflow:hidden}
+body.secrets-view #content .vr-secret-front-copy>h3{margin:0!important;padding:0!important;min-height:0!important;height:auto!important;line-height:1.3!important;flex:none}
+body.secrets-view #content .vr-secret-front-copy>p{margin:0!important;padding:0!important;min-height:0!important;height:auto!important;font-size:13px!important;line-height:1.35!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:none}
+body.secrets-view #content .vr-secret-front-footer{grid-row:4!important}
+body.secrets-view #content .vr-secret-flip .vr-secret-back-scroll{gap:7px!important;justify-content:flex-start!important;align-items:stretch!important;padding:0 3px 0 0!important}
+body.secrets-view #content .vr-secret-back-scroll>*{flex-shrink:0!important;min-width:0}
+body.secrets-view #content .vr-secret-back-scroll>:is(p,figure,.stat-photo,.photo-gallery,details,.secret-photo-placeholder){margin:0!important;padding:0!important;min-height:0!important}
+body.secrets-view #content .vr-secret-back-scroll .stat-photo{height:auto!important;max-height:none!important}
+body.secrets-view #content .vr-secret-back-scroll .stat-photo img{display:block;width:100%!important;aspect-ratio:16/9!important;object-fit:contain!important}
+body.secrets-view #content .vr-secret-back-scroll figcaption{margin:4px 0 0!important;padding:0!important;font-size:10px!important;line-height:1.35!important}
+body.secrets-view #content .vr-secret-back-scroll .vr-secret-map-pending{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;min-height:40px!important;padding:8px 10px!important;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;background:var(--control-bg,var(--panel));color:var(--muted);font-size:13px;font-weight:600;flex-wrap:wrap}
+body.secrets-view #content .vr-secret-back-scroll .vr-secret-map-pending small{font-size:11px!important;font-weight:400;white-space:nowrap;margin-left:auto}
+body.secrets-view #content .vr-secret-back-scroll details>summary{margin:0!important;min-height:38px!important;padding:8px 10px!important}
+body.secrets-view #content .vr-secret-back-scroll details[open]>summary{margin-bottom:5px!important}
+body.secrets-view #content .vr-secret-back-scroll :is(.steps,.alert,.community-guide-body){margin:4px 0!important;min-height:0!important}
 </style></body></html>
