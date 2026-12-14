@@ -2126,6 +2126,8 @@ function restoreLocation(){atlasCamera=atlasReadCamera()||atlasCamera||atlasSave
 'use strict';
 const mobile=()=>matchMedia('(max-width:760px)').matches;
 const sel=(q,r=document)=>r.querySelector(q);
+let lastHost=null;
+const getMap=o=>o.catalogMap||o.map||o.onlineMap;
 
 
 
