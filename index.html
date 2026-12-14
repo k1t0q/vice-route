@@ -2089,38 +2089,7 @@ function queue(){if(!scheduled){scheduled=true;requestAnimationFrame(update)}}
 button.addEventListener('click',()=>{const el=target();if(!el)return;el.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})});
 document.addEventListener('scroll',queue,{capture:true,passive:true});window.addEventListener('resize',queue,{passive:true});window.addEventListener('hashchange',queue);document.addEventListener('click',queue,{passive:true});document.addEventListener('change',queue,{passive:true});document.addEventListener('input',queue,{passive:true});document.addEventListener('toggle',queue,true);
 const observer=new MutationObserver(queue);observer.observe(body,{attributes:true,attributeFilter:['class']});observer.observe(content,{childList:true,subtree:true});if(typeof ResizeObserver==='function'){const resize=new ResizeObserver(queue);resize.observe(main);resize.observe(content)}queue();
-})();</script><script id="vr-secret-card-row-measure">
-(function(){
- const selector='.secret-chain-grid,.secret-index-grid,.glitch-grid';
- let frame=0,content,lastWidth=-1;const layouts=new WeakMap();
- const cardsOf=g=>[...g.children].filter(c=>c.matches('.find,.patch-card'));
- function place(grid,cards,info){
-   const {cols,gap,widths,xs}=info,heights=Array(cols).fill(0);
-   cards.forEach((c,i)=>{const col=i%cols;c.style.setProperty('--vr-card-x',xs[col]+'px');c.style.setProperty('--vr-card-width',widths[col]+'px');c.style.setProperty('--vr-card-y',heights[col]+'px');heights[col]+=c.getBoundingClientRect().height+gap});
-   grid.style.height=Math.max(0,...heights.map(y=>y-gap))+'px';
- }
- function measure(){
-   frame=0;if(!document.body.classList.contains('secrets-view'))return;
-   for(const grid of content.querySelectorAll(selector)){
-     if(!grid.getClientRects().length)continue;const cards=cardsOf(grid);if(!cards.length)continue;
-     grid.classList.add('vr-measuring-closed-cards');
-     const slots=[['badge',':scope > .secret-card-badges,:scope > .patch-meta,:scope > .badge'],['title',':scope > h3'],['description',':scope > p'],['media',':scope > .stat-photo,:scope > .photo-gallery,:scope > .secret-photo-placeholder']];
-     for(const c of cards){c.style.removeProperty('--vr-closed-card-height');for(const [key] of slots)c.style.removeProperty('--vr-'+key+'-height')}
-     const rect=grid.getBoundingClientRect(),style=getComputedStyle(grid),gap=parseFloat(style.rowGap)||0,firstTop=cards[0].getBoundingClientRect().top;
-     const first=cards.filter(c=>Math.abs(c.getBoundingClientRect().top-firstTop)<2),cols=first.length;
-     const xs=first.map(c=>c.getBoundingClientRect().left-rect.left),widths=first.map(c=>c.getBoundingClientRect().width);
-     for(let i=0;i<cards.length;i+=cols){const row=cards.slice(i,i+cols);for(const [key,sel] of slots){const height=Math.max(0,...row.map(c=>c.querySelector(sel)?.getBoundingClientRect().height||0));for(const c of row)c.style.setProperty('--vr-'+key+'-height',Math.ceil(height)+'px')}
-       const h=Math.max(...row.map(c=>Math.ceil(c.getBoundingClientRect().height)));for(const c of row)c.style.setProperty('--vr-closed-card-height',h+'px');
-     }
-     grid.classList.remove('vr-measuring-closed-cards');
-     if(cols>1){const info={cols,gap,widths,xs};layouts.set(grid,info);grid.classList.add('vr-stable-columns');place(grid,cards,info)}else{layouts.delete(grid);grid.classList.remove('vr-stable-columns');grid.style.removeProperty('height')}
-   }
- }
- function schedule(){if(!frame)frame=requestAnimationFrame(measure)}
- function init(){content=document.getElementById('content');if(!content)return;new MutationObserver(schedule).observe(content,{childList:true,subtree:true,characterData:true});content.addEventListener('toggle',e=>{const grid=e.target.closest(selector),info=grid&&layouts.get(grid);if(info)place(grid,cardsOf(grid),info);else schedule()},true);content.addEventListener('load',e=>{if(e.target.tagName==='IMG')schedule()},true);if(typeof ResizeObserver==='function')new ResizeObserver(entries=>{const width=entries[0]?.contentRect.width;if(width!==lastWidth){lastWidth=width;schedule()}}).observe(content);window.addEventListener('resize',schedule,{passive:true});document.fonts?.ready.then(schedule);schedule()}
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
-})();
-</script><style id="vr-final-fold-polish">
+})();</script><style id="vr-final-fold-polish">
 .atlas-filter-symbol.randy,.atlas-pin.randy{background:#8eb7f5}
 .atlas-filter-symbol.wyman,.atlas-pin.wyman{background:#e6ac65}
 body .secret-chain-grid>.find>details.community-guide,body .secret-index-grid>.find>details.community-guide,body .community-guide-body details.community-guide{border:0!important;padding:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;margin:0!important}
@@ -2179,4 +2148,18 @@ body.secrets-view #content .vr-measuring-closed-cards>:is(.find,.patch-card)>det
 body .willie-grid dialog .willie-close{position:static!important;inset:auto!important;transform:none!important;display:grid!important;place-items:center!important;width:40px!important;height:40px!important;min-width:40px!important;max-width:40px!important;aspect-ratio:1;padding:0!important;margin:0!important;line-height:1!important;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;background:var(--control-bg,var(--panel));color:var(--text)}
 body .willie-grid dialog .willie-close svg{display:block;width:20px!important;height:20px!important;flex:none;transform:none!important}
 @media(prefers-reduced-motion:reduce){body.secrets-view #content details>summary::after{transition:none!important}}
+</style><style id="vr-secret-safe-grid">
+body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid){display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important;align-items:start!important;height:auto!important;position:relative}
+body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid)>:is(.find,.patch-card){position:relative!important;inset:auto!important;width:100%!important;max-width:100%!important;min-width:0!important;min-height:0!important;height:auto!important;overflow:hidden!important;box-sizing:border-box}
+body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid)>:is(.find,.patch-card)>:is(.stat-photo,.photo-gallery,.secret-photo-placeholder){width:100%!important;max-width:100%!important;min-width:0!important;min-height:0!important;height:auto!important;overflow:hidden!important;flex:none!important}
+body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid) .stat-photo>img{display:block!important;width:100%!important;max-width:100%!important;height:auto!important;max-height:none!important;min-height:0!important;aspect-ratio:16/9!important;object-fit:contain!important;object-position:center!important;box-sizing:border-box!important}
+body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid) .stat-photo>img{height:var(--vr-cover-height,auto)!important}
+body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid) .stat-photo{container-type:inline-size}
+@supports(height:1cqw){body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid) .stat-photo>img{height:56.25cqw!important}}
+body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid)>:is(.find,.patch-card)>h3{min-height:2.6em!important}
+body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid)>:is(.find,.patch-card)>p{min-height:2.8em!important}
+body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid)>:is(.find,.patch-card)>:is(.card-actions,.secret-index-actions){margin-top:0!important}
+@media(max-width:1399px){body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid){grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:1100px){body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid){grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:760px){body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid){grid-template-columns:minmax(0,1fr)!important;gap:8px!important}body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid)>:is(.find,.patch-card)>:is(h3,p){min-height:0!important}}
 </style></body></html>
