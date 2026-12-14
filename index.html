@@ -2240,7 +2240,7 @@ body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-gri
   if(!meta.children.length)meta.textContent=willie?'Работы Вилли':'Секрет';
   const cover=image?image.cloneNode(true):el('div','vr-secret-cover-missing');if(image){cover.className='vr-secret-cover';cover.removeAttribute('id');cover.loading='lazy'}else cover.textContent='Фото уточняется';
   front.append(meta,cover,heading);
-  const desc=card.querySelector(':scope>p');if(desc)front.append(desc.cloneNode(true));
+  const desc=card.querySelector(':scope>p');if(desc)front.append(desc.cloneNode(true));else front.append(el('p','vr-secret-empty-description'));
   const actions=card.querySelector(':scope>.card-actions,:scope>.secret-index-actions');
   if(actions){const quick=el('div','card-actions');for(const n of [...actions.children])if(n.matches('.check,[data-vr-bookmark]')||n.querySelector('[data-vr-bookmark]'))quick.append(n);if(quick.children.length)footer.append(quick)}
   footer.append(turn('Подробнее'));front.append(footer);
@@ -2261,4 +2261,18 @@ body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-gri
  host.addEventListener('error',e=>{if(e.target.tagName==='IMG'&&e.target.classList.contains('vr-secret-cover')){const p=el('div','vr-secret-cover-missing');p.textContent='Фото уточняется';e.target.replaceWith(p)}},true);
  schedule();
 })();
-</script></body></html>
+</script><style id="vr-secret-flip-layout-fix">
+body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid,.willie-grid){grid-template-rows:none!important;grid-auto-rows:auto!important;grid-auto-flow:row!important;align-content:start!important;height:auto!important;min-height:0!important;max-height:none!important;margin-bottom:16px!important;overflow:visible!important}
+body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid,.willie-grid)>article.vr-secret-flip{--vr-flip-height:420px;display:block!important;position:relative!important;inset:auto!important;box-sizing:border-box!important;width:100%!important;height:var(--vr-flip-height)!important;min-height:var(--vr-flip-height)!important;max-height:var(--vr-flip-height)!important;content-visibility:visible!important;contain:none!important;contain-intrinsic-size:none!important;align-self:start!important;overflow:hidden!important;margin:0!important;padding:0!important;border:0!important}
+body.secrets-view #content .vr-secret-flip>.vr-secret-flip-inner{display:block!important;position:relative!important;width:100%!important;height:100%!important;min-height:100%!important;max-height:100%!important;margin:0!important;padding:0!important}
+body.secrets-view #content .vr-secret-flip .vr-secret-face{box-sizing:border-box!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:100%!important;min-height:0!important}
+body.secrets-view #content .vr-secret-flip .vr-secret-front{display:grid!important;grid-template-rows:44px minmax(0,1fr) 42px 38px 44px;gap:7px!important}
+body.secrets-view #content .vr-secret-front-meta{min-height:0!important;height:44px!important;max-height:44px!important;align-content:start!important}
+body.secrets-view #content .vr-secret-front-meta .secret-card-badges{min-width:0;max-width:100%;max-height:44px;overflow:auto;scrollbar-width:thin}
+body.secrets-view #content .vr-secret-front>.vr-secret-cover,body.secrets-view #content .vr-secret-front>.vr-secret-cover-missing{height:100%!important;max-height:100%!important;min-height:0!important;width:100%!important;aspect-ratio:auto!important;object-fit:contain!important;border-radius:9px!important}
+body.secrets-view #content .vr-secret-front>h3{min-height:0!important;height:auto!important;align-self:start;margin:0!important;padding:0!important}
+body.secrets-view #content .vr-secret-front>p{min-height:0!important;height:auto!important;align-self:start;margin:0!important;padding:0!important}
+body.secrets-view #content .vr-secret-front-footer{grid-row:5;min-height:0!important;height:44px!important;margin:0!important;align-self:end}
+body.secrets-view #content .vr-secret-back-scroll{overflow:auto!important;min-height:0!important;flex:1 1 0!important}
+@media(max-width:760px){body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid,.willie-grid)>article.vr-secret-flip{--vr-flip-height:390px}}
+</style></body></html>
