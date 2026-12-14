@@ -21,10 +21,10 @@ for(const config of configurations){
   const before=await filterSnapshot();
   if(config.mobile){
    await page.locator('[data-vr-mobile-search]').click();await page.locator('#search').waitFor({state:'visible'});await page.locator('[data-vr-mobile-search]').click();
-   await page.locator('[data-vr-mobile-filters]').click();await page.locator('#filters').waitFor({state:'visible'});await page.locator('[data-vr-mobile-filters]').click();
+   await page.locator('[data-vr-mobile-filters]').click();await page.locator('#filters').waitFor({state:'visible'});await page.locator('[data-vr-filter-close]').click();
    await page.locator('.vr-atlas-bottom-bar [data-atlas-full]').click();
    assert(await page.locator('body.vr-atlas-full-mobile').count(),'fullscreen body');
-   await page.locator('[data-vr-mobile-filters]').click();await page.locator('#filters').waitFor({state:'visible'});await page.locator('[data-vr-mobile-filters]').click();
+   await page.locator('[data-vr-mobile-filters]').click();await page.locator('#filters').waitFor({state:'visible'});await page.locator('[data-vr-filter-close]').click();
    await page.locator('[data-vr-mobile-search]').click();await page.locator('#search').waitFor({state:'visible'});await page.locator('[data-vr-mobile-search]').click();
    await page.locator('.vr-atlas-bottom-bar [data-atlas-full]').click();
   }
@@ -32,7 +32,7 @@ for(const config of configurations){
   assert(await page.locator('[data-vr-region-name]').count()>5,'region directory populated');
   await page.locator('.vr-region-search').fill('zz-no-region');assert.equal(await page.locator('[data-vr-region-name]:visible').count(),0);
   await page.locator('.vr-region-search').fill('');
-  await page.locator('[data-vr-region-name]').first().click();await page.locator('.vr-region-progress').waitFor({state:'visible'});
+  await page.locator('[data-vr-region-name]').filter({hasText:/\/ [1-9]\d*/}).first().click();await page.locator('.vr-region-progress').waitFor({state:'visible'});
   await page.locator('[data-vr-region-filter]').click();await page.locator('.vr-region-indicator').waitFor({state:'visible'});
   assert.equal(await filterSnapshot(),before,'region selection must not overwrite categories');
   await page.locator('[data-vr-region-clear]').click();
