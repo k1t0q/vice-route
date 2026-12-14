@@ -2086,25 +2086,47 @@ function queue(){if(!scheduled){scheduled=true;requestAnimationFrame(update)}}
 button.addEventListener('click',()=>{const el=target();if(!el)return;el.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})});
 document.addEventListener('scroll',queue,{capture:true,passive:true});window.addEventListener('resize',queue,{passive:true});window.addEventListener('hashchange',queue);document.addEventListener('click',queue,{passive:true});document.addEventListener('change',queue,{passive:true});document.addEventListener('input',queue,{passive:true});document.addEventListener('toggle',queue,true);
 const observer=new MutationObserver(queue);observer.observe(body,{attributes:true,attributeFilter:['class']});observer.observe(content,{childList:true,subtree:true});if(typeof ResizeObserver==='function'){const resize=new ResizeObserver(queue);resize.observe(main);resize.observe(content)}queue();
-})();</script><script id="vr-secret-card-row-measure">
+})();</script><style id="vr-secret-stable-columns">
+body .secret-chain-grid>.find>details,body .secret-chain-grid>.find>details.secret-route-fold,body .secret-chain-grid>.find>details.community-guide{margin:0!important;flex-shrink:0}
+body .secret-chain-grid>.find{gap:7px!important}
+body .secret-chain-grid>.find>details:not(.secret-route-fold):not(.community-guide){padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+body .secret-chain-grid>.find>details:not(.secret-route-fold):not(.community-guide)>summary{box-sizing:border-box;min-height:44px!important;padding:9px 12px!important;margin:0!important;border:1px solid var(--line)!important;border-radius:10px;background:var(--control-bg,var(--panel))!important;color:var(--text)!important}
+body .secret-chain-grid>.find>details[open]:not(.secret-route-fold):not(.community-guide)>summary{margin-bottom:8px!important}
+body .secret-chain-grid>.find>details.secret-route-fold>summary{min-height:44px!important}
+body .secret-chain-grid>.stat-card>.map-locate-button+details.secret-route-fold{margin-top:0!important}
+body .secret-chain-grid>.find>details.community-guide>summary::after{display:none!important}
+body :is(.secret-chain-grid,.secret-index-grid).vr-stable-columns{display:block!important;position:relative}
+body :is(.secret-chain-grid,.secret-index-grid).vr-stable-columns>.find{position:absolute!important;top:var(--vr-card-y);left:var(--vr-card-x);width:var(--vr-card-width);margin:0!important}
+body :is(.secret-chain-grid,.secret-index-grid).vr-stable-columns.vr-measuring-closed-cards{display:grid!important;height:auto!important}
+body :is(.secret-chain-grid,.secret-index-grid).vr-stable-columns.vr-measuring-closed-cards>.find{position:static!important;width:auto!important}
+</style><script id="vr-secret-card-row-measure">
 (function(){
  const selector='.secret-chain-grid,.secret-index-grid,.glitch-grid';
- let frame=0,observer,content,lastWidth=-1;
+ let frame=0,content,lastWidth=-1;
+ const sizes=new WeakMap();
+ function layout(grid,cards,info){
+   const {cols,gap,widths,xs}=info,heights=Array(cols).fill(0);
+   cards.forEach((c,i)=>{const col=i%cols;c.style.setProperty('--vr-card-x',xs[col]+'px');c.style.setProperty('--vr-card-width',widths[col]+'px');c.style.setProperty('--vr-card-y',heights[col]+'px');heights[col]+=c.getBoundingClientRect().height+gap});
+   grid.style.height=Math.max(0,...heights.map(y=>y-gap))+'px';
+ }
  function measure(){
   frame=0;
   for(const grid of document.querySelectorAll(selector)){
    if(!grid.getClientRects().length)continue;
    const cards=[...grid.children].filter(c=>c.matches('.find,.patch-card'));
    if(!cards.length)continue;
+   const stable=grid.matches('.secret-chain-grid,.secret-index-grid');
    grid.classList.add('vr-measuring-closed-cards');
-   const rows=new Map();
-   for(const c of cards){const y=c.offsetTop;let row=rows.get(y);if(!row){row={height:0,cards:[]};rows.set(y,row)}row.cards.push(c);row.height=Math.max(row.height,Math.ceil(c.getBoundingClientRect().height))}
+   const rows=new Map(),rect=grid.getBoundingClientRect(),style=getComputedStyle(grid),gap=parseFloat(style.rowGap)||0;
+   for(const c of cards){const b=c.getBoundingClientRect(),y=c.offsetTop;let row=rows.get(y);if(!row){row={height:0,cards:[]};rows.set(y,row)}row.cards.push(c);row.height=Math.max(row.height,Math.ceil(b.height))}
+   const first=rows.values().next().value,cols=first.cards.length,xs=first.cards.map(c=>c.getBoundingClientRect().left-rect.left),widths=first.cards.map(c=>c.getBoundingClientRect().width);
    grid.classList.remove('vr-measuring-closed-cards');
    for(const row of rows.values())for(const c of row.cards)c.style.setProperty('--vr-closed-card-height',row.height+'px');
+   if(stable&&cols>1){const info={cols,gap,widths,xs};sizes.set(grid,info);grid.classList.add('vr-stable-columns');layout(grid,cards,info)}else{sizes.delete(grid);grid.classList.remove('vr-stable-columns');grid.style.removeProperty('height')}
   }
  }
  function schedule(){if(!frame)frame=requestAnimationFrame(measure)}
- function init(){content=document.getElementById('content');if(!content)return;observer=new MutationObserver(schedule);observer.observe(content,{childList:true,subtree:true,characterData:true});content.addEventListener('toggle',schedule,true);content.addEventListener('load',e=>{if(e.target.tagName==='IMG')schedule()},true);if(typeof ResizeObserver==='function'){new ResizeObserver(entries=>{const width=entries[0]?.contentRect.width;if(width!==lastWidth){lastWidth=width;schedule()}}).observe(content)}window.addEventListener('resize',schedule,{passive:true});document.fonts?.ready.then(schedule);schedule()}
+ function init(){content=document.getElementById('content');if(!content)return;new MutationObserver(schedule).observe(content,{childList:true,subtree:true,characterData:true});content.addEventListener('toggle',e=>{const grid=e.target.closest(selector),info=grid&&sizes.get(grid);if(info){layout(grid,[...grid.children].filter(c=>c.matches('.find,.patch-card')),info)}else schedule()},true);content.addEventListener('load',e=>{if(e.target.tagName==='IMG')schedule()},true);if(typeof ResizeObserver==='function'){new ResizeObserver(entries=>{const width=entries[0]?.contentRect.width;if(width!==lastWidth){lastWidth=width;schedule()}}).observe(content)}window.addEventListener('resize',schedule,{passive:true});document.fonts?.ready.then(schedule);schedule()}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script></body></html>
