@@ -5,6 +5,40 @@
     {
       "kind": "secret",
       "title": "Секреты и инструкции",
+      "summary": "Уточнено: Несмыватели — Andrew Node’s Thrax",
+      "view": "secrets",
+      "date": "2026-12-14",
+      "id": "auto-6533ffbe5a5f5aa5"
+    },
+    {
+      "kind": "map",
+      "title": "Изменения карты",
+      "summary": "Новых меток: 16",
+      "points": [
+        "thrax-tag-7",
+        "thrax-tag-10",
+        "thrax-tag-9",
+        "thrax-tag-4",
+        "thrax-tag-15",
+        "thrax-tag-3",
+        "thrax-tag-11",
+        "thrax-tag-5",
+        "thrax-tag-12",
+        "thrax-tag-2",
+        "thrax-tag-13",
+        "thrax-tag-8",
+        "thrax-tag-1",
+        "thrax-tag-14",
+        "thrax-tag-6",
+        "thrax-nf-hq"
+      ],
+      "view": "atlas",
+      "date": "2026-12-14",
+      "id": "auto-7d3aeae6a35c79bb"
+    },
+    {
+      "kind": "secret",
+      "title": "Секреты и инструкции",
       "summary": "Уточнено: Красный костюм — Scared Shit Coveralls",
       "view": "secrets",
       "date": "2026-12-14",
@@ -3938,6 +3972,118 @@
         "y": -1220,
         "hash": "f85c5254e8f2a45a"
       },
+      "thrax-tag-7": {
+        "name": "Метка №1 — Positano Towers",
+        "group": "Секреты и бонусы",
+        "x": 1895,
+        "y": -261,
+        "hash": "bb01d1833d7196de"
+      },
+      "thrax-tag-10": {
+        "name": "Метка №2 — Hathaway Apartments",
+        "group": "Секреты и бонусы",
+        "x": 1892,
+        "y": 145,
+        "hash": "890ae30150618160"
+      },
+      "thrax-tag-9": {
+        "name": "Метка №3 — Luxx Artemis Heights",
+        "group": "Секреты и бонусы",
+        "x": 1510,
+        "y": 149,
+        "hash": "0fec4d730c1b320a"
+      },
+      "thrax-tag-4": {
+        "name": "Метка №4 — The Banana Hole",
+        "group": "Секреты и бонусы",
+        "x": 1948,
+        "y": 474,
+        "hash": "b355025e60885e21"
+      },
+      "thrax-tag-15": {
+        "name": "Метка №5 — Bean Machine",
+        "group": "Секреты и бонусы",
+        "x": 1636,
+        "y": 496,
+        "hash": "83c13be7f628fa56"
+      },
+      "thrax-tag-3": {
+        "name": "Метка №6 — Portside Lane",
+        "group": "Секреты и бонусы",
+        "x": 1302,
+        "y": 648,
+        "hash": "5e4b25803e38c27b"
+      },
+      "thrax-tag-11": {
+        "name": "Метка №7 — Jollies",
+        "group": "Секреты и бонусы",
+        "x": 1763,
+        "y": 670,
+        "hash": "233af6316c0bef2c"
+      },
+      "thrax-tag-5": {
+        "name": "Метка №8 — Fuji Kitchen",
+        "group": "Секреты и бонусы",
+        "x": 1841,
+        "y": 1132,
+        "hash": "12e782c6eb2ee688"
+      },
+      "thrax-tag-12": {
+        "name": "Метка №9 — Tootsie Katz",
+        "group": "Секреты и бонусы",
+        "x": 1602,
+        "y": 1234,
+        "hash": "cef70611f7d3abb9"
+      },
+      "thrax-tag-2": {
+        "name": "Метка №10 — Maritime Court",
+        "group": "Секреты и бонусы",
+        "x": 1333,
+        "y": 1278,
+        "hash": "ca79455a0c5a3f86"
+      },
+      "thrax-tag-13": {
+        "name": "Метка №11 — Sea Scoop Cafe",
+        "group": "Секреты и бонусы",
+        "x": 2022,
+        "y": 1443,
+        "hash": "1e878383d8ac6b1f"
+      },
+      "thrax-tag-8": {
+        "name": "Метка №12 — Hotel Sapphire",
+        "group": "Секреты и бонусы",
+        "x": 1627,
+        "y": 1788,
+        "hash": "f81e3e919718c826"
+      },
+      "thrax-tag-1": {
+        "name": "Метка №13 — High Tide Hotel",
+        "group": "Секреты и бонусы",
+        "x": 2020,
+        "y": 1850,
+        "hash": "7c0143c9a948ca4d"
+      },
+      "thrax-tag-14": {
+        "name": "Метка №14 — Wash Haus",
+        "group": "Секреты и бонусы",
+        "x": 1670,
+        "y": 2279,
+        "hash": "ff343659c1debb7a"
+      },
+      "thrax-tag-6": {
+        "name": "Метка №15 — Mariposa Avenue",
+        "group": "Секреты и бонусы",
+        "x": 1316,
+        "y": 2562,
+        "hash": "2543e5f96317414f"
+      },
+      "thrax-nf-hq": {
+        "name": "Штаб Несмывателей (NF HQ)",
+        "group": "Секреты и бонусы",
+        "x": 1342,
+        "y": 508,
+        "hash": "739b5c5f33e60294"
+      },
       "secret-route-gps-61": {
         "name": "Портал Vice City 2002 — Старт: радиобашня",
         "group": "Секреты и бонусы",
@@ -4075,8 +4221,8 @@
         "hash": "b8335d4d05a7e83f"
       },
       "secret-tags": {
-        "name": "10 меток No Flusher → Thrax",
-        "hash": "3d6142bbd6444326"
+        "name": "Несмыватели — Andrew Node’s Thrax",
+        "hash": "356fe86d3314cea9"
       },
       "secret-portal": {
         "name": "Портал в Vice City 2002",
