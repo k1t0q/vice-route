@@ -1295,7 +1295,7 @@ const api={cleanState,matches,normalize,progress,mapBounds,mapViewport,mapPinch,
 })(typeof window!=='undefined'?window:globalThis);
 </script><script src="assets/vendor/leaflet/leaflet.js"></script><script src="assets/career.js?v=7"></script><script>(()=>{'use strict';
 /* Remove duplicate community portal points only after the canonical route has been constructed; keep legacy stage IDs for progress migration. */
-{const routeIds=new Set((GUIDE.secretRoutes?.['secret-portal']||[]).map(id=>GUIDE.finds.find(f=>f.id===id)?.legacySecretMark).filter(Boolean).map(id=>id.replace(/^secret-/,'')));GUIDE.secretIndex=(GUIDE.secretIndex||[]).filter(o=>!routeIds.has(o.id));}
+{const routeIds=new Set((GUIDE.secretRoutes?.['secret-portal']||[]).map(id=>GUIDE.finds.find(f=>f.id===id)?.legacySecretMark).filter(Boolean).map(id=>id.replace(/^secret-/,'')));const portalCommunityIds=new Set(['gps-61','gps-50','gps-51','gps-62','gps-45','gps-52','gps-76','gps-56','gps-85','gps-57','gps-75','gps-55','gps-67','gps-95']);GUIDE.secretIndex=(GUIDE.secretIndex||[]).filter(o=>!routeIds.has(o.id)&&!portalCommunityIds.has(o.id)&&!/^Портал\s*[:—–-]/i.test(o.title||'' )&&!/^Vice City portal\b/i.test(o.map?.name||''));}
 const G=GUIDE,C=GuideCore,$=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Pointer activation and automatic dialog focus must not look like keyboard selection.
 document.addEventListener('pointerdown',()=>{document.documentElement.dataset.inputMode='pointer'},true);
