@@ -26,22 +26,25 @@ for(const config of configurations){
   if(config.mobile){
    await page.locator('[data-vr-mobile-search]').click();await page.locator('#search').waitFor({state:'visible'});await page.locator('[data-vr-mobile-search]').click();
    await page.locator('[data-vr-mobile-filters]').click();await page.locator('#filters').waitFor({state:'visible'});await page.locator('[data-vr-filter-close]').click();
-   await page.locator('.vr-map-fullscreen').click();
+   await page.locator('[data-atlas-tools-toggle]').click();await page.locator('[data-atlas-full]').click();
+   assert(await page.locator('.atlas-toolbox.is-open').count(),'tools remain open on fullscreen entry');
+   await page.locator('[data-atlas-tools-toggle]').click();
    assert(await page.locator('body.vr-atlas-full-mobile').count(),'fullscreen body');
    await page.locator('[data-vr-mobile-filters]').click();await page.locator('#filters').waitFor({state:'visible'});await page.locator('[data-vr-filter-close]').click();
    await page.locator('[data-vr-mobile-search]').click();await page.locator('#search').waitFor({state:'visible'});await page.locator('[data-vr-mobile-search]').click();
-   await page.locator('.vr-map-fullscreen').click();
+   await page.locator('[data-atlas-tools-toggle]').click();await page.locator('[data-atlas-full]').click();
+   assert(await page.locator('.atlas-toolbox.is-open').count(),'tools remain open on fullscreen exit');
+   await page.locator('[data-atlas-tools-toggle]').click();
   }
-  assert.equal(await page.locator('.vr-atlas-bottom-bar button:visible').count(),3,'three evenly distributed Atlas controls');
-  await page.locator('[data-vr-regions]').click();await page.locator('.vr-region-panel').waitFor({state:'visible'});
-  assert(await page.locator('[data-vr-region-name]').count()>5,'region directory populated');
-  await page.locator('.vr-region-search').fill('zz-no-region');assert.equal(await page.locator('[data-vr-region-name]:visible').count(),0);
-  await page.locator('.vr-region-search').fill('');
-  await page.locator('[data-vr-region-name]').filter({hasText:/\/ [1-9]\d*/}).first().click();await page.locator('.vr-region-progress').waitFor({state:'visible'});
-  await page.locator('[data-vr-region-filter]').click();await page.locator('.vr-region-indicator').waitFor({state:'visible'});
-  assert.equal(await filterSnapshot(),before,'region selection must not overwrite categories');
-  await page.locator('[data-vr-region-clear]').click();
-  assert.equal(await filterSnapshot(),before,'clearing region retains category preferences');
+  assert.equal(await page.locator('.vr-atlas-bottom-bar button:visible').count(),2,'two Atlas controls');
+  assert.equal(await page.locator('[data-vr-regions],[data-vr-nearby],.vr-map-fullscreen,.vr-territory-labels,.vr-near-overlay,.vr-region-panel').count(),0,'removed map features absent');
+  if(config.mobile)await page.locator('[data-vr-mobile-filters]').click();
+  const quick=await page.locator('.vr-filter-quick').evaluate(el=>({width:el.getBoundingClientRect().width,head:el.parentElement.clientWidth,children:[...el.children].map(c=>c.getBoundingClientRect().width)}));
+  assert(Math.abs(quick.children[0]-quick.children[1])<2&&Math.abs(quick.width-quick.head)<10,'equal full-width filter buttons');
+  const group=page.locator('[data-atlas-group-toggle]').first(),initial=await group.getAttribute('aria-expanded');
+  await group.click();assert.notEqual(await group.getAttribute('aria-expanded'),initial,'group toggles');
+  await group.click();assert.equal(await group.getAttribute('aria-expanded'),initial,'group restores');
+  if(config.mobile)await page.locator('[data-vr-filter-close]').click();
   const targets=await page.evaluate(()=>{
    const keys=new Set([...document.querySelectorAll('[data-atlas-select]')].map(e=>e.dataset.atlasSelect));
    const row=window.GUIDE.finds.find(o=>keys.has('find:'+o.id)&&o.catalogActive&&o.photos?.length&&!o.secretParent&&!o.randyStage&&!o.wymanStage&&!o.weaponShop&&!['Тату-салоны','Салоны красоты'].includes(o.cat));
@@ -76,6 +79,6 @@ for(const config of configurations){
   assert(!await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),'page horizontal overflow');
   assert.equal(await page.evaluate(()=>localStorage.getItem('vice-route-v1')),savedProgress,'map navigation must not mutate existing progress');
   assert.deepEqual(errors,[],'no page errors');
-  console.log('PASS '+config.name+' region catalog, filters, cards and responsive actions');
+  console.log('PASS '+config.name+' simplified map, filters, cards and responsive actions');
  }finally{await page.close();await browser.close()}
 }
