@@ -2279,7 +2279,7 @@ body.secrets-view #content .vr-secret-flip>.vr-secret-flip-inner{display:block!i
 body.secrets-view #content .vr-secret-flip .vr-secret-face{box-sizing:border-box!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:100%!important;min-height:0!important}
 body.secrets-view #content .vr-secret-flip .vr-secret-front{display:grid!important;grid-template-rows:44px minmax(0,1fr) 42px 38px 44px;gap:7px!important}
 body.secrets-view #content .vr-secret-front-meta{min-height:0!important;height:38px!important;max-height:38px!important;align-content:start!important}
-body.secrets-view #content .vr-secret-front-meta .secret-card-badges{min-width:0;max-width:100%;max-height:38px;overflow:auto;scrollbar-width:thin}
+body.secrets-view #content .vr-secret-front-meta .secret-card-badges{min-width:0;max-width:100%;max-height:none;overflow:visible;flex-wrap:wrap;align-content:start}
 body.secrets-view #content .vr-secret-front>.vr-secret-cover,body.secrets-view #content .vr-secret-front>.vr-secret-cover-missing{height:100%!important;max-height:100%!important;min-height:0!important;width:100%!important;aspect-ratio:auto!important;object-fit:contain!important;border-radius:9px!important}
 body.secrets-view #content .vr-secret-front>h3{min-height:0!important;height:auto!important;align-self:start;margin:0!important;padding:0!important}
 body.secrets-view #content .vr-secret-front>p{min-height:0!important;height:auto!important;align-self:start;margin:0!important;padding:0!important}
@@ -2494,4 +2494,11 @@ body.missions-view #content .vr-mission-flip .vr-mission-footer button.vr-missio
 body.missions-view #content .vr-mission-flip .vr-mission-footer button.vr-mission-current svg{width:15px;height:15px;flex:none}
 body.missions-view #content .vr-mission-flip .vr-mission-footer button.vr-secret-turn{padding:0 8px!important;font-size:12px!important;white-space:nowrap!important}
 @container(max-width:335px){body.missions-view #content .vr-mission-flip .vr-mission-footer button.vr-mission-current{width:var(--vr-action-height,34px)!important;padding:0!important}body.missions-view #content .vr-mission-flip .vr-mission-footer button.vr-mission-current span{display:none!important}body.missions-view #content .vr-mission-flip .vr-mission-footer button.vr-mission-current svg{width:17px;height:17px}}
+</style><style id="vr-front-meta-no-scroll">
+body #content .vr-secret-flip .vr-secret-front .vr-secret-front-meta{overflow:hidden!important;scrollbar-width:none!important;align-content:start!important}
+body #content .vr-secret-flip .vr-secret-front .vr-secret-front-meta :is(.secret-card-badges,.card-badges,.patch-meta){display:flex!important;flex-wrap:wrap!important;align-content:start!important;align-items:flex-start!important;gap:3px!important;min-width:0!important;min-height:0!important;height:auto!important;max-height:none!important;overflow:visible!important;scrollbar-width:none!important}
+body #content .vr-secret-flip .vr-secret-front .vr-secret-front-meta .badge{box-sizing:border-box!important;max-width:100%!important;min-height:0!important;padding:2px 5px!important;font-size:10px!important;line-height:13px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis}
+body.secrets-view #content .vr-secret-flip .vr-secret-front{grid-template-rows:40px minmax(0,1fr) 65px 40px!important}
+body.secrets-view #content .vr-secret-flip .vr-secret-front .vr-secret-front-meta{height:40px!important;max-height:40px!important}
+body #content .vr-secret-flip .vr-secret-front .vr-secret-front-meta::-webkit-scrollbar,body #content .vr-secret-flip .vr-secret-front .vr-secret-front-meta *::-webkit-scrollbar{display:none!important}
 </style></body></html>
