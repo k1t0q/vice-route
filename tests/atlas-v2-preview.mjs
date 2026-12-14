@@ -8,9 +8,15 @@ for(const [engine,browserType,dimensions] of [['Chromium',chromium,[[1366,768],[
   const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.route('https://**/*',r=>r.abort());
   await page.goto(base);await page.locator('.vr-atlas-bottom-bar').waitFor({timeout:40000});
   await page.locator('#vr-startup').waitFor({state:'hidden',timeout:45000});
-  if(mobile)await page.locator('[data-vr-mobile-filters]').click();
+  if(mobile){
+   const buttons=await page.locator('.vr-atlas-bottom-bar button:visible').evaluateAll(nodes=>nodes.map(n=>({w:n.getBoundingClientRect().width,h:n.getBoundingClientRect().height})));assert.equal(buttons.length,5);assert(buttons.every(b=>b.w>=44&&b.h>=48&&Math.abs(b.w-buttons[0].w)<=1),'mobile navigation equal touch targets');
+   await page.locator('[data-vr-mobile-filters]').click();
+  }
   await page.locator('.vr-filter-head').waitFor({state:'visible'});await page.screenshot({path:'atlas-v2-filter-'+engine+'-'+width+'.png'});
   assert.match(await page.locator('.vr-filter-pin-count').textContent(),/На карте\s+\d/);
+  assert.equal(await page.locator('[data-atlas-categories-all]').count(),0,'duplicate master checkbox removed');
+  assert.equal(await page.locator('.vr-filter-quick button').first().evaluate(n=>getComputedStyle(n).borderTopLeftRadius),'8px');
+  assert.equal(await page.locator('.atlas-filter-group-head .atlas-filter-symbol svg').first().evaluate(n=>getComputedStyle(n).transform),'none','category icon stays upright');
   const check=page.locator('[data-atlas-category="Медитации"]');
   const group=page.locator('[data-atlas-group-toggle="secrets"]');
   if(await group.getAttribute('aria-expanded')!=='true')await group.click();
@@ -39,7 +45,7 @@ for(const [engine,browserType,dimensions] of [['Chromium',chromium,[[1366,768],[
   await page.locator('[data-vr-regions]').click();await page.locator('.vr-region-panel').waitFor({state:'visible'});
   assert.equal(await page.evaluate(()=>window.VICE_ATLAS_TERRITORIES.filter(a=>a.level===0).length),5);assert.equal(await page.evaluate(()=>window.VICE_ATLAS_DISTRICTS.length),10);await page.locator('[data-vr-region-name="Vice-Dale County"]').click();assert(await page.locator('.vr-region-progress').isVisible());assert(await page.locator('[data-vr-region-name="Vice City"]').isVisible());await page.locator('[data-vr-region-name="Vice City"]').click();await page.locator('[data-vr-region-labels]').check();await page.screenshot({path:'atlas-v2-territory-'+engine+'-'+width+'.png'});
   await page.locator('[data-vr-region-fit]').click();
-  await page.locator('[data-vr-nearby]').click();await page.locator('[data-vr-near-position]').click();
+  await page.locator('[data-vr-nearby]').click();await page.locator('[data-vr-near-confirm]').waitFor({state:'visible'});
   await page.locator('[data-vr-near-confirm]').click();
   assert(await page.locator('.vr-near-panel').isVisible());await page.screenshot({path:'atlas-v2-near-'+engine+'-'+width+'.png'});
   assert(await page.evaluate(()=>{const p=JSON.parse(localStorage.getItem('vice-route:player-point-v1'));return Number.isFinite(p.x)&&Number.isFinite(p.y)}));
