@@ -11,6 +11,7 @@ for(const m of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)){
 }
 const {GUIDE:G,GuideCore:C,VICE_CATALOG:catalog}=context.window;
 const audit=JSON.parse(read('data/marker-audit.json'));
+const photoCache=vm.runInNewContext(read('data/photo-cache.js')+';window.VICE_PHOTOS',{window:{}});
 const records=new Map(audit.rows.map(r=>[r.id,r]));
 assert.equal(records.size,audit.rows.length,'audit IDs must be unique');
 const active=G.finds.filter(f=>f.catalogActive);
@@ -40,8 +41,9 @@ for(const f of active){
  }
  for(const p of f.photos||[]){
   // Explicit temporary exceptions: image source is identified, binary not yet cached locally.
-  const externalWatchPhotos={"watch-ashore-navy-chrono":"https://gta6neonmap.com/img/ref/points/p2-watch-04-ashore-chrono-ravella.webp","watch-gene":"https://gta6neonmap.com/img/ref/points/p2-watch-34-haute-grandeur-gene.webp"};
+  const externalWatchPhotos={"secret-flush-qr":"https://gameta.gg/_ipx/w_960&q_80/media/guides/the-final-flush/02.webp","watch-ashore-navy-chrono":"https://gta6neonmap.com/img/ref/points/p2-watch-04-ashore-chrono-ravella.webp","watch-gene":"https://gta6neonmap.com/img/ref/points/p2-watch-34-haute-grandeur-gene.webp"};
   if(p.url.startsWith('assets/'))assert(existsSync(new URL(p.url,root)),f.id+': missing photograph');
+  else if(photoCache[p.url])assert(existsSync(new URL(photoCache[p.url],root)),f.id+': missing cached photograph');
   else assert.equal(p.url,externalWatchPhotos[f.id]||(f.id==='ufo'?'https://gta6neonmap.com/img/ref/points/egg-find-alien-abduction-quest-part-3-bunker.webp':undefined),f.id+': unexpected external photograph');
   assert(p.source&&p.caption,f.id+': missing photograph provenance');
  }
