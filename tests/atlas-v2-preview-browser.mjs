@@ -44,6 +44,22 @@ for(const config of configurations){
   const group=page.locator('[data-atlas-group-toggle]').first(),initial=await group.getAttribute('aria-expanded');
   await group.click();assert.notEqual(await group.getAttribute('aria-expanded'),initial,'group toggles');
   await group.click();assert.equal(await group.getAttribute('aria-expanded'),initial,'group restores');
+  // Exercise all groups and nested filter types without modifying player progress.
+  const groups=page.locator('[data-atlas-group-toggle]');
+  const collapsed=[];
+  for(let i=0;i<await groups.count();i++){const g=groups.nth(i);if(await g.getAttribute('aria-expanded')==='false'){collapsed.push(i);await g.click()}}
+  const nested=page.locator('[data-atlas-salon-expand],[data-atlas-secret-expand]');
+  const nestedCollapsed=[];
+  for(let i=0;i<await nested.count();i++){const g=nested.nth(i);if(await g.getAttribute('aria-expanded')==='false'){nestedCollapsed.push(i);await g.click()}}
+  await page.waitForTimeout(300);
+  const layout=await page.locator('#filters :is(.atlas-only-row,.atlas-secret-master):visible').evaluateAll(rows=>rows.map(row=>{
+    const q=s=>row.querySelector(s)?.getBoundingClientRect(),name=q('.atlas-filter-name'),total=q('.atlas-filter-total'),solo=q('.atlas-only-button'),check=q('input[type=checkbox]'),box=row.getBoundingClientRect();
+    return {name:row.querySelector('.atlas-filter-name')?.textContent,valid:!!name&&!!solo&&!!check&&name.right<=solo.left+1&&(!total||total.right<=solo.left+1)&&solo.right<=check.left+1&&box.right-check.right<=4&&check.right<=box.right+1&&row.scrollWidth<=row.clientWidth+2}
+  }));
+  assert(layout.length>10,'expanded filter layout fixtures');
+  assert.deepEqual(layout.filter(r=>!r.valid),[],'name, count, solo and checkbox must fit in order');
+  for(const i of nestedCollapsed.reverse())await nested.nth(i).click();
+  for(const i of collapsed.reverse())await groups.nth(i).click();
   if(config.mobile)await page.locator('[data-vr-filter-close]').click();
   const targets=await page.evaluate(()=>{
    const keys=new Set([...document.querySelectorAll('[data-atlas-select]')].map(e=>e.dataset.atlasSelect));
