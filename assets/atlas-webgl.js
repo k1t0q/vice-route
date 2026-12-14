@@ -81,7 +81,7 @@ function create(opts){
     const iconJobs=[];
     for(const kind of ['randy','wyman','stat','hideout','car','motorcycle','air','boat','bike','container','weapon','weaponshop','watch','tattoo','hair','shop','secret','easter']){let p=pins.find(p=>pinKind(p)===kind);if(!p){const button=document.createElement('button');button.className=kind;button.innerHTML=opts.icon?.(kind)||'';p={el:button}}iconJobs.push([kind,iconImage(p)],[kind+'-found',iconImage(p,true)]);if(kind==='hideout'||kind==='weaponshop')iconJobs.push([kind+'-partial',iconImage(p,false,0,true)]);if(kind==='hideout')iconJobs.push(['hideout-stealth',iconImage(p,true,0,false,true)])}
     const routeButton=document.createElement('button');routeButton.className='secret';routeButton.innerHTML=opts.icon?.('secret')||'';
-    for(let n=1;n<=16;n++)iconJobs.push(['route-'+n,iconImage({el:routeButton},false,n)],['route-'+n+'-found',iconImage({el:routeButton},true,n)]);
+    for(let n=1;n<=17;n++)iconJobs.push(['route-'+n,iconImage({el:routeButton},false,n)],['route-'+n+'-found',iconImage({el:routeButton},true,n)]);
     const icons=await Promise.all(iconJobs.map(async ([key,image])=>[key,await image]));if(dead||!map)return;for(const [key,image] of icons)map.addImage(key,image,{pixelRatio:2});
     map.addSource('secret-route',{type:'geojson',data:routeData()});
     map.addLayer({id:'secret-route-outline',type:'line',source:'secret-route',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#17151c','line-width':6,'line-opacity':.8}});
