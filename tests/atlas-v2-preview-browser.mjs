@@ -25,6 +25,12 @@ for(const config of configurations){
   assert(savedProgress,'existing saved progress is present');
   if(config.mobile){
    await page.locator('[data-vr-mobile-search]').click();await page.locator('#search').waitFor({state:'visible'});await page.locator('[data-vr-mobile-search]').click();
+   await page.locator('[data-vr-mobile-filters]').click();await page.locator('#filters').waitFor({state:'visible'});
+   const backdrop=page.locator('#vr-filter-backdrop');await backdrop.waitFor({state:'visible'});
+   await backdrop.click({position:{x:10,y:10}});await page.locator('#filters').waitFor({state:'hidden'});
+   await page.locator('[data-vr-mobile-filters]').click();await page.locator('#filters').waitFor({state:'visible'});
+   await page.locator('.vr-filter-head h2').evaluate(el=>{const event=(type,y)=>{const e=new Event(type,{bubbles:true,cancelable:true});Object.defineProperty(e,'touches',{value:type==='touchend'?[]:[{identifier:1,clientX:60,clientY:y}]});el.dispatchEvent(e)};event('touchstart',100);event('touchmove',195);event('touchend',195)});
+   await page.locator('#filters').waitFor({state:'hidden'});
    await page.locator('[data-vr-mobile-filters]').click();await page.locator('#filters').waitFor({state:'visible'});await page.locator('[data-vr-filter-close]').click();
    await page.locator('[data-atlas-tools-toggle]').click();await page.locator('[data-atlas-full]').click();
    assert(await page.locator('.atlas-toolbox.is-open').count(),'tools remain open on fullscreen entry');
