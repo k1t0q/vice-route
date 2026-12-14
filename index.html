@@ -3014,4 +3014,22 @@ body .atlas-pin.is-found .atlas-pin-icon{filter:grayscale(.85);opacity:.7}
 body .atlas-pin.is-found:has(.vr-game-icon){opacity:1}
 body .atlas-pin.is-found:not(.is-stealth):has(.vr-game-icon)::before{content:"✓";position:absolute;bottom:-1px;right:-1px;background:#182a26;color:#a8f0d7;border-radius:4px;padding:0 2px;font:bold 11px/13px system-ui;z-index:2}
 body .atlas-pin.is-partial:has(.vr-game-icon)::before{content:"◐";position:absolute;bottom:-1px;right:-1px;background:#24211b;color:#f4ce65;border-radius:50%;font:bold 12px/14px system-ui;width:14px;height:14px;z-index:2}
+</style><style id="vr-atlas-solo-alignment">
+/* Solo mode changes the glyph and color, never the row geometry. */
+body.atlas-view #filters :is(.atlas-only-row,.atlas-secret-master):has(>.atlas-only-button.is-solo){background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+body.atlas-view #filters :is(.atlas-only-row,.atlas-secret-master):has(>.atlas-only-button.is-solo)>.atlas-category-option>.atlas-filter-name{color:var(--text)}
+body.atlas-view #filters :is(.atlas-only-row,.atlas-secret-master)>.atlas-only-button{
+ box-sizing:border-box;display:grid!important;place-items:center;align-self:center!important;justify-self:center!important;
+ width:var(--vr-filter-solo,27px)!important;height:30px!important;min-width:0!important;min-height:0!important;max-height:30px!important;
+ padding:0!important;margin:0!important;border:0!important;border-radius:6px!important;background:transparent!important;box-shadow:none!important;line-height:1!important
+}
+body.atlas-view #filters :is(.atlas-only-row,.atlas-secret-master)>.atlas-only-button.is-solo{color:var(--text)!important}
+body.atlas-view #filters :is(.atlas-only-row,.atlas-secret-master)>.atlas-only-button:focus-visible{outline:2px solid var(--pink);outline-offset:1px}
+@media(hover:hover) and (pointer:fine){
+ body.atlas-view #filters :is(.atlas-only-row,.atlas-secret-master)>.atlas-only-button:hover{background:color-mix(in srgb,var(--text) 9%,transparent)!important}
+}
+@media(max-width:760px){
+ body.atlas-view #filters :is(.atlas-only-row,.atlas-secret-master):not(:focus-visible):hover{background:transparent!important;border-color:transparent!important}
+ body.atlas-view #filters :is(.atlas-only-row,.atlas-secret-master):focus-within{border-color:transparent!important}
+}
 </style></body></html>
