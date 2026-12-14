@@ -2173,37 +2173,7 @@ body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-gri
 body.secrets-view #content .vr-baseline-measuring>:is(.find,.patch-card)>details[open]>:not(summary){display:none!important}
 body.secrets-view #content .vr-baseline-measuring>:is(.find,.patch-card)>details[open]>summary{margin-bottom:0!important}
 @media(max-width:760px){body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid)>:is(.find,.patch-card)>:is(h3,p){min-height:0!important}}
-</style><script id="vr-secret-row-baseline-script">
-(function(){
- const selector='.secret-chain-grid,.secret-index-grid,.glitch-grid';
- const slots=[['badges',':scope > .secret-card-badges,:scope > .patch-meta,:scope > .badge'],['title',':scope > h3'],['description',':scope > p'],['media',':scope > .stat-photo,:scope > .photo-gallery,:scope > .secret-photo-placeholder']];
- let frame=0,lastWidth=-1;const host=document.getElementById('content');if(!host)return;
- function measure(){
-  frame=0;if(!document.body.classList.contains('secrets-view'))return;
-  for(const grid of host.querySelectorAll(selector)){
-   if(!grid.getClientRects().length)continue;
-   const cards=[...grid.children].filter(c=>c.matches('.find,.patch-card'));if(!cards.length)continue;
-   grid.classList.add('vr-baseline-measuring');
-   try{
-    for(const c of cards){c.style.removeProperty('--vr-row-baseline');for(const [key] of slots)c.style.removeProperty('--vr-row-'+key)}
-    const cols=getComputedStyle(grid).gridTemplateColumns.trim().split(/\s+/).length;
-    if(cols<2)continue;
-    for(let i=0;i<cards.length;i+=cols){
-     const row=cards.slice(i,i+cols);
-     for(const [key,sel] of slots){const h=Math.ceil(Math.max(0,...row.map(c=>c.querySelector(sel)?.getBoundingClientRect().height||0)));for(const c of row)c.style.setProperty('--vr-row-'+key,h+'px')}
-     const h=Math.ceil(Math.max(...row.map(c=>c.getBoundingClientRect().height)));for(const c of row)c.style.setProperty('--vr-row-baseline',h+'px');
-    }
-   }finally{grid.classList.remove('vr-baseline-measuring')}
-  }
- }
- function schedule(){if(!frame)frame=requestAnimationFrame(measure)}
- new MutationObserver(schedule).observe(host,{childList:true,subtree:true,characterData:true});
- host.addEventListener('load',e=>{if(e.target.tagName==='IMG')schedule()},true);
- host.addEventListener('toggle',e=>{if(e.target.matches('.glitch-archive'))schedule()},true);
- if(typeof ResizeObserver==='function')new ResizeObserver(entries=>{const w=entries[0]?.contentRect.width;if(w!==lastWidth){lastWidth=w;schedule()}}).observe(host);
- window.addEventListener('resize',schedule,{passive:true});document.fonts?.ready.then(schedule);schedule();
-})();
-</script><style id="vr-secret-media-baseline">
+</style><style id="vr-secret-media-baseline">
 body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid)>:is(.find,.patch-card)>:is(.stat-photo,.photo-gallery,.secret-photo-placeholder){min-height:var(--vr-row-media,0px)!important;flex-shrink:0!important;align-content:start!important}
 body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid)>:is(.find,.patch-card)>details>summary{height:44px!important;min-height:44px!important}
 body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid)>:is(.find,.patch-card)>:is(.card-actions,.secret-index-actions){min-height:44px!important;margin-top:auto!important}
@@ -2218,4 +2188,77 @@ body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-gri
 body.secrets-view #content .secret-index-grid>.find>.photo-gallery{display:flex!important;flex-direction:column!important;justify-content:flex-start!important}
 body.secrets-view #content .secret-index-grid>.find>.photo-gallery>.item-photo{margin:0!important;flex:none!important}
 @media(max-width:760px){body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid)>:is(.find,.patch-card)>:is(h3,p){min-height:0!important}}
-</style></body></html>
+</style><style id="vr-secret-flip-cards">
+body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid,.willie-grid){display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))!important;gap:12px!important;align-items:start!important}
+body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid,.willie-grid)>.vr-secret-flip{display:block!important;position:relative!important;width:100%!important;height:clamp(340px,27vw,420px)!important;min-height:0!important;padding:0!important;border:0!important;background:transparent!important;overflow:visible!important;perspective:1200px;isolation:isolate}
+.vr-secret-flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .32s cubic-bezier(.2,.7,.25,1)}
+.vr-secret-flip.is-flipped .vr-secret-flip-inner{transform:rotateY(180deg)}
+.vr-secret-face{position:absolute;inset:0;display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.vr-secret-front{cursor:pointer}
+.vr-secret-back{transform:rotateY(180deg)}
+.vr-secret-flip:not(.is-flipped) .vr-secret-back,.vr-secret-flip.is-flipped .vr-secret-front{pointer-events:none}
+.vr-secret-face h3{margin:0!important;font-size:16px!important;line-height:1.3!important;overflow-wrap:anywhere}
+.vr-secret-front h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
+.vr-secret-front>p{margin:0!important;font-size:13px!important;line-height:1.35!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vr-secret-front-meta{display:flex;flex-wrap:wrap;gap:4px;min-height:24px;max-height:46px;overflow:hidden;align-content:start}
+.vr-secret-front-meta :is(.badge,.secret-card-badges,.patch-meta){margin:0!important;font-size:10px!important;line-height:1.3!important}
+.vr-secret-front-meta .secret-card-badges{display:flex;flex-wrap:wrap;gap:4px}
+.vr-secret-cover{display:block;width:100%;aspect-ratio:16/9;min-height:0;max-height:54%;object-fit:contain;object-position:center;background:var(--bg);border-radius:9px;flex-shrink:1}
+.vr-secret-cover-missing{display:grid;place-items:center;aspect-ratio:16/9;background:var(--bg);border-radius:9px;color:var(--muted);font-size:12px}
+.vr-secret-front-footer{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:40px}
+.vr-secret-front-footer .card-actions,.vr-secret-back-footer .card-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0!important}
+.vr-secret-turn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:34px;padding:5px 9px;border:1px solid var(--line);border-radius:8px;background:var(--control-bg,var(--panel));color:var(--text);font-size:12px;cursor:pointer;flex:none}
+.vr-secret-turn svg{width:15px;height:15px;flex:none}
+.vr-secret-back-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.vr-secret-back-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--control-accent,#aa92da) transparent;display:flex;flex-direction:column;gap:9px}
+.vr-secret-back-scroll>p{margin:0!important;font-size:13px}
+.vr-secret-back-scroll details{flex:none}
+.vr-secret-back-scroll .stat-photo img,.vr-secret-back-scroll .photo-gallery img{width:100%;max-width:100%;height:auto;object-fit:contain}
+.vr-secret-back-scroll .photo-gallery{display:block!important}
+.vr-secret-back-footer:empty{display:none}
+.vr-secret-back-footer{border-top:1px solid var(--line);padding-top:7px;flex:none}
+.vr-secret-flip .vr-secret-back-scroll>details>summary{height:auto!important;min-height:38px!important}
+.vr-secret-flip .vr-secret-front-footer .check{font-size:11px!important;min-height:34px!important}
+@media(min-width:1450px){body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid,.willie-grid){grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(max-width:600px){body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid,.willie-grid){grid-template-columns:minmax(0,1fr)!important}body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid,.willie-grid)>.vr-secret-flip{height:390px!important}}
+@media(prefers-reduced-motion:reduce){.vr-secret-flip-inner{transition:none}}
+</style><script id="vr-secret-flip-runtime">
+(function(){
+ const host=document.getElementById('content');if(!host)return;
+ const selector='.secret-chain-grid,.secret-index-grid,.glitch-grid,.willie-grid';
+ const flipped=new Set();let frame=0;
+ const el=(tag,cls)=>{const n=document.createElement(tag);n.className=cls;return n};
+ function turn(label){const b=el('button','vr-secret-turn');b.type='button';b.dataset.secretFlip='';b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M6 8a7 7 0 0 1 12-2l2 6M4 12l2 6a7 7 0 0 0 12-2"/></svg><span>'+label+'</span>';return b}
+ function setFace(card,on,focus=false){card.classList.toggle('is-flipped',on);const front=card.querySelector('.vr-secret-front'),back=card.querySelector('.vr-secret-back');front.inert=on;back.inert=!on;front.setAttribute('aria-hidden',String(on));back.setAttribute('aria-hidden',String(!on));if(on)flipped.add(card.dataset.flipKey);else flipped.delete(card.dataset.flipKey);if(focus)(on?back:front).querySelector('[data-secret-flip]')?.focus({preventScroll:true})}
+ function build(card,grid){
+  if(card.classList.contains('vr-secret-flip'))return;
+  const willie=grid.classList.contains('willie-grid'),title=card.querySelector('h3');if(!title)return;
+  const key=card.id||grid.className+':'+title.textContent;const nodes=[...card.children],media=card.querySelector(':scope>.stat-photo,:scope>.photo-gallery,:scope>.secret-photo-placeholder'),image=willie?card.querySelector('button img'):media?.querySelector('img');
+  const inner=el('div','vr-secret-flip-inner'),front=el('div','vr-secret-face vr-secret-front'),back=el('div','vr-secret-face vr-secret-back'),meta=el('div','vr-secret-front-meta'),footer=el('div','vr-secret-front-footer'),backFooter=el('div','vr-secret-back-footer'),scroll=el('div','vr-secret-back-scroll'),head=el('div','vr-secret-back-head');
+  const heading=title.cloneNode(true),backTitle=title.cloneNode(true);head.append(backTitle,turn('Назад'));
+  for(const n of nodes)if(n.matches('.badge,.secret-card-badges,.patch-meta'))meta.append(n.cloneNode(true));
+  if(!meta.children.length)meta.textContent=willie?'Работы Вилли':'Секрет';
+  const cover=image?image.cloneNode(true):el('div','vr-secret-cover-missing');if(image){cover.className='vr-secret-cover';cover.removeAttribute('id');cover.loading='lazy'}else cover.textContent='Фото уточняется';
+  front.append(meta,cover,heading);
+  const desc=card.querySelector(':scope>p');if(desc)front.append(desc.cloneNode(true));
+  const actions=card.querySelector(':scope>.card-actions,:scope>.secret-index-actions');
+  if(actions){const quick=el('div','card-actions');for(const n of [...actions.children])if(n.matches('.check,[data-vr-bookmark]')||n.querySelector('[data-vr-bookmark]'))quick.append(n);if(quick.children.length)footer.append(quick)}
+  footer.append(turn('Подробнее'));front.append(footer);
+  for(const n of nodes){
+   if(n===title||n.matches('.badge,.secret-card-badges,.patch-meta'))continue;
+   if(n===actions){if(n.children.length)backFooter.append(n);continue}
+   if(willie&&n.tagName==='BUTTON'){const b=n;b.querySelector('h3')?.remove();scroll.append(b);continue}
+   if(n.tagName==='DIALOG'){card.append(n);continue}
+   if(n.tagName==='DETAILS')n.open=true;
+   scroll.append(n);
+  }
+  back.append(head,scroll,backFooter);inner.append(front,back);card.prepend(inner);card.classList.add('vr-secret-flip');card.dataset.flipKey=key;setFace(card,flipped.has(key));
+ }
+ function refresh(){frame=0;if(!document.body.classList.contains('secrets-view'))return;for(const grid of host.querySelectorAll(selector))for(const card of [...grid.children])if(card.matches('.find,.patch-card'))build(card,grid)}
+ function schedule(){if(!frame)frame=requestAnimationFrame(refresh)}
+ new MutationObserver(schedule).observe(host,{childList:true,subtree:true});
+ host.addEventListener('click',e=>{const card=e.target.closest('.vr-secret-flip');if(!card)return;const button=e.target.closest('[data-secret-flip]');if(button){setFace(card,!card.classList.contains('is-flipped'),e.detail===0);return}if(e.target.closest('.vr-secret-front')&&!e.target.closest('button,input,label,a'))setFace(card,true)},true);
+ host.addEventListener('error',e=>{if(e.target.tagName==='IMG'&&e.target.classList.contains('vr-secret-cover')){const p=el('div','vr-secret-cover-missing');p.textContent='Фото уточняется';e.target.replaceWith(p)}},true);
+ schedule();
+})();
+</script></body></html>
