@@ -172,7 +172,7 @@ for(const [from,to] of Object.entries(catalog.duplicates)){
   C.revertMarks(state,previous);assert.equal(state.items[from],'done');assert.equal(state.items[to],'done');
  }
 }
-const active=G.finds.filter(f=>f.catalogActive),norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+const active=G.finds.filter(f=>f.catalogActive),norm=s=>s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
 for(let i=0;i<active.length;i++)for(let j=i+1;j<active.length;j++){const a=active[i],b=active[j],ma=a.catalogMap||a.map||a.onlineMap,mb=b.catalogMap||b.map||b.onlineMap;if(a.baseModel||b.baseModel||norm(a.name)!==norm(b.name)||!ma||!mb)continue;assert(Math.hypot(ma.x-mb.x,ma.y-mb.y)>200,'Repeated nearby special item: '+a.name)}
 assert.equal(G.finds.filter(f=>f.catalogActive&&/sultan/i.test(f.name)).length,1,'Moses Sultan must have one catalogue card');assert(!G.finds.find(f=>f.id==='sultan').catalogActive);assert(G.finds.find(f=>f.id==='catalog-standout-vehicle-200').catalogActive);
 console.log('Passed: '+Object.keys(catalog.duplicates).length+' audited duplicates hidden, legacy saves and undo preserved, distinct spawn locations retained.');
