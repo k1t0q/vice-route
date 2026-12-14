@@ -34,3 +34,16 @@ for(const ref of refs){
  for(const m of old.missions){const next=G.missions.find(x=>x.id===m.id);assert(next,'Mission removed: '+m.id);for(const stage of m.stages||[])assert(next.stages?.some(s=>s.id===stage.id),'Stage removed: '+m.id+'/'+stage.id);}
  console.log('Passed: legacy progress preserved from '+ref.slice(0,12));
 }
+
+const empty=C.cleanState({items:{},missions:{}},G),baseProgress=JSON.stringify(C.progress(empty,G));
+const hideouts=[...G.gangs,...(G.hideoutExtras||[])];
+assert(hideouts.length>0);
+for(const g of hideouts){const key='personal:stealth:'+g.id;C.changeMarks(empty,[['missions',key,true]]);}
+const restoredStealth=C.cleanState(JSON.parse(JSON.stringify(empty)),G);
+for(const g of hideouts)assert.equal(restoredStealth.missions['personal:stealth:'+g.id],true,'Stealth mark lost: '+g.id);
+assert.equal(JSON.stringify(C.progress(restoredStealth,G)),baseProgress,'Personal challenges must not affect regular progress');
+const key='personal:stealth:'+hideouts[0].id,undo=C.changeMarks(restoredStealth,[['missions',key,false]]);
+assert.equal(C.cleanState(restoredStealth,G).missions[key],false);
+C.revertMarks(restoredStealth,undo);assert.equal(restoredStealth.missions[key],true);
+assert.equal(C.cleanState({items:{},missions:{'personal:stealth:invalid-id':true}},G).missions['personal:stealth:invalid-id'],undefined);
+console.log('Passed: independent stealth marks, persistence and undo for '+hideouts.length+' hideouts');
