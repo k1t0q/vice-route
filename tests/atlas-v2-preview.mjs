@@ -39,7 +39,7 @@ for(const [engine,browserType,dimensions] of [['Chromium',chromium,[[1366,768],[
   await page.locator('[data-vr-regions]').click();await page.locator('.vr-region-panel').waitFor({state:'visible'});
   assert.equal(await page.evaluate(()=>window.VICE_ATLAS_TERRITORIES.filter(a=>a.level===0).length),5);assert.equal(await page.evaluate(()=>window.VICE_ATLAS_DISTRICTS.length),10);await page.locator('[data-vr-region-name="Vice-Dale County"]').click();assert(await page.locator('.vr-region-progress').isVisible());assert(await page.locator('[data-vr-region-name="Vice City"]').isVisible());await page.locator('[data-vr-region-name="Vice City"]').click();await page.locator('[data-vr-region-labels]').check();await page.screenshot({path:'atlas-v2-territory-'+engine+'-'+width+'.png'});
   await page.locator('[data-vr-region-fit]').click();
-  await page.locator('[data-vr-nearby]').click();await page.locator('[data-vr-near-position]').click();
+  await page.locator('[data-vr-nearby]').click();await page.locator('.vr-near-pick').waitFor({state:'visible'});
   await page.locator('[data-vr-near-confirm]').click();
   assert(await page.locator('.vr-near-panel').isVisible());await page.screenshot({path:'atlas-v2-near-'+engine+'-'+width+'.png'});
   assert(await page.evaluate(()=>{const p=JSON.parse(localStorage.getItem('vice-route:player-point-v1'));return Number.isFinite(p.x)&&Number.isFinite(p.y)}));
