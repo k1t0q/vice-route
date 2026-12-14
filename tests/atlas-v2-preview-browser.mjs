@@ -10,14 +10,14 @@ const configurations=[
 for(const config of configurations){
  const browser=await config.engine.launch({headless:true,...(config.engine===chromium?{args:['--no-sandbox']}: {})});
  const page=await browser.newPage({viewport:{width:config.width,height:config.height},deviceScaleFactor:config.mobile?2:1,isMobile:config.mobile,hasTouch:config.mobile});
- const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ const errors=[];page.on('pageerror',e=>{errors.push(e.message);console.error('PAGE ERROR '+config.name+': '+e.message)});
  try{
   await page.route('https://**/*',r=>r.abort());
   await page.addInitScript(()=>{localStorage.setItem('vice-route-v1',JSON.stringify({items:{revolver:'done'},missions:{prologue:true},notes:{prologue:'Keep'},queue:[]}));});
   await page.goto(base+'#atlas',{waitUntil:'domcontentloaded'});
   await page.locator('.vr-atlas-bottom-bar').waitFor({state:'visible',timeout:45000});
   await page.locator('#vr-startup').waitFor({state:'hidden',timeout:45000});
-  const filterSnapshot=()=>page.evaluate(()=>JSON.stringify({cats:atlasSelectedCategories(),salons:atlasSalonSelection,status:findOnly}));
+  const filterSnapshot=()=>page.evaluate(()=>JSON.stringify({cats:[...document.querySelectorAll('#filters [data-atlas-category]')].map(e=>[e.dataset.atlasCategory,e.checked,e.indeterminate]),salons:[...document.querySelectorAll('#filters [data-atlas-salon]')].map(e=>[e.dataset.atlasSalon,e.checked]),status:document.querySelector('#filters [data-find-status].selected')?.dataset.findStatus}));
   const before=await filterSnapshot();
   if(config.mobile){
    await page.locator('[data-vr-mobile-search]').click();await page.locator('#search').waitFor({state:'visible'});await page.locator('[data-vr-mobile-search]').click();
@@ -38,14 +38,16 @@ for(const config of configurations){
   await page.locator('[data-vr-region-clear]').click();
   assert.equal(await filterSnapshot(),before,'clearing region retains category preferences');
   const targets=await page.evaluate(()=>{
-   const row=G.finds.find(o=>o.catalogActive&&o.photos?.length&&!o.secretParent&&!o.randyStage&&!o.wymanStage&&!o.weaponShop&&(o.map||o.catalogMap||o.onlineMap)&&!['Тату-салоны','Салоны красоты'].includes(o.cat));
-   const stat=statMap.find(o=>!o.medHeroes&&!(G.secretRoutes?.[o.secretId]?.length>1));
-   const chain=statMap.find(o=>o.secretId==='secret-bunker');
-   return [row&&['find',row.id],stat&&['stat',stat.id],chain&&['stat',chain.id]].filter(Boolean)
+   const keys=new Set([...document.querySelectorAll('[data-atlas-select]')].map(e=>e.dataset.atlasSelect));
+   const row=window.GUIDE.finds.find(o=>keys.has('find:'+o.id)&&o.catalogActive&&o.photos?.length&&!o.secretParent&&!o.randyStage&&!o.wymanStage&&!o.weaponShop&&!['Тату-салоны','Салоны красоты'].includes(o.cat));
+   const entries=[...document.querySelectorAll('[data-atlas-select]')].filter(e=>e.dataset.atlasSelect.startsWith('stat:'));
+   const stat=entries.find(e=>e.textContent.includes('Экспериментальный препарат'));
+   const chain=entries.find(e=>e.textContent.includes('Президентские бункеры'));
+   return [row&&'find:'+row.id,stat?.dataset.atlasSelect,chain?.dataset.atlasSelect].filter(Boolean)
   });
   assert.equal(targets.length,3,'fixtures exist');
-  for(const [kind,id] of targets){
-   await page.evaluate(([k,i])=>navigateAtlas(k,i),[kind,id]);
+  for(const key of targets){
+   await page.locator('[data-atlas-select]').evaluateAll((nodes,key)=>nodes.find(n=>n.dataset.atlasSelect===key).click(),key);
    const host=page.locator('.atlas-card-host');await host.waitFor({state:'visible'});
    const footer=host.locator('.vr-atlas-unified-actions').first();await footer.waitFor({state:'visible'});
    const measured=await footer.evaluate(el=>{const box=el.getBoundingClientRect(),children=[...el.children].map(c=>c.getBoundingClientRect());return {width:box.width,children:children.map(r=>({w:r.width,h:r.height,y:r.y})),overflow:el.scrollWidth>el.clientWidth+2}});
