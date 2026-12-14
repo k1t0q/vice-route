@@ -5,6 +5,8 @@ const configurations=[
  {engine:chromium,name:'Desktop 1366',width:1366,height:768,mobile:false},
  {engine:chromium,name:'Desktop 1920',width:1920,height:1080,mobile:false},
  {engine:webkit,name:'Mobile 390',width:390,height:844,mobile:true},
+ {engine:chromium,name:'Mobile 360',width:360,height:780,mobile:true},
+ {engine:webkit,name:'Mobile 430',width:430,height:932,mobile:true},
  {engine:webkit,name:'Mobile 320',width:320,height:568,mobile:true}
 ];
 for(const config of configurations){
@@ -24,12 +26,13 @@ for(const config of configurations){
   if(config.mobile){
    await page.locator('[data-vr-mobile-search]').click();await page.locator('#search').waitFor({state:'visible'});await page.locator('[data-vr-mobile-search]').click();
    await page.locator('[data-vr-mobile-filters]').click();await page.locator('#filters').waitFor({state:'visible'});await page.locator('[data-vr-filter-close]').click();
-   await page.locator('.vr-atlas-bottom-bar [data-atlas-full]').click();
+   await page.locator('.vr-map-fullscreen').click();
    assert(await page.locator('body.vr-atlas-full-mobile').count(),'fullscreen body');
    await page.locator('[data-vr-mobile-filters]').click();await page.locator('#filters').waitFor({state:'visible'});await page.locator('[data-vr-filter-close]').click();
    await page.locator('[data-vr-mobile-search]').click();await page.locator('#search').waitFor({state:'visible'});await page.locator('[data-vr-mobile-search]').click();
-   await page.locator('.vr-atlas-bottom-bar [data-atlas-full]').click();
+   await page.locator('.vr-map-fullscreen').click();
   }
+  assert.equal(await page.locator('.vr-atlas-bottom-bar button:visible').count(),config.mobile?3:1,'three mobile controls and one desktop control');
   await page.locator('[data-vr-regions]').click();await page.locator('.vr-region-panel').waitFor({state:'visible'});
   assert(await page.locator('[data-vr-region-name]').count()>5,'region directory populated');
   await page.locator('.vr-region-search').fill('zz-no-region');assert.equal(await page.locator('[data-vr-region-name]:visible').count(),0);
