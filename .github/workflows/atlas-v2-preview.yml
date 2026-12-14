@@ -1,7 +1,7 @@
 name: Atlas V2 preview browser gate
 on:
   push:
-    branches: [atlas-v2-preview]
+    branches: [atlas-v2-preview, atlas-v2-refinement]
   workflow_dispatch:
 permissions:
   contents: read

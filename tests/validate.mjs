@@ -184,8 +184,8 @@ assert(html.includes('data-secret-section')&&!html.includes('class="nav" data-vi
 
 // Exhaustive provenance and category coverage for every current map marker.
 // Focused routes deliberately show even previously completed steps and ignore unrelated filters.
-const routeScope=vm.createContext({G,state:{items:{ufo:'done'}},category:['Машины'],findOnly:'Не найдено',query:'',atlasSelection:{kind:'find',id:'ufo'},mediaOwner:(kind,id)=>G.finds.find(f=>f.id===id)});
-for(const name of ['atlasRowsBase','atlasRows','hideoutRows','activeSecretRoute','routeNumber'])vm.runInContext(html.match(new RegExp('function '+name+'\\([^\\n]+'))[0],routeScope);
+const routeScope=vm.createContext({G,state:{items:{ufo:'done'}},category:['Машины'],findOnly:'Не найдено',query:'',atlasSelection:{kind:'find',id:'ufo'},mediaOwner:(kind,id)=>G.finds.find(f=>f.id===id),statBySecret:new Set(),window:{VICE_CATALOG:{groups:['Машины']},VICE_HIDEOUT_LINKS:{},VICE_HIDEOUT_ALIASES:{}},atlasMarkDone:()=>false,atlasSecretSelection:null,atlasSalonSelection:{},atlasSecretOptions:()=>[],statMap:[],communityMoved:{}});
+for(const name of ['atlasRowsBase','atlasRows','hideoutRows','activeSecretRoute','routeNumber']){const source=name==='atlasRowsBase'?html.slice(html.indexOf('function atlasRowsBase(){'),html.indexOf('\nfunction atlasRows(){')):(name==='atlasRowsBase'?html.slice(html.indexOf('function atlasRowsBase(){'),html.indexOf('\nfunction atlasRows(){')):html.match(new RegExp('function '+name+'\\([^\\n]+'))[0]);vm.runInContext(source,routeScope)}
 assert.equal(vm.runInContext('JSON.stringify(atlasRows().map(r=>[r.o.id,routeNumber(r.o.id)]))',routeScope),JSON.stringify([['secret-ufo-road',1],['ufo',5]]));
 vm.runInContext("atlasSelection={kind:'find',id:'flush'}",routeScope);
 assert.equal(vm.runInContext('JSON.stringify(atlasRows().map(r=>r.o.id))',routeScope),JSON.stringify(G.secretRoutes['secret-flush']));
@@ -194,8 +194,8 @@ assert.equal(vm.runInContext('atlasRows().length',routeScope),G.finds.filter(f=>
 for(const ids of Object.values(G.secretRoutes)){assert.equal(new Set(ids).size,ids.length);assert(ids.every(id=>G.finds.find(f=>f.id===id)?.catalogActive))}
 console.log('Passed: focused route isolation, UFO step 5, ordered flush route, filter restoration and canonical route IDs.');
 // Salon filters use existing stable catalogue IDs and remain separate from player progress.
-const salonScope=vm.createContext({G,window:context.window,state:{items:{}},category:[],atlasSecretSelection:null,atlasSalonSelection:{},atlasSoloPrevious:null,atlasSelection:null,findOnly:'Все',query:'',atlasSalonCategories:['Тату-салоны','Салоны красоты'],atlasSalonExpanded:new Set(),atlasSecretCategory:'Секреты и бонусы',esc:String,atlasIcon:()=>'<svg/>'});
-for(const name of ['atlasRowsBase','atlasRows','hideoutRows','atlasSelectedCategories','atlasSalonOptions','atlasSalonSelected','atlasSalonSet','atlasSalonFilterHtml','atlasSoloActive','atlasSoloApply','atlasSoloRestore','atlasSoloButton'])vm.runInContext(html.match(new RegExp('function '+name+'\\([^\\n]+'))[0],salonScope);
+const salonScope=vm.createContext({G,window:context.window,state:{items:{}},category:[],atlasSecretSelection:null,atlasSalonSelection:{},atlasSoloPrevious:null,atlasSelection:null,findOnly:'Все',query:'',atlasSalonCategories:['Тату-салоны','Салоны красоты'],atlasDetailCategories:[],activeSecretRoute:()=>null,statBySecret:new Set(),statMap:[],communityMoved:{},atlasMarkDone:()=>false,atlasSecretOptions:()=>[],atlasSalonExpanded:new Set(),atlasSecretCategory:'Секреты и бонусы',esc:String,atlasIcon:()=>'<svg/>'});
+for(const name of ['atlasRowsBase','atlasRows','hideoutRows','atlasSelectedCategories','atlasSalonOptions','atlasSalonSelected','atlasSalonSet','atlasSalonFilterHtml','atlasSoloActive','atlasSoloApply','atlasSoloRestore','atlasSoloButton'])vm.runInContext((name==='atlasRowsBase'?html.slice(html.indexOf('function atlasRowsBase(){'),html.indexOf('\nfunction atlasRows(){')):html.match(new RegExp('function '+name+'\\([^\\n]+'))[0]),salonScope);
 vm.runInContext(`
 const t=atlasSalonOptions(atlasSalonCategories[0]),h=atlasSalonOptions(atlasSalonCategories[1]);
 atlasSalonSet(atlasSalonCategories[0],new Set([t[0].id]));
