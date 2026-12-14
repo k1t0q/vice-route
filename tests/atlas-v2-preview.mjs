@@ -51,7 +51,7 @@ for(const [engine,browserType,dimensions] of [['Chromium',chromium,[[1366,768],[
   const card=page.locator('.atlas-card-host');await card.waitFor({state:'visible'});
   assert.equal(await card.locator('[data-atlas-recenter]').count(),0);
   const box=await card.boundingBox(),map=await page.locator('.atlas-shell').boundingBox();
-  assert(box.x>=map.x-2&&box.x+box.width<=map.x+map.width+2&&box.y+box.height<=map.y+map.height+2,'card fits the map');
+  assert(box.x>=map.x-2&&box.x+box.width<=map.x+map.width+2&&box.y>=map.y-2&&box.y+box.height<=map.y+map.height+2,'card fits the map: '+JSON.stringify({engine,width,height,box,map}));
   if(mobile){assert(await card.locator('.vr-sheet-scroll').isVisible());await card.locator('[data-vr-sheet]').dispatchEvent('pointerdown',{pointerId:2,clientY:100,button:0});await card.locator('[data-vr-sheet]').dispatchEvent('pointerup',{pointerId:2,clientY:40,button:0});assert(await card.evaluate(n=>n.classList.contains('vr-sheet-expanded')))}
   await card.locator('[data-atlas-close]').click();
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('vice-route:atlas-filter-selection-v1'))),original,'viewing areas and nearby places must not change filters');
