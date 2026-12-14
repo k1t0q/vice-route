@@ -29,9 +29,26 @@ async function photoResponse(event){
  if(response.ok&&cache)event.waitUntil(savePhoto(cache,event.request,response.clone()).catch(()=>{}));
  return response;
 }
+// Cache only images actually requested by the interface; opaque entries are bounded.
+const externalPrefix='vice-route-external-photos-',externalName=externalPrefix+Math.floor(Date.now()/(7*86400000)),externalLimit=64;
+let externalStore,externalWrites=Promise.resolve();
+function getExternalStore(){return externalStore||(externalStore=(async()=>{const cache=await caches.open(externalName);for(const key of await caches.keys())if(key.startsWith(externalPrefix)&&key!==externalName)await caches.delete(key);return cache})().catch(()=>null))}
+async function externalPhotoResponse(event){
+ const request=event.request,cache=await getExternalStore();
+ if(cache){try{const saved=await cache.match(request);if(saved)return saved}catch{}}
+ const response=await fetch(request);
+ if(cache&&(response.type==='opaque'||(response.ok&&/^image\//i.test(response.headers.get('content-type')||'')))){
+  const copy=response.clone();
+  const task=externalWrites.catch(()=>{}).then(async()=>{try{await cache.put(request,copy);const keys=await cache.keys();for(const key of keys.slice(0,Math.max(0,keys.length-externalLimit)))await cache.delete(key)}catch{}});
+  externalWrites=task;event.waitUntil(task);
+ }
+ return response;
+}
 self.addEventListener('fetch',event=>{
  const url=new URL(event.request.url),root=new URL('./',self.location.href).pathname;
- if(event.request.method!=='GET'||url.origin!==self.location.origin||!url.pathname.startsWith(root))return;
+ if(event.request.method!=='GET')return;
+ if(url.origin!==self.location.origin){if(url.protocol==='https:'&&event.request.destination==='image'&&!event.request.headers.has('range'))event.respondWith(externalPhotoResponse(event));return}
+ if(!url.pathname.startsWith(root))return;
  const path=url.pathname.slice(root.length);
  if(event.request.headers?.has('range'))return;
  if(photoPath.test(path)){event.respondWith(photoResponse(event));return}
