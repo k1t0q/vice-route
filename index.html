@@ -2221,12 +2221,14 @@ function holdTarget(node){if(!node?.closest||!node.closest('#filters')||node.clo
 function cancelHold(){if(hold){clearTimeout(hold.timer);hold=null}}
 function startHold(node,x,y,id){if(view!=='atlas'||hold)return;const d=holdTarget(node);if(!d)return;hold={x,y,id,timer:setTimeout(()=>{if(!hold)return;hold=null;suppressHold={...d,until:Date.now()+750};previousFilters=filterSnapshot();if(d.key==='atlasGroupSelect'){const g=atlasFilterGroups.find(v=>v.id===d.id);if(!g)return;category=g.items.map(([c])=>c);atlasSecretSelection=null;atlasSalonSelection={};atlasSoloPrevious=null;query='';sel('#search').value=''}else if(d.key==='atlasSalon')atlasSoloApply('salon',d.id);else if(d.key==='atlasSecret')atlasSoloApply('secret',d.id);else atlasSoloApply('category',d.id);refreshFilterChange()},480)}}
 function moveHold(x,y){if(hold&&Math.hypot(x-hold.x,y-hold.y)>9)cancelHold()}
-document.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.button===0)startHold(e.target,e.clientX,e.clientY,e.pointerId)},true);
+document.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'&&e.button===0&&e.isPrimary!==false)startHold(e.target,e.clientX,e.clientY,e.pointerId)},true);
 document.addEventListener('pointermove',e=>{if(hold&&e.pointerId===hold.id)moveHold(e.clientX,e.clientY)},true);
-for(const type of ['pointerup','pointercancel'])document.addEventListener(type,cancelHold,true);
+for(const type of ['pointerup','pointercancel'])document.addEventListener(type,e=>{if(hold&&e.pointerId===hold.id)cancelHold()},true);
+// Use native touch events on mobile; WebKit can cancel a parallel pointer stream during touch gestures.
 document.addEventListener('touchstart',e=>{if(e.touches.length===1){const p=e.touches[0];startHold(e.target,p.clientX,p.clientY,'touch')}else cancelHold()},{capture:true,passive:true});
-document.addEventListener('touchmove',e=>{if(hold){const p=e.touches[0];if(p)moveHold(p.clientX,p.clientY)}},{capture:true,passive:true});
-for(const type of ['touchend','touchcancel'])document.addEventListener(type,cancelHold,{capture:true,passive:true});
+document.addEventListener('touchmove',e=>{if(hold?.id==='touch'){const p=e.touches[0];if(p)moveHold(p.clientX,p.clientY);else cancelHold()}},{capture:true,passive:true});
+for(const type of ['touchend','touchcancel'])document.addEventListener(type,()=>{if(hold?.id==='touch')cancelHold()},{capture:true,passive:true});
+window.addEventListener('blur',cancelHold);
 document.addEventListener('click',e=>{if(!suppressHold||Date.now()>suppressHold.until)return;const d=holdTarget(e.target);if(d&&d.key===suppressHold.key&&d.id===suppressHold.id){suppressHold=null;e.preventDefault();e.stopImmediatePropagation()}},true);
 document.addEventListener('contextmenu',e=>{if(e.target.closest('#filters .atlas-category-option,#filters .atlas-filter-group-head'))e.preventDefault()});
 
