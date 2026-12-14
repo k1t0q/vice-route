@@ -32,7 +32,7 @@ for(const config of configurations){
    await page.locator('[data-vr-mobile-search]').click();await page.locator('#search').waitFor({state:'visible'});await page.locator('[data-vr-mobile-search]').click();
    await page.locator('.vr-map-fullscreen').click();
   }
-  assert.equal(await page.locator('.vr-atlas-bottom-bar button:visible').count(),config.mobile?3:1,'three mobile controls and one desktop control');
+  assert.equal(await page.locator('.vr-atlas-bottom-bar button:visible').count(),3,'three evenly distributed Atlas controls');
   await page.locator('[data-vr-regions]').click();await page.locator('.vr-region-panel').waitFor({state:'visible'});
   assert(await page.locator('[data-vr-region-name]').count()>5,'region directory populated');
   await page.locator('.vr-region-search').fill('zz-no-region');assert.equal(await page.locator('[data-vr-region-name]:visible').count(),0);
