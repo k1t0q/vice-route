@@ -2156,8 +2156,8 @@ body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-gri
 body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid) .stat-photo>img{height:var(--vr-cover-height,auto)!important}
 body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid) .stat-photo{container-type:inline-size}
 @supports(height:1cqw){body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid) .stat-photo>img{height:56.25cqw!important}}
-body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid)>:is(.find,.patch-card)>h3{min-height:2.6em!important}
-body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid)>:is(.find,.patch-card)>p{min-height:2.8em!important}
+body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid)>:is(.find,.patch-card)>h3{min-height:0!important}
+body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid)>:is(.find,.patch-card)>p{min-height:0!important}
 body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid)>:is(.find,.patch-card)>:is(.card-actions,.secret-index-actions){margin-top:0!important}
 @media(max-width:1399px){body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid){grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 @media(max-width:1100px){body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid){grid-template-columns:repeat(2,minmax(0,1fr))!important}}
@@ -2167,8 +2167,8 @@ body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-gri
 body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid)>:is(.find,.patch-card)>:is(.card-actions,.secret-index-actions){margin-top:auto!important}
 body.secrets-view #content .secret-chain-grid>.find>.stat-meditation-list>summary{min-height:44px!important}
 body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid)>:is(.find,.patch-card)>:is(.secret-card-badges,.patch-meta,.badge){min-height:var(--vr-row-badges,0px)!important}
-body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid)>:is(.find,.patch-card)>h3{min-height:max(2.6em,var(--vr-row-title,0px))!important}
-body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid)>:is(.find,.patch-card)>p{min-height:max(2.8em,var(--vr-row-description,0px))!important}
+body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid)>:is(.find,.patch-card)>h3{min-height:var(--vr-row-title,0px)!important}
+body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid)>:is(.find,.patch-card)>p{min-height:var(--vr-row-description,0px)!important}
 body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid).vr-baseline-measuring>:is(.find,.patch-card){min-height:0!important}
 body.secrets-view #content .vr-baseline-measuring>:is(.find,.patch-card)>details[open]>:not(summary){display:none!important}
 body.secrets-view #content .vr-baseline-measuring>:is(.find,.patch-card)>details[open]>summary{margin-bottom:0!important}
@@ -2210,4 +2210,12 @@ body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-gri
 body.secrets-view #content .secret-index-grid>.find>.secret-index-actions{display:flex!important;align-items:center!important;flex-wrap:nowrap!important}
 body.secrets-view #content .secret-index-grid>.find>.secret-index-actions .open,body.secrets-view #content .secret-index-grid>.find>.secret-index-actions .check{min-height:44px!important;box-sizing:border-box}
 @media(max-width:760px){body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid)>:is(.find,.patch-card)>:is(.stat-photo,.photo-gallery,.secret-photo-placeholder){min-height:0!important}}
+</style><style id="vr-secret-compact-spacing">
+body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid)>:is(.find,.patch-card){gap:7px!important}
+body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid)>:is(.find,.patch-card)>h3{margin:0!important;padding:0!important;min-height:var(--vr-row-title,0px)!important;line-height:1.3!important}
+body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid)>:is(.find,.patch-card)>p{margin:0!important;padding:0!important;min-height:var(--vr-row-description,0px)!important;line-height:1.4!important}
+body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid)>:is(.find,.patch-card)>:is(.stat-photo,.photo-gallery,.secret-photo-placeholder){margin:0!important}
+body.secrets-view #content .secret-index-grid>.find>.photo-gallery{display:flex!important;flex-direction:column!important;justify-content:flex-start!important}
+body.secrets-view #content .secret-index-grid>.find>.photo-gallery>.item-photo{margin:0!important;flex:none!important}
+@media(max-width:760px){body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid)>:is(.find,.patch-card)>:is(h3,p){min-height:0!important}}
 </style></body></html>
