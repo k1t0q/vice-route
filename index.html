@@ -2176,7 +2176,7 @@ body.secrets-view #content .vr-baseline-measuring>:is(.find,.patch-card)>details
 </style><script id="vr-secret-row-baseline-script">
 (function(){
  const selector='.secret-chain-grid,.secret-index-grid,.glitch-grid';
- const slots=[['badges',':scope > .secret-card-badges,:scope > .patch-meta,:scope > .badge'],['title',':scope > h3'],['description',':scope > p']];
+ const slots=[['badges',':scope > .secret-card-badges,:scope > .patch-meta,:scope > .badge'],['title',':scope > h3'],['description',':scope > p'],['media',':scope > .stat-photo,:scope > .photo-gallery,:scope > .secret-photo-placeholder']];
  let frame=0,lastWidth=-1;const host=document.getElementById('content');if(!host)return;
  function measure(){
   frame=0;if(!document.body.classList.contains('secrets-view'))return;
@@ -2203,4 +2203,11 @@ body.secrets-view #content .vr-baseline-measuring>:is(.find,.patch-card)>details
  if(typeof ResizeObserver==='function')new ResizeObserver(entries=>{const w=entries[0]?.contentRect.width;if(w!==lastWidth){lastWidth=w;schedule()}}).observe(host);
  window.addEventListener('resize',schedule,{passive:true});document.fonts?.ready.then(schedule);schedule();
 })();
-</script></body></html>
+</script><style id="vr-secret-media-baseline">
+body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid)>:is(.find,.patch-card)>:is(.stat-photo,.photo-gallery,.secret-photo-placeholder){min-height:var(--vr-row-media,0px)!important;flex-shrink:0!important;align-content:start!important}
+body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid)>:is(.find,.patch-card)>details>summary{height:44px!important;min-height:44px!important}
+body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid)>:is(.find,.patch-card)>:is(.card-actions,.secret-index-actions){min-height:44px!important;margin-top:auto!important}
+body.secrets-view #content .secret-index-grid>.find>.secret-index-actions{display:flex!important;align-items:center!important;flex-wrap:nowrap!important}
+body.secrets-view #content .secret-index-grid>.find>.secret-index-actions .open,body.secrets-view #content .secret-index-grid>.find>.secret-index-actions .check{min-height:44px!important;box-sizing:border-box}
+@media(max-width:760px){body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid)>:is(.find,.patch-card)>:is(.stat-photo,.photo-gallery,.secret-photo-placeholder){min-height:0!important}}
+</style></body></html>
