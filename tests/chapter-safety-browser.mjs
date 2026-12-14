@@ -22,7 +22,7 @@ try {
   const stats=await modal.locator('.safety-row').evaluateAll(rows=>rows.map(r=>{const l=r.querySelector('label'),b=r.querySelector('button'),s=r.querySelector('.safety-kind'),rr=r.getBoundingClientRect(),lr=l.getBoundingClientRect(),br=b.getBoundingClientRect();return {height:rr.height,labelHeight:lr.height,border:getComputedStyle(l).borderTopWidth,bg:getComputedStyle(l).backgroundColor,kindMin:getComputedStyle(s).minHeight,centerDiff:Math.abs((lr.top+lr.bottom-br.top-br.bottom)/2)}}));
   assert(stats.length&&stats.every(s=>s.border==='0px'&&s.bg==='rgba(0, 0, 0, 0)'&&Math.abs(s.labelHeight-44)<1&&s.kindMin==='0px'&&s.centerDiff<1.5),JSON.stringify(stats));
   await modal.locator('[data-mission="m120"]').click();
-  assert.equal(await modal.locator('[data-mission="m120"]').count(),0);
+  assert(await modal.locator('[data-mission="m120"]').isChecked(),'completed mission remains undoable');
   assert(await modal.locator('[data-open="mf-felipe-gift"]').isVisible());
   assert.deepEqual(errors,[]);console.log('PASS automatic reminders '+width+'px '+JSON.stringify(stats));await page.close();
  }
