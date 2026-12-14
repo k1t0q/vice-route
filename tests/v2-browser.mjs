@@ -35,6 +35,7 @@ try{
   }
   // Both map themes and retained filters across navigation.
   await page.goto(base+'#atlas');await page.locator('.atlas-shell').waitFor();
+  await page.locator('[data-atlas-tools-toggle]').click();
   const theme=page.locator('[data-atlas-theme]');
   const wasDark=await theme.getAttribute('aria-pressed');
   await theme.click();
