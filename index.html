@@ -4969,7 +4969,7 @@ body.collection-app>aside #sync-open[data-status=syncing] svg{animation:vrSyncSp
 </style><style id="vr-floating-header-experiment-v1">
 /* Rollback: change data-vr-header-mode to "fixed". No permanent brand/sync rules are affected. */
 @media(max-width:760px){
- html[data-vr-header-mode=floating]{--vr-float-edge:10px;--vr-float-top:8px;--vr-float-height:58px;--vr-float-clearance:calc(var(--vr-float-top) + var(--vr-float-height) + 10px)}
+ html[data-vr-header-mode=floating]{--vr-float-edge:10px;--vr-float-top:8px;--vr-float-height:64px;--vr-float-clearance:calc(var(--vr-float-top) + var(--vr-float-height) + 10px)}
  html[data-vr-header-mode=floating] body.collection-app>aside{
   position:sticky!important;top:var(--vr-float-top)!important;bottom:auto!important;left:auto!important;right:auto!important;
   width:calc(100% - 2 * var(--vr-float-edge))!important;max-width:none!important;
@@ -5502,4 +5502,43 @@ body :is(#content,#modal,.atlas-card-host) .vr-loot-list>.hideout-loot-row.has-l
 body :is(#content,#modal,.atlas-card-host) .vr-loot-list>.hideout-loot-row>label.vr-loot-check{grid-column:-2/-1!important;grid-row:1!important;justify-self:end!important;place-items:center end!important;width:18px!important;min-width:18px!important;max-width:18px!important;padding:0!important;margin:0!important}
 body :is(#content,#modal,.atlas-card-host) .vr-loot-list>.hideout-loot-row>label.vr-loot-check>.vr-loot-check-mark{width:18px!important;height:18px!important;justify-self:end!important}
 body :is(#content,#modal,.atlas-card-host) .vr-loot-list>.hideout-loot-row>label.vr-loot-check>input[type=checkbox]{left:-8px!important;right:-5px!important;width:31px!important}
+</style><style id="vr-floating-header-proportions-v2">
+@media(max-width:760px){
+ html[data-vr-header-mode=floating] body.collection-app>aside{
+  --vr-head-control:44px;--vr-head-gap:8px;--vr-head-inset:10px;
+  padding:9px var(--vr-head-inset)!important;border-radius:16px!important;
+  background:color-mix(in srgb,var(--bg) 97%,#8c5ac9)!important;
+ }
+ html[data-vr-header-mode=floating] body.collection-app>aside>.vr-brand-row{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  width:calc(100% - 2 * (var(--vr-head-control) + var(--vr-head-gap)))!important;
+  min-width:0!important;min-height:44px!important;gap:8px!important;
+ }
+ html[data-vr-header-mode=floating] body.collection-app>aside .vr-brand-row .vr-brand{
+  display:flex!important;align-items:center!important;flex:1 1 0%!important;width:auto!important;min-width:0!important;min-height:44px!important;overflow:hidden!important;
+ }
+ html[data-vr-header-mode=floating] body.collection-app>aside .vr-brand-row .vr-brand img{
+  display:block!important;width:100%!important;height:auto!important;max-width:224px!important;max-height:44px!important;object-fit:contain!important;object-position:left center!important;transform:none!important;
+ }
+ html[data-vr-header-mode=floating] body.collection-app>aside>.vr-brand-row .vr-rank-head{
+  flex:0 0 38px!important;width:38px!important;min-width:38px!important;height:44px!important;
+ }
+ html[data-vr-header-mode=floating] body.collection-app>aside>.vr-brand-row .vr-rank-head svg{
+  width:34px!important;height:38px!important;max-width:100%!important;transform:none!important;
+ }
+ html[data-vr-header-mode=floating] body.collection-app>aside>:is(#mobile-menu,#sync-open){border-radius:12px!important}
+ html[data-vr-header-mode=floating] body.collection-app>aside>#sync-open svg{width:24px!important;height:24px!important}
+ html[data-vr-header-mode=floating] body.collection-app>aside #mobile-menu .vr-menu-glyph{width:24px;height:24px}
+ html[data-vr-header-mode=floating] body.collection-app>aside #mobile-menu .vr-menu-glyph i{width:24px;height:2px;top:11px}
+ html[data-vr-header-mode=floating] body.collection-app>aside #mobile-menu .vr-menu-glyph i:nth-child(2){width:18px}
+ html[data-vr-header-mode=floating] body.collection-app>aside #mobile-menu:not([aria-expanded=true]) .vr-menu-glyph i:first-child{transform:translateY(-7px)}
+ html[data-vr-header-mode=floating] body.collection-app>aside #mobile-menu:not([aria-expanded=true]) .vr-menu-glyph i:last-child{transform:translateY(7px)}
+ html[data-vr-header-mode=floating] body.collection-app>aside>#main-nav{max-height:calc(100dvh - var(--vr-float-clearance) - 8px)!important}
+}
+@media(max-width:360px){
+ html[data-vr-header-mode=floating] body.collection-app>aside{--vr-head-gap:6px;--vr-head-inset:8px}
+ html[data-vr-header-mode=floating] body.collection-app>aside>.vr-brand-row{gap:5px!important}
+ html[data-vr-header-mode=floating] body.collection-app>aside>.vr-brand-row .vr-rank-head{flex-basis:34px!important;width:34px!important;min-width:34px!important}
+ html[data-vr-header-mode=floating] body.collection-app>aside>.vr-brand-row .vr-rank-head svg{width:30px!important;height:34px!important}
+}
 </style></body></html>
