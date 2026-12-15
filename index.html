@@ -3019,7 +3019,7 @@ function sheetFinish(id,cancel=false,e=null){
  if(action==='expand'){
   g.host.style.setProperty('--vr-sheet-expanded-height',g.max+'px');g.host.classList.add('vr-sheet-expanded');
  }
- if(action==='mini')setRouteMini(g.host,true);
+ if(action==='mini'){g.host.classList.remove('vr-sheet-dragging');g.host.style.removeProperty('--vr-sheet-drag-height');g.host.style.removeProperty('--vr-sheet-drag-offset');showFullRoute(g.host);}
   if(action==='normal')setRouteMini(g.host,false);
   if(action==='close'&&g.host.isConnected&&!g.host.hidden)closeSheetWithMotion(g.host,Math.max(0,Math.min(g.base,g.dy)));
  g.host.classList.remove('vr-sheet-dragging');g.host.style.removeProperty('--vr-sheet-drag-height');g.host.style.removeProperty('--vr-sheet-drag-offset');
@@ -5269,6 +5269,7 @@ body .vr-atlas-chain .vr-route-active-name{font-weight:650;color:var(--text);mar
 </style><style id="vr-route-overview-sheet">
 body .atlas-card-host .vr-route-controls{display:flex;gap:7px;min-width:0;margin:6px 0 8px}
 body .atlas-card-host .vr-route-controls>button{flex:1 1 0;min-width:0;min-height:34px;padding:5px 8px;border:1px solid var(--line);border-radius:9px;background:var(--control-bg,var(--panel));color:var(--text);font-size:12px;font-weight:650;white-space:normal}
+@media(max-width:760px){body .atlas-card-host .vr-route-controls{display:none!important}}
 body .atlas-card-host .vr-route-mini-panel{display:none}
 body.atlas-view #content .atlas-shell .atlas-card-host.vr-route-mini:not([hidden]):not(:modal){height:auto!important;min-height:0!important;max-height:none!important;overflow:hidden!important;padding:0!important}
 body.atlas-view #content .atlas-shell .atlas-card-host.vr-route-mini>article.find,body.atlas-view #content .atlas-shell .atlas-card-host.vr-route-mini>.atlas-card-top{display:none!important}
