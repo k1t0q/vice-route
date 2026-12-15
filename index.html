@@ -2084,7 +2084,7 @@ function vrShowSalonMap(cat,id=null){
  render();if(id)atlasOpen('find:'+id,true);
 }
 function focusAppearanceLocation(id){const f=mediaOwner('find',id);if(!f)return;const cat=f.catalogGroup||f.cat;if(!atlasSalonCategories.includes(cat)){navigateAtlas('find',id);return}vrShowSalonMap(cat,id)}
-function vrFocusRouteOrPoint(o,priorRoute){const route=activeSecretRoute();if(route&&route!==priorRoute&&window.VRShowFullRoute?.())return;if(route&&route===priorRoute&&window.VRKeepRouteOverview?.())return;atlasFocus(o)}
+function vrFocusRouteOrPoint(o,priorRoute){const route=activeSecretRoute();if(route&&route!==priorRoute){const host=$('.atlas-card-host');if(host)window.VRCollapseRouteSheet?.(host)}atlasFocus(o)}
 function atlasOpen(key,locate=true,fromSearch=false){const [requestedKind,requestedId]=key.split(':');const {kind,id}=vrAtlasRouteTarget(requestedKind,requestedId);key=kind+':'+id;const o=mediaOwner(kind,id);if(!o)return;if(!fromSearch)atlasSearchReturn=null;if(matchMedia('(max-width:760px)').matches&&atlasPanelOpen){atlasPanelOpen=false;atlasPanelSync()}if(kind==='gang'){history.replaceState(null,'','#atlas')}if(kind==='find'&&o.catalogActive){const m=o.catalogMap||o.map||o.onlineMap;history.replaceState(null,'',m&&Number.isFinite(m.x)&&Number.isFinite(m.y)?'#atlas/find/'+encodeURIComponent(id):'#atlas')}closeAtlasSearch();$('#search').blur();const priorRoute=activeSecretRoute();atlasSelection={kind,id,key};if((o.weaponShop||priorRoute!==activeSecretRoute())&&atlasController?.setPins){atlasRefresh();if(locate)vrFocusRouteOrPoint(o,priorRoute);return}atlasController?.select(key);for(const p of document.querySelectorAll('[data-atlas-pin]'))p.classList.toggle('is-selected',p.dataset.atlasPin===key);atlasShowCard();if(locate)vrFocusRouteOrPoint(o,priorRoute)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-vr-route-start],[data-atlas-route-start]');if(!b)return;const id=b.dataset.vrRouteStart||b.dataset.atlasRouteStart,first=G.secretRoutes?.[id]?.[0];if(first){e.preventDefault();navigateAtlas('find',first,b)}});
 function navigateAtlas(kind,id,source=null){const priorRoute=view==='atlas'?activeSecretRoute():null;({kind,id}=vrAtlasRouteTarget(kind,id));const o=mediaOwner(kind,id);if(!o)return;const m=o.catalogMap||o.map||o.onlineMap;if(!m||!Number.isFinite(m.x)||!Number.isFinite(m.y)){toast('Точная метка пока не подтверждена');return}const origin=vrCaptureAtlasOrigin(source);if($('#modal').open)$('#modal').close();if(view!=='atlas'){atlasSelection=null;setView('atlas',{atlasTrip:true});vrAtlasOrigin=origin}closeAtlasSearch();atlasSelection={kind,id,key:kind+':'+id};render();history.replaceState(null,'',kind==='find'&&o.catalogActive?'#atlas/find/'+encodeURIComponent(id):'#atlas');vrFocusRouteOrPoint(o,priorRoute)}
@@ -2882,8 +2882,6 @@ function syncRouteSheet(host){
  }
  window.VRCollapseRouteSheet=host=>setRouteMini(host,true);
  window.VRResetRouteSheet=()=>{vrRouteMiniId=null;vrRouteOverviewId=null;vrRouteOverviewScale=0;routeScrollPositions.clear()};
- window.VRShowFullRoute=()=>{const host=sel('.atlas-card-host');if(!host||!activeSecretRoute()||!atlasController)return false;showFullRoute(host);return true};
- window.VRKeepRouteOverview=()=>vrRouteOverviewId===activeSecretRoute()&&vrRouteMiniId===activeSecretRoute()&&Math.abs(Math.log((atlasController?.camera()?.scale||1)/vrRouteOverviewScale))<.2;
  function showFullRoute(host){
   const route=activeSecretRoute(),v=sel('.atlas-viewport');if(!route||!v||!atlasController||!host)return;
   const points=G.secretRoutes[route].map(id=>mediaOwner('find',id)).filter(Boolean).map(getMap).filter(m=>m&&Number.isFinite(m.x)&&Number.isFinite(m.y)).map(m=>({x:(m.x+16384)/8,y:(16384-m.y)/8}));if(!points.length)return;
@@ -3089,7 +3087,7 @@ function sheetFinish(id,cancel=false,e=null){
  if(action==='expand'){
   g.host.style.setProperty('--vr-sheet-expanded-height',g.max+'px');g.host.classList.add('vr-sheet-expanded');
  }
- if(action==='mini'){g.host.classList.remove('vr-sheet-dragging');g.host.style.removeProperty('--vr-sheet-drag-height');g.host.style.removeProperty('--vr-sheet-drag-offset');showFullRoute(g.host);}
+ if(action==='mini'){g.host.classList.remove('vr-sheet-dragging');g.host.style.removeProperty('--vr-sheet-drag-height');g.host.style.removeProperty('--vr-sheet-drag-offset');setRouteMini(g.host,true);}
   if(action==='normal')setRouteMini(g.host,false);
   if(action==='close'&&g.host.isConnected&&!g.host.hidden)closeSheetWithMotion(g.host,Math.max(0,Math.min(g.base,g.dy)));
  g.host.classList.remove('vr-sheet-dragging');g.host.style.removeProperty('--vr-sheet-drag-height');g.host.style.removeProperty('--vr-sheet-drag-offset');
