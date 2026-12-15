@@ -51,7 +51,7 @@ function iconImage(p,found=false,number=0,partial=false,stealth=false){
 }
 function create(opts){
  root.ViceMapCache?.start(opts.viewport);
- if(!gpuAvailable()){opts.viewport.dataset.renderer='leaflet';return legacy(opts)}
+ if(!gpuAvailable()){opts.viewport.dataset.renderer='leaflet';const result=legacy(opts);requestAnimationFrame(()=>root.dispatchEvent(new Event('vr-atlas-ready')));return result}
  const el=opts.viewport;let pins=opts.pins;let moving=false,hoverTimer=null,hoverPoint=null;let width=el.clientWidth,height=el.clientHeight;let selected=opts.selected,camera=constrainCamera(opts.camera||homeCamera(width,height),width,height),map,ready=false,dead=false,fallback,resize,tiles,protocol,M,stage,focusMarker,recovering=false,dark=!!opts.dark;
  el.dataset.renderer='webgl-loading';opts.plane.hidden=true;el.querySelector('.atlas-markers').hidden=true;
  stage=document.createElement('div');stage.className='atlas-gpu';stage.style.opacity='0';stage.style.background='transparent';el.style.backgroundImage=(dark?'linear-gradient(#0008,#0008),':'')+"url('"+asset('map/overview-low.webp')+"')";el.style.backgroundSize=(dark?'100% 100%,':'')+(4096*camera.scale)+'px '+(4096*camera.scale)+'px';el.style.backgroundPosition=(dark?'center,':'')+(width/2-camera.x*camera.scale)+'px '+(height/2-camera.y*camera.scale)+'px';el.style.backgroundRepeat='no-repeat';stage.setAttribute('aria-label','Интерактивная карта: перетаскивание и масштабирование');el.append(stage);
@@ -68,7 +68,7 @@ function create(opts){
  function cancelHover(){if(hoverTimer!==null)clearTimeout(hoverTimer);hoverTimer=null;hoverPoint=null}
  function queueHover(e){if(moving||!ready||!map)return;hoverPoint=e.point;if(hoverTimer!==null)return;hoverTimer=setTimeout(()=>{hoverTimer=null;const point=hoverPoint;hoverPoint=null;if(!point||moving||dead||!map||!ready)return;const cursor=map.queryRenderedFeatures(point,{layers:['selected','places']}).length?'pointer':'';const style=map.getCanvas().style;if(style.cursor!==cursor)style.cursor=cursor},50)}
  let revealTimer;function reveal(){if(dead||!stage)return;clearTimeout(revealTimer);stage.style.opacity='1';el.style.removeProperty('background-image');el.style.removeProperty('background-size');el.style.removeProperty('background-position');el.style.removeProperty('background-repeat')}function clean(){clearTimeout(revealTimer);el.style.removeProperty('background-image');el.style.removeProperty('background-size');el.style.removeProperty('background-position');el.style.removeProperty('background-repeat');cancelHover();resize?.disconnect();focusMarker?.remove();focusMarker=null;if(map){map.remove();map=null}tiles?.destroy();if(protocol)M.removeProtocol(protocol);stage?.remove()}
- function recover(){if(dead||fallback||recovering)return;recovering=true;camera=snapshot();clean();el.dataset.renderer='leaflet';fallback=legacy({...opts,pins,camera,selected,dark})}
+ function recover(){if(dead||fallback||recovering)return;recovering=true;camera=snapshot();clean();el.dataset.renderer='leaflet';fallback=legacy({...opts,pins,camera,selected,dark});root.dispatchEvent(new Event('vr-atlas-ready'))}
  loadLibrary().then(async lib=>{
   if(dead)return;M=lib;tiles=createTiles(opts);protocol='vice-map-'+Math.random().toString(36).slice(2);M.addProtocol(protocol,tiles.load);
   // Transparent sea fragments must not crossfade with opaque parent tiles.
@@ -91,7 +91,7 @@ function create(opts){
     map.addLayer({id:'places',type:'symbol',source:'places',layout:{'icon-image':['get','icon'],'icon-allow-overlap':true,'icon-ignore-placement':true}});
 
     map.addLayer({id:'selected',type:'symbol',source:'chosen',layout:{'icon-image':['get','icon'],'icon-allow-overlap':true,'icon-ignore-placement':true}});
-    ready=true;refreshFocus();setTheme(dark);opts.onCamera?.(snapshot());const showMap=()=>{el.dataset.renderer='webgl';reveal()};map.once('idle',showMap);revealTimer=setTimeout(showMap,2500);map.triggerRepaint();
+    ready=true;refreshFocus();setTheme(dark);opts.onCamera?.(snapshot());const showMap=()=>{if(dead||!map)return;el.dataset.renderer='webgl';reveal();root.dispatchEvent(new Event('vr-atlas-ready'))};map.once('idle',showMap);revealTimer=setTimeout(showMap,2500);map.triggerRepaint();
     map.on('click',e=>{const hits=map.queryRenderedFeatures([[e.point.x-12,e.point.y-12],[e.point.x+12,e.point.y+12]],{layers:['selected','places']}),keys=[...new Set(hits.map(f=>f.properties.key))];if(keys.length>1&&opts.onCluster)opts.onCluster(keys);else if(keys.length)opts.onOpen(keys[0])});
     map.on('mousemove',queueHover);map.on('mouseout',()=>{cancelHover();if(map)map.getCanvas().style.cursor=''});
    }catch(error){console.warn('GPU atlas fallback',error);recover()}
