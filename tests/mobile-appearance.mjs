@@ -21,6 +21,31 @@ try{
    assert.equal(q.cols.split(' ').length,2,'two columns');
   }
   assert.equal(media.length,0,'no hero media network requests on mobile');
+  // Run independently of the older map and modal assertions.
+  await page.locator('[data-appearance-mode="salons"]').click();
+  await page.locator('#content [data-tattoo-salon]').first().click();
+  const heroSheet=page.locator('#modal.vr-salon-dialog');
+  await heroSheet.waitFor({state:'visible'});
+  const switcher=heroSheet.locator('.vr-salon-heroes');
+  async function checkHeroGeometry(){
+   const b=await switcher.evaluate(n=>{const r=n.getBoundingClientRect(),[a,b]=[...n.querySelectorAll('button')].map(b=>b.getBoundingClientRect());return {width:r.width,aw:a.width,bw:b.width,ay:a.top,by:b.top,ah:a.height,bh:b.height,ar:a.right,bl:b.left}});
+   assert(Math.abs(b.aw-b.bw)<1,'equal width hero segments');
+   assert(Math.abs(b.ay-b.by)<1,'hero segments on same row');
+   assert.equal(b.ah,40);assert.equal(b.bh,40);
+   assert(b.bl>=b.ar&&b.aw+b.bw>=b.width-15,'segments fill switcher');
+  }
+  await checkHeroGeometry();
+  await switcher.evaluate(n=>n.dataset.testIdentity='original');
+  await switcher.locator('[data-tattoo-hero="lucia"]').click();
+  assert.equal(await switcher.getAttribute('data-hero'),'lucia');
+  assert.equal(await switcher.getAttribute('data-test-identity'),'original','switcher is not rebuilt on hero change');
+  await checkHeroGeometry();
+  await switcher.locator('[data-tattoo-hero="jason"]').click();
+  await heroSheet.locator('#close').click();
+  await heroSheet.waitFor({state:'hidden'});
+  await page.locator('[data-appearance-mode="catalog"]').click();
+  console.log('PASS horizontal salon hero geometry '+width+'x'+height);
+
   if(width===390){
    const item=page.locator('.appearance-item').first();
    await item.locator('button[data-appearance-item]').click();
