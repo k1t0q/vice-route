@@ -2315,19 +2315,24 @@ const oldFocus=atlasFocus;atlasFocus=function(o){if(!mobile()){oldFocus(o);retur
 let gesture=null,sheetSuppressClickUntil=0;
 function sheetStart(target,x,y,id){
  if(view!=='atlas'||!mobile())return;
- const header=target.closest('.atlas-card-host .atlas-card-top');
- if(!header||target.closest('button:not([data-vr-sheet]),a,input,select,textarea'))return;
- const host=header.closest('.atlas-card-host');
- if(!host||host.hidden)return;
- gesture={id,x,y,host,base:host.getBoundingClientRect().height,limit:host.closest('.atlas-shell').clientHeight,expanded:host.classList.contains('vr-sheet-expanded'),dy:0,active:false};
+ const host=target.closest('.atlas-card-host');
+ if(!host||host.hidden||!host.open)return;
+ const header=target.closest('.atlas-card-top'),expanded=host.classList.contains('vr-sheet-expanded');
+ if(header&&target.closest('button:not([data-vr-sheet]),a,input,select,textarea'))return;
+ // In the compact sheet, an upward content swipe expands the sheet before scrolling.
+ // Once expanded, leave content gestures to the browser (including horizontal galleries).
+ if(!header&&(expanded||target.closest('.vr-atlas-unified-actions,input,select,textarea,[contenteditable="true"]')))return;
+ const scroll=host.querySelector('.vr-sheet-scroll')||host;
+ gesture={id,x,y,host,base:host.getBoundingClientRect().height,limit:host.closest('.atlas-shell').clientHeight,expanded,body:!header,scroll,scrollStart:scroll.scrollTop,dy:0,active:false};
 }
 function sheetMove(x,y,id,e){
  const g=gesture;if(!g||g.id!==id)return;
  const dy=y-g.y,dx=x-g.x;
- if(!g.active){if(Math.abs(dy)<8&&Math.abs(dx)<8)return;if(Math.abs(dx)>Math.abs(dy)){sheetFinish(id,true);return}g.active=true;g.host.classList.add('vr-sheet-dragging')}
+ if(!g.active){if(Math.abs(dy)<8&&Math.abs(dx)<8)return;if(Math.abs(dx)>Math.abs(dy)||(g.body&&dy>=0)){sheetFinish(id,true);return}g.active=true;g.host.classList.add('vr-sheet-dragging')}
  if(e.cancelable)e.preventDefault();
- g.dy=dy;const max=g.limit*.91,min=g.expanded?g.limit*.68:Math.min(96,g.base);
- g.host.style.setProperty('--vr-sheet-drag-height',Math.max(min,Math.min(max,g.base-dy))+'px');
+ g.dy=g.body?Math.min(0,dy):dy;const max=g.limit*.91,min=g.body?g.base:g.expanded?g.limit*.68:Math.min(96,g.base);
+ g.host.style.setProperty('--vr-sheet-drag-height',Math.max(min,Math.min(max,g.base-g.dy))+'px');
+ if(g.body)g.scroll.scrollTop=g.scrollStart+Math.max(0,-g.dy-(max-g.base));
 }
 function sheetFinish(id,cancel=false,e=null){
  const g=gesture;if(!g||g.id!==id)return;gesture=null;
@@ -2335,7 +2340,7 @@ function sheetFinish(id,cancel=false,e=null){
  if(cancel||!g.active||!g.host.isConnected||g.host.hidden)return;
  sheetSuppressClickUntil=Date.now()+450;if(e?.cancelable)e.preventDefault();
  if(g.dy<=-32)g.host.classList.add('vr-sheet-expanded');
- else if(g.dy>=32){if(g.expanded)g.host.classList.remove('vr-sheet-expanded');else atlasDismissCard()}
+ else if(!g.body&&g.dy>=32){if(g.expanded)g.host.classList.remove('vr-sheet-expanded');else atlasDismissCard()}
 }
 document.addEventListener('touchstart',e=>{if(e.touches.length!==1){if(gesture)sheetFinish(gesture.id,true);return}const t=e.touches[0];sheetStart(e.target,t.clientX,t.clientY,'touch:'+t.identifier)},{capture:true,passive:true});
 document.addEventListener('touchmove',e=>{if(!gesture||!String(gesture.id).startsWith('touch:'))return;if(e.touches.length!==1){sheetFinish(gesture.id,true);return}const t=e.touches[0];sheetMove(t.clientX,t.clientY,'touch:'+t.identifier,e)},{capture:true,passive:false});
@@ -2345,7 +2350,7 @@ document.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.button
 document.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')sheetMove(e.clientX,e.clientY,e.pointerId,e)},true);
 document.addEventListener('pointerup',e=>{if(e.pointerType!=='touch'){sheetMove(e.clientX,e.clientY,e.pointerId,e);sheetFinish(e.pointerId,false,e)}},true);
 document.addEventListener('pointercancel',e=>{if(e.pointerType!=='touch')sheetFinish(e.pointerId,true)},true);
-document.addEventListener('click',e=>{if(Date.now()<sheetSuppressClickUntil&&e.target.closest('.atlas-card-top,[data-vr-sheet]')){e.preventDefault();e.stopImmediatePropagation()}},true);
+document.addEventListener('click',e=>{if(Date.now()<sheetSuppressClickUntil&&e.target.closest('.atlas-card-host')){e.preventDefault();e.stopImmediatePropagation()}},true);
 document.addEventListener('click',e=>{if(view!=='atlas')return;const b=e.target.closest('button');if(!b)return;
  if(b.hasAttribute('data-vr-sheet')){b.closest('.atlas-card-host')?.classList.toggle('vr-sheet-expanded');return}
  if(b.hasAttribute('data-vr-mobile-search')){if(document.body.classList.contains('vr-atlas-search-open')){dismissAtlasSearchPanel();return}document.body.classList.add('vr-atlas-search-open');b.setAttribute('aria-pressed','true');if(atlasPanelOpen){atlasPanelOpen=false;atlasPanelSync()}startAtlasSearch();sel('#search')?.focus();return}
@@ -3157,7 +3162,8 @@ body.atlas-view #content .atlas-card-host .vr-atlas-sheet-handle{width:110px!imp
 @media(max-width:760px){
 body.atlas-view #content .atlas-shell .atlas-card-host:not([hidden]):not(:modal){height:68%!important;max-height:68%!important;transition:height .23s ease,max-height .23s ease}
 body.atlas-view #content .atlas-shell .atlas-card-host.vr-sheet-expanded:not([hidden]):not(:modal){height:91%!important;max-height:91%!important}
-body.atlas-view #content .atlas-shell .atlas-card-host.vr-sheet-dragging:not([hidden]):not(:modal){height:var(--vr-sheet-drag-height)!important;max-height:var(--vr-sheet-drag-height)!important;transition:none!important}
+body.atlas-view #content .atlas-shell .atlas-card-host.vr-sheet-dragging:not([hidden]):not(:modal),body.atlas-view #content .atlas-shell .atlas-card-host.vr-sheet-layout.vr-sheet-dragging:not([hidden]):not(:modal),body.atlas-view #content .atlas-shell .atlas-card-host.vr-sheet-layout.vr-sheet-expanded.vr-sheet-dragging:not([hidden]):not(:modal){height:var(--vr-sheet-drag-height)!important;max-height:var(--vr-sheet-drag-height)!important;transition:none!important}
+body.atlas-view #content .atlas-card-host .vr-sheet-scroll{overscroll-behavior-y:contain;touch-action:pan-x pan-y}
 body.atlas-view #content .atlas-card-host .atlas-card-top{touch-action:none;user-select:none;-webkit-user-select:none}
 body.atlas-view #content .atlas-card-host .vr-atlas-sheet-handle{width:110px!important;height:32px!important;min-height:32px!important;touch-action:none}
 body.atlas-view #filters .vr-filter-head:before{top:14px;left:50%;transform:translateX(-50%);width:34px;height:4px;border-radius:9px;background:var(--muted,#888);opacity:1}
