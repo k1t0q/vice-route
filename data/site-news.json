@@ -3,6 +3,28 @@
   "updated": "2026-12-15",
   "entries": [
     {
+      "kind": "secret",
+      "title": "Секреты и инструкции",
+      "summary": "Уточнено: Президентские бункеры и танк",
+      "view": "secrets",
+      "date": "2026-12-15",
+      "id": "auto-56f2d1ff892cc5e1"
+    },
+    {
+      "kind": "map",
+      "title": "Изменения карты",
+      "summary": "Новых меток: 2 · Уточнено: 2",
+      "points": [
+        "tank",
+        "coldwar",
+        "bunker-jose-memorial",
+        "bunker-jose-apartment"
+      ],
+      "view": "atlas",
+      "date": "2026-12-15",
+      "id": "auto-777d5cd64c7cdd19"
+    },
+    {
       "id": "20261215-research-tourist-camera",
       "date": "2026-12-15",
       "kind": "secret",
@@ -373,14 +395,14 @@
         "group": "Машины",
         "x": -5702,
         "y": -1630,
-        "hash": "54d107c93ae43d67"
+        "hash": "13a6364248f81bc3"
       },
       "coldwar": {
         "name": "556 «Холодная война»",
         "group": "Оружие в мире",
         "x": -5698,
         "y": -1572,
-        "hash": "924201f1adb4be02"
+        "hash": "72750bdf8b2dd66d"
       },
       "monty": {
         "name": "1922 Монти",
@@ -3987,6 +4009,20 @@
         "y": -1220,
         "hash": "f85c5254e8f2a45a"
       },
+      "bunker-jose-memorial": {
+        "name": "Хосе Бермудес — начало цепочки",
+        "group": "Секреты и бонусы",
+        "x": -364,
+        "y": -84,
+        "hash": "1127360f1def0620"
+      },
+      "bunker-jose-apartment": {
+        "name": "Квартира Хосе — собрать улики",
+        "group": "Секреты и бонусы",
+        "x": -1163,
+        "y": -220,
+        "hash": "4d0bb77772c53806"
+      },
       "thrax-tag-7": {
         "name": "Метка №1 — Positano Towers",
         "group": "Секреты и бонусы",
@@ -4229,7 +4265,7 @@
       },
       "secret-bunker": {
         "name": "Президентские бункеры и танк",
-        "hash": "e1dd87bdc3cb73f2"
+        "hash": "1b70d81c8a0f7461"
       },
       "secret-crab": {
         "name": "Крабовая станция: три замка",
