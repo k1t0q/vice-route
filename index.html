@@ -4737,7 +4737,11 @@ body.collection-app>aside #sync-open[data-status=syncing] svg{animation:vrSyncSp
   min-height:0!important;margin:0!important;padding:0!important;z-index:1!important;box-sizing:border-box!important
  }
  html[data-vr-header-mode=floating] body.atlas-view.collection-app:not(.vr-atlas-full-mobile) .atlas-shell{--atlas-overlay-top:var(--vr-float-clearance)}
- html[data-vr-header-mode=floating] body.atlas-view.collection-app:not(.vr-atlas-full-mobile) .atlas-shell :is(.atlas-toolbox,.vr-map-tools,.atlas-caption){top:var(--vr-float-clearance)!important}
+ html[data-vr-header-mode=floating] body.atlas-view.collection-app:not(.vr-atlas-full-mobile) .atlas-shell :is(.atlas-toolbox,.atlas-caption){top:var(--vr-float-clearance)!important}
+ html[data-vr-header-mode=floating] body.atlas-view.collection-app:not(.vr-atlas-full-mobile) .atlas-shell .atlas-caption{left:var(--vr-float-edge)!important}
+ html[data-vr-header-mode=floating] body.atlas-view.collection-app:not(.vr-atlas-full-mobile) .atlas-shell .atlas-toolbox{right:var(--vr-float-edge)!important}
+ html[data-vr-header-mode=floating] body.atlas-view.collection-app:not(.vr-atlas-full-mobile) .atlas-shell .atlas-toolbox .atlas-controls{top:100%!important;right:0!important;gap:0!important;padding:2px!important}
+ html[data-vr-header-mode=floating] body.atlas-view.collection-app:not(.vr-atlas-full-mobile) .atlas-shell .atlas-toolbox .atlas-controls button{margin:0!important}
  html[data-vr-header-mode=floating] body.atlas-view.collection-app:not(.vr-atlas-full-mobile) .atlas-shell .vr-region-indicator{top:calc(var(--vr-float-clearance) + 46px)!important}
  html[data-vr-header-mode=floating] body.atlas-view.collection-app:not(.vr-atlas-full-mobile)>main>.toolbar{top:var(--vr-float-clearance)!important}
  html[data-vr-header-mode=floating] body.atlas-view.collection-app:not(.vr-atlas-full-mobile):not(.vr-mobile-menu-open):has(.atlas-card-host.vr-sheet-expanded:not([hidden]))>aside,
