@@ -3437,8 +3437,9 @@ body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-gri
  }
  function makeDialog(card){
   const template=card.querySelector(':scope>template.vr-catalog-detail');if(!template)return null;
-  const dialog=el('dialog','vr-catalog-dialog'),panel=el('div','vr-catalog-panel'),head=el('header','vr-catalog-head'),title=el('h3',''),close=el('button','vr-catalog-close willie-close'),scroll=el('div','vr-secret-back-scroll vr-catalog-scroll');
+  const dialog=el('dialog','vr-catalog-dialog'),panel=el('div','vr-catalog-panel'),head=el('header','vr-catalog-head'),title=el('h3',''),close=el('button','vr-catalog-close'),scroll=el('div','vr-secret-back-scroll vr-catalog-scroll');
   const name=card.querySelector('.vr-start-copy h3')?.textContent||'Подробнее';
+  if(card.classList.contains('vr-willie-start'))dialog.classList.add('vr-catalog-photo');
   title.textContent=name;dialog.setAttribute('aria-label',name);close.type='button';close.setAttribute('aria-label','Закрыть');close.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
   head.append(title,close);const fragment=template.content.cloneNode(true),full=fragment.querySelector('article');
   if(full){full.querySelector(':scope>h3')?.remove();scroll.append(...full.childNodes)}else scroll.append(fragment);
@@ -3448,26 +3449,27 @@ body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-gri
   close.addEventListener('click',()=>dismiss(card));dialog.addEventListener('cancel',e=>{e.preventDefault();dismiss(card)});dialog.addEventListener('click',e=>{if(e.target===dialog)dismiss(card)});
   scroll.addEventListener('scroll',()=>{if(dialog.open)positions.set(card.dataset.flipKey,scroll.scrollTop)},{passive:true});return dialog;
  }
- function motion(dialog,card,reverse){
-  for(const running of dialog.getAnimations?.()||[])running.cancel();
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!dialog.animate)return null;
-  const a=card.getBoundingClientRect(),b=dialog.getBoundingClientRect();if(!a.width||!a.height||!b.width||!b.height)return null;
+ function motion(dialog,card,reverse,sourceRect){
+  const panel=dialog.querySelector('.vr-catalog-panel');if(!panel)return null;
+  for(const running of panel.getAnimations?.()||[])running.cancel();
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!panel.animate)return null;
+  const a=sourceRect||card.getBoundingClientRect(),b=panel.getBoundingClientRect();if(!a.width||!a.height||!b.width||!b.height)return null;
   const dx=a.left+a.width/2-b.left-b.width/2,dy=a.top+a.height/2-b.top-b.height/2;
   const small={transform:'perspective(1200px) translate3d('+dx+'px,'+dy+'px,0) scale('+a.width/b.width+','+a.height/b.height+') rotateY(-12deg)',opacity:.78},large={transform:'perspective(1200px) translate3d(0,0,0) scale(1) rotateY(0deg)',opacity:1};
-  return dialog.animate(reverse?[large,small]:[small,large],{duration:reverse?220:280,easing:'cubic-bezier(.22,.75,.22,1)',fill:'both'});
+  return panel.animate(reverse?[large,small]:[small,large],{duration:reverse?260:340,easing:'cubic-bezier(.22,.75,.22,1)',fill:'both'});
  }
  function open(card,animate=true){
   if(!card?.isConnected||!card.querySelector(':scope>template.vr-catalog-detail'))return;
   if(active?.isConnected&&active!==card)dismiss(active,false);
   let dialog=card.querySelector(':scope>dialog.vr-catalog-dialog');if(!dialog)dialog=makeDialog(card);if(!dialog||dialog.open)return;
   active=card;card.classList.add('is-flipped');flipped.clear();flipped.add(card.dataset.flipKey);persist();
-  dialog.showModal();const sc=dialog.querySelector('.vr-catalog-scroll');if(sc)sc.scrollTop=positions.get(card.dataset.flipKey)||0;
-  if(animate){const a=motion(dialog,card,false);if(a)a.onfinish=()=>a.cancel()}
+  const sourceRect=card.getBoundingClientRect();dialog.showModal();const sc=dialog.querySelector('.vr-catalog-scroll');if(sc)sc.scrollTop=positions.get(card.dataset.flipKey)||0;
+  if(animate){const a=motion(dialog,card,false,sourceRect);if(a)a.onfinish=()=>a.cancel()}
  }
  function dismiss(card,animate=true){
   const dialog=card.querySelector(':scope>dialog.vr-catalog-dialog');if(!dialog?.open||dialog.dataset.closing)return;dialog.dataset.closing='1';const key=card.dataset.flipKey;
   function finish(){if(dialog.open)dialog.close();dialog.remove();card.classList.remove('is-flipped');flipped.delete(key);positions.delete(key);persist();if(active===card)active=null;if(card.isConnected)card.focus({preventScroll:true})}
-  const a=animate?motion(dialog,card,true):null;if(a)a.onfinish=finish;else finish();
+  const a=animate?motion(dialog,card,true):null;if(a){a.onfinish=finish;dialog.classList.add('vr-catalog-closing')}else finish();
  }
  function refresh(){if(frame)cancelAnimationFrame(frame);frame=0;if(!document.body.classList.contains('secrets-view')){active=null;return}if(active&&!active.isConnected)active=null;
   for(const grid of host.querySelectorAll(selector))for(const card of [...grid.children])if(card.matches('article.find,article.patch-card'))prepare(card);
@@ -5675,4 +5677,67 @@ body.appearance-view #content .vr-appearance-filters :is(.vr-appearance-zone,.ap
 body.appearance-view #content .vr-appearance-filters>:is(.appearance-favorite-toggle,.vr-appearance-map-icon){height:44px!important;min-height:44px!important;max-height:44px!important;align-self:center!important}
 body.appearance-view #content .vr-salon-filters>.appearance-local-search{flex:1 1 100%!important}
 @media(max-width:360px){body.appearance-view #content .appearance-catalog-controls>.vr-appearance-filters{gap:4px!important}body.appearance-view #content .vr-appearance-filters>.appearance-local-search{padding:0 6px!important;gap:5px!important}body.appearance-view #content .vr-appearance-filters>.vr-appearance-zone,body.appearance-view #content .vr-appearance-filters>.appearance-picker>summary{padding:0 6px!important}}
+</style><style id="vr-catalog-dialog-content-fix">
+/* Intrinsic-height content must not use the fixed-size flip-card's zero flex basis. */
+body.secrets-view #content dialog.vr-catalog-dialog[open]{
+ display:block!important;width:min(680px,calc(100vw - 24px))!important;
+ height:auto!important;min-height:0!important;max-height:none!important;
+ padding:0!important;border:0!important;background:transparent!important;
+ overflow:visible!important;box-shadow:none!important;
+}
+body.secrets-view #content dialog.vr-catalog-dialog .vr-catalog-panel{
+ display:block!important;width:100%!important;height:auto!important;min-height:0!important;
+ max-height:calc(100dvh - 32px)!important;box-sizing:border-box!important;
+ padding:12px!important;border:1px solid var(--line)!important;border-radius:14px!important;
+ background:var(--panel)!important;color:var(--text)!important;overflow:hidden!important;
+ transform-origin:center center;box-shadow:0 12px 40px #0005;
+}
+body.secrets-view #content dialog.vr-catalog-dialog .vr-catalog-head{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ gap:10px!important;min-height:34px!important;margin:0 0 10px!important;padding:0 0 9px!important;
+ background:transparent!important;
+}
+body.secrets-view #content dialog.vr-catalog-dialog .vr-catalog-scroll{
+ display:flex!important;flex:0 1 auto!important;flex-direction:column!important;
+ height:auto!important;min-height:0!important;max-height:calc(100dvh - 118px)!important;
+ width:100%!important;overflow-y:auto!important;overflow-x:hidden!important;
+ overscroll-behavior:contain!important;gap:10px!important;padding:0 0 4px!important;
+}
+body.secrets-view #content dialog.vr-catalog-dialog .vr-catalog-scroll>*{
+ flex:0 0 auto!important;min-width:0!important;max-width:100%!important;
+}
+body.secrets-view #content dialog.vr-catalog-dialog .vr-catalog-scroll>.vr-willie-large{
+ display:block!important;width:100%!important;height:auto!important;
+ aspect-ratio:auto!important;max-height:min(72dvh,700px)!important;object-fit:contain!important;
+ margin:0!important;background:var(--bg)!important;border-radius:8px!important;
+}
+body.secrets-view #content dialog.vr-catalog-dialog .vr-catalog-scroll :is(.stat-photo,.photo-gallery){
+ width:100%!important;height:auto!important;max-height:none!important;min-height:0!important;overflow:visible!important;
+}
+body.secrets-view #content dialog.vr-catalog-dialog .vr-catalog-scroll :is(.stat-photo,.photo-gallery) img{
+ display:block!important;width:100%!important;height:auto!important;max-height:48dvh!important;object-fit:contain!important;
+}
+body.secrets-view #content dialog.vr-catalog-dialog .vr-catalog-close{
+ position:relative!important;inset:auto!important;box-sizing:border-box!important;display:grid!important;place-items:center!important;
+ flex:0 0 var(--vr-close-size,34px)!important;width:var(--vr-close-size,34px)!important;height:var(--vr-close-size,34px)!important;
+ min-width:var(--vr-close-size,34px)!important;max-width:var(--vr-close-size,34px)!important;
+ min-height:var(--vr-close-size,34px)!important;max-height:var(--vr-close-size,34px)!important;
+ padding:0!important;margin:0!important;border:0!important;border-radius:50%!important;
+ background:var(--control-bg,var(--panel))!important;color:var(--text)!important;box-shadow:none!important;
+ font-size:0!important;line-height:1!important;transition:opacity .15s ease,scale .15s ease;
+}
+body.secrets-view #content dialog.vr-catalog-dialog .vr-catalog-close>svg{display:none!important}
+body.secrets-view #content dialog.vr-catalog-dialog .vr-catalog-close::before,
+body.secrets-view #content dialog.vr-catalog-dialog .vr-catalog-close::after{
+ content:""!important;display:block!important;grid-area:1/1;width:15px;height:2px;border-radius:2px;background:currentColor;transform:rotate(45deg);pointer-events:none;
+}
+body.secrets-view #content dialog.vr-catalog-dialog .vr-catalog-close::after{transform:rotate(-45deg)}
+body.secrets-view #content dialog.vr-catalog-dialog .vr-catalog-close:active{scale:.95;opacity:.8}
+body.secrets-view #content dialog.vr-catalog-dialog::backdrop{background:rgba(0,0,0,.68)!important;backdrop-filter:none!important}
+@media(prefers-reduced-motion:no-preference){
+ body.secrets-view #content dialog.vr-catalog-dialog[open]::backdrop{animation:vrCatalogBackdropIn .34s ease both}
+ body.secrets-view #content dialog.vr-catalog-dialog.vr-catalog-closing::backdrop{animation:vrCatalogBackdropOut .26s ease both}
+}
+@keyframes vrCatalogBackdropIn{from{opacity:0}to{opacity:1}}
+@keyframes vrCatalogBackdropOut{from{opacity:1}to{opacity:0}}
 </style></body></html>
