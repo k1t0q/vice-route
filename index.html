@@ -4699,8 +4699,8 @@ body.collection-app>aside #sync-open[data-status=syncing] svg{animation:vrSyncSp
  body.collection-app>aside{--vr-head-control:38px;--vr-head-gap:6px;--vr-head-inset:10px;background:linear-gradient(112deg,var(--bg),color-mix(in srgb,var(--bg) 94%,#8c5ac9))!important;min-height:56px!important;padding:8px var(--vr-head-inset)!important;border-bottom:0!important}
  body.collection-app>aside::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,#ed398f 0%,#a275dc 68%,color-mix(in srgb,#a275dc 15%,var(--line)) 100%);pointer-events:none}
  body.collection-app>aside>.vr-brand-row{width:calc(100% - 2 * (var(--vr-head-control) + var(--vr-head-gap)))!important;gap:8px!important;min-height:40px!important}
- body.collection-app>aside>.vr-brand-row .vr-rank-head{flex:0 0 32px!important;width:32px!important;height:38px!important}
- body.collection-app>aside>.vr-brand-row .vr-rank-head svg{width:30px!important;height:36px!important}
+ body.collection-app>aside>.vr-brand-row .vr-rank-head{flex:0 0 32px!important;width:32px!important;height:40px!important;align-self:center;display:grid;place-items:center;line-height:0;margin:0!important;padding:0!important}
+ body.collection-app>aside>.vr-brand-row .vr-rank-head svg{display:block;width:36px!important;height:40px!important;max-width:none!important;align-self:center;justify-self:center;transform:translateY(-1px)}
  body.collection-app>aside .vr-brand-row .vr-brand img{max-height:46px!important;max-width:100%!important;transform:translateY(-2px) scale(1.05)}
  body.collection-app>aside>:is(#mobile-menu,#sync-open){background:color-mix(in srgb,var(--panel) 91%,#9b72dc)!important;border-color:color-mix(in srgb,var(--line) 75%,#9b72dc)!important;border-radius:10px!important}
  body.collection-app>aside>#mobile-menu{color:var(--control-accent,#b9a2eb)!important}
