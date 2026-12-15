@@ -2735,8 +2735,9 @@ function syncSheetLayout(host){
  const existing=a.querySelector(':scope>.vr-sheet-scroll');
  if(!mobile()){
   if(existing){const top=existing.querySelector(':scope>.atlas-card-top');if(top)host.prepend(top);const hero=existing.querySelector(':scope>.vr-sheet-lead-photo');if(hero){hero.classList.remove('vr-sheet-lead-photo');const original=existing.querySelector('.vr-sheet-photo-origin');if(original)original.replaceWith(hero)}existing.replaceWith(...existing.childNodes)}
-  host.classList.remove('vr-sheet-layout','vr-sheet-hero');vrPolishMapCard(host,a);return
+  host.classList.remove('vr-sheet-layout','vr-sheet-hero');vrPolishMapCard(host,a);const lead=[...a.children].find(n=>n.matches('.photo-gallery,.stat-photo')&&n.querySelector('img'));if(lead){lead.classList.add('vr-desktop-lead-photo');const nav=lead.nextElementSibling?.matches('.vr-photo-nav')?lead.nextElementSibling:null;a.prepend(lead);if(nav)lead.after(nav)}return
  }
+ a.querySelectorAll('.vr-desktop-lead-photo').forEach(n=>n.classList.remove('vr-desktop-lead-photo'));
  let scroll=existing;
  if(!scroll){const footer=a.querySelector(':scope>.vr-atlas-unified-actions');scroll=document.createElement('div');scroll.className='vr-sheet-scroll';for(const n of [...a.children])if(n!==footer)scroll.append(n);a.prepend(scroll)}
  let hero=scroll.querySelector(':scope>.vr-sheet-lead-photo');
@@ -4835,4 +4836,14 @@ body.atlas-view #content .atlas-card-host article.find button.vr-related-card-li
 @media(hover:hover) and (pointer:fine){body.atlas-view #content .atlas-card-host article.find button.vr-related-card-link:hover{border-color:var(--control-accent,#b9a2eb)!important}}
 @media(max-width:760px){body.atlas-view #content .atlas-card-host article.find button.vr-related-card-link .vr-related-card-copy strong{font-size:15px!important}body.atlas-view #content .atlas-card-host article.find button.vr-related-card-link .vr-related-card-copy small{font-size:12px!important}}
 @media(prefers-reduced-motion:reduce){body.atlas-view #content .atlas-card-host article.find button.vr-related-card-link{transition:none!important}}
-</style><style id="vr-stealth-map-badge">.atlas-pin.hideout.is-stealth .vr-stealth-pin-flame svg path+path{fill:#272131}body .atlas-pin.hideout.is-stealth:not(.is-found) .atlas-pin-icon{filter:none;opacity:1}#site-updated-label{display:inline-block;min-height:1em}</style></body></html>
+</style><style id="vr-stealth-map-badge">.atlas-pin.hideout.is-stealth .vr-stealth-pin-flame svg path+path{fill:#272131}body .atlas-pin.hideout.is-stealth:not(.is-found) .atlas-pin-icon{filter:none;opacity:1}#site-updated-label{display:inline-block;min-height:1em}</style><style id="vr-desktop-map-photo"> 
+@media(min-width:761px){
+body.atlas-view #content .atlas-shell .atlas-card-host article.find>.vr-desktop-lead-photo{position:relative;display:block;margin:0 -16px 10px!important;width:calc(100% + 32px)!important;max-width:none!important}
+body.atlas-view #content .atlas-shell .atlas-card-host article.find>.vr-desktop-lead-photo.vr-photo-swipe{display:flex!important}
+body.atlas-view #content .atlas-shell .atlas-card-host .vr-desktop-lead-photo .item-photo{margin:0!important;padding:0!important;border:0!important;background:none!important}
+body.atlas-view #content .atlas-shell .atlas-card-host .vr-desktop-lead-photo .photo-open{position:relative;display:block;width:100%!important;padding:0!important;border:0!important;border-radius:0!important;aspect-ratio:2/1!important;overflow:hidden}
+body.atlas-view #content .atlas-shell .atlas-card-host .vr-desktop-lead-photo img{display:block;width:100%!important;height:auto!important;aspect-ratio:2/1!important;max-height:none!important;object-fit:cover!important;border-radius:0!important}
+body.atlas-view #content .atlas-shell .atlas-card-host .vr-desktop-lead-photo .photo-open:after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,transparent 50%,var(--panel) 100%);pointer-events:none}
+body.atlas-view #content .atlas-shell .atlas-card-host .vr-desktop-lead-photo figcaption{padding:0 16px!important}
+}
+</style></body></html>
