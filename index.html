@@ -3560,4 +3560,21 @@ body.atlas-view #content .atlas-shell .atlas-caption.route-active strong{white-s
  body.atlas-view #content .atlas-card-host.vr-sheet-layout.vr-sheet-hero .vr-sheet-scroll>.atlas-card-top .vr-atlas-sheet-handle:after{background:#e2e0e5!important}
  body.atlas-view #content .atlas-card-host.vr-sheet-layout.vr-sheet-hero .vr-sheet-scroll>.atlas-card-top .atlas-close-button>svg{width:19px!important;height:19px!important;display:block!important}
 }
+</style>
+<style id="vr-atlas-unified-close-button">
+/* Every map card uses the same circular toolbar controls, with or without a cover photo. */
+body.atlas-view #content .atlas-shell .atlas-card-host .atlas-card-top :is(button.atlas-close-button,.vr-sheet-tools>button){
+ display:grid!important;place-items:center!important;box-sizing:border-box!important;flex:0 0 34px!important;
+ width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;max-width:34px!important;max-height:34px!important;
+ aspect-ratio:1/1!important;margin:0!important;padding:0!important;border-radius:50%!important;border:1px solid var(--line)!important;
+ background:var(--control-bg,var(--panel))!important;color:var(--text)!important;line-height:1!important;transform:none!important;align-self:center!important;
+}
+body.atlas-view #content .atlas-shell .atlas-card-host .atlas-card-top :is(button.atlas-close-button,.vr-sheet-tools>button)>svg{
+ display:block!important;flex:none!important;width:19px!important;height:19px!important;min-width:19px!important;min-height:19px!important;max-width:19px!important;max-height:19px!important;margin:0!important;padding:0!important;
+}
+@media(max-width:760px){
+ body.atlas-view #content .atlas-shell .atlas-card-host.vr-sheet-hero .atlas-card-top :is(button.atlas-close-button,.vr-sheet-tools>button){
+ background:#141319c7!important;color:#fff!important;border-color:#ffffff30!important;
+ }
+}
 </style></body></html>
