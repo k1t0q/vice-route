@@ -4589,7 +4589,7 @@ body.collection-app>aside #sync-open[data-status=syncing] svg{animation:vrSyncSp
   top:calc(var(--vr-float-height) + 6px)!important;border:1px solid var(--line)!important;border-radius:14px!important;padding:9px!important;
   box-shadow:0 10px 24px #0004!important;
  }
- html[data-vr-header-mode=floating] body.collection-app:not(.atlas-view):not(.appearance-view).vr-float-hidden:not(.vr-mobile-menu-open)>aside:not(:focus-within){translate:0 calc(-100% - 12px);opacity:0;pointer-events:none}
+ /* The floating header remains visible during ordinary page scrolling. */
  /* In map view, the map extends behind the header without moving the map controls into it. */
  html[data-vr-header-mode=floating] body.atlas-view.collection-app:not(.vr-atlas-full-mobile)>aside{
   position:fixed!important;top:var(--vr-float-top)!important;bottom:auto!important;left:var(--vr-float-edge)!important;right:var(--vr-float-edge)!important;
@@ -4607,28 +4607,7 @@ body.collection-app>aside #sync-open[data-status=syncing] svg{animation:vrSyncSp
  html[data-vr-header-mode=floating] body.atlas-view.collection-app:not(.vr-atlas-full-mobile):not(.atlas-panel-closed):not(.vr-mobile-menu-open)>aside{opacity:0;pointer-events:none;translate:0 -110%}
 }
 @media(max-width:760px) and (prefers-reduced-motion:reduce){html[data-vr-header-mode=floating] body.collection-app>aside{transition:none!important}}
-</style><script id="vr-floating-header-controller-v1">
-(function(){
- const root=document.documentElement,body=document.body,aside=document.querySelector('aside'),main=document.querySelector('main');
- const mq=matchMedia('(max-width:760px)');let lastTarget=null,lastY=0,delta=0;
- function reveal(){if(body.classList.contains('vr-float-hidden'))body.classList.remove('vr-float-hidden');delta=0}
- function reset(){lastTarget=null;lastY=0;reveal()}
- function enabled(){return mq.matches&&root.dataset.vrHeaderMode==='floating'}
- function onScroll(e){
-  if(!enabled()||body.matches('.atlas-view,.appearance-view,.vr-mobile-menu-open')||document.querySelector('dialog[open]')){reveal();return}
-  const el=e.target===document?document.scrollingElement:e.target;
-  if(!el||!(el===document.scrollingElement||el===main||el===document.getElementById('content')))return;
-  const y=Math.max(0,el.scrollTop||0);if(el!==lastTarget){lastTarget=el;lastY=y;delta=0;return}
-  const dy=y-lastY;lastY=y;if(y<24){reveal();return}if(Math.sign(delta)!==Math.sign(dy))delta=0;delta+=dy;
-  if(delta>28&&y>90){if(!body.classList.contains('vr-float-hidden'))body.classList.add('vr-float-hidden')}else if(delta< -12)reveal();
- }
- document.addEventListener('scroll',onScroll,{capture:true,passive:true});window.addEventListener('scroll',onScroll,{passive:true});
- aside.addEventListener('focusin',reveal);window.addEventListener('hashchange',reset);
- let section='';new MutationObserver(()=>{const next=[...body.classList].filter(c=>/^(atlas|appearance|missions|secrets|news|achievements)-view$/.test(c)).join('');if(next!==section){section=next;reset()}if(body.classList.contains('vr-mobile-menu-open')&&body.classList.contains('vr-float-hidden'))reveal()}).observe(body,{attributes:true,attributeFilter:['class']});
- new MutationObserver(reset).observe(root,{attributes:true,attributeFilter:['data-vr-header-mode']});mq.addEventListener?.('change',reset);
- // Header height is a fixed CSS token; never derive its own minimum height from its rendered size.
-})();
-</script><style id="vr-salon-map-photo-fix-v1">
+</style><style id="vr-salon-map-photo-fix-v1">
 body .vr-sheet-photo-dialog>.vr-sheet-photo-close{position:absolute!important;top:max(14px,env(safe-area-inset-top))!important;right:max(14px,env(safe-area-inset-right))!important;display:block!important;isolation:isolate}
 body .vr-sheet-photo-dialog>.vr-sheet-photo-close::before,body .vr-sheet-photo-dialog>.vr-sheet-photo-close::after{position:absolute!important;top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;margin:0!important;grid-area:auto!important;transform-origin:center!important;transform:translate(-50%,-50%) rotate(45deg)!important}
 body .vr-sheet-photo-dialog>.vr-sheet-photo-close::after{transform:translate(-50%,-50%) rotate(-45deg)!important}
