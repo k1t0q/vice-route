@@ -1394,6 +1394,7 @@ function vrPref(key,fallback){try{return JSON.parse(localStorage.getItem('vr-ui-
 function vrSetPref(key,value){try{localStorage.setItem('vr-ui-v2:'+key,JSON.stringify(value))}catch{}}
 function vrFlipSet(section){const saved=vrPref('flipped:'+section,[]);return new Set(Array.isArray(saved)?saved.filter(x=>typeof x==='string'):[])}
 function vrSaveFlipSet(section,flipped){vrSetPref('flipped:'+section,[...flipped])}
+window.VRFlipSet=vrFlipSet;window.VRSaveFlipSet=vrSaveFlipSet;
 let missionLayout=vrPref('mission-layout','cards')==='list'?'list':'cards',achievementFilter='all';
 let missionFocusMode=false;vrSetPref('mission-focus',false);
 document.body.classList.remove('vr-sidebar-collapsed');for(const b of document.querySelectorAll('nav .nav')){const name=b.querySelector('span')?.textContent;if(name){b.setAttribute('aria-label',name);b.title=name}}
@@ -2554,10 +2555,10 @@ body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-gri
 (function(){
  const host=document.getElementById('content');if(!host)return;
  const selector='.secret-chain-grid,.secret-index-grid,.glitch-grid';
- const flipped=vrFlipSet('secrets'),positions=new Map();let frame=0;
+ const flipped=window.VRFlipSet('secrets'),positions=new Map();let frame=0;
  const el=(tag,cls)=>{const n=document.createElement(tag);n.className=cls;return n};
  function turn(label){const b=el('button','vr-secret-turn');b.type='button';b.dataset.secretFlip='';b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M6 8a7 7 0 0 1 12-2l2 6M4 12l2 6a7 7 0 0 0 12-2"/></svg><span>'+label+'</span>';return b}
- function setFace(card,on,focus=false){card.classList.toggle('is-flipped',on);const front=card.querySelector('.vr-secret-front'),back=card.querySelector('.vr-secret-back');front.inert=on;back.inert=!on;front.setAttribute('aria-hidden',String(on));back.setAttribute('aria-hidden',String(!on));if(on){flipped.add(card.dataset.flipKey);const scroll=back.querySelector('.vr-secret-back-scroll');if(scroll)scroll.scrollTop=positions.get(card.dataset.flipKey)||0}else{flipped.delete(card.dataset.flipKey);positions.delete(card.dataset.flipKey);}vrSaveFlipSet('secrets',flipped);if(focus)(on?back:front).querySelector('[data-secret-flip]')?.focus({preventScroll:true})}
+ function setFace(card,on,focus=false){card.classList.toggle('is-flipped',on);const front=card.querySelector('.vr-secret-front'),back=card.querySelector('.vr-secret-back');front.inert=on;back.inert=!on;front.setAttribute('aria-hidden',String(on));back.setAttribute('aria-hidden',String(!on));if(on){flipped.add(card.dataset.flipKey);const scroll=back.querySelector('.vr-secret-back-scroll');if(scroll)scroll.scrollTop=positions.get(card.dataset.flipKey)||0}else{flipped.delete(card.dataset.flipKey);positions.delete(card.dataset.flipKey);}window.VRSaveFlipSet('secrets',flipped);if(focus)(on?back:front).querySelector('[data-secret-flip]')?.focus({preventScroll:true})}
  function build(card,grid){
   if(card.classList.contains('vr-secret-flip'))return;
   const willie=grid.classList.contains('willie-grid'),title=card.querySelector('h3');if(!title)return;
@@ -2688,7 +2689,7 @@ body #content :is(.vr-secret-front-footer,.vr-mission-footer) label.check input{
 </style><script id="vr-mission-flip-runtime">
 (function(){
  const host=document.getElementById('content');if(!host)return;
- const flipped=vrFlipSet('missions'),positions=new Map();let frame=0;
+ const flipped=window.VRFlipSet('missions'),positions=new Map();let frame=0;
  function expand(root){for(const d of [...root.querySelectorAll('details')]){const section=document.createElement('section');section.className=d.className+' vr-secret-expanded-section';const summary=d.querySelector(':scope>summary');if(summary){const h=document.createElement('h4');h.className='vr-secret-expanded-heading';h.textContent=summary.textContent;section.append(h)}for(const n of [...d.childNodes])if(n!==summary)section.append(n);d.replaceWith(section)}}
  function setFace(card,on,focus=false){
   const id=card.dataset.cardMission,front=card.querySelector('.vr-mission-front'),back=card.querySelector('.vr-mission-back'),scroll=card.querySelector('.vr-mission-scroll');
@@ -2698,7 +2699,7 @@ body #content :is(.vr-secret-front-footer,.vr-mission-footer) label.check input{
    try{const t=document.createElement('template');t.innerHTML=window.VRMissionDetails(id);t.content.querySelectorAll('#dialog-title,.mission-neighbors,.mission-complete,.mission-media-preview,.mission-notes').forEach(n=>n.remove());t.content.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));scroll.replaceChildren(t.content);window.VRFlattenCardBack(scroll);window.VRDedupeBack(scroll);expand(scroll);for(const label of scroll.querySelectorAll('label.check:not(.secret-route-row>.check):not(.stat-meditation-actions>.check)')){const input=label.querySelector('input[type="checkbox"]');if(!input)continue;const text=label.textContent.trim()||input.getAttribute('aria-label')||'Выполнено';if(!input.hasAttribute('aria-label'))input.setAttribute('aria-label',text);label.title=text;label.classList.add('vr-compact-check')}for(const button of scroll.querySelectorAll('[data-current],[data-queue],[data-vr-bookmark],.vr-bookmark'))button.remove();for(const actions of scroll.querySelectorAll('.card-actions'))if(!actions.children.length&&!actions.textContent.trim())actions.remove();for(const section of scroll.querySelectorAll('.mission-safety-brief,.mission-top-info')){if(!section.querySelector('p,dl,button,input,li,img,a,textarea,progress')&&!section.textContent.replace(section.querySelector('h3')?.textContent||'','').trim())section.remove()}scroll.dataset.ready='1'}
    catch(error){console.error('Mission details',id,error);scroll.textContent='Не удалось загрузить подробности.'}
 
-  }scroll.scrollTop=positions.get(id)||0}else{flipped.delete(id);positions.delete(id)}vrSaveFlipSet('missions',flipped);
+  }scroll.scrollTop=positions.get(id)||0}else{flipped.delete(id);positions.delete(id)}window.VRSaveFlipSet('missions',flipped);
   if(focus)(on?back:front).querySelector('[data-mission-flip]')?.focus({preventScroll:true});
  }
  function refresh(){frame=0;for(const label of host.querySelectorAll('.vr-secret-front-footer label.check')){if(!label.title){const text=label.textContent.trim()||'Выполнено';label.title=text;label.querySelector('input')?.setAttribute('aria-label',text)}}if(!document.body.classList.contains('missions-view'))return;for(const card of host.querySelectorAll('.vr-mission-flip'))if(flipped.has(card.dataset.cardMission)&&!card.classList.contains('is-flipped'))setFace(card,true)}
