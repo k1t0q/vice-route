@@ -4695,4 +4695,22 @@ body.atlas-view #content .atlas-card-host article.find button.vr-map-card-detail
 </style><style id="vr-atlas-desktop-hide-mobile-bar">@media(min-width:761px){body.atlas-view #content .atlas-shell .vr-atlas-bottom-bar{display:none!important}}</style><style id="vr-mission-verification-type-v1">
 body :is(#content,#modal) .mission-verification-note{font-size:12px!important;font-weight:400!important;line-height:1.4!important}
 body.missions-view #content .vr-mission-scroll .mission-verification-note{font-size:12px!important;font-weight:400!important;line-height:1.4!important}
-</style><style id="vr-freddie-map-links-v1">body.atlas-view #content .atlas-card-host .vr-freddie-map-events{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin:8px 0}body.atlas-view #content .atlas-card-host .vr-freddie-map-events h4{font-size:13px;margin:0;color:var(--muted)}body.atlas-view #content .atlas-card-host .vr-freddie-map-events button.vr-map-mission-link{min-height:34px!important;white-space:normal!important;text-align:left!important}body.missions-view #content .vr-mission-scroll .our-map-link{min-width:0}body.missions-view #content .vr-mission-scroll .our-map-link button[data-map^="find:catalog-standout-vehicle-165"]{white-space:normal!important;height:auto!important;max-height:none!important}</style></body></html>
+</style><style id="vr-freddie-map-links-v1">body.atlas-view #content .atlas-card-host .vr-freddie-map-events{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin:8px 0}body.atlas-view #content .atlas-card-host .vr-freddie-map-events h4{font-size:13px;margin:0;color:var(--muted)}body.atlas-view #content .atlas-card-host .vr-freddie-map-events button.vr-map-mission-link{min-height:34px!important;white-space:normal!important;text-align:left!important}body.missions-view #content .vr-mission-scroll .our-map-link{min-width:0}body.missions-view #content .vr-mission-scroll .our-map-link button[data-map^="find:catalog-standout-vehicle-165"]{white-space:normal!important;height:auto!important;max-height:none!important}</style><style id="vr-desktop-select-picker-v1">
+@media(min-width:761px){
+ @supports (appearance:base-select) and selector(::picker(select)){
+  body.collection-app select,body.collection-app select::picker(select){appearance:base-select!important;}
+  body.collection-app select{background:var(--panel)!important;color:var(--text)!important;border-color:var(--line)!important;padding:7px 11px!important;align-items:center;gap:8px;cursor:pointer;}
+  body.collection-app select::picker-icon{content:"";width:7px;height:7px;flex:none;border-right:1.5px solid var(--control-accent,#b9a2eb);border-bottom:1.5px solid var(--control-accent,#b9a2eb);transform:translateY(-2px) rotate(45deg);transition:transform .16s ease;}
+  body.collection-app select:open{border-color:var(--control-accent,#b9a2eb)!important;}
+  body.collection-app select:open::picker-icon{transform:translateY(2px) rotate(225deg);}
+  body.collection-app select::picker(select){box-sizing:border-box;margin:5px 0;padding:4px;min-inline-size:anchor-size(self-inline);max-block-size:min(320px,60vh);overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--text);box-shadow:0 10px 24px #0005;font:inherit;}
+  body.collection-app select option{box-sizing:border-box;display:flex;align-items:center;gap:10px;min-height:34px;padding:7px 9px;border:0;border-radius:7px;background:transparent;color:var(--text);font:inherit;cursor:pointer;}
+  body.collection-app select option:hover,body.collection-app select option:focus-visible{background:color-mix(in srgb,var(--control-accent,#b9a2eb) 13%,var(--panel));color:var(--text);outline:0;}
+  body.collection-app select option:checked{background:color-mix(in srgb,var(--control-accent,#b9a2eb) 20%,var(--panel));color:var(--control-accent,#b9a2eb);font-weight:650;}
+  body.collection-app select option::checkmark{content:"";order:1;margin-left:auto;}
+  body.collection-app select option:checked::checkmark{content:"✓";color:var(--control-accent,#b9a2eb);}
+  body.collection-app select option:disabled{opacity:.42;cursor:default;}
+  @media(prefers-reduced-motion:reduce){body.collection-app select::picker-icon{transition:none}}
+ }
+}
+</style></body></html>
