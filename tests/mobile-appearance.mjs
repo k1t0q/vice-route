@@ -21,6 +21,34 @@ try{
    assert.equal(q.cols.split(' ').length,2,'two columns');
   }
   assert.equal(media.length,0,'no hero media network requests on mobile');
+  if(width===390){
+   const item=page.locator('.appearance-item').first();
+   await item.locator('button[data-appearance-item]').click();
+   await page.locator('#modal.vr-appearance-locations').waitFor({state:'visible'});
+   const sheet=await page.locator('#modal').evaluate(d=>({height:d.getBoundingClientRect().height,rows:d.querySelectorAll('.appearance-place').length}));
+   assert.equal(sheet.rows,1,'first tattoo is available in one salon');
+   assert(sheet.height<height*.5,'one salon opens a compact sheet');
+   await page.locator('#modal #close').click();
+   await page.locator('#modal').waitFor({state:'hidden'});
+   await page.locator('[data-appearance-zone-open]').click();
+   await page.locator('#modal [data-appearance-zone]').first().click();
+   await page.locator('#modal').waitFor({state:'hidden'});
+   await item.locator('[data-appearance-photo]').click();
+   await page.locator('#modal .ink-enlarged').waitFor({state:'visible'});
+   await page.locator('#modal #close').click();
+   await page.locator('#modal').waitFor({state:'hidden'});
+   const old={category:['Часы','Оружие в мире'],secrets:null,salons:{},status:'Найдено',solo:null};
+   await page.evaluate(p=>localStorage.setItem('vice-route:atlas-filter-selection-v1',JSON.stringify(p)),old);
+   await page.locator('.appearance-map-button').click();
+   await page.locator('.atlas-viewport').waitFor({state:'visible'});
+   assert.deepEqual(await page.evaluate(()=>atlasSelectedCategories()),['Тату-салоны'],'temporary salon category');
+   await page.evaluate(()=>setView('tattoos'));
+   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('vice-route:atlas-filter-selection-v1'))),old,'salon navigation does not overwrite prior filters');
+   await page.evaluate(()=>setView('atlas'));
+   assert.deepEqual(await page.evaluate(()=>atlasSelectedCategories()),old.category,'saved map categories restored');
+   assert.equal(await page.evaluate(()=>findOnly),old.status,'saved map status restored');
+   console.log('PASS compact salon sheet, photo, zone picker and preserved map filters');
+  }
   console.log('PASS mobile catalog '+width+'x'+height);await page.close();
  }
 
