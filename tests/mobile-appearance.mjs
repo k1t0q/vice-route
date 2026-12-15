@@ -41,8 +41,39 @@ try{
   assert.equal(await switcher.getAttribute('data-test-identity'),'original','switcher is not rebuilt on hero change');
   await checkHeroGeometry();
   await switcher.locator('[data-tattoo-hero="jason"]').click();
-  await heroSheet.locator('#close').click();
+  if(await heroSheet.locator('[data-vr-salon-zone-open]').count()){
+   await heroSheet.locator('[data-vr-salon-zone-open]').tap();
+   await page.locator('.vr-salon-zone-dialog [data-vr-salon-zone-value]').nth(1).tap();
+   await page.locator('.vr-salon-zone-dialog').waitFor({state:'hidden'});
+   assert(await heroSheet.isVisible(),'zone selection leaves salon open');
+   const focus=await page.evaluate(()=>{const n=document.activeElement;return {tag:n.tagName,id:n.id,outline:getComputedStyle(n).outlineStyle,width:getComputedStyle(n).outlineWidth}});
+   assert(focus.outline==='none'||focus.width==='0px','zone selection does not show native focus outline');
+   await heroSheet.locator('[data-vr-salon-zone-open]').tap();
+   const zoneSheet=page.locator('.vr-salon-zone-dialog');
+   await zoneSheet.waitFor({state:'visible'});
+   await page.waitForTimeout(250);
+   const zGrip=await zoneSheet.locator('.vr-appearance-grip').boundingBox();
+   const cdp=await page.context().newCDPSession(page);
+   const swipe=async(x,y,dy)=>{
+    await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
+    for(let i=1;i<=6;i++){await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x,y:y+dy*i/6}]});await page.waitForTimeout(16)}
+    await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+   };
+   await swipe(zGrip.x+zGrip.width/2,zGrip.y+zGrip.height/2,100);
+   await zoneSheet.waitFor({state:'hidden'});
+   assert(await heroSheet.isVisible(),'swiping zone picker does not close parent salon');
+   await cdp.detach();
+  }
+  await page.waitForTimeout(400);
+  const grip=await heroSheet.locator('.vr-appearance-grip').boundingBox();
+  const cdp=await page.context().newCDPSession(page);
+  const x=grip.x+grip.width/2,y=grip.y+grip.height/2;
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
+  for(let i=1;i<=6;i++){await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x,y:y+100*i/6}]});await page.waitForTimeout(16)}
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
   await heroSheet.waitFor({state:'hidden'});
+  await cdp.detach();
+  console.log('PASS salon focus and real touch swipe '+width+'x'+height);
   await page.locator('[data-appearance-mode="catalog"]').click();
   console.log('PASS horizontal salon hero geometry '+width+'x'+height);
 
