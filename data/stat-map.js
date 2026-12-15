@@ -8,12 +8,17 @@ window.VICE_STAT_POINTS={
     ['secret-bunker','brainwasher',null,'bunker'],
     ['secret-stat-mill',null,[-4947,-2548],'mill','illegal-operations-criminals-mill-station-radar-base'],
     ['secret-stat-mushroom',null,[-1405,7074],'mushroom','mushroom-trip'],
-    ['secret-stat-iguana',null,[-4300,4400],'iguana',null,'Ориентир северной части Kelly County: случайная встреча, точка не подтверждена.'],
+    ['secret-stat-iguana',null,[-6026,3787],'iguana',null,'Возможное место появления случайного события. Сверено по картам сообщества.'],
     ['secret-stat-griffin',null,[-2320.1,1248.6],'griffin','shooting-ranges-griffin-shooting'],
     ['secret-stat-rodgers',null,[-5966.7,4553.7],'rodgers','shooting-ranges-rodgers-ranch-shooting'],
     ['secret-stat-rum','rum',null,'rum'],
     ['secret-stat-merman',null,[-3937,-5459],'merman','random-events-merman-encounter'],
     ['secret-stat-steroids',null,[1420.2,1766.1],'steroids','gyms-ajax-gym','Ориентир Ajax Gym: выбор происходит в сюжетной миссии, не в свободном режиме.']
+  ],
+  iguanaSpots:[
+    ['gellhorn',[-6026,3787],'North Gellhorn Hills · дорожные работы','Около 260 м к юго-востоку от Gellhorn Roadhouse, примерно 140 м южнее прыжка Gellhorn Roadworks West. Ищи поляну в лесу и прислушивайся к выстрелам.','https://gtatown.com/ru/locations/random-event-north-gellhorn-hills-orandomevent062'],
+    ['saputka',[-4971,4599],'Kelly County · река Saputka','К югу от Manifest Canyon, около 250 м к северо-западу от магазина Thrillbilly Merch Store. Проверь поляну возле железной дороги.','https://gtahubmap.com/en/locations/shooting-contest-ecologists/'],
+    ['buckskin',[-3780,974],'Buckskin · King Gator Adventure Golf','Около 260 м севернее King Gator Adventure Golf, в районе Omega Pkwy. Проверь поляну; это альтернативное место случайного события.','https://gtahubmap.com/en/locations/pest-shooting-contest/']
   ],
   meditations:[
     ['house','Медитация у дома Джейсона','Key Lento · балкон',[-2351.5,-5527.8],'meditations-jason-s-house-meditation',['jason']],
