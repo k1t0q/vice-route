@@ -3428,7 +3428,7 @@ body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-gri
    if(image){const cover=image.cloneNode(true);cover.removeAttribute('id');cover.loading='lazy';thumb.append(cover)}else{const missing=el('span','vr-catalog-missing');missing.textContent='Фото уточняется';thumb.append(missing)}
    const copy=el('div','vr-start-copy'),heading=el('h3','');heading.textContent=name;copy.append(heading);
    if(desc){const p=el('p','vr-start-desc');p.textContent=desc.textContent;copy.append(p)}
-   if(badge){const meta=el('div','vr-start-meta');meta.textContent=badge.textContent;copy.append(meta)}
+   if(badge){const meta=el('div','vr-start-meta');meta.textContent=card.hasAttribute('data-glitch-state')?(card.dataset.glitchState==='fixed'?'Исправлено':/не проверен|не подтверж|требует провер/i.test(badge.textContent)?'Не проверено':badge.textContent):badge.textContent;copy.append(meta)}
    const fav=el('div','vr-start-favorite'),bookmark=full.querySelector('[data-vr-bookmark]');if(bookmark)fav.append(bookmark.cloneNode(true));
    const arrow=el('button','vr-start-unmapped vr-detail-trigger');arrow.type='button';arrow.setAttribute('aria-label','Подробнее: '+name);arrow.textContent='›';
    card.append(thumb,copy,fav,arrow,template);
@@ -3437,7 +3437,7 @@ body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-gri
  }
  function makeDialog(card){
   const template=card.querySelector(':scope>template.vr-catalog-detail');if(!template)return null;
-  const dialog=el('dialog','vr-catalog-dialog'),panel=el('div','vr-catalog-panel'),head=el('header','vr-catalog-head'),title=el('h3',''),close=el('button','vr-catalog-close'),scroll=el('div','vr-catalog-scroll');
+  const dialog=el('dialog','vr-catalog-dialog'),panel=el('div','vr-catalog-panel'),head=el('div','vr-catalog-head'),title=el('h3',''),close=el('button','vr-catalog-close'),scroll=el('div','vr-catalog-scroll');
   const name=card.querySelector('.vr-start-copy h3')?.textContent||'Подробнее',photoOnly=card.classList.contains('vr-willie-start'),glitch=card.hasAttribute('data-glitch-state');
   dialog.classList.toggle('vr-catalog-photo',photoOnly);dialog.classList.toggle('vr-catalog-glitch',glitch);
   title.textContent=name;dialog.setAttribute('aria-label',name);close.type='button';close.setAttribute('aria-label','Закрыть');close.autofocus=true;head.append(title,close);
@@ -3448,7 +3448,7 @@ body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-gri
   if(glitch){const photo=scroll.querySelector(':scope>.stat-photo,:scope>.secret-photo-placeholder');if(photo)scroll.prepend(photo);const status=scroll.querySelector(':scope>.patch-meta'),where=scroll.querySelector(':scope>p');if(status||where){const info=el('div','vr-catalog-info');if(status)info.append(status);if(where)info.append(where);if(photo)photo.after(info);else scroll.prepend(info)}}
   if(photoOnly){const photo=scroll.querySelector('img');if(photo){photo.loading='eager';photo.decoding='async'}}
   panel.append(head,scroll);dialog.append(panel);dialog._vrSourceCard=card;card._vrCatalogDialog=dialog;document.body.append(dialog);
-  close.addEventListener('click',()=>dismiss(card));dialog.addEventListener('cancel',e=>{e.preventDefault();dismiss(card)});dialog.addEventListener('click',e=>{if(e.target===dialog)dismiss(card)});
+  close.addEventListener('click',()=>dismiss(card,false));dialog.addEventListener('cancel',e=>{e.preventDefault();dismiss(card)});dialog.addEventListener('click',e=>{if(e.target===dialog)dismiss(card)});
   scroll.addEventListener('scroll',()=>{if(dialog.open)positions.set(card.dataset.flipKey,scroll.scrollTop)},{passive:true});return dialog;
  }
  function motion(dialog,card,reverse,sourceRect){
@@ -3479,15 +3479,18 @@ body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-gri
   function finish(){detach(card);flipped.delete(key);positions.delete(key);persist();if(active===card)active=null;if(card.isConnected)card.focus({preventScroll:true})}
   const a=animate?motion(dialog,card,true):null;if(a){a.onfinish=finish;dialog.classList.add('vr-catalog-closing')}else finish();
  }
+ function fitDescriptions(){for(const copy of host.querySelectorAll('.vr-catalog-tile .vr-start-copy')){const desc=copy.querySelector(':scope>.vr-start-desc');if(!desc)continue;desc.hidden=false;if(desc.scrollWidth>desc.clientWidth+1||copy.scrollHeight>copy.clientHeight+1)desc.hidden=true}}
  function refresh(){if(frame)cancelAnimationFrame(frame);frame=0;
   if(!document.body.classList.contains('secrets-view')||active&&!active.isConnected){detach(active);active=null}
   if(!document.body.classList.contains('secrets-view'))return;
   for(const grid of host.querySelectorAll(selector))for(const card of [...grid.children])if(card.matches('article.find,article.patch-card'))prepare(card);
+  fitDescriptions();
   if(!active){const restore=[...host.querySelectorAll('.vr-catalog-tile')].find(c=>flipped.has(c.dataset.flipKey));if(restore)open(restore,false)}
  }
  window.VRRefreshFlipCards.secrets=refresh;
  function schedule(){if(!frame)frame=requestAnimationFrame(refresh)}
  new MutationObserver(schedule).observe(host,{childList:true,subtree:true});
+ window.addEventListener('resize',schedule,{passive:true});
  host.addEventListener('click',e=>{const card=e.target.closest('.vr-catalog-tile');if(!card||e.target.closest('dialog')||e.target.closest('[data-map],[data-vr-bookmark],input,label,select,textarea,a'))return;e.preventDefault();e.stopPropagation();open(card)},true);
  host.addEventListener('keydown',e=>{const card=e.target.closest('.vr-catalog-tile');if(card&&e.target===card&&['Enter',' '].includes(e.key)){e.preventDefault();open(card)}});
  schedule();
@@ -5711,4 +5714,15 @@ body>dialog.vr-catalog-photo .vr-catalog-scroll{padding:10px!important}
 @media(prefers-reduced-motion:no-preference){body>dialog.vr-catalog-dialog[open]::backdrop{animation:vrCatalogBackdropIn .3s ease both}body>dialog.vr-catalog-dialog.vr-catalog-closing::backdrop{animation:vrCatalogBackdropOut .23s ease both}}
 @keyframes vrCatalogBackdropIn{from{opacity:0}to{opacity:1}}
 @keyframes vrCatalogBackdropOut{from{opacity:1}to{opacity:0}}
+</style><style id="vr-catalog-polish-20261216">
+body>dialog.vr-catalog-dialog .vr-catalog-head{box-sizing:border-box!important;min-height:0!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;background:linear-gradient(115deg,#18151e,#211a2b 70%,#2b1d30)!important;color:var(--text)!important}
+body>dialog.vr-catalog-dialog .vr-catalog-head h3{color:inherit!important}
+body.secrets-view #content .vr-catalog-tile .vr-start-copy{display:grid!important;grid-auto-rows:max-content;align-content:center!important;gap:3px!important;min-height:0!important;max-height:72px!important;overflow:hidden!important}
+body.secrets-view #content .vr-catalog-tile .vr-start-copy>h3{line-height:1.22!important}
+body.secrets-view #content .vr-catalog-tile .vr-start-copy>.vr-start-desc{display:block!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important;line-height:1.25!important;min-height:0!important}
+body.secrets-view #content .vr-catalog-tile .vr-start-copy>.vr-start-desc[hidden]{display:none!important}
+body.secrets-view #content .vr-catalog-tile .vr-start-meta{min-width:0!important;line-height:1.25!important;font-size:10px!important;flex-wrap:nowrap!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+body.secrets-view #content .vr-catalog-tile .vr-start-meta .vr-start-status{overflow:hidden!important;white-space:nowrap!important}
+body.secrets-view #content .vr-catalog-generated[data-glitch-state] .vr-start-meta{display:block!important;text-overflow:ellipsis!important}
+body.secrets-view #content .vr-willie-start .vr-start-meta{display:none!important}
 </style></body></html>
