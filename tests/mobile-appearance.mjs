@@ -28,6 +28,11 @@ try{
    const sheet=await page.locator('#modal').evaluate(d=>({height:d.getBoundingClientRect().height,rows:d.querySelectorAll('.appearance-place').length}));
    assert.equal(sheet.rows,1,'first tattoo is available in one salon');
    assert(sheet.height<height*.5,'one salon opens a compact sheet');
+   const geometry=await page.locator('#modal').evaluate(d=>{const c=d.querySelector('#close'),r=c.getBoundingClientRect(),box=d.getBoundingClientRect(),g=getComputedStyle(d,'::before');return {width:r.width,height:r.height,top:r.top-box.top,right:box.right-r.right,radius:getComputedStyle(c).borderRadius,grip:g.width,gripTop:g.top}});
+   assert.equal(geometry.width,34);assert.equal(geometry.height,34);assert.equal(geometry.radius,'50%');assert.equal(geometry.grip,'38px');assert.equal(geometry.gripTop,'9.5px');
+   assert(Math.abs(geometry.top-14)<=1&&Math.abs(geometry.right-14)<=1,'map close offsets');
+   const ordered=await page.evaluate(()=>{const root=document.createElement('div');root.innerHTML='<div class="vr-canonical-find"><div class="secret-route-row"><label class="check"><input type="checkbox" data-item="test">Example</label><button data-map="find:test">К метке</button></div><p>Info</p><figure>Photo</figure></div>';window.VRStyleChecklist(root);const step=root.firstElementChild;return [...step.children].map(n=>n.className||n.tagName)});
+   assert.deepEqual(ordered,['secret-route-row vr-step-normalized','P','FIGURE','vr-step-actions'],'actions below information and photo');
    await page.locator('#modal #close').click();
    await page.locator('#modal').waitFor({state:'hidden'});
    await page.locator('[data-appearance-zone-open]').click();
@@ -41,12 +46,15 @@ try{
    await page.evaluate(p=>localStorage.setItem('vice-route:atlas-filter-selection-v1',JSON.stringify(p)),old);
    await page.locator('.appearance-map-button').click();
    await page.locator('.atlas-viewport').waitFor({state:'visible'});
-   assert.deepEqual(await page.evaluate(()=>atlasSelectedCategories()),['Тату-салоны'],'temporary salon category');
-   await page.evaluate(()=>setView('tattoos'));
+   const selected=()=>page.locator('#filters input[data-atlas-category]:checked').evaluateAll(ns=>ns.map(n=>n.dataset.atlasCategory));
+   assert.deepEqual(await selected(),['Тату-салоны'],'temporary salon category');
+   await page.locator('button[data-view="tattoos"]').first().evaluate(n=>n.click());
+   await page.locator('.appearance-mobile-list').waitFor({state:'visible'});
    assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('vice-route:atlas-filter-selection-v1'))),old,'salon navigation does not overwrite prior filters');
-   await page.evaluate(()=>setView('atlas'));
-   assert.deepEqual(await page.evaluate(()=>atlasSelectedCategories()),old.category,'saved map categories restored');
-   assert.equal(await page.evaluate(()=>findOnly),old.status,'saved map status restored');
+   await page.locator('button[data-view="atlas"]').first().evaluate(n=>n.click());
+   await page.locator('.atlas-viewport').waitFor({state:'visible'});
+   assert.deepEqual((await selected()).sort(),[...old.category].sort(),'saved map categories restored');
+   assert.equal(await page.locator('#filters [data-find-status="Найдено"]').getAttribute('aria-pressed'),'true','saved map status restored');
    console.log('PASS compact salon sheet, photo, zone picker and preserved map filters');
   }
   console.log('PASS mobile catalog '+width+'x'+height);await page.close();
