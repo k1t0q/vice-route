@@ -1791,6 +1791,7 @@ function vrAlignAtlasActions(host){
  if(!candidates.length)continue;
  let footer=article.querySelector(':scope>.vr-atlas-unified-actions');if(!footer){footer=document.createElement('div');footer.className='vr-atlas-unified-actions';article.append(footer)}
  const ordered=[...candidates.filter(n=>!n.matches('label.vr-atlas-found')),...candidates.filter(n=>n.matches('label.vr-atlas-found'))];
+ for(const button of ordered.filter(n=>n.matches('button.open'))){button.classList.toggle('vr-atlas-open-compact',button.textContent.trim()==='Открыть карточку');button.classList.toggle('vr-atlas-next-point',button.textContent.trim()==='Следующая точка')}
  footer.replaceChildren(...ordered);footer.dataset.actionCount=String(ordered.length);footer.classList.toggle('vr-atlas-single-action',ordered.length===1);footer.classList.toggle('vr-atlas-three-actions',ordered.length>=3);
  for(const row of rows){if(row===footer)continue;for(const empty of row.querySelectorAll(':scope>.links'))if(!empty.children.length&&!empty.textContent.trim())empty.remove();if(!row.children.length&&!row.textContent.trim())row.remove()}
  }
@@ -4638,4 +4639,26 @@ body .atlas-card-host .tattoo-salon-card .salon-heroes:last-child{margin-bottom:
  body.collection-app.vr-mobile-menu-open>aside.menu-open>#main-nav>button{visibility:visible!important;pointer-events:auto!important}
  body.vr-mobile-menu-open>.vr-mobile-menu-backdrop:not([hidden]){z-index:19999!important;pointer-events:auto!important}
 }
+</style><style id="vr-map-chain-actions-v1">
+/* Map card navigation uses the same geometry for primary actions, but a distinct route color. */
+body.atlas-view #content .atlas-card-host article.find>.vr-atlas-unified-actions>button.open.vr-atlas-open-compact{
+ box-sizing:border-box!important;width:max-content!important;min-width:0!important;max-width:100%!important;
+ height:34px!important;min-height:34px!important;max-height:34px!important;padding:0 12px!important;
+ font-size:12px!important;font-weight:650!important;line-height:1.15!important;border-radius:8px!important;justify-self:center!important;
+}
+body.atlas-view #content .atlas-card-host article.find>.vr-atlas-unified-actions>button.open.vr-atlas-next-point{
+ background:#eac18b!important;color:#251b12!important;border:1px solid transparent!important;order:1;
+}
+@media(max-width:760px){
+ body.atlas-view.collection-app #content .atlas-shell .atlas-card-host.vr-sheet-layout article.find>.vr-atlas-unified-actions[data-action-count]>button.open.vr-atlas-open-compact{
+  width:max-content!important;max-width:calc(100% - 24px)!important;height:34px!important;min-height:34px!important;max-height:34px!important;
+  padding:0 12px!important;border-radius:8px!important;font-size:12px!important;font-weight:650!important;justify-self:center!important;
+ }
+ body.atlas-view.collection-app #content .atlas-shell .atlas-card-host.vr-sheet-layout article.find>.vr-atlas-unified-actions[data-action-count]>button.open.vr-atlas-next-point{
+  width:70%!important;max-width:420px!important;height:52px!important;min-height:52px!important;max-height:52px!important;
+  border-radius:16px!important;font-size:16px!important;font-weight:750!important;line-height:1.2!important;
+ }
+}
+@media(hover:hover) and (pointer:fine){body.atlas-view #content .atlas-card-host article.find>.vr-atlas-unified-actions>button.open.vr-atlas-next-point:hover{filter:brightness(.94)}}
+body.atlas-view #content .atlas-card-host article.find>.vr-atlas-unified-actions>button.open.vr-atlas-next-point:active{filter:brightness(.87)}
 </style></body></html>
