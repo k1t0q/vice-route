@@ -4264,7 +4264,7 @@ body #modal.vr-appearance-locations.vr-appearance-drag{animation:none!important;
    const dy=g.dy,fast=dy>25&&dy/Math.max(1,performance.now()-g.start)>.45;
    // Safari may cancel a touch when its target moves under the finger. A committed
    // downward gesture still dismisses; cancellation of a short gesture restores.
-   if(dy>=55||fast||(cancel&&g.peak>=65)){close(dy);clearDrag(d);return}
+   if(dy>=36||fast||(cancel&&g.peak>=36)){try{close(dy)}finally{clearDrag(d)}return}
    d.style.setProperty('--vr-appearance-close-from',dy+'px');d.classList.add('vr-appearance-restoring');clearDrag(d);
    setTimeout(()=>{if(!drag&&!closing.has(d)){d.classList.remove('vr-appearance-restoring');d.style.removeProperty('--vr-appearance-close-from')}},170);
   }
@@ -4278,10 +4278,15 @@ body #modal.vr-appearance-locations.vr-appearance-drag{animation:none!important;
   document.addEventListener('pointermove',e=>{if(drag?.mode==='pointer')move(e.clientX,e.clientY,'p'+e.pointerId,e)},true);
   document.addEventListener('pointerup',e=>{if(drag?.mode==='pointer')finish('p'+e.pointerId,e,false,e.clientX,e.clientY)},true);
   document.addEventListener('pointercancel',e=>{if(drag?.mode==='pointer')finish('p'+e.pointerId,e,true)},true);
-  window.addEventListener('click',e=>{if(performance.now()<suppressClickUntil){e.preventDefault();e.stopImmediatePropagation()}},true);
+  window.addEventListener('click',e=>{if(performance.now()<suppressClickUntil&&d.contains(e.target)){e.preventDefault();e.stopImmediatePropagation()}},true);
   d.addEventListener('close',()=>{drag=null;window.VRCancelAppearanceDismiss(d)});
  };
- window.VRBindAppearanceSheet(document.getElementById('modal'),offset=>closeDialog(offset));
+ const appearanceDialog=document.getElementById('modal');
+ window.VRBindAppearanceSheet(appearanceDialog,offset=>{
+  // The dialog controller is scoped to the main app closure. Dismiss this
+  // native sheet directly, using the same motion path as its close button.
+  if(!window.VRAnimateAppearanceDismiss(appearanceDialog,offset)&&appearanceDialog.open)appearanceDialog.close();
+ });
 })();
 </script><style id="vr-shared-map-close-and-actions-v1">
 /* One close-control geometry, derived from the mobile map place toolbar. */
