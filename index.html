@@ -5811,4 +5811,29 @@ html body .vr-salon-zone-heading>button.vr-salon-zone-close{position:absolute!im
 html body #modal>#close{align-self:flex-start!important}
 html body .atlas-card-host .atlas-card-top>button.atlas-close-button{align-self:flex-start!important}
 @media(max-width:760px){html body #filters .vr-filter-close{align-self:flex-start!important}}
+</style><style id="vr-desktop-map-filter-actions-align">
+@media(min-width:761px){
+ html body.atlas-view #filters .vr-filter-quick{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;width:100%!important}
+ html body.atlas-view #filters .vr-filter-quick>button:is([data-vr-filter-all],[data-vr-filter-restore]){
+  display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;
+  box-sizing:border-box!important;width:100%!important;min-width:0!important;margin:0!important;
+  padding:0 4px!important;gap:4px!important;text-align:center!important;white-space:nowrap!important;
+  font-size:12px!important;line-height:1.2!important;border:0!important;box-shadow:none!important;
+ }
+ html body.atlas-view #filters .vr-filter-quick>button:is([data-vr-filter-all],[data-vr-filter-restore])>svg{
+  display:block!important;position:static!important;flex:0 0 14px!important;width:14px!important;height:14px!important;margin:0!important;
+ }
+ html body.atlas-view #filters .vr-filter-quick>button:is([data-vr-filter-all],[data-vr-filter-restore])>span{
+  display:block!important;flex:0 0 auto!important;min-width:0!important;margin:0!important;padding:0!important;text-align:center!important;
+ }
+ html body.atlas-view #filters .vr-filter-category-heading>button.atlas-filter-reset[data-atlas-clear-filters]{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 auto!important;width:auto!important;min-width:0!important;height:32px!important;min-height:32px!important;
+  box-sizing:border-box!important;margin:0!important;padding:0 8px!important;border:0!important;outline:0!important;
+  border-radius:8px!important;background:transparent!important;box-shadow:none!important;
+  font-size:12px!important;line-height:1.2!important;text-align:center!important;color:var(--control-accent,#b9a2eb)!important;
+ }
+ html body.atlas-view #filters .vr-filter-category-heading>button.atlas-filter-reset[data-atlas-clear-filters]:hover{background:var(--control-bg,var(--panel))!important}
+ html body.atlas-view #filters .vr-filter-category-heading>button.atlas-filter-reset[data-atlas-clear-filters]:focus-visible{outline:2px solid var(--control-accent,#b9a2eb)!important;outline-offset:2px!important}
+}
 </style></body></html>
