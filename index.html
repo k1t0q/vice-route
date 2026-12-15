@@ -3724,4 +3724,21 @@ body.atlas-view #content .atlas-shell .atlas-card-host.vr-sheet-hero .atlas-card
   padding-bottom:max(24px,calc(env(safe-area-inset-bottom,0px) + 8px))!important;
  }
 }
+</style>
+<style id="vr-card-locate-button-alignment">
+/* Secondary map links in catalogue and mission cards match their adjacent progress control. */
+body :is(#content,#modal) :is(button.map-locate-button,button.open[data-map]):not(.atlas-card-host button):not(.vr-atlas-unified-actions button){
+ box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ height:44px!important;min-height:44px!important;max-height:none!important;min-width:88px!important;width:auto!important;max-width:100%!important;
+ padding:8px 12px!important;font-size:13px!important;line-height:1.2!important;font-weight:650!important;border-radius:10px!important;white-space:nowrap;
+}
+body :is(#content,#modal) :is(.wyman-wreck,.randy-actions,.secret-route-row) :is(label.check,button.open[data-map]):not(.atlas-card-host *){
+ box-sizing:border-box!important;min-height:44px!important;height:44px!important;max-height:none!important;
+}
+body :is(#content,#modal) .wyman-wreck:not(.atlas-card-host *){align-items:start!important;gap:10px}
+body :is(#content,#modal) .wyman-wreck>button.open[data-map]:not(.atlas-card-host *){align-self:start!important;margin:0!important}
+@media(max-width:760px){
+ body :is(#content,#modal) .wyman-wreck>div{min-width:0}
+ body :is(#content,#modal) .wyman-wreck>div>label.check:not(.atlas-card-host *){max-width:100%!important;height:auto!important;min-height:44px!important;white-space:normal!important}
+}
 </style></body></html>
