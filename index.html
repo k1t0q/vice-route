@@ -4219,54 +4219,67 @@ body #modal.vr-appearance-locations.vr-appearance-drag{animation:none!important;
 (function(){
  const mobile=()=>matchMedia('(max-width:760px)').matches;
  const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
- const animations=new WeakMap();
+ const closing=new WeakMap(),bound=new WeakSet();
  const clearDrag=d=>{d.classList.remove('vr-appearance-drag');d.style.removeProperty('--vr-appearance-drag')};
- window.VRCancelAppearanceDismiss=d=>{const a=animations.get(d);if(a){animations.delete(d);a.cancel()}d.classList.remove('vr-appearance-settling');clearDrag(d)};
+ const clearMotion=d=>{d.classList.remove('vr-appearance-closing','vr-appearance-restoring','vr-appearance-settling');d.style.removeProperty('--vr-appearance-close-from');clearDrag(d)};
+ window.VRCancelAppearanceDismiss=d=>{const timer=closing.get(d);if(timer){clearTimeout(timer);closing.delete(d)}clearMotion(d)};
  window.VRAnimateAppearanceDismiss=(d,offset=0)=>{
-  if(!d.open||!mobile()||reduced()||!d.animate)return false;
-  if(animations.has(d))return true;
-  d.classList.add('vr-appearance-settling');clearDrag(d);
-  const a=d.animate([{transform:'translateY('+Math.max(0,offset||0)+'px)'},{transform:'translateY(105%)'}],{duration:180,easing:'cubic-bezier(.4,0,.7,1)',fill:'forwards'});
-  animations.set(d,a);a.finished.then(()=>{if(animations.get(d)!==a)return;animations.delete(d);d.close();a.cancel();d.classList.remove('vr-appearance-settling')}).catch(()=>{});return true;
+  if(!d.open||!mobile()||reduced())return false;
+  if(closing.has(d))return true;
+  d.style.setProperty('--vr-appearance-close-from',Math.max(0,offset||0)+'px');
+  d.classList.remove('vr-appearance-restoring','vr-appearance-settling');d.classList.add('vr-appearance-closing');clearDrag(d);
+  const timer=setTimeout(()=>{if(closing.get(d)!==timer)return;closing.delete(d);if(d.open)d.close();clearMotion(d)},200);
+  closing.set(d,timer);return true;
  };
  window.VRBindAppearanceSheet=(d,close)=>{
+  if(bound.has(d))return;bound.add(d);
   let drag=null,suppressClickUntil=0;
-  const enabled=()=>mobile()&&d.open&&d.matches('.vr-appearance-locations,.vr-salon-dialog,.vr-salon-zone-dialog')&&!animations.has(d);
-  const reset=()=>{drag=null;clearDrag(d);d.classList.remove('vr-appearance-settling')};
-  function start(e){
-   if(!enabled()||e.touches.length!==1||e.target.closest('input,textarea,select,[contenteditable],a'))return;
-   reset();const t=e.touches[0],list=e.target.closest('.appearance-location-list,.vr-salon-scroll,.vr-salon-zone-dialog .appearance-options');
-   const header=e.target.closest('.vr-appearance-grip,.appearance-location-heading,.vr-salon-header,.vr-salon-zone-heading');
-   if(!header&&list&&list.scrollTop>1)return;
-   drag={x:t.clientX,y:t.clientY,dy:0,id:t.identifier,active:false,list,start:performance.now()};
+  const enabled=()=>mobile()&&d.open&&d.matches('.vr-appearance-locations,.vr-salon-dialog,.vr-salon-zone-dialog')&&!closing.has(d);
+  function start(target,x,y,id,mode){
+   if(drag||!enabled()||!d.contains(target)||target.closest('input,textarea,select,[contenteditable],a'))return;
+   const topDialog=[...document.querySelectorAll('dialog[open]')].filter(n=>n!==d&&n.matches('.vr-salon-zone-dialog,.vr-sheet-photo-dialog'));
+   if(topDialog.length&&!d.matches('.vr-salon-zone-dialog'))return;
+   const list=target.closest('.appearance-location-list,.vr-salon-scroll,.vr-salon-zone-dialog .appearance-options');
+   if(list&&list.scrollTop>1)return;
+   d.classList.remove('vr-appearance-restoring');clearDrag(d);
+   drag={x,y,id,mode,list,dy:0,active:false,start:performance.now(),peak:0};
   }
-  function move(e){
-   if(!drag)return;
-   if(e.touches.length!==1||e.touches[0].identifier!==drag.id){reset();return}
-   const t=e.touches[0],dy=t.clientY-drag.y,dx=t.clientX-drag.x;
-   if(!drag.active){
-    if(Math.abs(dy)<7&&Math.abs(dx)<7)return;
-    if(dy<=0||Math.abs(dx)>dy||drag.list?.scrollTop>1){reset();return}
-    drag.active=true;d.classList.add('vr-appearance-drag');
+  function move(x,y,id,e){
+   const g=drag;if(!g||g.id!==id)return;
+   const dy=y-g.y,dx=x-g.x;
+   if(!g.active){
+    if(Math.abs(dy)<6&&Math.abs(dx)<6)return;
+    if(dy<=0||Math.abs(dx)>dy||g.list?.scrollTop>1){drag=null;return}
+    g.active=true;d.classList.add('vr-appearance-drag');
    }
-   if(e.cancelable)e.preventDefault();
-   drag.dy=Math.max(0,dy);d.style.setProperty('--vr-appearance-drag',drag.dy+'px');
+   if(e?.cancelable)e.preventDefault();
+   g.dy=Math.max(0,dy);g.peak=Math.max(g.peak,g.dy);d.style.setProperty('--vr-appearance-drag',g.dy+'px');
   }
-  function end(e,cancelled=false){
-   if(!drag)return;
-   const {active,dy,start}=drag;drag=null;
-   if(!active){clearDrag(d);return}
-   if(e.cancelable)e.preventDefault();suppressClickUntil=performance.now()+350;
-   const fast=dy>28&&dy/Math.max(1,performance.now()-start)>.65;
-   if(!cancelled&&(dy>65||fast)){clearDrag(d);close(dy);return}
-   if(d.animate&&!reduced()&&dy>0){d.classList.add('vr-appearance-settling');clearDrag(d);const a=d.animate([{transform:'translateY('+dy+'px)'},{transform:'translateY(0)'}],{duration:160,easing:'ease-out'});a.finished.catch(()=>{}).finally(()=>d.classList.remove('vr-appearance-settling'))}else reset();
+  function finish(id,e,cancel=false,x,y){
+   const g=drag;if(!g||g.id!==id)return;
+   if(!cancel&&Number.isFinite(x)&&Number.isFinite(y))move(x,y,id,e);
+   if(drag!==g)return;drag=null;
+   if(!g.active){clearDrag(d);return}
+   if(e?.cancelable)e.preventDefault();suppressClickUntil=performance.now()+500;
+   const dy=g.dy,fast=dy>25&&dy/Math.max(1,performance.now()-g.start)>.45;
+   // Safari may cancel a touch when its target moves under the finger. A committed
+   // downward gesture still dismisses; cancellation of a short gesture restores.
+   if(dy>=55||fast||(cancel&&g.peak>=65)){close(dy);clearDrag(d);return}
+   d.style.setProperty('--vr-appearance-close-from',dy+'px');d.classList.add('vr-appearance-restoring');clearDrag(d);
+   setTimeout(()=>{if(!drag&&!closing.has(d)){d.classList.remove('vr-appearance-restoring');d.style.removeProperty('--vr-appearance-close-from')}},170);
   }
-  d.addEventListener('touchstart',start,{passive:true,capture:true});
-  d.addEventListener('touchmove',move,{passive:false,capture:true});
-  d.addEventListener('touchend',e=>end(e),{passive:false,capture:true});
-  d.addEventListener('touchcancel',e=>end(e,true),{passive:false,capture:true});
-  d.addEventListener('click',e=>{if(performance.now()<suppressClickUntil){e.preventDefault();e.stopImmediatePropagation()}},true);
-  d.addEventListener('close',reset);
+  // Track the entire gesture at document level, even if the native dialog moves.
+  document.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;const t=e.touches[0];start(e.target,t.clientX,t.clientY,'t'+t.identifier,'touch')},{capture:true,passive:true});
+  document.addEventListener('touchmove',e=>{if(drag?.mode!=='touch')return;const t=[...e.touches].find(t=>'t'+t.identifier===drag.id);if(t)move(t.clientX,t.clientY,drag.id,e)},{capture:true,passive:false});
+  document.addEventListener('touchend',e=>{if(drag?.mode!=='touch')return;const t=[...e.changedTouches].find(t=>'t'+t.identifier===drag.id);if(t)finish(drag.id,e,false,t.clientX,t.clientY)},{capture:true,passive:false});
+  document.addEventListener('touchcancel',e=>{if(drag?.mode==='touch')finish(drag.id,e,true)},{capture:true,passive:false});
+  // Pointer fallback, also useful for a mouse or pen on a narrow viewport.
+  document.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.button!==0)return;start(e.target,e.clientX,e.clientY,'p'+e.pointerId,'pointer')},true);
+  document.addEventListener('pointermove',e=>{if(drag?.mode==='pointer')move(e.clientX,e.clientY,'p'+e.pointerId,e)},true);
+  document.addEventListener('pointerup',e=>{if(drag?.mode==='pointer')finish('p'+e.pointerId,e,false,e.clientX,e.clientY)},true);
+  document.addEventListener('pointercancel',e=>{if(drag?.mode==='pointer')finish('p'+e.pointerId,e,true)},true);
+  window.addEventListener('click',e=>{if(performance.now()<suppressClickUntil){e.preventDefault();e.stopImmediatePropagation()}},true);
+  d.addEventListener('close',()=>{drag=null;window.VRCancelAppearanceDismiss(d)});
  };
  window.VRBindAppearanceSheet(document.getElementById('modal'),offset=>closeDialog(offset));
 })();
@@ -4455,4 +4468,16 @@ body #modal.vr-salon-dialog #dialog-title:focus{outline:none!important}
  body :is(#modal.vr-salon-dialog,#modal.vr-appearance-locations,.vr-salon-zone-dialog).vr-appearance-drag{animation:none!important;transition:none!important;transform:translateY(var(--vr-appearance-drag,0px))!important}
  body :is(#modal.vr-salon-dialog,#modal.vr-appearance-locations,.vr-salon-zone-dialog).vr-appearance-settling{animation:none!important;transition:none!important}
 }
+</style><style id="vr-salon-swipe-commit-v4">
+@media(max-width:760px){
+ body :is(#modal.vr-salon-dialog,#modal.vr-appearance-locations,.vr-salon-zone-dialog).vr-appearance-closing[open]{
+  animation:vrAppearanceCommitClose .19s cubic-bezier(.4,0,.7,1) both!important;transition:none!important;pointer-events:none!important
+ }
+ body :is(#modal.vr-salon-dialog,#modal.vr-appearance-locations,.vr-salon-zone-dialog).vr-appearance-restoring[open]{
+  animation:vrAppearanceRestore .16s ease-out both!important;transition:none!important
+ }
+ body :is(#modal.vr-salon-dialog,.vr-salon-zone-dialog) .vr-appearance-grip{touch-action:none!important}
+}
+@keyframes vrAppearanceCommitClose{from{transform:translateY(var(--vr-appearance-close-from,0px))}to{transform:translateY(110%)}}
+@keyframes vrAppearanceRestore{from{transform:translateY(var(--vr-appearance-close-from,0px))}to{transform:translateY(0)}}
 </style></body></html>
