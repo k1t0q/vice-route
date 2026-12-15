@@ -1604,6 +1604,7 @@ const VR_GAME_ICONS={
  stat:['#bdff43','<path d="M18 2L5 18h10l-3 13 16-19H17Z"/>'],
  meditation:['#2ce5bf','<circle cx="16" cy="6" r="4"/><path d="M12 12h8l4 6 5 4-2 4-8-4v3l8 3-2 3H7l-2-3 8-3v-3l-8 4-2-4 5-4Z"/>'],
  easter:['#ee79df','<path d="M16 2C9 2 4 14 4 21q0 9 12 9t12-9C28 14 23 2 16 2Z"/><path fill="none" stroke="#101016" stroke-width="2.7" d="M6 15l5 4 5-4 5 4 5-4M7 23h18"/>'],
+ collectible:['#64c8ff','<path d="M8 4h16l7 10-15 16L1 14Z"/><path fill="none" stroke="#d5f4ff" stroke-width="1.6" d="M8 4l4 10 4 16 4-16 4-10M2 14h28M12 14l4-10 4 10"/>'],
  compass:['#f0eef6','<circle cx="16" cy="16" r="13"/><circle cx="16" cy="16" r="9.5" fill="#101016" stroke="none"/><path d="M23 9l-5 10-9 4 5-10Z" stroke="none"/><circle cx="16" cy="16" r="2" fill="#101016" stroke="none"/><path d="M16 4v5m0 14v5M4 16h5m14 0h5" stroke="#f0eef6" stroke-width="2" fill="none"/>'],
  find:['#4b92ff','<path d="M16 2a11 11 0 0 1 11 11c0 6-11 17-11 17S5 19 5 13A11 11 0 0 1 16 2Z"/><circle cx="16" cy="13" r="4.5" fill="#101016" stroke="none"/>']
 };
@@ -1782,7 +1783,7 @@ const atlasFilterPrefsKey='vice-route:atlas-filter-selection-v1';
 function saveAtlasFilterPrefs(){if(view!=='atlas')return;try{localStorage.setItem(atlasFilterPrefsKey,JSON.stringify({category,secrets:atlasSecretSelection,salons:atlasSalonSelection,status:findOnly,solo:atlasSoloPrevious}))}catch{}}
 function restoreAtlasFilterPrefs(){category='Все';findOnly='Все';atlasSecretSelection=null;atlasSalonSelection={};atlasSoloPrevious=null;try{const p=JSON.parse(localStorage.getItem(atlasFilterPrefsKey));if(!p)return;const groups=window.VICE_CATALOG.groups;const migrate=v=>v==='Все'?'Все':[...new Set((Array.isArray(v)?v:[v]).flatMap(c=>c==='Оружие'?['Оружие в мире','Оружие в магазинах']:[c]).filter(c=>groups.includes(c)))];category=p.category==='Все'||p.category==null?'Все':migrate(p.category);if(p.solo){p.solo.category=migrate(p.solo.category);if(p.solo.id==='Оружие')p.solo=null;}if(['Все','Не найдено','Найдено'].includes(p.status))findOnly=p.status;if(Array.isArray(p.secrets))atlasSecretSelection=p.secrets.filter(x=>atlasSecretOptions().some(r=>r.id===x));if(p.salons&&typeof p.salons==='object')for(const c of atlasSalonCategories)if(Array.isArray(p.salons[c]))atlasSalonSelection[c]=p.salons[c].filter(id=>atlasSalonOptions(c).some(f=>f.id===id));if(p.solo&&['category','secret','salon'].includes(p.solo.kind)&&typeof p.solo.id==='string'&&(p.solo.category==='Все'||Array.isArray(p.solo.category)||groups.includes(p.solo.category))&&(p.solo.secrets===null||Array.isArray(p.solo.secrets)))atlasSoloPrevious=p.solo}catch{}}
 function atlasPanelSync(){const isAtlas=view==='atlas',toolbar=$('.atlas-filter-toolbar'),button=$('#atlas-panel-toggle');toolbar.hidden=!isAtlas;document.body.classList.toggle('atlas-panel-closed',isAtlas&&!atlasPanelOpen);button.setAttribute('aria-expanded',String(isAtlas&&atlasPanelOpen));$('#atlas-selected-count').textContent='';document.querySelector('[data-vr-mobile-filters]')?.setAttribute('aria-pressed',String(isAtlas&&atlasPanelOpen))}
-function atlasFilterHtml(){const selected=atlasSelectedCategories(),all=selected.length===window.VICE_CATALOG.groups.length,counts=new Map(window.VICE_CATALOG.groups.map(c=>[c,{total:0,done:0}]));for(const f of G.finds){if(!f.catalogActive)continue;const m=f.catalogMap||f.map||f.onlineMap,stat=counts.get(f.catalogGroup);if(!stat||!m||!Number.isFinite(m.x)||!Number.isFinite(m.y))continue;stat.total++;if(!f.browseOnly&&atlasMarkDone(f,'find'))stat.done++}for(const o of G.secretIndex||[]){const m=o.catalogMap||o.map||o.onlineMap;if(!m||!Number.isFinite(m.x)||!Number.isFinite(m.y))continue;const stat=counts.get('Пасхалки');stat.total++;if(atlasMarkDone(o,'secret'))stat.done++}for(const o of statMap){const stat=counts.get(statCategory(o));if(stat){stat.total++;if(atlasMarkDone(o,'stat'))stat.done++}}for(const g of [...G.gangs,...(G.hideoutExtras||[])]){if(!g.map)continue;const stat=counts.get('Притоны');stat.total++;if(hideoutDone(g))stat.done++}const countText=(c,stat)=>atlasSalonCategories.includes(c)?String(stat.total):stat.done+' / '+stat.total;return `<div class="atlas-sidebar-filters"><div class="vr-filter-head"><div class="vr-filter-title"><h2>Фильтры</h2><button type="button" class="open vr-filter-close" data-vr-filter-close aria-label="Закрыть фильтры">×</button></div><p class="vr-filter-pin-count" aria-live="polite"></p><div class="vr-filter-quick"><button type="button" class="open" data-vr-filter-all>${atlasHudIcon('plus')}<span>Показать все</span></button><button type="button" class="open" data-vr-filter-restore>${atlasHudIcon('reset')}<span>Как было</span></button></div><p class="vr-filter-hint">Удерживай строку — на карте останется только она</p></div><div class="atlas-filter-status"><span class="atlas-filter-kicker">Показывать</span><div class="find-status-tabs" role="group" aria-label="Статус находок">${['Все','Не найдено','Найдено'].map(v=>`<button class="pill ${findOnly===v?'selected':''}" data-find-status="${v}" aria-pressed="${findOnly===v}">${v}</button>`).join('')}</div></div><fieldset class="atlas-category-options"><legend>Категории карты</legend><div class="atlas-filter-master"><button class="textbtn atlas-filter-reset" data-atlas-clear-filters>Сбросить</button></div>${atlasFilterGroups.map(group=>{const open=!atlasCollapsedGroups.has(group.id),checked=group.items.every(([c])=>selected.includes(c));return `<section class="atlas-filter-group"><div class="atlas-filter-group-head"><input type="checkbox" data-atlas-group-select="${group.id}" aria-label="Все категории группы: ${esc(group.name)}" ${checked?'checked':''}><button type="button" data-atlas-group-toggle="${group.id}" aria-expanded="${open}" aria-controls="atlas-group-${group.id}"><span class="atlas-filter-symbol ${group.items[0][1]}">${atlasIcon(({collection:'car',weapons:'weapon',collectibles:'compass',style:'shop',secrets:'compass'})[group.id]||group.items[0][1])}</span><span class="vr-filter-group-name">${esc(group.name)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div class="atlas-filter-group-items" id="atlas-group-${group.id}" ${open?'':'hidden'}>${group.id==='hideouts'?atlasGangFilterHtml():group.items.map(([c,icon])=>c===atlasSecretCategory?atlasSecretFilterHtml():atlasSalonCategories.includes(c)?atlasSalonFilterHtml(c,icon):`<div class="atlas-only-row"><label class="atlas-category-option"><input type="checkbox" data-atlas-category="${esc(c)}" ${selected.includes(c)?'checked':''}><span class="atlas-filter-symbol ${icon}">${atlasIcon(icon)}</span><span class="atlas-filter-name">${esc(c)}</span><span class="atlas-filter-total" title="${['Тату-салоны','Салоны красоты'].includes(c)?'Количество мест':'Найдено / всего меток'}">${countText(c,counts.get(c))}</span></label>${atlasSoloButton('category',c)}</div>`).join('')}</div></section>`}).join('')}</fieldset><p class="atlas-filter-help">Можно включить несколько категорий. Счётчики показывают найденные места из общего числа меток.</p></div>`}
+function atlasFilterHtml(){const selected=atlasSelectedCategories(),all=selected.length===window.VICE_CATALOG.groups.length,counts=new Map(window.VICE_CATALOG.groups.map(c=>[c,{total:0,done:0}]));for(const f of G.finds){if(!f.catalogActive)continue;const m=f.catalogMap||f.map||f.onlineMap,stat=counts.get(f.catalogGroup);if(!stat||!m||!Number.isFinite(m.x)||!Number.isFinite(m.y))continue;stat.total++;if(!f.browseOnly&&atlasMarkDone(f,'find'))stat.done++}for(const o of G.secretIndex||[]){const m=o.catalogMap||o.map||o.onlineMap;if(!m||!Number.isFinite(m.x)||!Number.isFinite(m.y))continue;const stat=counts.get('Пасхалки');stat.total++;if(atlasMarkDone(o,'secret'))stat.done++}for(const o of statMap){const stat=counts.get(statCategory(o));if(stat){stat.total++;if(atlasMarkDone(o,'stat'))stat.done++}}for(const g of [...G.gangs,...(G.hideoutExtras||[])]){if(!g.map)continue;const stat=counts.get('Притоны');stat.total++;if(hideoutDone(g))stat.done++}const countText=(c,stat)=>atlasSalonCategories.includes(c)?String(stat.total):stat.done+' / '+stat.total;return `<div class="atlas-sidebar-filters"><div class="vr-filter-head"><div class="vr-filter-title"><h2>Фильтры</h2><button type="button" class="open vr-filter-close" data-vr-filter-close aria-label="Закрыть фильтры">×</button></div><p class="vr-filter-pin-count" aria-live="polite"></p><div class="vr-filter-quick"><button type="button" class="open" data-vr-filter-all>${atlasHudIcon('plus')}<span>Показать все</span></button><button type="button" class="open" data-vr-filter-restore>${atlasHudIcon('reset')}<span>Как было</span></button></div><p class="vr-filter-hint">Удерживай строку, чтобы показать только её</p></div><div class="atlas-filter-status"><span class="atlas-filter-kicker">Показывать</span><div class="find-status-tabs" role="group" aria-label="Статус находок">${['Все','Не найдено','Найдено'].map(v=>`<button class="pill ${findOnly===v?'selected':''}" data-find-status="${v}" aria-pressed="${findOnly===v}">${v}</button>`).join('')}</div></div><fieldset class="atlas-category-options" aria-labelledby="vr-filter-categories-title"><div class="atlas-filter-master vr-filter-category-heading"><span id="vr-filter-categories-title" class="atlas-filter-kicker">Категории карты</span><button type="button" class="textbtn atlas-filter-reset" data-atlas-clear-filters>Сбросить</button></div>${atlasFilterGroups.map(group=>{const open=!atlasCollapsedGroups.has(group.id),checked=group.items.every(([c])=>selected.includes(c));return `<section class="atlas-filter-group"><div class="atlas-filter-group-head"><input type="checkbox" data-atlas-group-select="${group.id}" aria-label="Все категории группы: ${esc(group.name)}" ${checked?'checked':''}><button type="button" data-atlas-group-toggle="${group.id}" aria-expanded="${open}" aria-controls="atlas-group-${group.id}"><span class="atlas-filter-symbol ${group.items[0][1]}">${atlasIcon(({collection:'car',weapons:'weapon',collectibles:'collectible',style:'shop',secrets:'compass'})[group.id]||group.items[0][1])}</span><span class="vr-filter-group-name">${esc(group.name)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div class="atlas-filter-group-items" id="atlas-group-${group.id}" ${open?'':'hidden'}>${group.id==='hideouts'?atlasGangFilterHtml():group.items.map(([c,icon])=>c===atlasSecretCategory?atlasSecretFilterHtml():atlasSalonCategories.includes(c)?atlasSalonFilterHtml(c,icon):`<div class="atlas-only-row"><label class="atlas-category-option"><input type="checkbox" data-atlas-category="${esc(c)}" ${selected.includes(c)?'checked':''}><span class="atlas-filter-symbol ${icon}">${atlasIcon(icon)}</span><span class="atlas-filter-name">${esc(c)}</span><span class="atlas-filter-total" title="${['Тату-салоны','Салоны красоты'].includes(c)?'Количество мест':'Найдено / всего меток'}">${countText(c,counts.get(c))}</span></label>${atlasSoloButton('category',c)}</div>`).join('')}</div></section>`}).join('')}</fieldset><p class="atlas-filter-help">Можно включить несколько категорий. Счётчики показывают найденные места из общего числа меток.</p></div>`}
 
 let styleSection='tattoos',secretSection='all',hairHero='jason',hairService='Все',hairSearch='',hairSalon=null,hairReturn=null;
 const hairParts={hair:'Причёски',beard:'Бороды',color:'Окрашивание', 'beard-color':'Цвет бороды',makeup:'Макияж',nails:'Маникюр'};
@@ -3820,4 +3821,94 @@ body :is(#content,#modal) .wyman-wreck>button.open[data-map]:not(.atlas-card-hos
  body.atlas-view #content .atlas-shell .vr-atlas-bottom-bar>button:is([aria-pressed=true],.is-active){background:color-mix(in srgb,var(--control-accent,#aa92da) 15%,var(--panel))!important}
  body.atlas-view #content .atlas-shell.has-place-card .vr-atlas-bottom-bar{display:none!important}
 }
+</style>
+<style id="vr-filter-card-final-v7">
+/* Single shared visual language; controls and selection logic remain unchanged. */
+body.atlas-view #filters .vr-filter-head{border:0!important;margin:0!important;padding-bottom:8px!important}
+body.atlas-view #filters .vr-filter-title h2{font-size:23px!important;font-weight:700!important;line-height:1.2}
+body.atlas-view #filters .vr-filter-pin-count{font-size:13px!important;margin:6px 0 12px!important}
+body.atlas-view #filters .vr-filter-quick{gap:8px!important}
+body.atlas-view #filters .vr-filter-quick>button{
+ box-sizing:border-box!important;height:44px!important;min-height:44px!important;max-height:44px!important;
+ padding:0 8px!important;gap:6px!important;border:0!important;border-radius:12px!important;
+ font-size:13px!important;font-weight:550!important;line-height:1.2!important;
+ background:var(--control-bg,var(--panel))!important;color:var(--text)!important;
+}
+body.atlas-view #filters .vr-filter-quick>button[data-vr-filter-all]{background:color-mix(in srgb,var(--control-accent,#b9a2eb) 17%,var(--panel))!important;color:var(--control-accent,#b9a2eb)!important}
+body.atlas-view #filters .vr-filter-quick>button:disabled{opacity:.42}
+body.atlas-view #filters .vr-filter-hint{font-size:11px!important;line-height:1.35!important;margin:7px 0 0!important}
+body.atlas-view #filters .atlas-filter-status{border:0!important;padding:4px 0 9px!important;margin:0!important}
+body.atlas-view #filters .atlas-filter-status>.atlas-filter-kicker{margin:0 0 6px!important;padding:0!important}
+body.atlas-view #filters .atlas-filter-status .find-status-tabs{
+ box-sizing:border-box!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ width:100%!important;gap:3px!important;padding:4px!important;margin:0!important;border:0!important;border-radius:12px!important;
+ background:var(--control-bg,var(--panel))!important;
+}
+body.atlas-view #filters .atlas-filter-status .find-status-tabs>button.pill{
+ display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;
+ height:38px!important;min-height:38px!important;max-height:38px!important;margin:0!important;padding:0 3px!important;
+ border:0!important;border-radius:8px!important;box-shadow:none!important;background:transparent!important;
+ color:var(--muted)!important;font-size:12px!important;font-weight:550!important;white-space:nowrap;
+ transition:background .18s ease,color .18s ease!important;
+}
+body.atlas-view #filters .atlas-filter-status .find-status-tabs>button.pill:is(.selected,[aria-pressed=true]){
+ background:var(--control-accent,#b9a2eb)!important;color:#17131f!important;font-weight:650!important;
+}
+body.atlas-view #filters .vr-filter-category-heading{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;gap:6px!important;
+ padding:3px 0!important;margin:0!important;border:0!important;min-height:36px;
+}
+body.atlas-view #filters .vr-filter-category-heading>.atlas-filter-kicker{margin:0!important;padding:0!important;font-size:11px!important;font-weight:650!important}
+body.atlas-view #filters .vr-filter-category-heading>.atlas-filter-reset{font-size:12px!important;min-height:34px!important;padding:4px 0 4px 8px!important;margin:0!important}
+body.atlas-view #filters .atlas-filter-group{border:0!important;padding:2px 0!important}
+body.atlas-view #filters .atlas-filter-group-head .vr-filter-group-name{color:var(--text)!important;font-weight:600!important;line-height:1.25!important;letter-spacing:0!important}
+@media(max-width:760px){
+ body.atlas-view.collection-app main>#filters{
+  border:0!important;outline:0!important;border-radius:22px 22px 0 0!important;
+  padding:0 16px max(18px,env(safe-area-inset-bottom,0px))!important;
+  box-shadow:0 -8px 24px #0004!important;
+ }
+ body.atlas-view #filters .vr-filter-head{padding-top:20px!important}
+ body.atlas-view #filters .vr-filter-head:before{top:9px!important}
+ body.atlas-view #filters .vr-filter-close{
+  box-sizing:border-box!important;width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;
+  max-width:34px!important;max-height:34px!important;border:0!important;border-radius:50%!important;
+  background:var(--control-bg,var(--panel))!important;padding:0!important;box-shadow:none!important;
+ }
+ body.atlas-view #filters .vr-filter-quick{max-width:none!important}
+ body.atlas-view #filters .atlas-filter-group-head{min-height:48px!important}
+ body.atlas-view #filters .atlas-filter-group-head>button{min-height:48px!important}
+ body.atlas-view #filters .atlas-filter-group-head .vr-filter-group-name{font-size:15px!important}
+ /* Edge-to-edge map in both states: no open/close resize and no exposed map strips at the sheet's edges. */
+ body.atlas-view.collection-app main{padding:0!important;gap:0!important}
+ body.atlas-view.collection-app main>#content{margin:0!important;padding:0!important;min-width:0!important}
+ body.atlas-view.collection-app #content .atlas-shell{
+  border:0!important;outline:0!important;box-shadow:none!important;border-radius:0!important;
+  padding:0!important;box-sizing:border-box!important;
+ }
+ body.atlas-view.collection-app #content .atlas-shell .atlas-card-host.vr-sheet-layout:not([hidden]):not(:modal){
+  left:0!important;right:0!important;bottom:0!important;width:100%!important;max-width:none!important;
+  margin:0!important;padding:0!important;border:0!important;outline:0!important;
+  border-radius:22px 22px 0 0!important;background:var(--panel)!important;
+  overflow:hidden!important;overflow:clip!important;box-shadow:0 -6px 20px #0003!important;
+ }
+ body.atlas-view.collection-app #content .atlas-shell .atlas-card-host.vr-sheet-layout>article.find{
+  margin:0!important;padding:0!important;width:100%!important;box-sizing:border-box!important;
+  border:0!important;outline:0!important;border-radius:0!important;box-shadow:none!important;
+  background:var(--panel)!important;overflow:hidden!important;
+ }
+ body.atlas-view.collection-app #content .atlas-shell .atlas-card-host.vr-sheet-layout article.find>.vr-atlas-unified-actions[data-action-count]{
+  box-sizing:border-box!important;margin:0!important;width:100%!important;
+  padding:14px 0 max(24px,calc(env(safe-area-inset-bottom,0px) + 10px))!important;
+  border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;
+  outline:0!important;box-shadow:none!important;background:var(--panel)!important;
+ }
+ body.atlas-view.collection-app #content .atlas-shell .atlas-card-host.vr-sheet-layout article.find>.vr-atlas-unified-actions[data-action-count]>:is(button.open,label.vr-atlas-found){
+  width:70%!important;max-width:420px!important;justify-self:center!important;
+ }
+ body.atlas-view.collection-app #content .atlas-shell .atlas-card-host.vr-sheet-layout article.find>.vr-atlas-unified-actions[data-action-count]>label.vr-atlas-found{
+  height:52px!important;min-height:52px!important;max-height:52px!important;border-radius:16px!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){body.atlas-view #filters .atlas-filter-status .find-status-tabs>button.pill{transition:none!important}}
 </style></body></html>
