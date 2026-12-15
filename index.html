@@ -3210,4 +3210,50 @@ body.atlas-view #filters .vr-gang-filter-name{display:flex!important;align-items
 body.atlas-view #filters .vr-gang-filter-name>.atlas-filter-symbol{flex:0 0 18px;width:18px!important;height:18px!important}
 body.atlas-view #filters .vr-gang-filter-name>span:last-child{min-width:0;overflow-wrap:anywhere}
 body.atlas-view #filters .vr-gang-filter-name>.atlas-filter-symbol svg{width:100%!important;height:100%!important}
+</style><style id="vr-atlas-filter-row-refinement">
+/* Keep all controls in consistent right-aligned columns. */
+body.atlas-view #filters :is(.atlas-only-row,.atlas-secret-master){
+ --vr-filter-icon:26px;--vr-filter-solo:30px;--vr-filter-gap:5px;
+}
+body.atlas-view #filters .atlas-secret-master{
+ grid-template-columns:var(--vr-filter-icon) minmax(0,1fr) var(--vr-filter-count) var(--vr-filter-solo) 20px var(--vr-filter-check)!important;
+ grid-template-areas:"symbol name total solo expand check"!important;
+}
+body.atlas-view #filters .atlas-secret-master>.atlas-secret-expand{
+ display:grid!important;place-items:center;min-height:36px!important;max-height:none!important;
+ padding:0!important;border:0!important;background:none!important;
+}
+body.atlas-view #filters .atlas-secret-master>.atlas-secret-expand>svg,
+body.atlas-view #filters .atlas-filter-group-head>button>svg{
+ width:18px!important;height:18px!important;stroke-width:2.4;transform:rotate(0deg)!important;
+}
+body.atlas-view #filters .atlas-secret-master>.atlas-secret-expand[aria-expanded=true]>svg,
+body.atlas-view #filters .atlas-filter-group-head>button[aria-expanded=true]>svg{transform:rotate(180deg)!important}
+body.atlas-view #filters .atlas-filter-group-head>button{grid-template-columns:var(--vr-group-icon) minmax(0,1fr) 20px!important}
+body.atlas-view #filters :is(.atlas-only-row,.atlas-secret-master)>.atlas-only-button{
+ height:36px!important;max-height:36px!important;min-height:36px!important;
+}
+body.atlas-view #filters :is(.atlas-only-row,.atlas-secret-master)>.atlas-only-button svg{width:23px!important;height:23px!important;stroke-width:1.9}
+body.atlas-view #filters .vr-gang-filter-name>.atlas-filter-symbol{flex-basis:23px;width:23px!important;height:23px!important}
+body.atlas-view #filters .atlas-filter-group{
+ border-bottom:0!important;padding:3px 4px!important;border-radius:10px;
+}
+body.atlas-view #filters .atlas-filter-group:has(>.atlas-filter-group-head>button[aria-expanded=true]){
+ background:color-mix(in srgb,var(--panel) 95%,var(--text) 5%);
+}
+body.atlas-view #filters .atlas-filter-group-items{padding:0 0 4px 5px!important;gap:0!important}
+body.atlas-view #filters .atlas-secret-children{border-left:0!important;padding-left:9px!important;margin-left:12px!important;gap:0!important}
+body.atlas-view #filters .atlas-secret-master:has(>.atlas-secret-expand[aria-expanded=true])>.atlas-category-option>.atlas-filter-name{color:var(--text)}
+@media(max-width:760px){
+ body.atlas-view #filters :is(.atlas-only-row,.atlas-secret-master){--vr-filter-icon:28px;--vr-filter-solo:30px;--vr-filter-gap:5px}
+ body.atlas-view #filters .atlas-filter-group-head{--vr-group-icon:30px;min-height:48px!important}
+ body.atlas-view #filters .atlas-filter-group-head>button{min-height:48px!important}
+ body.atlas-view #filters .atlas-filter-group{padding:2px 3px!important}
+ body.atlas-view #filters .atlas-secret-master>.atlas-secret-expand{min-height:44px!important}
+ body.atlas-view #filters .vr-gang-filter-name>.atlas-filter-symbol{flex-basis:24px;width:24px!important;height:24px!important}
+}
+@media(max-width:360px){
+ body.atlas-view #filters :is(.atlas-only-row,.atlas-secret-master){--vr-filter-icon:24px;--vr-filter-count:44px;--vr-filter-solo:27px;--vr-filter-gap:3px}
+ body.atlas-view #filters .atlas-secret-children{margin-left:7px!important;padding-left:5px!important}
+}
 </style></body></html>
