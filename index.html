@@ -2910,11 +2910,7 @@ function syncRouteSheet(host){
   const route=G.secretRoutes[routeId],index=route.indexOf(atlasSelection.id),f=mediaOwner('find',atlasSelection.id),next=route[index+1],name=(f?.nameRu||f?.name||'Текущий этап').replace(/^Портал Vice City 2002 — /,'').replace(/^(НЛО|Последний смыв|Круги ада) — \d+\. /,'');
   if(vrRouteMiniId&&vrRouteMiniId!==routeId)vrRouteMiniId=null;
   const root=article.querySelector(':scope>.vr-sheet-scroll')||article;
-  if(!root.querySelector(':scope>.vr-route-controls')){
-   const controls=document.createElement('div');controls.className='vr-route-controls';
-   controls.innerHTML='<button type="button" data-vr-route-overview>Весь маршрут</button><button type="button" data-vr-route-collapse>Свернуть</button>';
-   const point=[...root.children].find(n=>n.matches('p.small.mint')&&/^Точка /.test(n.textContent));if(point)point.after(controls);else root.prepend(controls)
-  }
+  root.querySelector(':scope>.vr-route-controls')?.remove();
   let panel=host.querySelector(':scope>.vr-route-mini-panel');
   if(!panel){panel=document.createElement('div');panel.className='vr-route-mini-panel';host.append(panel)}
   if(panel.dataset.key!==atlasSelection.key){
