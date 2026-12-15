@@ -1,0 +1,70 @@
+name: Import local startup artwork
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-startup-artwork.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download and validate all startup illustrations
+        run: |
+          python -m pip install Pillow
+          python - <<'PY'
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+          from PIL import Image, ImageOps
+          from io import BytesIO
+          import time
+          scenes = ['jason-lucia-robbery','jason-lucia-motel','jason-lucia-01','boobie-ike','brian-heder','drequan-priest','raul-bautista']
+          dest = Path('assets/images/loading')
+          dest.mkdir(parents=True, exist_ok=True)
+          for scene in scenes:
+              for variant in ('phone','desktop'):
+                  url = f'https://gtagalore.com/img/artwork/dl/{scene}-{variant}.jpg'
+                  for attempt in range(3):
+                      try:
+                          with urlopen(Request(url, headers={'User-Agent':'Mozilla/5.0'}), timeout=30) as response:
+                              raw = response.read(25_000_001)
+                          if len(raw) > 25_000_000: raise ValueError('Artwork is too large')
+                          with Image.open(BytesIO(raw)) as im:
+                              im = ImageOps.exif_transpose(im).convert('RGB')
+                              if min(im.size) < 400: raise ValueError('Artwork is unexpectedly small')
+                              if (variant == 'phone') != (im.height > im.width): raise ValueError('Unexpected orientation')
+                              im.thumbnail((1200, 1920) if variant == 'phone' else (1920, 1200), Image.Resampling.LANCZOS)
+                              out = dest / f'{scene}-{variant}.webp'
+                              im.save(out, 'WEBP', quality=85, method=6)
+                          with Image.open(out) as check: check.verify()
+                          print(f'{out}: {out.stat().st_size} bytes')
+                          break
+                      except Exception:
+                          if attempt == 2: raise
+                          time.sleep(2)
+          assert len(list(dest.glob('*.webp'))) >= 14
+          PY
+      - name: Switch to local artwork only after verification
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p = Path('index.html')
+          s = p.read_text(encoding='utf-8')
+          old = "cover.src='https://gtagalore.com/img/artwork/dl/'+scenes[index]+'-'+(matchMedia('(orientation: portrait)').matches?'phone':'desktop')+'.jpg';"
+          new = "cover.fetchPriority='high';cover.src='assets/images/loading/'+scenes[index]+'-'+(matchMedia('(orientation: portrait)').matches?'phone':'desktop')+'.webp';"
+          if old in s:
+              assert s.count(old) == 1
+              p.write_text(s.replace(old, new), encoding='utf-8')
+          elif new not in s:
+              raise RuntimeError('Startup source has changed; refusing to overwrite')
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/images/loading index.html
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Store validated startup artwork locally as WebP"
+          git push origin HEAD:main
