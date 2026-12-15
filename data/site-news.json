@@ -5,6 +5,17 @@
     {
       "kind": "map",
       "title": "Изменения карты",
+      "summary": "Уточнено: 1",
+      "points": [
+        "catalog-unique-weapon-035"
+      ],
+      "view": "atlas",
+      "date": "2026-12-15",
+      "id": "auto-46a2530ee3756232"
+    },
+    {
+      "kind": "map",
+      "title": "Изменения карты",
       "summary": "Новых меток: 1",
       "points": [
         "secret-red-coveralls-location"
@@ -2375,7 +2386,7 @@
         "group": "Оружие в мире",
         "x": -1103,
         "y": 414,
-        "hash": "72d4c5f112ea8093"
+        "hash": "1e63ec46a2fcd792"
       },
       "catalog-luxury-watch-014": {
         "name": "B&G Ark Royal Quantum — сейф в доме игрока в VR",
