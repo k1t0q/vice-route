@@ -1811,8 +1811,8 @@ function vrInstructionDetails(s,f,n){const p=[];if(s.id==='secret-1010'){if(/^mu
 const vrCommunityStepPlacement={'secret-bunker':{'gps-98':3,'gps-66':7},'secret-crab':{'gps-65':3}};
 function vrRouteChecklistRow({name,number=null,kind='item',id,checked=false,map='',current=false}){
  const mark=number===null?vrLootGlyph('pin'):'<b class="vr-route-number">'+esc(number)+'</b>';
- const action=current?'<span class="route-current-badge vr-route-current" aria-current="step">Вы здесь</span>':map?'<button type="button" class="open map-locate-button vr-loot-open" data-map="'+esc(map)+'" aria-label="'+esc('К метке: '+name)+'">К метке</button>':'<span class="vr-loot-no-action" aria-hidden="true"></span>';
- return '<div class="secret-route-row vr-loot-row vr-route-unified-row'+(current?' route-current':'')+(checked?' is-collected':'')+'"><span class="vr-loot-icon">'+mark+'</span><span class="vr-loot-name" title="'+esc(name)+'">'+esc(name)+'</span><label class="check vr-loot-check" title="'+(checked?'Снять отметку':'Отметить находку')+'"><input type="checkbox" data-'+(kind==='mission'?'mission':'item')+'="'+esc(id)+'" aria-label="'+esc(name)+(checked?' — найдено':' — отметить')+'" '+(checked?'checked':'')+'><span class="vr-loot-check-mark" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 10 3 3 7-7"/></svg></span></label>'+action+'</div>';
+ const action=current?'<span class="route-current-badge vr-route-current" aria-current="step" title="Вы здесь" aria-label="Вы здесь">'+vrLootGlyph("pin")+'</span>':map?'<button type="button" class="open map-locate-button vr-loot-open" data-map="'+esc(map)+'" aria-label="'+esc('К метке: '+name)+'" title="К метке">'+vrLootGlyph("pin")+'</button>':'<span class="vr-loot-no-action" aria-hidden="true"></span>';
+ return '<div class="secret-route-row vr-loot-row vr-route-unified-row'+(current?' route-current':'')+(checked?' is-collected':'')+'"><span class="vr-loot-icon">'+mark+'</span><span class="vr-loot-name" title="'+esc(name)+'">'+esc(name)+'</span>'+action+'<label class="check vr-loot-check" title="'+(checked?'Снять отметку':'Отметить находку')+'"><input type="checkbox" data-'+(kind==='mission'?'mission':'item')+'="'+esc(id)+'" aria-label="'+esc(name)+(checked?' — найдено':' — отметить')+'" '+(checked?'checked':'')+'><span class="vr-loot-check-mark" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 10 3 3 7-7"/></svg></span></label></div>';
 }
 function vrCommunityStepHtml(s,n){const placements=vrCommunityStepPlacement[s.id]||{};return G.secretIndex.filter(o=>communityMoved[o.id]===s.id&&placements[o.id]===n).map(o=>{const m=o.catalogMap||o.map||o.onlineMap;return '<div class="vr-community-route-step">'+vrRouteChecklistRow({name:o.title,kind:'mission',id:'secret-'+o.id,checked:!!state.missions['secret-'+o.id],map:m&&Number.isFinite(m.x)&&Number.isFinite(m.y)?'secret:'+o.id:''})+(o.photos?.length?photoGallery(o,'secret'):'')+'</div>'}).join('')}
 function thraxQuestProgress(){const count=Array.from({length:15},(_,i)=>'thrax-tag-'+(i+1)).filter(id=>state.items[id]==='done').length;return '<p class="small mint vr-thrax-progress">Отсканировано: '+count+' / 15 · '+(count>=10?'Порог для штаба достигнут':'До штаба: ещё '+(10-count))+'</p>'}
@@ -1838,7 +1838,7 @@ function vrStatStartCard(s){
 function vrMapPoint(o){const m=o&&(o.catalogMap||o.map||o.onlineMap);return !!m&&Number.isFinite(m.x)&&Number.isFinite(m.y)}
 function vrSecretStartTarget(s){
  const ids=[...new Set([...(G.secretRoutes?.[s.id]||[]),...(s.finds||[])])];
- const f=ids.map(id=>mediaOwner('find',id)).find(vrMapPoint);
+ const points=ids.map(id=>mediaOwner('find',id)).filter(vrMapPoint),f=points.find(p=>state.items[p.id]!=='done')||points[0];
  if(f)return 'find:'+f.id;
  const o=G.secretIndex.find(x=>communityMoved[x.id]===s.id&&vrMapPoint(x));return o?'secret:'+o.id:'';
 }
@@ -2124,7 +2124,7 @@ function vrShowSalonMap(cat,id=null){
  render();if(id)atlasOpen('find:'+id,true);
 }
 function focusAppearanceLocation(id){const f=mediaOwner('find',id);if(!f)return;const cat=f.catalogGroup||f.cat;if(!atlasSalonCategories.includes(cat)){navigateAtlas('find',id);return}vrShowSalonMap(cat,id)}
-function vrFocusRouteOrPoint(o,priorRoute){const route=activeSecretRoute();if(route&&route!==priorRoute){const host=$('.atlas-card-host');if(host)window.VRCollapseRouteSheet?.(host)}atlasFocus(o)}
+function vrFocusRouteOrPoint(o,priorRoute){const route=activeSecretRoute(),host=$('.atlas-card-host');if(route&&host){if(matchMedia('(min-width:761px)').matches)window.VRExpandRouteSheet?.(host);else if(route!==priorRoute)window.VRCollapseRouteSheet?.(host)}atlasFocus(o)}
 function atlasOpen(key,locate=true,fromSearch=false){const [requestedKind,requestedId]=key.split(':');const {kind,id}=vrAtlasRouteTarget(requestedKind,requestedId);key=kind+':'+id;const o=mediaOwner(kind,id);if(!o)return;if(!fromSearch)atlasSearchReturn=null;if(matchMedia('(max-width:760px)').matches&&atlasPanelOpen){atlasPanelOpen=false;atlasPanelSync()}if(kind==='gang'){history.replaceState(null,'','#atlas')}if(kind==='find'&&o.catalogActive){const m=o.catalogMap||o.map||o.onlineMap;history.replaceState(null,'',m&&Number.isFinite(m.x)&&Number.isFinite(m.y)?'#atlas/find/'+encodeURIComponent(id):'#atlas')}closeAtlasSearch();$('#search').blur();const priorRoute=activeSecretRoute();atlasSelection={kind,id,key};if((o.weaponShop||priorRoute!==activeSecretRoute())&&atlasController?.setPins){atlasRefresh();if(locate)vrFocusRouteOrPoint(o,priorRoute);return}atlasController?.select(key);for(const p of document.querySelectorAll('[data-atlas-pin]'))p.classList.toggle('is-selected',p.dataset.atlasPin===key);atlasShowCard();if(locate)vrFocusRouteOrPoint(o,priorRoute)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-vr-route-start],[data-atlas-route-start]');if(!b)return;const id=b.dataset.vrRouteStart||b.dataset.atlasRouteStart,first=G.secretRoutes?.[id]?.[0];if(first){e.preventDefault();navigateAtlas('find',first,b)}});
 function navigateAtlas(kind,id,source=null){const priorRoute=view==='atlas'?activeSecretRoute():null;({kind,id}=vrAtlasRouteTarget(kind,id));const o=mediaOwner(kind,id);if(!o)return;const m=o.catalogMap||o.map||o.onlineMap;if(!m||!Number.isFinite(m.x)||!Number.isFinite(m.y)){toast('Точная метка пока не подтверждена');return}const origin=vrCaptureAtlasOrigin(source);if($('#modal').open)$('#modal').close();if(view!=='atlas'){atlasSelection=null;setView('atlas',{atlasTrip:true});vrAtlasOrigin=origin}closeAtlasSearch();atlasSelection={kind,id,key:kind+':'+id};render();history.replaceState(null,'',kind==='find'&&o.catalogActive?'#atlas/find/'+encodeURIComponent(id):'#atlas');vrFocusRouteOrPoint(o,priorRoute)}
@@ -2923,6 +2923,7 @@ function syncRouteSheet(host){
   if(!mini&&routeScrollPositions.has(atlasSelection.key)){const key=atlasSelection.key;requestAnimationFrame(()=>{if(atlasSelection?.key===key&&!host.classList.contains('vr-route-mini'))scroll.scrollTop=routeScrollPositions.get(key)||0})}
  }
  window.VRCollapseRouteSheet=host=>setRouteMini(host,true);
+ window.VRExpandRouteSheet=host=>{if(host?.classList.contains('vr-route-mini')||vrRouteMiniId)setRouteMini(host,false)};
  window.VRResetRouteSheet=()=>{vrRouteMiniId=null;vrRouteOverviewId=null;vrRouteOverviewScale=0;routeScrollPositions.clear()};
  function showFullRoute(host){
   const route=activeSecretRoute(),v=sel('.atlas-viewport');if(!route||!v||!atlasController||!host)return;
@@ -3416,6 +3417,8 @@ body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-gri
  const selector='.secret-chain-grid,.secret-index-grid,.glitch-grid,.willie-grid',flipped=window.VRFlipSet('secrets'),positions=window.VRFlipPositions('secrets');let frame=0,active=null;
  const el=(tag,cls)=>{const n=document.createElement(tag);n.className=cls;return n};
  function persist(){window.VRSaveFlipSet('secrets',flipped)}
+  function isDetail(card){return card.hasAttribute('data-glitch-state')||card.classList.contains('vr-willie-start')}
+  function activate(card){if(isDetail(card)){open(card);return}const target=card.querySelector(':scope>.vr-start-map-hit[data-map]');if(target)target.click();else{card.title='Точная метка пока не подтверждена'}}
  function prepare(card){
   if(card.dataset.vrCatalogReady)return;card.dataset.vrCatalogReady='1';
   let template=card.querySelector(':scope>template.vr-catalog-detail');
@@ -3433,7 +3436,8 @@ body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-gri
    const arrow=el('button','vr-start-unmapped vr-detail-trigger');arrow.type='button';arrow.setAttribute('aria-label','Подробнее: '+name);arrow.textContent='›';
    card.append(thumb,copy,fav,arrow,template);
   }
-  if(!template)return;card.classList.add('vr-catalog-tile');card.tabIndex=0;card.setAttribute('aria-haspopup','dialog');
+  if(!template)return;card.classList.add('vr-catalog-tile');card.tabIndex=0;
+   if(isDetail(card))card.setAttribute('aria-haspopup','dialog');else{card.removeAttribute('aria-haspopup');const target=card.querySelector(':scope>.vr-start-map-hit[data-map]');if(!target){const b=card.querySelector(':scope>.vr-detail-trigger');if(b){b.disabled=true;b.title='Точная метка пока не подтверждена';b.setAttribute('aria-label',b.title);b.textContent='—'}card.title='Точная метка пока не подтверждена'}}
  }
  function makeDialog(card){
   const template=card.querySelector(':scope>template.vr-catalog-detail');if(!template)return null;
@@ -3458,12 +3462,12 @@ body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-gri
   const a=sourceRect||card.getBoundingClientRect(),b=panel.getBoundingClientRect();if(!a.width||!a.height||!b.width||!b.height)return null;
   const dx=a.left+a.width/2-b.left-b.width/2,dy=a.top+a.height/2-b.top-b.height/2;
   const scale=Math.min(1,Math.max(.78,a.width/b.width)),clipY=Math.max(0,(b.height-a.height/scale)/2),clipX=Math.max(0,(b.width-a.width/scale)/2);
-  const small={transform:'translate3d('+dx+'px,'+dy+'px,0) scale('+scale+')',clipPath:'inset('+clipY+'px '+clipX+'px round 11px)',opacity:.5};
-  const large={transform:'translate3d(0,0,0) scale(1)',clipPath:'inset(0px 0px round 14px)',opacity:1};
+  const small={transform:'translate3d('+dx+'px,'+dy+'px,0) perspective(1000px) rotateY(-7deg) scale('+scale+')',clipPath:'inset('+clipY+'px '+clipX+'px round 11px)',opacity:.5};
+  const large={transform:'translate3d(0,0,0) perspective(1000px) rotateY(0deg) scale(1)',clipPath:'inset(0px 0px round 14px)',opacity:1};
   return panel.animate(reverse?[large,small]:[small,large],{duration:reverse?230:300,easing:'cubic-bezier(.22,.75,.22,1)',fill:'both'});
  }
  function open(card,animate=true){
-  if(!card?.isConnected||!card.querySelector(':scope>template.vr-catalog-detail'))return;
+  if(!card?.isConnected||!isDetail(card)||!card.querySelector(':scope>template.vr-catalog-detail'))return;
   if(active?.isConnected&&active!==card)dismiss(active,false);
   let dialog=card._vrCatalogDialog;if(!dialog?.isConnected)dialog=makeDialog(card);if(!dialog||dialog.open)return;
   active=card;card.classList.add('is-flipped');flipped.clear();flipped.add(card.dataset.flipKey);persist();
@@ -3485,14 +3489,14 @@ body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-gri
   if(!document.body.classList.contains('secrets-view'))return;
   for(const grid of host.querySelectorAll(selector))for(const card of [...grid.children])if(card.matches('article.find,article.patch-card'))prepare(card);
   fitDescriptions();
-  if(!active){const restore=[...host.querySelectorAll('.vr-catalog-tile')].find(c=>flipped.has(c.dataset.flipKey));if(restore)open(restore,false)}
+  if(!active){const restore=[...host.querySelectorAll('.vr-catalog-tile')].find(c=>isDetail(c)&&flipped.has(c.dataset.flipKey));if(restore)open(restore,false)}
  }
  window.VRRefreshFlipCards.secrets=refresh;
  function schedule(){if(!frame)frame=requestAnimationFrame(refresh)}
  new MutationObserver(schedule).observe(host,{childList:true,subtree:true});
  window.addEventListener('resize',schedule,{passive:true});
- host.addEventListener('click',e=>{const card=e.target.closest('.vr-catalog-tile');if(!card||e.target.closest('dialog')||e.target.closest('[data-map],[data-vr-bookmark],input,label,select,textarea,a'))return;e.preventDefault();e.stopPropagation();open(card)},true);
- host.addEventListener('keydown',e=>{const card=e.target.closest('.vr-catalog-tile');if(card&&e.target===card&&['Enter',' '].includes(e.key)){e.preventDefault();open(card)}});
+ host.addEventListener('click',e=>{const card=e.target.closest('.vr-catalog-tile');if(!card||e.target.closest('dialog')||e.target.closest('[data-map],[data-vr-bookmark],input,label,select,textarea,a'))return;e.preventDefault();e.stopPropagation();activate(card)},true);
+ host.addEventListener('keydown',e=>{const card=e.target.closest('.vr-catalog-tile');if(card&&e.target===card&&['Enter',' '].includes(e.key)){e.preventDefault();activate(card)}});
  schedule();
 })();
 </script><style id="vr-secret-flip-layout-fix">
@@ -5835,5 +5839,51 @@ html body .atlas-card-host .atlas-card-top>button.atlas-close-button{align-self:
  }
  html body.atlas-view #filters .vr-filter-category-heading>button.atlas-filter-reset[data-atlas-clear-filters]:hover{background:var(--control-bg,var(--panel))!important}
  html body.atlas-view #filters .vr-filter-category-heading>button.atlas-filter-reset[data-atlas-clear-filters]:focus-visible{outline:2px solid var(--control-accent,#b9a2eb)!important;outline-offset:2px!important}
+}
+</style>
+<style id="vr-route-catalog-parity-20261216">
+/* Shared checklist: the hideout loot geometry is the standard. */
+body :is(#content,#modal,.atlas-card-host) .secret-route-row.vr-loot-row.vr-route-unified-row{
+ grid-template-columns:20px minmax(0,1fr) 36px 18px!important;gap:8px!important;align-items:center!important;
+ min-height:48px!important;height:auto!important;max-height:none!important;padding:4px 11px 4px 10px!important;
+}
+body :is(#content,#modal,.atlas-card-host) .secret-route-row.vr-route-unified-row>.vr-loot-name{
+ font-size:14px!important;font-weight:650!important;line-height:1.3!important;overflow-wrap:anywhere!important;
+}
+body :is(#content,#modal,.atlas-card-host) .secret-route-row.vr-route-unified-row> :is(button.open.vr-loot-open,.vr-route-current,.vr-loot-no-action){
+ grid-column:3!important;grid-row:1!important;justify-self:center!important;display:grid!important;place-items:center!important;
+ box-sizing:border-box!important;width:36px!important;min-width:36px!important;max-width:36px!important;height:38px!important;min-height:38px!important;max-height:38px!important;
+ padding:0!important;margin:0!important;border:0!important;border-radius:8px!important;background:transparent!important;box-shadow:none!important;color:var(--control-accent,#b9a2eb)!important;
+}
+body :is(#content,#modal,.atlas-card-host) .secret-route-row.vr-route-unified-row> :is(button.open.vr-loot-open,.vr-route-current)>svg{
+ display:block!important;width:21px!important;height:21px!important;stroke-width:1.8!important;pointer-events:none;
+}
+body :is(#content,#modal,.atlas-card-host) .secret-route-row.vr-route-unified-row>button.open.vr-loot-open:active{background:color-mix(in srgb,var(--control-accent,#b9a2eb) 12%,transparent)!important}
+body :is(#content,#modal,.atlas-card-host) .secret-route-row.vr-route-unified-row>label.check.vr-loot-check{
+ grid-column:4!important;grid-row:1!important;justify-self:end!important;place-items:center end!important;
+ width:18px!important;min-width:18px!important;max-width:18px!important;height:38px!important;min-height:38px!important;max-height:38px!important;
+}
+body :is(#content,#modal,.atlas-card-host) .secret-route-row.vr-route-unified-row>label.check.vr-loot-check>.vr-loot-check-mark{width:18px!important;height:18px!important;justify-self:end!important}
+body :is(#content,#modal,.atlas-card-host) .secret-route-row.vr-route-unified-row>label.check.vr-loot-check>input[type=checkbox]{left:-8px!important;right:-5px!important;width:31px!important}
+body.secrets-view #content .vr-catalog-tile .vr-detail-trigger:disabled{opacity:.45;cursor:default}
+@media(max-width:360px){body :is(#content,#modal,.atlas-card-host) .secret-route-row.vr-loot-row.vr-route-unified-row{gap:5px!important;padding-inline:8px!important}}
+@media(min-width:761px){
+ body.atlas-view #content .atlas-shell .atlas-card-host.vr-route-mini:not([hidden]):not(:modal){
+ inset:auto 64px 12px auto!important;align-self:end!important;
+ }
+ body.atlas-view #content .atlas-shell .atlas-card-host:not(.vr-route-mini):not([hidden]):not(:modal){
+ border-radius:14px!important;overscroll-behavior:contain;
+ }
+ body.atlas-view #content .atlas-shell .atlas-card-host:not(.vr-route-mini)>article.find>h3{
+ font-size:21px!important;font-weight:700!important;letter-spacing:-.018em!important;line-height:1.22!important;margin:4px 0 3px!important;
+ }
+ body.atlas-view #content .atlas-shell .atlas-card-host:not(.vr-route-mini)>article.find>.vr-map-card-meta{margin:2px 0 6px!important}
+ body.atlas-view #content .atlas-shell .atlas-card-host:not(.vr-route-mini)>article.find>.vr-map-card-location{margin:1px 0 9px!important}
+ body.atlas-view #content .atlas-shell .atlas-card-host:not(.vr-route-mini)>article.find>p{margin-top:6px!important;margin-bottom:7px!important}
+ body.atlas-view #content .atlas-shell .atlas-card-host:not(.vr-route-mini) .atlas-card-top :is(.vr-sheet-tools>button,button.atlas-close-button){
+ box-sizing:border-box!important;width:34px!important;height:34px!important;min-width:34px!important;max-width:34px!important;min-height:34px!important;max-height:34px!important;border-radius:50%!important;
+ }
+ body.atlas-view #content .atlas-shell .atlas-card-host:not(.vr-route-mini) .atlas-card-top .vr-sheet-tools{gap:7px!important}
+ body.atlas-view #content .atlas-shell .atlas-card-host:not(.vr-route-mini) article.find>.vr-atlas-unified-actions{gap:7px!important}
 }
 </style></body></html>
