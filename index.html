@@ -5088,23 +5088,24 @@ body .vr-loot-progress::-webkit-progress-bar{background:var(--line);border-radiu
 body .vr-loot-progress::-webkit-progress-value{background:var(--control-accent,#b9a2eb);border-radius:6px}
 body .vr-loot-progress::-moz-progress-bar{background:var(--control-accent,#b9a2eb);border-radius:6px}
 body .vr-loot-section .vr-loot-list{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:5px!important;padding:0!important;margin:0!important}
-body .vr-loot-list>.vr-loot-row{display:grid!important;grid-template-columns:22px minmax(0,1fr) 24px 70px!important;align-items:center!important;gap:5px!important;box-sizing:border-box;min-width:0;width:100%;height:46px!important;min-height:46px!important;max-height:46px!important;padding:4px 5px!important;margin:0!important;border:1px solid var(--line);border-radius:10px;background:var(--panel);}
-body .vr-loot-row.is-collected{background:var(--panel);border-color:var(--line)}
-body .vr-loot-row>.vr-loot-icon{display:grid;place-items:center;width:22px;height:22px;border-radius:6px;color:var(--control-accent,#b9a2eb);background:color-mix(in srgb,var(--panel) 82%,var(--control-accent,#b9a2eb))}
-body .vr-loot-icon svg{width:15px;height:15px;display:block}
-body .vr-loot-row>.vr-loot-name{min-width:0;overflow-wrap:anywhere;line-height:1.25;font-size:12px!important;font-weight:650;color:var(--text);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+body .vr-loot-list>.vr-loot-row{display:grid!important;grid-template-columns:20px minmax(0,1fr) 24px 70px!important;align-items:center!important;gap:10px!important;box-sizing:border-box;min-width:0;width:100%;height:48px!important;min-height:48px!important;max-height:48px!important;padding:5px 12px!important;margin:0!important;border:1px solid color-mix(in srgb,var(--control-accent,#b9a2eb) 25%,var(--line))!important;border-radius:10px!important;background:color-mix(in srgb,var(--control-accent,#b9a2eb) 7%,var(--panel))!important;color:var(--text);}
+body .vr-loot-row.is-collected{color:var(--text)}
+body .vr-loot-row>.vr-loot-icon{display:grid;place-items:center;width:20px;height:20px;color:var(--control-accent,#b9a2eb);opacity:.72;background:none;border-radius:0}
+body .vr-loot-icon svg{width:20px!important;height:20px!important;display:block}
+body .vr-loot-row>.vr-loot-name{min-width:0;overflow-wrap:anywhere;line-height:1.3!important;font-size:14px!important;font-weight:650!important;color:var(--text);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 body .vr-loot-row.is-collected>.vr-loot-name{color:var(--text)}
 body .vr-loot-row>button.vr-loot-open{position:relative!important;display:grid!important;place-items:center!important;box-sizing:border-box!important;width:100%!important;height:34px!important;min-width:0!important;min-height:34px!important;max-width:none!important;max-height:34px!important;margin:0!important;padding:0 3px!important;border:1px solid var(--line)!important;border-radius:9px!important;background:var(--panel)!important;color:var(--text)!important;box-shadow:none!important;font-size:12px!important;font-weight:650!important;line-height:1!important;white-space:nowrap!important}
 body .vr-loot-open svg{display:block;width:17px!important;height:17px!important}
 body .vr-loot-row>label.vr-loot-check{position:relative!important;display:grid!important;place-items:center!important;width:24px!important;height:34px!important;min-width:24px!important;min-height:34px!important;max-width:24px!important;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;cursor:pointer}
 body .vr-loot-row>label.vr-loot-check::after,body .vr-loot-row>label.vr-loot-check::before{content:none!important}
 body .vr-loot-row>label.vr-loot-check>input[type=checkbox]{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-width:0!important;margin:0!important;opacity:0!important;cursor:pointer;z-index:1}
-body .vr-loot-row>label.vr-loot-check>.vr-loot-check-mark{display:grid!important;place-items:center!important;box-sizing:border-box;width:17px;height:17px;border:1.5px solid var(--muted);border-radius:5px;color:var(--panel);background:transparent;pointer-events:none}
+body .vr-loot-row>label.vr-loot-check>.vr-loot-check-mark{display:grid!important;place-items:center!important;box-sizing:border-box;width:17px;height:17px;border:1px solid #777180;border-radius:5px;color:var(--panel);background:transparent;pointer-events:none}
 body .vr-loot-check-mark svg{width:13px;height:13px;visibility:hidden}
 body .vr-loot-check>input:checked+.vr-loot-check-mark{border-color:var(--control-accent,#b9a2eb);background:var(--control-accent,#b9a2eb)}
 body .vr-loot-check>input:checked+.vr-loot-check-mark svg{visibility:visible}
 body .vr-loot-check>input:focus-visible+.vr-loot-check-mark{outline:2px solid var(--control-accent,#b9a2eb);outline-offset:3px}
 
 body .vr-loot-no-action{display:block;width:100%;height:34px;pointer-events:none}
-@media(min-width:761px){body .vr-loot-list>.vr-loot-row{grid-template-columns:22px minmax(0,1fr) 24px 84px!important}}
+@media(min-width:761px){body .vr-loot-list>.vr-loot-row{grid-template-columns:20px minmax(0,1fr) 24px 84px!important}}
+@media(max-width:360px){body .vr-loot-list>.vr-loot-row{gap:6px!important;padding-inline:9px!important}}
 </style></body></html>
