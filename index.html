@@ -1439,7 +1439,7 @@ function updateChrome(){const p=C.progress(state,G);$('#completed').textContent=
 function a(url,label){try{const u=new URL(url,location.href);const ruHosts=['showgamer.com','gta6-life.ru','libertycity.ru','etalongame.com','steam-pixel.com','gamers-life.ru','cubiq.ru','battlepass.ru','inyoureyes.ru','gtavibe.ru'];const ruPaths=['grandsix.gg','paradrew.com','gamemapa.com','vicecity.forum','gtatown.com','maps.tildrix.dev','gameta.gg','heistatlas.com','wiki-gta6.com','ombrix.org','vicecitydb.org','6starhq.com'];const host=u.hostname.replace(/^www\./,'');if(u.origin!==location.origin&&!(ruHosts.includes(host)||ruPaths.includes(host)&&u.pathname.startsWith('/ru/')||host==='support.rockstargames.com'&&u.pathname.startsWith('/ru/')))return '<span class="muted" title="Иностранная публикация использована для сверки; описание приведено на русском">'+esc(label)+'</span>';return `<a href="${esc(u.href)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`}catch{return ''}}
 function link(key,label=''){if(!label)return '';const markup=a(key==='watch'?'https://gameta.gg/ru/gta6/guides/luxury-watches/':G.sources[key]||G.sources.index,label);return /^<a\s/i.test(markup)?markup:''}
 function badge(status='guide'){return `<span class="badge ${status==='guide'?'':'warn'}">${esc(labels[status]||labels.guide)}</span>`}
-const vrBookmarkIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/></svg>';
+const vrBookmarkIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"/></svg>';
 function queueButton(kind,id){const key=kind+':'+id,active=state.queue.includes(key);return `<button type="button" class="vr-bookmark" data-vr-bookmark="${esc(key)}" aria-pressed="${active}" aria-label="${active?'Убрать из списка На потом':'Сохранить на потом'}" title="${active?'Убрать из списка На потом':'Сохранить на потом'}">${vrBookmarkIcon}</button>`}
 function vrPhotoCredit(url){try{return new URL(url).hostname.replace('www.','')}catch{return ''}}
 function photoGallery(f,kind='find'){if(!f.photos?.length)return `<div class="photo-missing"><span class="media-symbol">▧</span><span>Фото именно этого предмета пока не найдено</span></div>`;return `<div class="photo-gallery">${f.photos.map((p,i)=>`<figure class="item-photo"><button class="photo-open" data-photo="${kind}:${esc(f.id)}:${i}" aria-label="Увеличить фото: ${esc(p.alt||f.name)}"><img referrerpolicy="no-referrer" data-original-src="${esc(p.url)}" src="${esc(window.vicePhoto(p.url))}" alt="${esc(p.alt||f.name)}" loading="${atlasCardRendering?'eager':'lazy'}" decoding="async" width="640" height="400"></button><figcaption>${esc(p.caption||(f.photoKind==='item'?'Фото предмета / игрового места':'Фото места, не самого предмета'))}${vrPhotoCredit(p.source)?' · '+(kind==='secret'||view==='secrets'?esc(vrPhotoCredit(p.source)):a(p.source,vrPhotoCredit(p.source))):''}</figcaption></figure>`).join('')}</div>`}
@@ -1813,7 +1813,7 @@ function tattooSalonCard(f){const items=tattooItems(f),done=state.items[f.id]===
 let appearanceTransitionFrom=null;
 let appearanceQuery='',appearanceHero='jason',appearanceZone='Все',appearanceMode='catalog',appearanceLimit=48,appearanceLastSection='',appearanceFavOnly=false;
 const appearanceFav=new Set((()=>{try{return JSON.parse(localStorage.getItem('vr-appearance-favorites')||'[]')}catch{return []}})());
-const appearanceHeartIcon='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"/></svg>';
+const appearanceHeartIcon=vrBookmarkIcon;
 function hairStyleZone(t){const n=(t.en||t.name).toLowerCase();if(/braid|cornrow|dread|locs|twist/.test(n))return 'Косы и дреды';if(/long|ponytail|pigtail|bun|updo/.test(n))return 'Длинные и собранные';if(/buzz|shav|induction|crew|fade|crop|short|mohawk|bald/.test(n))return 'Короткие';return 'Другие причёски'}
 const appearanceItemCache=new Map();
 function appearanceItems(){
@@ -2329,7 +2329,7 @@ function decorateSheetTools(host,top){
  if(tools?.dataset.key===key)return;
  tools?.remove();tools=document.createElement('div');tools.className='vr-sheet-tools';tools.dataset.key=key;
  tools.innerHTML=queueButton(atlasSelection.kind,atlasSelection.id)+'<button type="button" class="vr-sheet-share" data-vr-sheet-share aria-label="Поделиться меткой" title="Поделиться меткой"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4M7 10H5v11h14V10h-2"/></svg></button>';
- const bookmark=tools.querySelector('[data-vr-bookmark]');if(bookmark){bookmark.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"/></svg>'}
+ 
  top.prepend(tools);
  for(const b of host.querySelectorAll('article [data-vr-bookmark]'))if(b.dataset.vrBookmark===key)b.remove();
 }
@@ -2409,10 +2409,7 @@ function sheetIntent(g,dx,dy){
 }
 function sheetDestination(g){
  if(g.dy<=-26&&g.max-g.base>3&&!g.expanded)return 'expand';
- if(g.dy>=36){
-  if(!g.expanded||g.dy>=Math.max(100,g.base-g.compact+76))return 'close';
-  return 'compact';
- }
+ if(g.dy>=36)return 'close';
  return 'restore';
 }
 function paintSheetDrag(g){
@@ -2458,7 +2455,7 @@ function sheetFinish(id,cancel=false,e=null){
  const action=!cancel&&g.active?sheetDestination(g):'restore';
  if(action==='expand'){
   g.host.style.setProperty('--vr-sheet-expanded-height',g.max+'px');g.host.classList.add('vr-sheet-expanded');
- }else if(action==='compact'||action==='close'){g.host.classList.remove('vr-sheet-expanded')}
+ }else if(action==='close'){g.host.classList.remove('vr-sheet-expanded')}
  g.host.classList.remove('vr-sheet-dragging');g.host.style.removeProperty('--vr-sheet-drag-height');
  if(cancel||!g.active||!g.host.isConnected||g.host.hidden)return;
  sheetSuppressClickUntil=Date.now()+450;if(e?.cancelable)e.preventDefault();
@@ -3480,4 +3477,22 @@ body.atlas-view #content .atlas-card-host article.find>.vr-atlas-unified-actions
 body.atlas-view #content .atlas-card-host article.find>.vr-atlas-unified-actions>label.vr-atlas-found:has(input:checked){
  background:var(--control-bg,var(--panel))!important;color:var(--text)!important;border:1px solid var(--control-accent,#b9a2eb)!important;
 }
+</style>
+<style id="vr-unified-star-found-actions">
+/* Preserve native checkboxes and existing progress handlers. */
+body :is(#content,#modal) article :is(.vr-secret-front-footer,.vr-mission-footer,.randy-actions,.wyman-wreck,.mission-reward-actions,.secret-index-actions,.card-actions,.bottom,.vr-secret-back-scroll,.vr-mission-scroll,.find)>label.check:has(>input:is([data-item],[data-mission],[data-stage],[data-gang-all])):not(.vr-atlas-found):not(.secret-route-row>.check):not(.stat-meditation-actions>.check):not(.hideout-loot-row>.check):not(.loot-list>.check):not(.vr-hideout-stealth){position:relative!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;flex:0 0 auto!important;width:auto!important;min-width:76px!important;max-width:100%!important;height:var(--vr-action-height,34px)!important;min-height:var(--vr-action-height,34px)!important;max-height:none!important;margin:0!important;padding:0 9px!important;gap:0!important;border-radius:var(--vr-action-radius,8px)!important;font-size:0!important;line-height:1!important;overflow:hidden!important;white-space:nowrap!important;cursor:pointer!important;background:var(--control-accent,#b9a2eb)!important;color:#161321!important;border:1px solid transparent!important}
+body :is(#content,#modal) article :is(.vr-secret-front-footer,.vr-mission-footer,.randy-actions,.wyman-wreck,.mission-reward-actions,.secret-index-actions,.card-actions,.bottom,.vr-secret-back-scroll,.vr-mission-scroll,.find)>label.check:has(>input:is([data-item],[data-mission],[data-stage],[data-gang-all])):not(.vr-atlas-found):not(.secret-route-row>.check):not(.stat-meditation-actions>.check):not(.hideout-loot-row>.check):not(.loot-list>.check):not(.vr-hideout-stealth)>:is(span,small){display:none!important}
+body :is(#content,#modal) article :is(.vr-secret-front-footer,.vr-mission-footer,.randy-actions,.wyman-wreck,.mission-reward-actions,.secret-index-actions,.card-actions,.bottom,.vr-secret-back-scroll,.vr-mission-scroll,.find)>label.check:has(>input:is([data-item],[data-mission],[data-stage],[data-gang-all])):not(.vr-atlas-found):not(.secret-route-row>.check):not(.stat-meditation-actions>.check):not(.hideout-loot-row>.check):not(.loot-list>.check):not(.vr-hideout-stealth)>input{position:absolute!important;inset:0!important;opacity:0!important;width:100%!important;height:100%!important;margin:0!important;cursor:pointer!important}
+body :is(#content,#modal) article :is(.vr-secret-front-footer,.vr-mission-footer,.randy-actions,.wyman-wreck,.mission-reward-actions,.secret-index-actions,.card-actions,.bottom,.vr-secret-back-scroll,.vr-mission-scroll,.find)>label.check:has(>input:is([data-item],[data-mission],[data-stage],[data-gang-all])):not(.vr-atlas-found):not(.secret-route-row>.check):not(.stat-meditation-actions>.check):not(.hideout-loot-row>.check):not(.loot-list>.check):not(.vr-hideout-stealth)::after{content:"Нашёл";font-size:12px!important;font-weight:700!important;line-height:1.2!important;pointer-events:none}
+body :is(#content,#modal) article :is(.vr-secret-front-footer,.vr-mission-footer,.randy-actions,.wyman-wreck,.mission-reward-actions,.secret-index-actions,.card-actions,.bottom,.vr-secret-back-scroll,.vr-mission-scroll,.find)>label.check:has(>input:is([data-item],[data-mission],[data-stage],[data-gang-all]):checked):not(.vr-atlas-found):not(.secret-route-row>.check):not(.stat-meditation-actions>.check):not(.hideout-loot-row>.check):not(.loot-list>.check):not(.vr-hideout-stealth){background:var(--control-bg,var(--panel))!important;color:var(--control-accent,#b9a2eb)!important;border-color:var(--control-accent,#b9a2eb)!important}
+body :is(#content,#modal) article :is(.vr-secret-front-footer,.vr-mission-footer,.randy-actions,.wyman-wreck,.mission-reward-actions,.secret-index-actions,.card-actions,.bottom,.vr-secret-back-scroll,.vr-mission-scroll,.find)>label.check:has(>input:is([data-item],[data-mission],[data-stage],[data-gang-all]):checked):not(.vr-atlas-found):not(.secret-route-row>.check):not(.stat-meditation-actions>.check):not(.hideout-loot-row>.check):not(.loot-list>.check):not(.vr-hideout-stealth)::after{content:"Найдено"}
+body :is(#content,#modal) article :is(.vr-secret-front-footer,.vr-mission-footer,.randy-actions,.wyman-wreck,.mission-reward-actions,.secret-index-actions,.card-actions,.bottom,.vr-secret-back-scroll,.vr-mission-scroll,.find)>label.check:has(>input:is([data-item],[data-mission],[data-stage],[data-gang-all])):not(.vr-atlas-found):not(.secret-route-row>.check):not(.stat-meditation-actions>.check):not(.hideout-loot-row>.check):not(.loot-list>.check):not(.vr-hideout-stealth):has(>input[aria-label="Пройдено"])::after{content:"Пройдено"}
+body :is(#content,#modal) article :is(.vr-secret-front-footer,.vr-mission-footer,.randy-actions,.wyman-wreck,.mission-reward-actions,.secret-index-actions,.card-actions,.bottom,.vr-secret-back-scroll,.vr-mission-scroll,.find)>label.check:has(>input:is([data-item],[data-mission],[data-stage],[data-gang-all])):not(.vr-atlas-found):not(.secret-route-row>.check):not(.stat-meditation-actions>.check):not(.hideout-loot-row>.check):not(.loot-list>.check):not(.vr-hideout-stealth):has(>input[aria-label="Доставил"])::after{content:"Доставил"}
+body :is(#content,#modal) article :is(.vr-secret-front-footer,.vr-mission-footer,.randy-actions,.wyman-wreck,.mission-reward-actions,.secret-index-actions,.card-actions,.bottom,.vr-secret-back-scroll,.vr-mission-scroll,.find)>label.check:has(>input:is([data-item],[data-mission],[data-stage],[data-gang-all]):checked):not(.vr-atlas-found):not(.secret-route-row>.check):not(.stat-meditation-actions>.check):not(.hideout-loot-row>.check):not(.loot-list>.check):not(.vr-hideout-stealth):has(>input[aria-label="Доставил"])::after{content:"Доставлено"}
+body :is(#content,#modal) article label.check:has(>input:focus-visible){outline:2px solid var(--control-accent,#b9a2eb);outline-offset:2px}
+body :is(#content,#modal) :is(button.vr-bookmark,button.appearance-heart,button.appearance-favorite-toggle)[aria-pressed=true] svg{fill:#f4c767!important;stroke:#f4c767!important}
+body.atlas-view #content .atlas-card-host .vr-sheet-tools>button{box-sizing:border-box!important;display:grid!important;place-items:center!important;flex:0 0 34px!important;width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;max-width:34px!important;max-height:34px!important;aspect-ratio:1/1!important;padding:0!important;margin:0!important;border-radius:50%!important;border-width:1px!important;border-style:solid!important;line-height:1!important;transform:none!important;align-self:center!important}
+body.atlas-view #content .atlas-card-host .vr-sheet-tools>button>svg{display:block!important;box-sizing:border-box!important;flex:none!important;width:19px!important;height:19px!important;min-width:19px!important;min-height:19px!important;max-width:19px!important;max-height:19px!important;aspect-ratio:1/1!important;margin:0!important;padding:0!important;transform:none!important}
+body #content :is(.vr-secret-front-footer,.vr-mission-footer) .card-actions{flex-wrap:nowrap!important}
+@container(max-width:350px){body #content .vr-mission-footer .vr-mission-current span{display:none!important}}
 </style></body></html>
