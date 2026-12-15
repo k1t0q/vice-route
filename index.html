@@ -1958,7 +1958,7 @@ function vrRenderSalon(kind,f){
   else if(!zone&&d.zones.length>1)fav.insertAdjacentHTML('beforebegin',`<button type="button" class="vr-salon-zone" data-vr-salon-zone-open aria-label="${caption}"><span>${esc(label)}</span>${appearanceChevron}</button>`);
   vrRefreshSalon();return;
  }
- showDialog(`<div class="vr-salon-header"><div class="vr-salon-heading"><span class="vr-salon-kicker">${esc(f.region)} · ${hair?'САЛОН КРАСОТЫ':'ТАТУ-САЛОН'}</span><h2 id="dialog-title" tabindex="-1">${esc(f.nameRu||f.name)}</h2><p class="salon-original-name">${esc(f.nameEn||f.name)}</p>${f.ultimate?'<p class="small muted">Ultimate Edition</p>':''}</div><div class="vr-salon-heroes" data-hero="${d.hero}" role="group" aria-label="Персонаж">${['jason','lucia'].map(hero=>`<button type="button" data-${hair?'hair':'tattoo'}-hero="${hero}" aria-pressed="${d.hero===hero}">${hero==='jason'?'Джейсон':'Люсия'}</button>`).join('')}</div><div class="vr-salon-filters"><label class="vr-salon-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.2 15.2 4.3 4.3"/></svg><input type="text" data-vr-salon-search autocomplete="off" aria-label="Поиск по салону" value="${esc(search)}" placeholder="${hair?'Найти причёску':'Найти татуировку'}"><button type="button" data-vr-salon-clear aria-label="Очистить поиск">×</button></label>${d.zones.length>1?`<button type="button" class="vr-salon-zone" data-vr-salon-zone-open aria-label="${caption}"><span>${esc(label)}</span>${appearanceChevron}</button>`:''}<button type="button" class="vr-salon-favorite" data-vr-salon-fav-filter aria-label="Только избранное" aria-pressed="${vrSalonFavOnly}">${appearanceHeartIcon}</button></div><div class="vr-salon-count" aria-live="polite">${vrSalonCount(d)}</div></div><div class="vr-salon-scroll" tabindex="0" aria-label="Каталог салона"><div class="appearance-grid vr-salon-grid">${vrSalonGrid(d,f.id)}</div><p class="vr-salon-credit small muted">${hair?'Цены могут зависеть от салона. Некоторые причёски требуют открытия в игре. Каталог: Parádrew, NiaDB, GTA6 Fits.':'Некоторые варианты цвета объединены. Полнота каталога зависит от доступных игровых кадров. Каталог: GTA6 Fits.'}</p></div>`,{kind,id:f.id});
+ showDialog(`<div class="vr-appearance-grip" aria-hidden="true"></div><div class="vr-salon-header"><div class="vr-salon-heading"><span class="vr-salon-kicker">${esc(f.region)} · ${hair?'САЛОН КРАСОТЫ':'ТАТУ-САЛОН'}</span><h2 id="dialog-title" tabindex="-1">${esc(f.nameRu||f.name)}</h2><p class="salon-original-name">${esc(f.nameEn||f.name)}</p>${f.ultimate?'<p class="small muted">Ultimate Edition</p>':''}</div><div class="vr-salon-heroes" data-hero="${d.hero}" role="group" aria-label="Персонаж">${['jason','lucia'].map(hero=>`<button type="button" data-${hair?'hair':'tattoo'}-hero="${hero}" aria-pressed="${d.hero===hero}">${hero==='jason'?'Джейсон':'Люсия'}</button>`).join('')}</div><div class="vr-salon-filters"><label class="vr-salon-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.2 15.2 4.3 4.3"/></svg><input type="text" data-vr-salon-search autocomplete="off" aria-label="Поиск по салону" value="${esc(search)}" placeholder="${hair?'Найти причёску':'Найти татуировку'}"><button type="button" data-vr-salon-clear aria-label="Очистить поиск">×</button></label>${d.zones.length>1?`<button type="button" class="vr-salon-zone" data-vr-salon-zone-open aria-label="${caption}"><span>${esc(label)}</span>${appearanceChevron}</button>`:''}<button type="button" class="vr-salon-favorite" data-vr-salon-fav-filter aria-label="Только избранное" aria-pressed="${vrSalonFavOnly}">${appearanceHeartIcon}</button></div><div class="vr-salon-count" aria-live="polite">${vrSalonCount(d)}</div></div><div class="vr-salon-scroll" tabindex="0" aria-label="Каталог салона"><div class="appearance-grid vr-salon-grid">${vrSalonGrid(d,f.id)}</div><p class="vr-salon-credit small muted">${hair?'Цены могут зависеть от салона. Некоторые причёски требуют открытия в игре. Каталог: Parádrew, NiaDB, GTA6 Fits.':'Некоторые варианты цвета объединены. Полнота каталога зависит от доступных игровых кадров. Каталог: GTA6 Fits.'}</p></div>`,{kind,id:f.id});
  $('#dialog-title')?.focus({preventScroll:true});
 }
 function vrRefreshSalon(resetScroll=true){
@@ -1979,16 +1979,23 @@ function vrToggleAppearanceFavorite(k){
  }
  if(view==='tattoos'&&appearanceFavOnly)render();
 }
-let vrSalonZoneDialog=null;
+let vrSalonZoneDialog=null,vrSalonZoneTrigger=null;
+function vrCloseSalonZone(offset=0){const d=vrSalonZoneDialog;if(!d?.open)return;if(window.VRAnimateAppearanceDismiss?.(d,offset))return;d.close()}
 function vrOpenSalonZone(){
  if(!['hair','tattoo'].includes(modalPage?.kind))return;
  const d=vrSalonData(modalPage.kind,modalPage.id);
  if(!vrSalonZoneDialog){
   const node=document.createElement('dialog');node.className='vr-salon-zone-dialog';node.setAttribute('aria-labelledby','vr-salon-zone-title');document.body.append(node);vrSalonZoneDialog=node;
-  node.addEventListener('click',e=>{const b=e.target.closest('[data-vr-salon-zone-value]');if(b){if(modalPage?.kind==='hair')hairService=b.dataset.vrSalonZoneValue;else tattooZone=b.dataset.vrSalonZoneValue;node.close();vrRefreshSalon();return}if(e.target.closest('[data-vr-salon-zone-close]'))node.close();else if(e.target===node){const r=node.getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)node.close()}});
+  node.addEventListener('close',()=>{if(node.open)return;const trigger=vrSalonZoneTrigger;vrSalonZoneTrigger=null;if(!$('#modal').open||!$('#modal').classList.contains('vr-salon-dialog'))return;
+   if(document.documentElement.dataset.inputMode==='keyboard'){trigger?.focus({preventScroll:true});return}
+   const title=$('#modal #dialog-title');title?.focus({preventScroll:true});title?.blur();
+  });
+  window.VRBindAppearanceSheet?.(node,offset=>vrCloseSalonZone(offset));
+  node.addEventListener('click',e=>{const b=e.target.closest('[data-vr-salon-zone-value]');if(b){if(modalPage?.kind==='hair')hairService=b.dataset.vrSalonZoneValue;else tattooZone=b.dataset.vrSalonZoneValue;vrRefreshSalon();vrCloseSalonZone();return}if(e.target.closest('[data-vr-salon-zone-close]'))vrCloseSalonZone();else if(e.target===node){const r=node.getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)vrCloseSalonZone()}});
  }
  const title=d.hair?'Категория':'Зона тела';
- vrSalonZoneDialog.innerHTML=`<div class="vr-salon-zone-heading"><h2 id="vr-salon-zone-title">${title}</h2><button type="button" class="vr-salon-zone-close" data-vr-salon-zone-close aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="appearance-options">${['Все',...d.zones].map(z=>`<button type="button" data-vr-salon-zone-value="${esc(z)}" aria-pressed="${z===d.selected}"><span>${esc(z==='Все'?(d.hair?'Все категории':'Все зоны'):tattooZoneName(z))}</span>${z===d.selected?'<span aria-hidden="true">✓</span>':''}</button>`).join('')}</div>`;
+ vrSalonZoneTrigger=$('#modal [data-vr-salon-zone-open]');
+ vrSalonZoneDialog.innerHTML=`<div class="vr-appearance-grip" aria-hidden="true"></div><div class="vr-salon-zone-heading"><h2 id="vr-salon-zone-title">${title}</h2><button type="button" class="vr-salon-zone-close" data-vr-salon-zone-close aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="appearance-options">${['Все',...d.zones].map(z=>`<button type="button" data-vr-salon-zone-value="${esc(z)}" aria-pressed="${z===d.selected}"><span>${esc(z==='Все'?(d.hair?'Все категории':'Все зоны'):tattooZoneName(z))}</span>${z===d.selected?'<span aria-hidden="true">✓</span>':''}</button>`).join('')}</div>`;
  vrSalonZoneDialog.showModal();
 }
 document.addEventListener('input',e=>{if(!e.target.matches('[data-vr-salon-search]'))return;if(modalPage?.kind==='hair')hairSearch=e.target.value;else tattooSearch=e.target.value;vrRefreshSalon()});
@@ -2192,7 +2199,7 @@ function openTattooSalon(id,reset=true){
  if(reset){tattooZone='Все';tattooSearch='';if(tattooSalon!==id||modalPage?.kind!=='tattoo')vrSalonFavOnly=false}
  tattooSalon=id;vrRenderSalon('tattoo',f);
 }
-function closeDialog(){const d=$('#modal');if(d.open&&d.matches('.vr-appearance-locations,.vr-salon-dialog')&&appearanceMobileMode.matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&d.animate){if(vrAppearanceCloseAnim)return;const from=getComputedStyle(d).transform;const a=d.animate([{transform:from==='none'?'translateY(0)':from},{transform:'translateY(105%)'}],{duration:180,easing:'cubic-bezier(.4,0,.7,1)',fill:'forwards'});vrAppearanceCloseAnim=a;a.finished.then(()=>{if(vrAppearanceCloseAnim!==a)return;vrAppearanceCloseAnim=null;d.close();a.cancel()}).catch(()=>{});return}if(modalPage?.kind==='hair-photo'&&hairReturn){closeHairPhoto();return}if(modalPage?.kind==='tattoo-photo'&&tattooReturn){const back=tattooReturn;tattooReturn=null;tattooHero=back.hero;tattooZone=back.zone;tattooSearch=back.search;openTattooSalon(back.salon,false);if(back.keyboard)document.querySelector(`[data-ink-photo="${back.photo}"]`)?.focus({preventScroll:true});$('#modal').scrollTop=back.scroll;return}$('#modal').close()}
+function closeDialog(offset=0){const d=$('#modal');if(d.open&&d.matches('.vr-appearance-locations,.vr-salon-dialog')&&window.VRAnimateAppearanceDismiss?.(d,typeof offset==='number'?offset:0))return;if(modalPage?.kind==='hair-photo'&&hairReturn){closeHairPhoto();return}if(modalPage?.kind==='tattoo-photo'&&tattooReturn){const back=tattooReturn;tattooReturn=null;tattooHero=back.hero;tattooZone=back.zone;tattooSearch=back.search;openTattooSalon(back.salon,false);if(back.keyboard)document.querySelector(`[data-ink-photo="${back.photo}"]`)?.focus({preventScroll:true});$('#modal').scrollTop=back.scroll;return}$('#modal').close()}
 document.addEventListener('click',e=>{let n=e.target.closest('[data-tattoo-gallery]');if(n){tattooHero=n.dataset.galleryHero;openTattooSalon(n.dataset.tattooGallery);return}n=e.target.closest('[data-atlas-pin]');if(n)return;n=e.target.closest('[data-atlas-locate]');if(n){atlasOpen(n.dataset.atlasLocate,true);return}n=e.target.closest('[data-atlas-home]');if(n){atlasController?.home();return}n=e.target.closest('[data-atlas-zoom]');if(n){e.stopImmediatePropagation();atlasScale(Number(n.dataset.atlasZoom)>0?1.4:1/1.4);return}n=e.target.closest('[data-tattoo-salon]');if(n){if(n.dataset.tattooInitialHero)tattooHero=n.dataset.tattooInitialHero;if(modalPage?.kind==='tattoo-photo'&&tattooReturn?.salon===n.dataset.tattooSalon)closeDialog();else openTattooSalon(n.dataset.tattooSalon);return}n=e.target.closest('[data-tattoo-hero]');if(n){if(tattooHero===n.dataset.tattooHero)return;tattooHero=n.dataset.tattooHero;openTattooSalon(tattooSalon,false);return}n=e.target.closest('[data-tattoo-map],[data-tattoo-locate]');if(n){if(n.dataset.tattooLocate){focusAppearanceLocation(n.dataset.tattooLocate);return}vrShowSalonMap('Тату-салоны');return}n=e.target.closest('[data-ink-photo]');if(n){const t=tattooData.items.find(t=>t.id===n.dataset.inkPhoto);if(!t)return;tattooReturn={salon:tattooSalon,hero:tattooHero,zone:tattooZone,search:tattooSearch,scroll:$('#modal').scrollTop,photo:t.id,keyboard:document.documentElement.dataset.inputMode==='keyboard'&&n.matches(':focus-visible')};showDialog(`<h2 id="dialog-title">${esc(t.name)}</h2><button class="open" data-tattoo-salon="${tattooSalon}">Назад в салон</button><img class="ink-enlarged" src="${esc(t.image)}" alt="${esc(t.en)}">`,{kind:'tattoo-photo',id:tattooSalon});return}},true);
 document.addEventListener('change',e=>{const target=e.target;if(target.matches('[data-atlas-salon]')){atlasSoloPrevious=null;const cat=target.dataset.salonCategory,ids=atlasSalonSelected(cat);if(target.checked)ids.add(target.dataset.atlasSalon);else ids.delete(target.dataset.atlasSalon);atlasSalonSet(cat,ids);saveAtlasFilterPrefs();atlasSelection=null;history.replaceState(null,'','#atlas');render();if(document.documentElement.dataset.inputMode==='keyboard')Array.from(document.querySelectorAll('[data-atlas-salon]')).find(el=>el.dataset.atlasSalon===target.dataset.atlasSalon)?.focus({preventScroll:true});return}if(target.matches('[data-atlas-secret]')){atlasSoloPrevious=null;const ids=atlasSecretSelected();if(target.checked)ids.add(target.dataset.atlasSecret);else ids.delete(target.dataset.atlasSecret);atlasSecretSet(ids);saveAtlasFilterPrefs();atlasSelection=null;history.replaceState(null,'','#atlas');render();if(document.documentElement.dataset.inputMode==='keyboard')document.querySelector('[data-atlas-secret="'+target.dataset.atlasSecret+'"]')?.focus({preventScroll:true});return}if(target.matches('[data-atlas-category],[data-atlas-categories-all],[data-atlas-group-select]')){atlasSoloPrevious=null;if(target.hasAttribute('data-atlas-categories-all')){category=target.checked?[...window.VICE_CATALOG.groups]:[];atlasSecretSelection=null;atlasSalonSelection={}}else{const selected=new Set(atlasSelectedCategories());const cats=target.hasAttribute('data-atlas-group-select')?(atlasFilterGroups.find(g=>g.id===target.dataset.atlasGroupSelect)?.items.map(([c])=>c)||[]):[target.dataset.atlasCategory];for(const c of cats){if(target.checked)selected.add(c);else selected.delete(c);if(c===atlasSecretCategory)atlasSecretSelection=null;if(atlasSalonCategories.includes(c))delete atlasSalonSelection[c]}category=window.VICE_CATALOG.groups.filter(c=>selected.has(c));}saveAtlasFilterPrefs();atlasSelection=null;history.replaceState(null,'','#atlas');render();if(document.documentElement.dataset.inputMode==='keyboard'){const field=target.hasAttribute('data-atlas-categories-all')?document.querySelector('[data-atlas-categories-all]'):target.hasAttribute('data-atlas-group-select')?document.querySelector('[data-atlas-group-select="'+target.dataset.atlasGroupSelect+'"]'):[...document.querySelectorAll('[data-atlas-category]')].find(input=>input.dataset.atlasCategory===target.dataset.atlasCategory);field?.focus({preventScroll:true})}return}if(e.target.id==='tattoo-zone'){tattooZone=e.target.value;openTattooSalon(tattooSalon,false)}if(e.target.id==='tattoo-search'){tattooSearch=e.target.value;openTattooSalon(tattooSalon,false)}});
 
@@ -2391,7 +2398,7 @@ document.addEventListener('pointerdown',e=>{const el=e.target.closest?.('.photo-
 document.addEventListener('pointermove',e=>{if(!photoMapPointers.has(e.pointerId)||!photoMapGesture||!photoMapEl?.isConnected)return;e.preventDefault();photoMapPointers.set(e.pointerId,mapPoint(e,photoMapEl));const pair=photoMapPair(),g=photoMapGesture;if(g.count===2)setPhotoMapZoom(photoMapEl,g.scale*pair.distance/g.distance,g,pair.center);else{photoMapEl.scrollLeft=g.left+g.center.x-pair.center.x;photoMapEl.scrollTop=g.top+g.center.y-pair.center.y}},{passive:false});
 for(const name of ['pointerup','pointercancel','lostpointercapture'])document.addEventListener(name,e=>{if(!photoMapPointers.delete(e.pointerId))return;rebasePhotoMap();if(!photoMapPointers.size)photoMapEl=null});
 let modalPage=null;
-function showDialog(html,page=null){if(vrAppearanceCloseAnim){vrAppearanceCloseAnim.cancel();vrAppearanceCloseAnim=null}modalPage=page;$('#modal').classList.toggle('vr-find-detail',page?.kind==='find');$('#modal').classList.toggle('vr-photo-dialog',['appearance','hair-photo','tattoo-photo'].includes(page?.kind));$('#modal').classList.toggle('vr-appearance-single-photo',page?.kind==='appearance');$('#modal').classList.toggle('vr-salon-dialog',['hair','tattoo'].includes(page?.kind));$('#modal').classList.toggle('vr-appearance-locations',['appearance-locations','appearance-zones'].includes(page?.kind));clearMapGesture();clearPhotoMapGesture();$('#modal-body').innerHTML=html;if(!$('#modal').open)$('#modal').showModal();$('#modal').scrollTop=0;syncUndoBars()}
+function showDialog(html,page=null){window.VRCancelAppearanceDismiss?.($('#modal'));if(vrAppearanceCloseAnim){vrAppearanceCloseAnim.cancel();vrAppearanceCloseAnim=null}modalPage=page;$('#modal').classList.toggle('vr-find-detail',page?.kind==='find');$('#modal').classList.toggle('vr-photo-dialog',['appearance','hair-photo','tattoo-photo'].includes(page?.kind));$('#modal').classList.toggle('vr-appearance-single-photo',page?.kind==='appearance');$('#modal').classList.toggle('vr-salon-dialog',['hair','tattoo'].includes(page?.kind));$('#modal').classList.toggle('vr-appearance-locations',['appearance-locations','appearance-zones'].includes(page?.kind));clearMapGesture();clearPhotoMapGesture();$('#modal-body').innerHTML=html;if(!$('#modal').open)$('#modal').showModal();$('#modal').scrollTop=0;syncUndoBars()}
 function openSecretFinds(id){vrGoSecretCard(id)}
 function openFind(id){if(view==='atlas'){if($('#modal').open)$('#modal').close();atlasOpen('find:'+id);return}const f=G.finds.find(f=>f.id===id);if(f?.cat==='Тату-салоны'){openTattooSalon(id);return}if(f){const markup=findCard(f).replace('<h3>','<h2 id="dialog-title" class="dialog-title">').replace('</h3>','</h2>');showDialog(markup,{kind:'find',id})}}
 function openSecret(id){if(communityMoved[id]){vrGoSecretCard(communityMoved[id]);return}const group=communityGroupFor(id),o=G.secretIndex.find(x=>x.id===id);if(!group&&!o)return;vrGoSecretCard(group?group.ids[0]:id,true,id)}
@@ -4210,12 +4217,58 @@ body #modal.vr-appearance-locations.vr-appearance-drag{animation:none!important;
 @media(prefers-reduced-motion:reduce){body #modal.vr-appearance-locations[open]{animation:none!important}body.appearance-view #content .vr-appearance-segments>button{transition:none!important}}
 </style><script id="vr-appearance-sheet-gesture">
 (function(){
- const d=document.getElementById('modal');let drag=null;
- const reset=()=>{drag=null;d.classList.remove('vr-appearance-drag');d.style.removeProperty('--vr-appearance-drag')};
- d.addEventListener('touchstart',e=>{reset();if(!d.matches('.vr-appearance-locations,.vr-salon-dialog')||!matchMedia('(max-width:760px)').matches||e.touches.length!==1||e.target.closest('button,input,a'))return;const list=d.querySelector('.appearance-location-list,.vr-salon-scroll');if(d.classList.contains('vr-salon-dialog')&&!e.target.closest('.vr-salon-header')&&e.target!==d)return;if(!e.target.closest('.appearance-location-heading,.vr-salon-header')&&list?.scrollTop>0)return;const t=e.touches[0];drag={x:t.clientX,y:t.clientY,dy:0,id:t.identifier,active:false}},{passive:true});
- d.addEventListener('touchmove',e=>{if(!drag)return;if(e.touches.length!==1||e.touches[0].identifier!==drag.id){reset();return}const t=e.touches[0],dy=t.clientY-drag.y,dx=t.clientX-drag.x;if(!drag.active){if(Math.abs(dy)<8&&Math.abs(dx)<8)return;if(dy<=0||Math.abs(dx)>dy){reset();return}drag.active=true;d.classList.add('vr-appearance-drag')}if(e.cancelable)e.preventDefault();drag.dy=Math.max(0,dy);d.style.setProperty('--vr-appearance-drag',drag.dy+'px')},{passive:false});
- d.addEventListener('touchend',e=>{if(!drag)return;const close=drag.active&&drag.dy>65;if(drag.active&&e.cancelable)e.preventDefault();reset();if(close)closeDialog()},{passive:false});
- d.addEventListener('touchcancel',reset,{passive:true});d.addEventListener('close',reset);
+ const mobile=()=>matchMedia('(max-width:760px)').matches;
+ const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const animations=new WeakMap();
+ const clearDrag=d=>{d.classList.remove('vr-appearance-drag');d.style.removeProperty('--vr-appearance-drag')};
+ window.VRCancelAppearanceDismiss=d=>{const a=animations.get(d);if(a){animations.delete(d);a.cancel()}d.classList.remove('vr-appearance-settling');clearDrag(d)};
+ window.VRAnimateAppearanceDismiss=(d,offset=0)=>{
+  if(!d.open||!mobile()||reduced()||!d.animate)return false;
+  if(animations.has(d))return true;
+  d.classList.add('vr-appearance-settling');clearDrag(d);
+  const a=d.animate([{transform:'translateY('+Math.max(0,offset||0)+'px)'},{transform:'translateY(105%)'}],{duration:180,easing:'cubic-bezier(.4,0,.7,1)',fill:'forwards'});
+  animations.set(d,a);a.finished.then(()=>{if(animations.get(d)!==a)return;animations.delete(d);d.close();a.cancel();d.classList.remove('vr-appearance-settling')}).catch(()=>{});return true;
+ };
+ window.VRBindAppearanceSheet=(d,close)=>{
+  let drag=null,suppressClickUntil=0;
+  const enabled=()=>mobile()&&d.open&&d.matches('.vr-appearance-locations,.vr-salon-dialog,.vr-salon-zone-dialog')&&!animations.has(d);
+  const reset=()=>{drag=null;clearDrag(d);d.classList.remove('vr-appearance-settling')};
+  function start(e){
+   if(!enabled()||e.touches.length!==1||e.target.closest('input,textarea,select,[contenteditable],a'))return;
+   reset();const t=e.touches[0],list=e.target.closest('.appearance-location-list,.vr-salon-scroll,.vr-salon-zone-dialog .appearance-options');
+   const header=e.target.closest('.vr-appearance-grip,.appearance-location-heading,.vr-salon-header,.vr-salon-zone-heading');
+   if(!header&&list&&list.scrollTop>1)return;
+   drag={x:t.clientX,y:t.clientY,dy:0,id:t.identifier,active:false,list,start:performance.now()};
+  }
+  function move(e){
+   if(!drag)return;
+   if(e.touches.length!==1||e.touches[0].identifier!==drag.id){reset();return}
+   const t=e.touches[0],dy=t.clientY-drag.y,dx=t.clientX-drag.x;
+   if(!drag.active){
+    if(Math.abs(dy)<7&&Math.abs(dx)<7)return;
+    if(dy<=0||Math.abs(dx)>dy||drag.list?.scrollTop>1){reset();return}
+    drag.active=true;d.classList.add('vr-appearance-drag');
+   }
+   if(e.cancelable)e.preventDefault();
+   drag.dy=Math.max(0,dy);d.style.setProperty('--vr-appearance-drag',drag.dy+'px');
+  }
+  function end(e,cancelled=false){
+   if(!drag)return;
+   const {active,dy,start}=drag;drag=null;
+   if(!active){clearDrag(d);return}
+   if(e.cancelable)e.preventDefault();suppressClickUntil=performance.now()+350;
+   const fast=dy>28&&dy/Math.max(1,performance.now()-start)>.65;
+   if(!cancelled&&(dy>65||fast)){clearDrag(d);close(dy);return}
+   if(d.animate&&!reduced()&&dy>0){d.classList.add('vr-appearance-settling');clearDrag(d);const a=d.animate([{transform:'translateY('+dy+'px)'},{transform:'translateY(0)'}],{duration:160,easing:'ease-out'});a.finished.catch(()=>{}).finally(()=>d.classList.remove('vr-appearance-settling'))}else reset();
+  }
+  d.addEventListener('touchstart',start,{passive:true,capture:true});
+  d.addEventListener('touchmove',move,{passive:false,capture:true});
+  d.addEventListener('touchend',e=>end(e),{passive:false,capture:true});
+  d.addEventListener('touchcancel',e=>end(e,true),{passive:false,capture:true});
+  d.addEventListener('click',e=>{if(performance.now()<suppressClickUntil){e.preventDefault();e.stopImmediatePropagation()}},true);
+  d.addEventListener('close',reset);
+ };
+ window.VRBindAppearanceSheet(document.getElementById('modal'),offset=>closeDialog(offset));
 })();
 </script><style id="vr-shared-map-close-and-actions-v1">
 /* One close-control geometry, derived from the mobile map place toolbar. */
@@ -4380,4 +4433,26 @@ body #modal.vr-salon-dialog .vr-salon-grid .appearance-item-info .appearance-met
 body #modal.vr-salon-dialog .vr-salon-grid .appearance-item-info .appearance-meta>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body #modal.vr-salon-dialog .vr-salon-grid .vr-salon-notes{margin:0!important;min-height:0!important}
 @media(prefers-reduced-motion:reduce){body #modal.vr-salon-dialog .vr-salon-header>.vr-salon-heroes::before,body #modal.vr-salon-dialog .vr-salon-header>.vr-salon-heroes>button{transition:none!important}}
+</style><style id="vr-salon-focus-and-swipe-v3">
+/* Native nested-dialog focus must not paint a browser-blue outline on the sheet. */
+html[data-input-mode=pointer] body #modal.vr-salon-dialog:focus,
+html[data-input-mode=pointer] body #modal.vr-salon-dialog :is(#dialog-title,.vr-salon-scroll,[data-vr-salon-zone-open]):focus,
+html[data-input-mode=pointer] body .vr-salon-zone-dialog:focus,
+html[data-input-mode=pointer] body .vr-salon-zone-dialog :is(button,h2):focus{
+ outline:none!important;box-shadow:none!important;
+}
+html[data-input-mode=keyboard] body #modal.vr-salon-dialog :is(button,.vr-salon-scroll):focus-visible,
+html[data-input-mode=keyboard] body .vr-salon-zone-dialog button:focus-visible{outline:2px solid var(--control-accent,#b9a2eb)!important;outline-offset:-2px!important}
+body #modal.vr-salon-dialog #dialog-title:focus{outline:none!important}
+.vr-appearance-grip{display:none}
+@media(max-width:760px){
+ body :is(#modal.vr-salon-dialog,.vr-salon-zone-dialog)::before{display:none!important}
+ body :is(#modal.vr-salon-dialog,.vr-salon-zone-dialog) .vr-appearance-grip{display:grid;place-items:center;position:absolute;z-index:6;top:0;left:50%;transform:translateX(-50%);width:96px;height:23px;touch-action:none;user-select:none;-webkit-user-select:none}
+ body :is(#modal.vr-salon-dialog,.vr-salon-zone-dialog) .vr-appearance-grip::after{content:"";width:38px;height:4px;border-radius:99px;background:#b7b7c1;pointer-events:none}
+ body #modal.vr-salon-dialog .vr-salon-header,body .vr-salon-zone-dialog .vr-salon-zone-heading,body #modal.vr-appearance-locations .appearance-location-heading{touch-action:none;user-select:none;-webkit-user-select:none}
+ body #modal.vr-salon-dialog .vr-salon-header input{user-select:text;-webkit-user-select:text}
+ body #modal.vr-salon-dialog .vr-salon-scroll,body .vr-salon-zone-dialog .appearance-options{touch-action:pan-y;overscroll-behavior-y:contain}
+ body :is(#modal.vr-salon-dialog,#modal.vr-appearance-locations,.vr-salon-zone-dialog).vr-appearance-drag{animation:none!important;transition:none!important;transform:translateY(var(--vr-appearance-drag,0px))!important}
+ body :is(#modal.vr-salon-dialog,#modal.vr-appearance-locations,.vr-salon-zone-dialog).vr-appearance-settling{animation:none!important;transition:none!important}
+}
 </style></body></html>
