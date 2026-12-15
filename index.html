@@ -1539,7 +1539,7 @@ function randyMapCard(o){return `<article class="find"><span class="badge">Ма�
 const randySpecialIds=['side190','side191'];
 function randySpecialOrders(){const jobs=randySpecialIds.map(id=>G.missions.find(m=>m.id===id)).filter(Boolean);return `<section class="randy-special-orders"><div class="randy-head"><h3>Отдельные заказы Рэнди</h3><span>${jobs.filter(m=>state.missions[m.id]).length} / ${jobs.length}</span></div><div class="randy-list">${jobs.map(m=>{const f=G.finds.find(f=>f.id==='randy-special-'+m.id);return `<article class="randy-row ${state.missions[m.id]?'is-delivered':''}">${f?.photos?.[0]? `<img src="${esc(window.vicePhoto(f.photos[0].url))}" alt="${esc(f.name)}" loading="lazy" decoding="async">`:''}<div><strong>${esc(f?.name||m.title)}</strong><p>${esc(f?.where||m.goal||m.desc)}</p><p>${esc(f?.note||'')}</p><div class="randy-actions">${mapAction(f||{},'find')}<label class="check" title="Доставил"><input type="checkbox" aria-label="Доставил" data-mission="${esc(m.id)}" ${state.missions[m.id]?'checked':''}></label></div></div></article>`}).join('')}</div></section>`}
 function randyChecklist(m){const done=m.stages.length-pendingStages(m).length;return `<section class="randy-checklist"><div class="randy-head"><h3>Список автомобилей Рэнди</h3><span>${done} / ${m.stages.length}</span></div><progress value="${done}" max="${m.stages.length}"></progress><div class="randy-filters">${[['all','Все'],['todo','Недоставленные'],['done','Доставленные']].map(([v,n])=>`<button type="button" class="pill ${randyFilter===v?'selected':''}" data-randy-filter="${v}">${n}</button>`).join('')}</div><div class="randy-list">${m.stages.filter(st=>randyFilter==='all'||stageDone(m,st)===(randyFilter==='done')).map(st=>{const f=randyCatalog.find(o=>o.randyStage===st.id);if(!f)return '';return `<article class="randy-row ${stageDone(m,st)?'is-delivered':''}"><img src="${esc(f.photos[0].url)}" alt="${esc(st.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"><div><strong>${esc(st.title)}</strong><p>${esc(f.where||st.note)}</p><div class="randy-actions">${f.catalogMap?`<button class="open" data-map="find:${esc(f.id)}">К метке</button>`:'<span class="small muted">Координаты уточняются</span>'}<label class="check"><input type="checkbox" data-stage="${esc(stageKey(m,st))}" ${stageDone(m,st)?'checked':''}>Доставил</label></div></div></article>`}).join('')||'<p class="muted">Нет автомобилей в этой группе.</p>'}</div></section>`}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-randy-filter]');if(!b)return;randyFilter=b.dataset.randyFilter;const block=b.closest('.randy-checklist');if(block)block.outerHTML=randyChecklist(randyMission)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-randy-filter]');if(!b)return;randyFilter=b.dataset.randyFilter;const block=b.closest('.randy-checklist');if(block){const parent=block.parentElement;block.outerHTML=randyChecklist(randyMission);if(parent.closest('.vr-mission-scroll,.vr-secret-back-scroll'))window.VRStyleChecklist(parent)}});
 function questStageHtml(m){if(!m.stages?.length)return '';const pending=pendingStages(m),done=m.stages.length-pending.length;const groups=[...new Set(m.stages.map(s=>s.group))];return `<section class="quest-stages"><h3>Этапы задания · ${done} / ${m.stages.length}</h3><progress value="${done}" max="${m.stages.length}"></progress><p class="small muted">Отмечай после выполнения. Все этапы сохраняются отдельно от статуса миссии и владения предметами.</p>${groups.map(group=>`<details open><summary>${esc(group)} · ${m.stages.filter(s=>s.group===group&&stageDone(m,s)).length}/${m.stages.filter(s=>s.group===group).length}</summary>${m.stages.filter(s=>s.group===group&&!s.findId).map(s=>`<label class="quest-step ${stageDone(m,s)?'stage-done':''}"><input type="checkbox" data-stage="${esc(stageKey(m,s))}" data-stage-mission="${esc(m.id)}" ${stageDone(m,s)?'checked':''}><span><strong>${esc(s.title)}</strong>${s.note?'<small>'+esc(s.note)+'</small>':''}</span></label>`).join('')}${m.stages.filter(s=>s.group===group&&s.findId).map(s=>`<div class="small muted">${stageDone(m,s)?'✓':'○'} ${esc(s.title)} — отметка в карточке находки ниже.</div>`).join('')}</details>`).join('')}<p>${link(m.src,'Подробное прохождение')}</p></section>`}
 function pendingFindIds(ids){return ids.filter(id=>state.items[id]!=='done')}
 function cards(ids){return ids.map(id=>G.finds.find(f=>f.id===id)).filter(Boolean).map(findCard).join('')}
@@ -1557,6 +1557,64 @@ window.VRInlineDetails=function(kind,id){
  return '';
 };
 window.VRDedupeBack=function(root){const routeIds=new Set([...root.querySelectorAll('.secret-route-row input[data-item]')].map(n=>n.dataset.item));const items=new Set(routeIds);for(const reward of [...root.querySelectorAll('.mission-reward')]){const input=reward.querySelector('input[data-item]');if(!input)continue;if(items.has(input.dataset.item)){reward.remove();continue}items.add(input.dataset.item)}for(const section of root.querySelectorAll('.vr-inline-reference'))if(!section.querySelector('article,section,p,ol,ul,input,button,figure,.secret-route')&&section.querySelector('h4')?.textContent==='Дополнительные находки')section.remove();const maps=new Set();for(const b of [...root.querySelectorAll('button[data-map]')]){const k=b.dataset.map;if(maps.has(k)){b.remove();continue}maps.add(k)}for(const n of root.querySelectorAll('.our-map-link,.card-actions,.links,.mission-reward-actions'))if(!n.querySelector('button,input,a')&&!n.closest('.secret-route-row'))n.remove();};
+/* Shared checklist layout. The original inputs and data-map buttons remain the source of truth. */
+window.VRStyleChecklist=function(root){
+ const el=(tag,cls)=>{const n=document.createElement(tag);n.className=cls;return n};
+ const inputFor=l=>l?.querySelector('input[type="checkbox"]');
+ const words=l=>[...l.childNodes].filter(n=>n.nodeName!=='INPUT').map(n=>n.textContent).join(' ').replace(/\s+/g,' ').trim();
+ function toggle(label,off,on,context){
+  const input=inputFor(label);if(!input||label.classList.contains('vr-step-toggle'))return label;
+  const old=words(label)||input.getAttribute('aria-label')||context||off;
+  label.classList.remove('vr-compact-check');label.classList.add('vr-step-toggle');
+  const text=el('span','vr-step-toggle-text');text.textContent=off;
+  const done=el('span','vr-step-toggle-done');done.textContent=on;
+  input.setAttribute('aria-label',context?context+' — '+off:old);
+  label.title=context||old;label.replaceChildren(input,text,done);return label;
+ }
+ function mapButton(b){if(!b||b.classList.contains('vr-step-map'))return;b.classList.add('vr-step-map');const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.8');svg.setAttribute('aria-hidden','true');svg.innerHTML='<path d="M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>';b.prepend(svg)}
+ function pair(parent,controls){const a=el('div','vr-step-actions');for(const n of controls.filter(Boolean)){if(n.matches('button[data-map]'))mapButton(n);a.append(n)}if(a.children.length)parent.append(a);return a}
+ for(const row of root.querySelectorAll('.secret-route-row')){
+  if(row.classList.contains('vr-step-normalized'))continue;
+  const label=row.querySelector(':scope>label.check'),input=inputFor(label);if(!input)continue;
+  const title=el('div','vr-step-title');for(const n of [...label.childNodes])if(n!==input)title.append(n);const context=title.textContent.trim();
+  const others=[...row.children].filter(n=>n!==label),maps=others.filter(n=>n.matches('button[data-map]')),status=others.filter(n=>!maps.includes(n));
+  toggle(label,'Нашёл','Найдено',context);row.classList.add('vr-step-normalized');row.replaceChildren(title);for(const n of status)row.append(n);pair(row,[...maps,label]);
+ }
+ for(const row of root.querySelectorAll('.wyman-wreck')){
+  if(row.classList.contains('vr-step-normalized'))continue;
+  const label=row.querySelector('label.check'),input=inputFor(label);if(!input)continue;
+  const title=el('div','vr-step-title');title.textContent=words(label).replace(/\s*·\s*Найдено\s*$/i,'');
+  const map=row.querySelector(':scope>button[data-map]');const content=label.parentElement;
+  toggle(label,'Нашёл','Найдено',title.textContent);row.classList.add('vr-step-normalized');
+  label.remove();content.prepend(title);pair(row,[map,label]);
+ }
+ for(const row of root.querySelectorAll('.randy-actions,.mission-reward-actions,.secret-index-actions')){
+  if(row.classList.contains('vr-step-normalized'))continue;
+  const labels=[...row.querySelectorAll(':scope>label.check')].filter(l=>inputFor(l));const maps=[...row.querySelectorAll(':scope>button[data-map]')];
+  if(!labels.length)continue;
+  for(const l of labels){const t=words(l),i=inputFor(l),isItem=!!i.dataset.item;
+   if(/восстанов/i.test(t))toggle(l,'Восстановил','Восстановлено',t);
+   else if(/достав/i.test(t))toggle(l,'Доставил','Доставлено',t);
+   else if(isItem||/найден|наш[её]л/i.test(t))toggle(l,'Нашёл','Найдено',t);
+   else toggle(l,'Выполнил','Выполнено',t);
+  }
+  row.classList.add('vr-step-normalized');pair(row,[...maps,...labels]);
+ }
+ for(const label of root.querySelectorAll('label.quest-step')){
+  const input=inputFor(label);if(!input||label.classList.contains('vr-step-toggle'))continue;
+  const row=el('div','vr-quest-step-row');const title=el('div','vr-step-title');for(const n of [...label.childNodes])if(n!==input)title.append(n);
+  label.before(row);row.append(title);toggle(label,'Выполнил','Выполнено',title.textContent.trim());label.classList.remove('quest-step');pair(row,[label]);
+ }
+ for(const row of root.querySelectorAll('.stat-meditation-actions')){
+  if(row.classList.contains('vr-step-normalized'))continue;
+  const labels=[...row.querySelectorAll(':scope>label.check')].filter(l=>inputFor(l));if(!labels.length)continue;
+  for(const l of labels){const hero=words(l);toggle(l,hero,hero+' · готово',hero)}
+  const maps=[...row.querySelectorAll(':scope>button[data-map]')];row.classList.add('vr-step-normalized');pair(row,[...maps,...labels]);
+ }
+ for(const row of root.querySelectorAll('.loot-list,.hideout-loot-row')){
+  for(const l of row.querySelectorAll('label.check:not(.vr-step-toggle)')){const i=inputFor(l);if(!i)continue;const t=words(l);if(!t)continue;const title=el('span','vr-step-loot-title');title.textContent=t;l.before(title);toggle(l,'Нашёл','Найдено',t)}
+ }
+};
 window.VRFlattenCardBack=function(root){const selectors={'data-secret-finds':'secret-finds','data-open':'mission','data-find':'find','data-gang':'gang','data-community-chain':'chain','data-secret':'secret'};const seen=new Set();for(let pass=0;pass<4;pass++){const buttons=[...root.querySelectorAll(Object.keys(selectors).map(k=>'button['+k+']').join(',')+',button[data-community-group],button[data-stat-open],button[data-photo],button[data-item-photo-zoom],button[data-map-photo]')];if(!buttons.length)break;for(const b of buttons){if(!root.contains(b))continue;if(b.hasAttribute('data-photo')){b.replaceWith(...b.childNodes);continue}if(b.hasAttribute('data-community-group')||b.hasAttribute('data-stat-open')||b.hasAttribute('data-item-photo-zoom')||b.hasAttribute('data-map-photo')){b.remove();continue}const attr=Object.keys(selectors).find(k=>b.hasAttribute(k));const id=b.getAttribute(attr),key=selectors[attr]+':'+id;if(selectors[attr]==='secret-finds'){const t=document.createElement('template');t.innerHTML=window.VRInlineDetails('secret-finds',id);b.replaceWith(t.content);continue}if(seen.has(key)){b.remove();continue}seen.add(key);const t=document.createElement('template');t.innerHTML=window.VRInlineDetails(selectors[attr],id);if(t.content.childNodes.length)b.replaceWith(t.content);else {const label=document.createElement('span');label.className='small muted';label.textContent=b.textContent.trim();b.replaceWith(label)}}}root.querySelectorAll('button[data-secret-finds],button[data-open],button[data-find],button[data-gang],button[data-community-chain],button[data-secret],button[data-community-group],button[data-stat-open],button[data-vr-bookmark],button[data-queue],button[data-current],.mission-notes').forEach(b=>b.remove());};
 window.VRMissionDetails=function(id){const m=G.missions.find(x=>x.id===id);if(!m)throw Error('Mission missing: '+id);return missionDetailMarkup(m)};
 function openMission(id){const targetId=randySpecialIds.includes(id)?'side189':id,m=G.missions.find(m=>m.id===targetId);if(!m)return;const modal=$('#modal'),host=$('.atlas-card-host');if(modal?.open)modal.close();if(host?.open)host.close();if(view!=='missions')setView('missions');missionFocusMode=false;chapter=0;only='Все';query='';$('#search').value='';const side=m.type==='Побочное'||!!m.sideGroup;type=side?'Побочное':'Сюжет';if(side)vrSelectedSideGroup=m.sideGroup||'Другие задания';render();requestAnimationFrame(()=>requestAnimationFrame(()=>{const card=[...document.querySelectorAll('#content [data-card-mission]')].find(n=>n.dataset.cardMission===targetId);if(!card)return;document.querySelectorAll('.vr-card-target').forEach(n=>n.classList.remove('vr-card-target'));card.classList.add('vr-card-target');if(!card.classList.contains('is-flipped'))card.querySelector('[data-mission-flip="front"]')?.click();card.scrollIntoView({block:'center',behavior:'instant'});setTimeout(()=>card.classList.remove('vr-card-target'),4500)}))}
@@ -2791,7 +2849,7 @@ body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-gri
   const willie=grid.classList.contains('willie-grid'),title=card.querySelector('h3');if(!title)return;
   const key=card.id||grid.className+':'+title.textContent;const nodes=[...card.children],media=card.querySelector(':scope>.stat-photo,:scope>.photo-gallery,:scope>.secret-photo-placeholder'),image=willie?card.querySelector('button img'):media?.querySelector('img');
   const inner=el('div','vr-secret-flip-inner'),front=el('div','vr-secret-face vr-secret-front'),back=el('div','vr-secret-face vr-secret-back'),meta=el('div','vr-secret-front-meta'),footer=el('div','vr-secret-front-footer'),backFooter=el('div','vr-secret-back-footer'),scroll=el('div','vr-secret-back-scroll'),head=el('div','vr-secret-back-head');
-  const heading=title.cloneNode(true),backTitle=title.cloneNode(true);head.append(backTitle,turn('Назад'));
+  const heading=title.cloneNode(true),backTitle=title.cloneNode(true);const backButton=turn('Назад');backButton.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7M5 12h14"/></svg><span>Назад</span>';head.append(backTitle,backButton);
   for(const n of nodes)if(n.matches('.badge,.secret-card-badges,.patch-meta'))meta.append(n.cloneNode(true));
   if(!meta.children.length)meta.textContent=willie?'Работы Вилли':'Секрет';
   const cover=image?image.cloneNode(true):el('div','vr-secret-cover-missing');if(image){cover.className='vr-secret-cover';cover.removeAttribute('id');cover.loading='lazy'}else cover.textContent='Фото уточняется';
@@ -2821,12 +2879,13 @@ body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-gri
    for(const node of [...d.childNodes])if(node!==summary)section.append(node);
    d.replaceWith(section);
   }
+  window.VRStyleChecklist(scroll);window.VRStyleChecklist(backFooter);
   back.append(head,scroll,backFooter);inner.append(front,back);card.prepend(inner);card.classList.add('vr-secret-flip');card.dataset.flipKey=key;setFace(card,flipped.has(key));
  }
  function refresh(){frame=0;if(!document.body.classList.contains('secrets-view'))return;for(const grid of host.querySelectorAll(selector))for(const card of [...grid.children])if(card.matches('.find,.patch-card'))build(card,grid)}
  function schedule(){if(!document.body.classList.contains('secrets-view'))return;if(!frame)frame=requestAnimationFrame(refresh)}
  new MutationObserver(schedule).observe(host,{childList:true,subtree:true});
- host.addEventListener('click',e=>{const card=e.target.closest('.vr-secret-flip');if(!card||card.classList.contains('vr-mission-flip'))return;const button=e.target.closest('[data-secret-flip]');if(button){setFace(card,!card.classList.contains('is-flipped'),e.detail===0);return}if(e.target.closest('button,input,label,a,select,textarea,summary,[role="button"],[contenteditable="true"],audio,video'))return;const selection=window.getSelection();if(selection&&!selection.isCollapsed&&card.contains(selection.anchorNode))return;const scroll=e.target.closest('.vr-secret-back-scroll');if(scroll&&e.target===scroll&&scroll.scrollHeight>scroll.clientHeight&&e.clientX>=scroll.getBoundingClientRect().left+scroll.clientLeft+scroll.clientWidth-9)return;if(e.target.closest('.vr-secret-face')||e.target===card){e.stopPropagation();setFace(card,!card.classList.contains('is-flipped'))}},true);
+ host.addEventListener('click',e=>{const card=e.target.closest('.vr-secret-flip');if(!card||card.classList.contains('vr-mission-flip'))return;const button=e.target.closest('[data-secret-flip]');if(button){setFace(card,!card.classList.contains('is-flipped'),e.detail===0);return}if(e.target.closest('button,input,label,a,select,textarea,summary,[role="button"],[contenteditable="true"],audio,video'))return;const selection=window.getSelection();if(selection&&!selection.isCollapsed&&card.contains(selection.anchorNode))return;const scroll=e.target.closest('.vr-secret-back-scroll');if(scroll&&e.target===scroll&&scroll.scrollHeight>scroll.clientHeight&&e.clientX>=scroll.getBoundingClientRect().left+scroll.clientLeft+scroll.clientWidth-9)return;if(!card.classList.contains('is-flipped')&&(e.target.closest('.vr-secret-front')||e.target===card)){e.stopPropagation();setFace(card,true)}},true);
  host.addEventListener('scroll',e=>{if(e.target.matches?.('.vr-secret-back-scroll')){const card=e.target.closest('.vr-secret-flip');if(card?.classList.contains('is-flipped'))positions.set(card.dataset.flipKey,e.target.scrollTop)}},true);
  // Cover errors are handled by the shared photo loader, after its fallback attempts.
  schedule();
@@ -2923,7 +2982,7 @@ body #content :is(.vr-secret-front-footer,.vr-mission-footer) label.check input{
   if(!front||!back||!scroll)return;
   card.classList.toggle('is-flipped',on);front.inert=on;back.inert=!on;front.setAttribute('aria-hidden',String(on));back.setAttribute('aria-hidden',String(!on));
   if(on){flipped.add(id);if(!scroll.dataset.ready){
-   try{const t=document.createElement('template');t.innerHTML=window.VRMissionDetails(id);t.content.querySelectorAll('#dialog-title,.mission-neighbors,.mission-complete,.mission-media-preview,.mission-notes').forEach(n=>n.remove());t.content.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));scroll.replaceChildren(t.content);window.VRFlattenCardBack(scroll);window.VRDedupeBack(scroll);expand(scroll);for(const label of scroll.querySelectorAll('label.check:not(.secret-route-row>.check):not(.stat-meditation-actions>.check)')){const input=label.querySelector('input[type="checkbox"]');if(!input)continue;const text=label.textContent.trim()||input.getAttribute('aria-label')||'Выполнено';if(!input.hasAttribute('aria-label'))input.setAttribute('aria-label',text);label.title=text;label.classList.add('vr-compact-check')}for(const button of scroll.querySelectorAll('[data-current],[data-queue],[data-vr-bookmark],.vr-bookmark'))button.remove();for(const actions of scroll.querySelectorAll('.card-actions'))if(!actions.children.length&&!actions.textContent.trim())actions.remove();for(const section of scroll.querySelectorAll('.mission-safety-brief,.mission-top-info')){if(!section.querySelector('p,dl,button,input,li,img,a,textarea,progress')&&!section.textContent.replace(section.querySelector('h3')?.textContent||'','').trim())section.remove()}scroll.dataset.ready='1'}
+   try{const t=document.createElement('template');t.innerHTML=window.VRMissionDetails(id);t.content.querySelectorAll('#dialog-title,.mission-neighbors,.mission-complete,.mission-media-preview,.mission-notes').forEach(n=>n.remove());t.content.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));scroll.replaceChildren(t.content);window.VRFlattenCardBack(scroll);window.VRDedupeBack(scroll);expand(scroll);for(const label of scroll.querySelectorAll('label.check:not(.secret-route-row>.check):not(.stat-meditation-actions>.check)')){const input=label.querySelector('input[type="checkbox"]');if(!input)continue;const text=label.textContent.trim()||input.getAttribute('aria-label')||'Выполнено';if(!input.hasAttribute('aria-label'))input.setAttribute('aria-label',text);label.title=text;label.classList.add('vr-compact-check')}for(const button of scroll.querySelectorAll('[data-current],[data-queue],[data-vr-bookmark],.vr-bookmark'))button.remove();for(const actions of scroll.querySelectorAll('.card-actions'))if(!actions.children.length&&!actions.textContent.trim())actions.remove();for(const section of scroll.querySelectorAll('.mission-safety-brief,.mission-top-info')){if(!section.querySelector('p,dl,button,input,li,img,a,textarea,progress')&&!section.textContent.replace(section.querySelector('h3')?.textContent||'','').trim())section.remove()}window.VRStyleChecklist(scroll);scroll.dataset.ready='1'}
    catch(error){console.error('Mission details',id,error);scroll.textContent='Не удалось загрузить подробности.'}
 
   }scroll.scrollTop=positions.get(id)||0}else{flipped.delete(id);positions.delete(id)}window.VRSaveFlipSet('missions',flipped);
@@ -2933,7 +2992,7 @@ body #content :is(.vr-secret-front-footer,.vr-mission-footer) label.check input{
  function schedule(){if(!document.body.classList.contains('missions-view')&&!document.body.classList.contains('secrets-view'))return;if(!frame)frame=requestAnimationFrame(refresh)}
  new MutationObserver(schedule).observe(host,{childList:true,subtree:true});
  host.addEventListener('scroll',e=>{if(e.target.matches?.('.vr-mission-scroll')){const card=e.target.closest('.vr-mission-flip');if(card)positions.set(card.dataset.cardMission,e.target.scrollTop)}},true);
- document.addEventListener('click',e=>{const card=e.target.closest('#content .vr-mission-flip');if(!card)return;const b=e.target.closest('[data-mission-flip]');if(b){e.preventDefault();e.stopPropagation();setFace(card,b.dataset.missionFlip==='front',e.detail===0);return}if(e.target.closest('button,input,label,a,select,textarea,summary,[role="button"],[contenteditable="true"],audio,video'))return;const selection=window.getSelection();if(selection&&!selection.isCollapsed&&card.contains(selection.anchorNode))return;const scroll=e.target.closest('.vr-secret-back-scroll');if(scroll&&e.target===scroll&&scroll.scrollHeight>scroll.clientHeight&&e.clientX>=scroll.getBoundingClientRect().left+scroll.clientLeft+scroll.clientWidth-9)return;if(e.target.closest('.vr-mission-face')||e.target===card){e.stopPropagation();setFace(card,!card.classList.contains('is-flipped'))}},true);
+ document.addEventListener('click',e=>{const card=e.target.closest('#content .vr-mission-flip');if(!card)return;const b=e.target.closest('[data-mission-flip]');if(b){e.preventDefault();e.stopPropagation();setFace(card,b.dataset.missionFlip==='front',e.detail===0);return}if(e.target.closest('button,input,label,a,select,textarea,summary,[role="button"],[contenteditable="true"],audio,video'))return;const selection=window.getSelection();if(selection&&!selection.isCollapsed&&card.contains(selection.anchorNode))return;const scroll=e.target.closest('.vr-secret-back-scroll');if(scroll&&e.target===scroll&&scroll.scrollHeight>scroll.clientHeight&&e.clientX>=scroll.getBoundingClientRect().left+scroll.clientLeft+scroll.clientWidth-9)return;if(!card.classList.contains('is-flipped')&&(e.target.closest('.vr-mission-front')||e.target===card)){e.stopPropagation();setFace(card,true)}},true);
  schedule();
 })();
 </script><style id="vr-mission-flip-final">
@@ -3908,4 +3967,85 @@ body.atlas-view #content .atlas-card-host article.find button.vr-map-mission-lin
 body.atlas-view #content .atlas-card-host article.find button.vr-map-mission-link svg{width:17px!important;height:17px!important;flex:none}
 body.atlas-view #content .atlas-card-host article.find button.vr-map-mission-link:hover{opacity:.82}
 body.atlas-view #content .atlas-card-host article.find button.vr-map-mission-link:active{opacity:.62}
+</style>
+<style id="vr-unified-card-checklists-v1">
+body #content :is(.vr-secret-back-scroll,.vr-mission-scroll){
+ display:flex!important;flex:1 1 0!important;min-height:0!important;min-width:0!important;
+ overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior-y:auto!important;
+ -webkit-overflow-scrolling:touch;scroll-padding-block:6px 18px;
+ padding:0 0 16px!important;box-sizing:border-box!important;gap:10px!important;
+}
+body #content :is(.vr-secret-back-scroll,.vr-mission-scroll)>*{flex:0 0 auto!important;min-width:0!important;max-width:100%!important}
+body #content :is(.vr-secret-back-scroll,.vr-mission-scroll) :is(.vr-secret-expanded-section,.secret-route,.vr-canonical-step,.vr-canonical-find,.vr-unified-secret-step,.vr-step-details,.quest-stages,.randy-list,.wyman-content,.wyman-wrecks){
+ box-sizing:border-box!important;max-height:none!important;height:auto!important;min-height:0!important;
+ overflow:visible!important;min-width:0!important;box-shadow:none!important;
+}
+body #content :is(.vr-secret-back-scroll,.vr-mission-scroll) :is(.vr-canonical-step,.vr-unified-secret-step,.vr-quest-step-row,.wyman-wreck){
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important;
+ padding:10px 0!important;margin:0!important;border:0!important;border-bottom:1px solid var(--line)!important;
+ border-radius:0!important;background:transparent!important;
+}
+body #content :is(.vr-secret-back-scroll,.vr-mission-scroll) :is(.vr-canonical-find,.vr-step-details){padding:0!important;margin:0!important;border:0!important;background:transparent!important}
+body #content :is(.vr-secret-back-scroll,.vr-mission-scroll) .vr-canonical-instruction{display:flex!important;align-items:flex-start!important;gap:8px!important}
+body #content :is(.vr-secret-back-scroll,.vr-mission-scroll) .route-step-number{
+ display:inline-grid!important;place-items:center!important;flex:0 0 24px!important;width:24px!important;height:24px!important;
+ border-radius:7px!important;background:color-mix(in srgb,var(--control-accent,#b9a2eb) 20%,var(--panel))!important;
+ color:var(--control-accent,#b9a2eb)!important;font-size:12px!important;font-weight:700!important;
+}
+body #content :is(.vr-secret-back-scroll,.vr-mission-scroll) .vr-step-title{
+ display:block!important;min-width:0!important;overflow-wrap:anywhere;font-size:13px!important;line-height:1.4!important;
+ font-weight:650!important;color:var(--text)!important;
+}
+body #content :is(.vr-secret-back-scroll,.vr-mission-scroll) .vr-step-title .route-step-number{margin-right:6px!important;vertical-align:middle}
+body #content :is(.vr-secret-back-scroll,.vr-mission-scroll) .vr-step-title small{display:block;font-weight:400;color:var(--muted);margin-top:3px}
+body #content :is(.vr-secret-back-scroll,.vr-mission-scroll) .vr-step-title>span{display:block!important}
+body #content :is(.vr-secret-back-scroll,.vr-mission-scroll) .vr-step-normalized.secret-route-row{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:7px!important;
+ padding:4px 0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+body #content :is(.vr-secret-back-scroll,.vr-mission-scroll) .vr-step-normalized:is(.randy-actions,.mission-reward-actions,.secret-index-actions,.stat-meditation-actions){display:block!important;width:100%!important;margin:4px 0!important}
+body #content :is(.vr-secret-back-scroll,.vr-mission-scroll) .vr-step-actions{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;align-items:center!important;
+ width:100%!important;min-width:0!important;padding:0!important;margin:0!important;
+}
+body #content :is(.vr-secret-back-scroll,.vr-mission-scroll) .vr-step-actions>:only-child{grid-column:1/-1!important}
+body #content :is(.vr-secret-back-scroll,.vr-mission-scroll) .vr-step-actions>button.vr-step-map,
+body #content :is(.vr-secret-back-scroll,.vr-mission-scroll) label.vr-step-toggle{
+ position:relative!important;box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;
+ width:100%!important;min-width:0!important;max-width:none!important;height:40px!important;min-height:40px!important;max-height:40px!important;
+ padding:5px 6px!important;margin:0!important;gap:5px!important;border:1px solid var(--line)!important;border-radius:9px!important;
+ background:var(--control-bg,var(--panel))!important;color:var(--text)!important;font-size:12px!important;font-weight:650!important;
+ line-height:1.15!important;text-align:center!important;white-space:normal!important;box-shadow:none!important;
+}
+body #content :is(.vr-secret-back-scroll,.vr-mission-scroll) .vr-step-actions>button.vr-step-map svg{width:15px!important;height:15px!important;flex:none}
+body #content :is(.vr-secret-back-scroll,.vr-mission-scroll) label.vr-step-toggle{
+ background:var(--control-accent,#b9a2eb)!important;color:#17131f!important;border-color:transparent!important;cursor:pointer;
+}
+body #content :is(.vr-secret-back-scroll,.vr-mission-scroll) label.vr-step-toggle:has(>input:checked){
+ background:var(--control-bg,var(--panel))!important;color:var(--control-accent,#b9a2eb)!important;border-color:var(--control-accent,#b9a2eb)!important;
+}
+body #content :is(.vr-secret-back-scroll,.vr-mission-scroll) label.vr-step-toggle>input{
+ position:absolute!important;inset:0!important;display:block!important;opacity:0!important;width:100%!important;height:100%!important;
+ margin:0!important;cursor:pointer!important;
+}
+body #content :is(.vr-secret-back-scroll,.vr-mission-scroll) label.vr-step-toggle:before,
+body #content :is(.vr-secret-back-scroll,.vr-mission-scroll) label.vr-step-toggle:after{content:none!important;display:none!important}
+body #content :is(.vr-secret-back-scroll,.vr-mission-scroll) label.vr-step-toggle>span.vr-step-toggle-text{display:block!important;pointer-events:none}
+body #content :is(.vr-secret-back-scroll,.vr-mission-scroll) label.vr-step-toggle>span.vr-step-toggle-done{display:none!important;pointer-events:none}
+body #content :is(.vr-secret-back-scroll,.vr-mission-scroll) label.vr-step-toggle:has(>input:checked)>span.vr-step-toggle-text{display:none!important}
+body #content :is(.vr-secret-back-scroll,.vr-mission-scroll) label.vr-step-toggle:has(>input:checked)>span.vr-step-toggle-done{display:block!important}
+body #content :is(.vr-secret-back-scroll,.vr-mission-scroll) label.vr-step-toggle:has(>input:focus-visible){outline:2px solid var(--control-accent,#b9a2eb)!important;outline-offset:2px}
+body #content :is(.vr-secret-back-scroll,.vr-mission-scroll) .vr-step-loot-title{display:block;font-size:12px;line-height:1.4}
+body #content :is(.vr-secret-back-head,.vr-mission-back-head){flex:0 0 auto!important;align-items:center!important;gap:8px!important}
+body #content :is(.vr-secret-back-head,.vr-mission-back-head)>h3{min-width:0;overflow-wrap:anywhere;line-height:1.3!important}
+body #content :is(.vr-secret-back-head,.vr-mission-back-head)>button.vr-secret-turn{
+ flex:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;height:36px!important;min-height:36px!important;
+ gap:6px!important;padding:0 10px!important;border-radius:9px!important;font-size:12px!important;font-weight:550!important;
+}
+body #content .vr-secret-back-footer:empty{display:none!important;padding:0!important;border:0!important}
+@media(max-width:760px){
+ body #content :is(.vr-secret-back-scroll,.vr-mission-scroll) .vr-step-title{font-size:13px!important}
+ body #content :is(.vr-secret-back-scroll,.vr-mission-scroll) .vr-step-actions>button.vr-step-map,
+ body #content :is(.vr-secret-back-scroll,.vr-mission-scroll) label.vr-step-toggle{height:40px!important;min-height:40px!important;max-height:40px!important}
+}
 </style></body></html>
