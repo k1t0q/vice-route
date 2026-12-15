@@ -1,6 +1,6 @@
 /* Fetch and encode map files away from the UI thread. Cache entries have no TTL. */
 'use strict';
-let store,base,visible=true,resumeAt=Date.now()+2000,failed=false,manifest=[],completed=new Set(),total=0,done=0,lastStatus=0,encoding=false,finished=false;
+let mobile=false;let store,base,visible=true,resumeAt=Date.now()+2000,failed=false,manifest=[],completed=new Set(),total=0,done=0,lastStatus=0,encoding=false,finished=false;
 const queue=[];
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 function status(force=false){if(!force&&Date.now()-lastStatus<400)return;lastStatus=Date.now();self.postMessage({type:'status',percent:total?done/total*100:0,ready:manifest.length>0&&completed.size===manifest.length,failed,finished})}
@@ -9,7 +9,7 @@ async function encode(){if(encoding)return;encoding=true;while(queue.length){whi
 async function preload(){
  let cursor=0,work=manifest,missed=[];
  async function next(){while(cursor<work.length&&!failed){while(!visible||Date.now()<resumeAt||queue.length||encoding)await wait(250);if(cursor>=work.length||failed)break;const item=work[cursor++],key=new URL(item.path,base).href;if(completed.has(key))continue;try{const response=await fetch(key,{cache:'force-cache',priority:'low'});if(response.ok&&await write(key,response)){completed.add(key);done+=item.bytes;status()}else missed.push(item)}catch{missed.push(item)}}}
- await Promise.all([next(),next()]);if(missed.length&&!failed){work=missed;missed=[];cursor=0;await wait(1500);await Promise.all([next(),next()])}finished=true;status(true);
+ await Promise.all(mobile?[next()]:[next(),next()]);if(missed.length&&!failed){work=missed;missed=[];cursor=0;await wait(1500);await Promise.all([next(),next()])}finished=true;status(true);
 }
 self.onmessage=async e=>{
  const msg=e.data;
@@ -17,5 +17,5 @@ self.onmessage=async e=>{
  if(msg.type==='visible'){visible=msg.visible;return}
  if(msg.type==='tile'){queue.push(msg);if(store)encode();return}
  if(msg.type!=='start'||store)return;
- try{base=msg.base;store=await caches.open(msg.cache);encode();manifest=await (await fetch(msg.manifest,{cache:'no-cache'})).json();const keys=new Set((await store.keys()).map(r=>r.url));total=manifest.reduce((n,f)=>n+f.bytes,0);for(const item of manifest){const key=new URL(item.path,base).href;if(keys.has(key)){completed.add(key);done+=item.bytes}}status(true);await preload()}catch{failed=true;status(true)}
+ try{mobile=!!msg.mobile;base=msg.base;store=await caches.open(msg.cache);encode();manifest=await (await fetch(msg.manifest,{cache:'no-cache'})).json();const keys=new Set((await store.keys()).map(r=>r.url));total=manifest.reduce((n,f)=>n+f.bytes,0);for(const item of manifest){const key=new URL(item.path,base).href;if(keys.has(key)){completed.add(key);done+=item.bytes}}status(true);await preload()}catch{failed=true;status(true)}
 };
