@@ -5776,4 +5776,25 @@ body.collection-app.secrets-view main>.toolbar:has(#mission-status-slot[hidden])
  body.secrets-view #mission-top .mission-text-tabs>.pill{grid-column:span 2;min-height:38px!important;padding:4px 1px 6px!important}
  body.secrets-view #mission-top .mission-text-tabs>.pill:nth-child(n+4){grid-column:span 3}
 }
+</style><style id="vr-unified-route-close">
+/* Reference: compact route sheet, 34px visible circle, 18px SVG, 1.8px stroke. */
+html body :is(button#close,button[data-sync-close],button[data-vr-global-close],button[data-atlas-search-dismiss],button.atlas-close-button,button.vr-filter-close,button.vr-salon-zone-close,button.vr-sheet-photo-close,button.vr-catalog-close,button.willie-close):is(#close,button){
+ box-sizing:border-box!important;position:relative;display:grid!important;place-items:center!important;
+ flex:0 0 34px!important;width:34px!important;height:34px!important;min-width:34px!important;max-width:34px!important;min-height:34px!important;max-height:34px!important;
+ padding:0!important;border:0!important;border-radius:50%!important;background:var(--control-bg,var(--panel))!important;color:var(--text)!important;
+ font-size:0!important;line-height:1!important;box-shadow:none!important;align-self:center;cursor:pointer;
+}
+html body :is(button#close,button[data-sync-close],button[data-vr-global-close],button[data-atlas-search-dismiss],button.atlas-close-button,button.vr-filter-close,button.vr-salon-zone-close,button.vr-sheet-photo-close,button.vr-catalog-close,button.willie-close):is(#close,button)>svg{display:none!important}
+html body :is(button#close,button[data-sync-close],button[data-vr-global-close],button[data-atlas-search-dismiss],button.atlas-close-button,button.vr-filter-close,button.vr-salon-zone-close,button.vr-sheet-photo-close,button.vr-catalog-close,button.willie-close):is(#close,button)::before{content:none!important;display:none!important}
+html body :is(button#close,button[data-sync-close],button[data-vr-global-close],button[data-atlas-search-dismiss],button.atlas-close-button,button.vr-filter-close,button.vr-salon-zone-close,button.vr-sheet-photo-close,button.vr-catalog-close,button.willie-close):is(#close,button)::after{
+ content:""!important;display:block!important;position:absolute!important;
+ top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;
+ width:18px!important;height:18px!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+ grid-area:auto!important;transform:translate(-50%,-50%)!important;
+ background:currentColor!important;pointer-events:none!important;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='m6 6 12 12M18 6 6 18'/%3E%3C/svg%3E") center/contain no-repeat!important;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='m6 6 12 12M18 6 6 18'/%3E%3C/svg%3E") center/contain no-repeat!important;
+}
+html body :is(button#close,button[data-sync-close],button[data-vr-global-close],button[data-atlas-search-dismiss],button.atlas-close-button,button.vr-filter-close,button.vr-salon-zone-close,button.vr-sheet-photo-close,button.vr-catalog-close,button.willie-close):is(#close,button):active{scale:.95;opacity:.8}
+@media(min-width:761px){html body :is(button#close,button[data-sync-close],button[data-vr-global-close],button[data-atlas-search-dismiss],button.atlas-close-button,button.vr-filter-close,button.vr-salon-zone-close,button.vr-sheet-photo-close,button.vr-catalog-close,button.willie-close):is(#close,button).vr-filter-close{display:none!important}}
 </style></body></html>
