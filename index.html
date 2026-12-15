@@ -5907,4 +5907,18 @@ body.missions-view #content .vr-mission-flip .vr-mission-front .vr-mission-meta 
 body.missions-view #content .vr-mission-flip .vr-mission-front .vr-mission-meta .vr-mission-current-badge{color:var(--control-accent,#b9a2eb)!important;background:color-mix(in srgb,var(--control-accent,#b9a2eb) 14%,var(--panel))!important}
 body.missions-view #content>.vr-mission-safety-shortcut{display:flex!important;align-items:center;justify-content:space-between;gap:12px;width:fit-content;max-width:100%;min-height:34px!important;padding:6px 10px!important;margin:0 0 8px!important;font-size:12px!important;font-weight:650;color:#d6a35c!important;border-color:color-mix(in srgb,#d6a35c 35%,var(--line))!important}
 @media(max-width:360px){body.missions-view #content .vr-mission-flip .vr-mission-front .vr-mission-meta .badge{font-size:11px!important;padding-inline:5px!important}}
+</style><style id="vr-catalog-icon-spacing-20261216">
+body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid,.willie-grid)>article.find.vr-catalog-tile{
+ grid-template-columns:64px minmax(0,1fr) 32px 32px!important;column-gap:4px!important
+}
+body.secrets-view #content .vr-catalog-tile>.vr-start-copy{margin-left:4px!important}
+body.secrets-view #content .vr-catalog-tile>.vr-start-favorite>.vr-bookmark,
+body.secrets-view #content .vr-catalog-tile>:is(.vr-start-map-hit,.vr-detail-trigger){
+ box-sizing:border-box!important;width:32px!important;min-width:32px!important;max-width:32px!important;height:44px!important;min-height:44px!important;max-height:44px!important;align-self:center!important;display:grid!important;place-items:center!important;padding:0!important;margin:0!important
+}
+body.secrets-view #content .vr-catalog-tile>.vr-start-favorite>.vr-bookmark svg,
+body.secrets-view #content .vr-catalog-tile>.vr-start-map-hit>svg{
+ width:24px!important;height:24px!important;stroke-width:1.8!important;flex:none!important
+}
+@media(max-width:760px){body.secrets-view #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid,.willie-grid)>article.find.vr-catalog-tile{grid-template-columns:64px minmax(0,1fr) 32px 32px!important;column-gap:4px!important}}
 </style></body></html>
