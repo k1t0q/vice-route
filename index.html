@@ -4546,9 +4546,9 @@ body.collection-app>aside #sync-open[data-status=syncing] svg{animation:vrSyncSp
 @media(max-width:760px){
  html[data-vr-header-mode=floating]{--vr-float-edge:10px;--vr-float-top:8px;--vr-float-height:58px;--vr-float-clearance:calc(var(--vr-float-top) + var(--vr-float-height) + 10px)}
  html[data-vr-header-mode=floating] body.collection-app>aside{
-  position:sticky!important;top:var(--vr-float-top)!important;left:auto!important;right:auto!important;
+  position:sticky!important;top:var(--vr-float-top)!important;bottom:auto!important;left:auto!important;right:auto!important;
   width:calc(100% - 2 * var(--vr-float-edge))!important;max-width:none!important;
-  margin:var(--vr-float-top) var(--vr-float-edge) 8px!important;min-height:var(--vr-float-height)!important;
+  margin:var(--vr-float-top) var(--vr-float-edge) 8px!important;box-sizing:border-box!important;height:var(--vr-float-height)!important;min-height:var(--vr-float-height)!important;max-height:var(--vr-float-height)!important;flex:0 0 auto!important;
   border:1px solid color-mix(in srgb,var(--line) 76%,#9870cf)!important;border-radius:14px!important;
   box-shadow:0 5px 16px #0003!important;transition:translate .22s cubic-bezier(.2,.8,.2,1),opacity .18s ease;
  }
@@ -4560,7 +4560,7 @@ body.collection-app>aside #sync-open[data-status=syncing] svg{animation:vrSyncSp
  html[data-vr-header-mode=floating] body.collection-app:not(.atlas-view):not(.appearance-view).vr-float-hidden:not(.vr-mobile-menu-open)>aside:not(:focus-within){translate:0 calc(-100% - 12px);opacity:0;pointer-events:none}
  /* In map view, the map extends behind the header without moving the map controls into it. */
  html[data-vr-header-mode=floating] body.atlas-view.collection-app:not(.vr-atlas-full-mobile)>aside{
-  position:fixed!important;top:var(--vr-float-top)!important;left:var(--vr-float-edge)!important;right:var(--vr-float-edge)!important;
+  position:fixed!important;top:var(--vr-float-top)!important;bottom:auto!important;left:var(--vr-float-edge)!important;right:var(--vr-float-edge)!important;
   margin:0!important;width:auto!important;z-index:1600!important;
  }
  html[data-vr-header-mode=floating] body.atlas-view.collection-app:not(.vr-atlas-full-mobile)>main{
@@ -4578,7 +4578,7 @@ body.collection-app>aside #sync-open[data-status=syncing] svg{animation:vrSyncSp
 </style><script id="vr-floating-header-controller-v1">
 (function(){
  const root=document.documentElement,body=document.body,aside=document.querySelector('aside'),main=document.querySelector('main');
- const mq=matchMedia('(max-width:760px)');let lastTarget=null,lastY=0,delta=0,frame=0;
+ const mq=matchMedia('(max-width:760px)');let lastTarget=null,lastY=0,delta=0;
  function reveal(){body.classList.remove('vr-float-hidden');delta=0}
  function reset(){lastTarget=null;lastY=0;reveal()}
  function enabled(){return mq.matches&&root.dataset.vrHeaderMode==='floating'}
@@ -4594,9 +4594,7 @@ body.collection-app>aside #sync-open[data-status=syncing] svg{animation:vrSyncSp
  aside.addEventListener('focusin',reveal);window.addEventListener('hashchange',reset);
  let section='';new MutationObserver(()=>{const next=[...body.classList].filter(c=>/^(atlas|appearance|missions|secrets|news|achievements)-view$/.test(c)).join('');if(next!==section){section=next;reset()}if(body.classList.contains('vr-mobile-menu-open'))reveal()}).observe(body,{attributes:true,attributeFilter:['class']});
  new MutationObserver(reset).observe(root,{attributes:true,attributeFilter:['data-vr-header-mode']});mq.addEventListener?.('change',reset);
- // Maintain the exact overlay clearance if font or viewport geometry changes.
- const size=()=>{if(frame)return;frame=requestAnimationFrame(()=>{frame=0;if(enabled()){const height=aside.getBoundingClientRect().height;if(height>0)root.style.setProperty('--vr-float-height',Math.ceil(height)+'px')}})};
- if(typeof ResizeObserver==='function')new ResizeObserver(size).observe(aside);window.addEventListener('resize',size,{passive:true});size();
+ // Header height is a fixed CSS token; never derive its own minimum height from its rendered size.
 })();
 </script><style id="vr-salon-map-photo-fix-v1">
 body .vr-sheet-photo-dialog>.vr-sheet-photo-close{position:absolute!important;top:max(14px,env(safe-area-inset-top))!important;right:max(14px,env(safe-area-inset-right))!important;display:block!important;isolation:isolate}
