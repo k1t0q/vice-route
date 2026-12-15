@@ -5725,4 +5725,43 @@ body.secrets-view #content .vr-catalog-tile .vr-start-meta{min-width:0!important
 body.secrets-view #content .vr-catalog-tile .vr-start-meta .vr-start-status{overflow:hidden!important;white-space:nowrap!important}
 body.secrets-view #content .vr-catalog-generated[data-glitch-state] .vr-start-meta{display:block!important;text-overflow:ellipsis!important}
 body.secrets-view #content .vr-willie-start .vr-start-meta{display:none!important}
+</style><style id="vr-shared-appearance-zone-alignment">
+/* Explicit two-column placement in the catalogue AND inside a salon.
+   A single chevron, no generic details pseudo-marker. */
+body.appearance-view #content .appearance-catalog-controls button[data-appearance-zone-open],
+body.appearance-view #content .appearance-catalog-controls .appearance-picker>summary,
+body #modal.vr-salon-dialog button[data-vr-salon-zone-open]{
+ display:grid!important;grid-template-columns:minmax(0,1fr) 16px!important;
+ grid-template-rows:1fr!important;grid-auto-flow:row!important;
+ align-items:center!important;justify-content:stretch!important;justify-items:stretch!important;
+ text-align:left!important;direction:ltr!important;gap:6px!important;
+ position:relative!important;padding:0 9px!important;box-sizing:border-box!important;
+ height:44px!important;min-height:44px!important;max-height:44px!important;
+}
+body.appearance-view #content .appearance-catalog-controls button[data-appearance-zone-open]>span,
+body.appearance-view #content .appearance-catalog-controls .appearance-picker>summary>span,
+body #modal.vr-salon-dialog button[data-vr-salon-zone-open]>span{
+ display:block!important;grid-column:1!important;grid-row:1!important;
+ order:0!important;position:static!important;min-width:0!important;width:auto!important;
+ margin:0!important;padding:0!important;text-align:left!important;
+ white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+}
+body.appearance-view #content .appearance-catalog-controls button[data-appearance-zone-open]>svg,
+body.appearance-view #content .appearance-catalog-controls .appearance-picker>summary>svg,
+body #modal.vr-salon-dialog button[data-vr-salon-zone-open]>svg{
+ display:block!important;grid-column:2!important;grid-row:1!important;
+ order:1!important;position:static!important;inset:auto!important;
+ justify-self:end!important;align-self:center!important;flex:none!important;
+ width:16px!important;height:16px!important;margin:0!important;padding:0!important;
+ color:var(--control-accent,#b9a2eb)!important;
+}
+body.appearance-view #content .appearance-catalog-controls .appearance-picker>summary::before,
+body.appearance-view #content .appearance-catalog-controls .appearance-picker>summary::after,
+body.appearance-view #content .appearance-catalog-controls button[data-appearance-zone-open]::before,
+body.appearance-view #content .appearance-catalog-controls button[data-appearance-zone-open]::after,
+body #modal.vr-salon-dialog button[data-vr-salon-zone-open]::before,
+body #modal.vr-salon-dialog button[data-vr-salon-zone-open]::after{content:none!important;display:none!important}
+body.appearance-view #content .appearance-catalog-controls .appearance-picker>summary::marker{content:""}
+body #modal.vr-salon-dialog button[data-vr-salon-zone-open]{flex:0 1 36%!important;min-width:84px!important;max-width:40%!important}
+@media(max-width:360px){body.appearance-view #content .appearance-catalog-controls button[data-appearance-zone-open],body.appearance-view #content .appearance-catalog-controls .appearance-picker>summary,body #modal.vr-salon-dialog button[data-vr-salon-zone-open]{padding:0 6px!important;gap:4px!important}}
 </style></body></html>
