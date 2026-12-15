@@ -9,6 +9,23 @@ try{
   await page.goto('http://127.0.0.1:8765/#tattoos');
   await page.locator('#vr-startup').waitFor({state:'hidden',timeout:30000});
   await page.waitForSelector('.appearance-mobile-list');
+  // Header branding stays intact when the floating experiment is switched off.
+  const header=page.locator('body>aside'),menu=page.locator('#mobile-menu');
+  assert.equal(await page.locator('html').getAttribute('data-vr-header-mode'),'floating');
+  const floating=await header.boundingBox();
+  assert(floating.x>=8&&floating.x+floating.width<=width-8,'floating header margins');
+  await menu.click();
+  await page.locator('#main-nav').waitFor({state:'visible'});
+  assert.equal(await menu.getAttribute('aria-expanded'),'true');
+  await menu.click();
+  assert.equal(await menu.getAttribute('aria-expanded'),'false');
+  await page.locator('html').evaluate(n=>n.dataset.vrHeaderMode='fixed');
+  const fixed=await header.boundingBox();
+  assert(fixed.width>floating.width,'fixed fallback restores full-width header');
+  assert.equal(await header.evaluate(n=>getComputedStyle(n,'::after').backgroundImage.includes('linear-gradient')),true,'brand gradient retained');
+  await page.locator('html').evaluate(n=>n.dataset.vrHeaderMode='floating');
+  console.log('PASS branded header and independent rollback '+width+'x'+height);
+
   assert.equal(await page.locator('.appearance-stage, .appearance-workspace video').count(),0,'no hero media DOM');
   assert.equal(await page.locator('.appearance-mobile-heroes button').count(),2);
   for(const hero of ['lucia','jason']){
