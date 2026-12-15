@@ -2385,6 +2385,8 @@ function syncSheetLayout(host){
  let hero=scroll.querySelector(':scope>.vr-sheet-lead-photo');
  if(!hero){hero=[...scroll.children].find(n=>n.matches('.photo-gallery,.stat-photo')&&n.querySelector('img'));if(hero){const origin=document.createElement('span');origin.hidden=true;origin.className='vr-sheet-photo-origin';hero.before(origin);hero.classList.add('vr-sheet-lead-photo');scroll.prepend(hero)}}
  host.classList.toggle('vr-sheet-hero',!!hero);host.classList.add('vr-sheet-layout');
+  // Only the inner content may scroll; never restore a scroll offset on the sheet itself.
+  host.scrollTop=0;a.scrollTop=0;
  if(atlasSelection)observeSheetPosition(host);
 }
 const oldPresent=atlasPresentCard;atlasPresentCard=function(host){oldPresent(host);syncSheetLayout(host);decorateCard(host);document.body.classList.remove('vr-atlas-search-open');sel('[data-vr-mobile-search]')?.setAttribute('aria-pressed','false');if(mobile()&&atlasPanelOpen){atlasPanelOpen=false;atlasPanelSync()}updateBar()};
@@ -3495,4 +3497,29 @@ body.atlas-view #content .atlas-card-host .vr-sheet-tools>button{box-sizing:bord
 body.atlas-view #content .atlas-card-host .vr-sheet-tools>button>svg{display:block!important;box-sizing:border-box!important;flex:none!important;width:19px!important;height:19px!important;min-width:19px!important;min-height:19px!important;max-width:19px!important;max-height:19px!important;aspect-ratio:1/1!important;margin:0!important;padding:0!important;transform:none!important}
 body #content :is(.vr-secret-front-footer,.vr-mission-footer) .card-actions{flex-wrap:nowrap!important}
 @container(max-width:350px){body #content .vr-mission-footer .vr-mission-current span{display:none!important}}
+</style>
+<style id="vr-sheet-persistent-toolbar">
+@media(max-width:760px){
+ /* Keep the header and footer outside the only scrolling layer, including on iOS. */
+ body.atlas-view #content .atlas-shell .atlas-card-host.vr-sheet-layout:not([hidden]):not(:modal){
+  display:flex!important;flex-direction:column!important;overflow:hidden!important;overflow:clip!important;overscroll-behavior:none!important;isolation:isolate;
+ }
+ body.atlas-view #content .atlas-card-host.vr-sheet-layout>.atlas-card-top{
+  position:relative!important;inset:auto!important;top:auto!important;float:none!important;flex:0 0 50px!important;min-height:50px!important;height:50px!important;max-height:50px!important;width:100%!important;box-sizing:border-box!important;margin:0!important;padding:8px 11px!important;z-index:40!important;transform:translateZ(0)!important;align-items:center!important;
+ }
+ body.atlas-view #content .atlas-card-host.vr-sheet-layout.vr-sheet-hero>.atlas-card-top{
+  position:relative!important;inset:auto!important;flex:0 0 50px!important;margin:0 0 -50px!important;
+  background:linear-gradient(to bottom,rgba(12,11,16,.48),rgba(12,11,16,0))!important;pointer-events:none;
+ }
+ body.atlas-view #content .atlas-card-host.vr-sheet-layout>.atlas-card-top :is(.vr-sheet-tools,.vr-atlas-sheet-handle,.atlas-close-button){
+  pointer-events:auto!important;visibility:visible!important;opacity:1!important;
+ }
+ body.atlas-view #content .atlas-card-host.vr-sheet-layout>article.find{
+  position:relative!important;z-index:0!important;flex:1 1 0!important;min-height:0!important;overflow:hidden!important;overflow:clip!important;
+ }
+ body.atlas-view #content .atlas-card-host.vr-sheet-layout>article.find>.vr-sheet-scroll{
+  position:relative!important;z-index:0!important;flex:1 1 0!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior-y:none!important;-webkit-overflow-scrolling:touch;transform:translateZ(0);
+ }
+ body.atlas-view #content .atlas-card-host.vr-sheet-layout>article.find>.vr-atlas-unified-actions{flex:0 0 auto!important;position:relative!important;z-index:2!important}
+}
 </style></body></html>
