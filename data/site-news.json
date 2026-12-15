@@ -3,6 +3,17 @@
   "updated": "2026-12-15",
   "entries": [
     {
+      "kind": "map",
+      "title": "Изменения карты",
+      "summary": "Новых меток: 1",
+      "points": [
+        "secret-red-coveralls-location"
+      ],
+      "view": "atlas",
+      "date": "2026-12-15",
+      "id": "auto-796c9060e398f127"
+    },
+    {
       "kind": "secret",
       "title": "Секреты и инструкции",
       "summary": "Уточнено: Президентские бункеры и танк",
@@ -4024,6 +4035,13 @@
         "x": -1216,
         "y": -1220,
         "hash": "f85c5254e8f2a45a"
+      },
+      "secret-red-coveralls-location": {
+        "name": "Красный комбинезон — Big House Storage",
+        "group": "Секреты и бонусы",
+        "x": -616,
+        "y": 740.7,
+        "hash": "954c4986ffa40430"
       },
       "bunker-jose-memorial": {
         "name": "Хосе Бермудес — начало цепочки",
