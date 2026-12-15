@@ -1788,11 +1788,24 @@ function vrAlignAtlasActions(host){
  for(const article of host.querySelectorAll('article.find')){
  const rows=[...article.children].filter(n=>n.matches('.vr-atlas-found-row,.vr-atlas-card-actions,.bottom,.card-actions,.randy-actions,.secret-index-actions,.vr-atlas-unified-actions'));
  const candidates=[...article.querySelectorAll(actionSelector)].filter(n=>n.closest('article.find')===article&&!n.closest('.secret-route-row,.stat-meditation-actions,.loot-list,.hideout-loot-row,.weapon-shop-items,.community-location,.community-related')&&(n.parentElement===article||rows.some(row=>row.contains(n))));
- if(!candidates.length)continue;
- let footer=article.querySelector(':scope>.vr-atlas-unified-actions');if(!footer){footer=document.createElement('div');footer.className='vr-atlas-unified-actions';article.append(footer)}
- const ordered=[...candidates.filter(n=>!n.matches('label.vr-atlas-found')),...candidates.filter(n=>n.matches('label.vr-atlas-found'))];
- for(const button of ordered.filter(n=>n.matches('button.open'))){button.classList.toggle('vr-atlas-open-compact',button.textContent.trim()==='Открыть карточку');button.classList.toggle('vr-atlas-next-point',button.textContent.trim()==='Следующая точка')}
- footer.replaceChildren(...ordered);footer.dataset.actionCount=String(ordered.length);footer.classList.toggle('vr-atlas-single-action',ordered.length===1);footer.classList.toggle('vr-atlas-three-actions',ordered.length>=3);
+ const root=article.querySelector(':scope>.vr-sheet-scroll')||article;
+ const secondary=candidates.filter(n=>n.matches('button.open')&&/^Открыть (?:полную цепочку|карточку)$/.test(n.textContent.trim()));
+ for(const button of secondary){
+  const caption=button.textContent.trim();
+  button.classList.remove('open','vr-atlas-open-compact');button.classList.add('vr-map-card-detail-link');
+  button.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>'+caption+'</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+  const list=root.querySelector(':scope>.secret-route,:scope>.community-guide,:scope>.stat-meditation-actions');
+  if(list)list.before(button);
+  else {const description=[...root.children].filter(n=>n.matches('p:not(.small):not(.muted),.vr-map-card-where')).pop();if(description)description.after(button);else{const actionRow=[...root.children].find(n=>rows.includes(n));if(actionRow)actionRow.before(button);else root.append(button)}}
+ }
+ const primary=candidates.filter(n=>!secondary.includes(n));
+ let footer=article.querySelector(':scope>.vr-atlas-unified-actions');
+ if(primary.length){
+  if(!footer){footer=document.createElement('div');footer.className='vr-atlas-unified-actions';article.append(footer)}
+  const ordered=[...primary.filter(n=>!n.matches('label.vr-atlas-found')),...primary.filter(n=>n.matches('label.vr-atlas-found'))];
+  for(const button of ordered.filter(n=>n.matches('button.open')))button.classList.toggle('vr-atlas-next-point',button.textContent.trim()==='Следующая точка');
+  footer.replaceChildren(...ordered);footer.dataset.actionCount=String(ordered.length);footer.classList.toggle('vr-atlas-single-action',ordered.length===1);footer.classList.toggle('vr-atlas-three-actions',ordered.length>=3);
+ }else if(footer&&!footer.children.length){footer.remove();footer=null}
  for(const row of rows){if(row===footer)continue;for(const empty of row.querySelectorAll(':scope>.links'))if(!empty.children.length&&!empty.textContent.trim())empty.remove();if(!row.children.length&&!row.textContent.trim())row.remove()}
  }
 }
@@ -4661,4 +4674,15 @@ body.atlas-view #content .atlas-card-host article.find>.vr-atlas-unified-actions
 }
 @media(hover:hover) and (pointer:fine){body.atlas-view #content .atlas-card-host article.find>.vr-atlas-unified-actions>button.open.vr-atlas-next-point:hover{filter:brightness(.94)}}
 body.atlas-view #content .atlas-card-host article.find>.vr-atlas-unified-actions>button.open.vr-atlas-next-point:active{filter:brightness(.87)}
+</style><style id="vr-map-card-detail-inline-v1">
+body.atlas-view #content .atlas-card-host article.find button.vr-map-card-detail-link{
+ box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;align-self:flex-start!important;gap:7px!important;
+ width:max-content!important;max-width:100%!important;height:34px!important;min-height:34px!important;max-height:34px!important;
+ margin:3px 0 7px!important;padding:0 2px!important;border:0!important;border-radius:6px!important;background:transparent!important;box-shadow:none!important;
+ font-size:13px!important;font-weight:650!important;line-height:1.2!important;color:var(--control-accent,#b9a2eb)!important;text-align:left;cursor:pointer;transition:opacity .15s ease;
+}
+body.atlas-view #content .atlas-card-host article.find button.vr-map-card-detail-link svg{display:block;width:17px!important;height:17px!important;flex:none}
+body.atlas-view #content .atlas-card-host article.find button.vr-map-card-detail-link svg:last-child{width:14px!important;height:14px!important}
+body.atlas-view #content .atlas-card-host article.find button.vr-map-card-detail-link:active{opacity:.6}
+@media(hover:hover) and (pointer:fine){body.atlas-view #content .atlas-card-host article.find button.vr-map-card-detail-link:hover{opacity:.8}}
 </style></body></html>
