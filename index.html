@@ -613,10 +613,7 @@ body.appearance-view .appearance-workspace.is-intro .appearance-stage:not(.is-pl
 @media(max-width:760px){
 body.collection-app aside{position:sticky!important;top:0!important;z-index:1600!important;isolation:isolate;overflow:visible!important}
 body.collection-app aside.menu-open nav{position:absolute!important;top:100%!important;left:0!important;right:0!important;margin:0!important;padding:8px 14px 14px!important;background:var(--bg)!important;box-shadow:0 12px 28px #0005;border-bottom:1px solid var(--line);z-index:1601!important;max-height:calc(100dvh - 100px);overflow-y:auto!important;overscroll-behavior:contain}
-body.vr-mobile-menu-open{overflow:hidden!important;overscroll-behavior:none!important}
-body.vr-mobile-menu-open main{pointer-events:none!important;touch-action:none!important}
-body.vr-mobile-menu-open main *{pointer-events:none!important}
-body.vr-mobile-menu-open .vr-mobile-menu-backdrop:not([hidden]){display:block!important;position:fixed;inset:0;z-index:1590;width:100%;height:100%;padding:0;border:0;border-radius:0;background:#0006;touch-action:none}
+/* Mobile navigation is non-modal: never disable the underlying map or page. */
 body.atlas-view main>.toolbar,body.atlas-view.atlas-panel-closed main>.toolbar{grid-template-columns:104px minmax(0,1fr)!important}
 body.atlas-view #atlas-panel-toggle>span{font-size:12px!important}
 body.appearance-view .appearance-workspace.is-intro .appearance-tabs{align-items:flex-end!important;padding:0 14px max(24px,env(safe-area-inset-bottom))!important}
@@ -2841,7 +2838,28 @@ window.addEventListener('hashchange',()=>{const hash=location.hash.slice(1);if(!
 if(window.ViceSync&&window.ViceSyncUI){cloudSync=window.ViceSync.create({endpoint:'https://vice-route-sync.nikitinrf.workers.dev',getState:()=>state,applyState:next=>{state=C.syncCatalogMarks(C.cleanState(next,G));save(false);refreshMarks()},isEditing:()=>document.activeElement?.matches('textarea,input:not([type="checkbox"]):not([type="radio"]),select'),});window.ViceSyncUI.attach(cloudSync)}
 })();
 
-// The shared photo loader handles unavailable images.</script><script>(()=>{const a=document.querySelector('aside'),b=document.getElementById('mobile-menu'),main=document.querySelector('main'),mq=matchMedia('(max-width:760px)');const backdrop=document.createElement('button');backdrop.type='button';backdrop.className='vr-mobile-menu-backdrop';backdrop.setAttribute('aria-label','Закрыть меню');backdrop.hidden=true;document.body.append(backdrop);let verifyMenu=0;function toggle(open){clearTimeout(verifyMenu);open=Boolean(open&&mq.matches);a.classList.toggle('menu-open',open);document.body.classList.toggle('vr-mobile-menu-open',open);b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-label',open?'Закрыть меню':'Открыть меню');const nav=document.getElementById('main-nav');if(!open&&nav.contains(document.activeElement))b.focus({preventScroll:true});nav.inert=mq.matches&&!open;nav.setAttribute('aria-hidden',String(mq.matches&&!open));backdrop.hidden=!open;main.inert=open;if(open&&main.contains(document.activeElement))b.focus({preventScroll:true});if(open){verifyMenu=setTimeout(()=>{if(!a.classList.contains('menu-open'))return;const item=nav.querySelector('.nav'),rect=item?.getBoundingClientRect();if(!rect||rect.width<1||rect.height<1||rect.bottom<=0||rect.top>=window.innerHeight){toggle(false);return}const x=Math.max(0,Math.min(window.innerWidth-1,rect.left+rect.width/2)),y=Math.max(0,Math.min(window.innerHeight-1,rect.top+rect.height/2));if(!nav.contains(document.elementFromPoint(x,y)))toggle(false)},350);}}b.addEventListener('click',()=>toggle(!a.classList.contains('menu-open')));backdrop.addEventListener('click',()=>toggle(false));document.querySelectorAll('nav .nav').forEach(n=>n.addEventListener('click',()=>toggle(false)));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&a.classList.contains('menu-open')){toggle(false);b.focus()}});const resize=()=>toggle(false);if(mq.addEventListener)mq.addEventListener('change',resize);else mq.addListener(resize);document.querySelectorAll('aside .vr-brand,aside #vr-career-head,aside #sync-open').forEach(n=>n.addEventListener('click',()=>toggle(false)));toggle(false);})();</script><button type="button" id="vr-back-to-top" aria-label="В начало списка" title="В начало списка" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button><script>(()=>{'use strict';const button=document.getElementById('vr-back-to-top'),main=document.querySelector('main'),content=document.getElementById('content'),body=document.body;let scheduled=false;
+// The shared photo loader handles unavailable images.</script><script>(()=>{
+ const a=document.querySelector('aside'),b=document.getElementById('mobile-menu'),main=document.querySelector('main'),nav=document.getElementById('main-nav'),mq=matchMedia('(max-width:760px)');
+ let open=false;
+ function toggle(value){
+  const next=Boolean(value&&mq.matches);
+  open=next;
+  if(a.classList.contains('menu-open')!==next)a.classList.toggle('menu-open',next);
+  if(document.body.classList.contains('vr-mobile-menu-open')!==next)document.body.classList.toggle('vr-mobile-menu-open',next);
+  b.setAttribute('aria-expanded',String(next));b.setAttribute('aria-label',next?'Закрыть меню':'Открыть меню');
+  if(!next&&nav.contains(document.activeElement))b.focus({preventScroll:true});
+  nav.inert=mq.matches&&!next;nav.setAttribute('aria-hidden',String(mq.matches&&!next));
+  // Non-modal menu: the underlying map always remains interactive.
+  main.inert=false;
+ }
+ b.addEventListener('click',()=>toggle(!open));
+ document.addEventListener('pointerdown',e=>{if(open&&!a.contains(e.target))toggle(false)},true);
+ document.querySelectorAll('nav .nav').forEach(n=>n.addEventListener('click',()=>toggle(false)));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open){toggle(false);b.focus()}});
+ const resize=()=>toggle(false);if(mq.addEventListener)mq.addEventListener('change',resize);else mq.addListener(resize);
+ document.querySelectorAll('aside .vr-brand,aside #vr-career-head,aside #sync-open').forEach(n=>n.addEventListener('click',()=>toggle(false)));
+ toggle(false);
+})();</script><button type="button" id="vr-back-to-top" aria-label="В начало списка" title="В начало списка" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button><script>(()=>{'use strict';const button=document.getElementById('vr-back-to-top'),main=document.querySelector('main'),content=document.getElementById('content'),body=document.body;let scheduled=false;
 function target(){if(body.classList.contains('atlas-view')||body.classList.contains('vr-mobile-menu-open')||document.querySelector('dialog[open]'))return null;if(body.classList.contains('appearance-view')){const w=content.querySelector('.appearance-workspace');if(!w||w.matches('.is-intro,.is-transitioning,.is-reversing'))return null;return w.querySelector('.appearance-catalog-scroll')}for(const el of [content,main]){if(el&&el.scrollHeight-el.clientHeight>20&&/auto|scroll/.test(getComputedStyle(el).overflowY))return el}return document.scrollingElement}
 function update(){scheduled=false;const el=target();const visible=!!el&&el.scrollHeight-el.clientHeight>480&&el.scrollTop>Math.min(480,el.clientHeight*.65);button.classList.toggle('is-visible',visible);button.tabIndex=visible?0:-1;button.setAttribute('aria-hidden',String(!visible))}
 function queue(){if(body.classList.contains('atlas-view')&&!button.classList.contains('is-visible'))return;if(!scheduled){scheduled=true;requestAnimationFrame(update)}}
@@ -4579,7 +4597,7 @@ body.collection-app>aside #sync-open[data-status=syncing] svg{animation:vrSyncSp
 (function(){
  const root=document.documentElement,body=document.body,aside=document.querySelector('aside'),main=document.querySelector('main');
  const mq=matchMedia('(max-width:760px)');let lastTarget=null,lastY=0,delta=0;
- function reveal(){body.classList.remove('vr-float-hidden');delta=0}
+ function reveal(){if(body.classList.contains('vr-float-hidden'))body.classList.remove('vr-float-hidden');delta=0}
  function reset(){lastTarget=null;lastY=0;reveal()}
  function enabled(){return mq.matches&&root.dataset.vrHeaderMode==='floating'}
  function onScroll(e){
@@ -4588,11 +4606,11 @@ body.collection-app>aside #sync-open[data-status=syncing] svg{animation:vrSyncSp
   if(!el||!(el===document.scrollingElement||el===main||el===document.getElementById('content')))return;
   const y=Math.max(0,el.scrollTop||0);if(el!==lastTarget){lastTarget=el;lastY=y;delta=0;return}
   const dy=y-lastY;lastY=y;if(y<24){reveal();return}if(Math.sign(delta)!==Math.sign(dy))delta=0;delta+=dy;
-  if(delta>28&&y>90)body.classList.add('vr-float-hidden');else if(delta< -12)reveal();
+  if(delta>28&&y>90){if(!body.classList.contains('vr-float-hidden'))body.classList.add('vr-float-hidden')}else if(delta< -12)reveal();
  }
  document.addEventListener('scroll',onScroll,{capture:true,passive:true});window.addEventListener('scroll',onScroll,{passive:true});
  aside.addEventListener('focusin',reveal);window.addEventListener('hashchange',reset);
- let section='';new MutationObserver(()=>{const next=[...body.classList].filter(c=>/^(atlas|appearance|missions|secrets|news|achievements)-view$/.test(c)).join('');if(next!==section){section=next;reset()}if(body.classList.contains('vr-mobile-menu-open'))reveal()}).observe(body,{attributes:true,attributeFilter:['class']});
+ let section='';new MutationObserver(()=>{const next=[...body.classList].filter(c=>/^(atlas|appearance|missions|secrets|news|achievements)-view$/.test(c)).join('');if(next!==section){section=next;reset()}if(body.classList.contains('vr-mobile-menu-open')&&body.classList.contains('vr-float-hidden'))reveal()}).observe(body,{attributes:true,attributeFilter:['class']});
  new MutationObserver(reset).observe(root,{attributes:true,attributeFilter:['data-vr-header-mode']});mq.addEventListener?.('change',reset);
  // Header height is a fixed CSS token; never derive its own minimum height from its rendered size.
 })();
