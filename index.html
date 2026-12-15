@@ -5543,4 +5543,23 @@ body :is(#content,#modal,.atlas-card-host) .vr-loot-list>.hideout-loot-row>label
  html[data-vr-header-mode=floating] body.collection-app>aside>.vr-brand-row .vr-rank-head{flex-basis:34px!important;width:34px!important;min-width:34px!important}
  html[data-vr-header-mode=floating] body.collection-app>aside>.vr-brand-row .vr-rank-head svg{width:30px!important;height:34px!important}
 }
+</style><style id="vr-mobile-menu-readability-v2">
+@media(max-width:760px){
+ body.collection-app>aside>#main-nav>.nav{
+  min-height:50px!important;height:50px!important;padding:0 12px!important;
+  gap:10px!important;font-size:14px!important;font-weight:600!important;
+  transition:background .18s ease,color .18s ease,border-color .18s ease;
+ }
+ body.collection-app>aside>#main-nav>.nav .nav-icon{width:22px!important;height:22px!important}
+ body.collection-app>aside>#main-nav>.nav.active{
+  font-weight:650!important;border-color:color-mix(in srgb,var(--control-accent,#b9a2eb) 48%,var(--line))!important;
+  background:color-mix(in srgb,var(--control-accent,#b9a2eb) 21%,var(--panel))!important;
+ }
+ body.collection-app>aside>#main-nav>.nav[data-view="news"]{grid-column:1/-1!important;width:100%!important}
+ body.collection-app>aside>#main-nav>.nav[data-view="news"]>.news-dot{margin-left:auto!important}
+}
+@media(max-width:360px){
+ body.collection-app>aside>#main-nav>.nav{font-size:13px!important;gap:8px!important;padding-inline:9px!important}
+ body.collection-app>aside>#main-nav>.nav .nav-icon{width:21px!important;height:21px!important}
+}
 </style></body></html>
