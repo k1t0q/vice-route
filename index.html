@@ -5274,9 +5274,12 @@ html body #vr-global-dialog .vr-global-head>[data-vr-global-close]>svg{display:b
 </style><style id="vr-route-mini-controls-comfort">
 body .atlas-card-host .vr-route-mini-heading{display:flex;align-items:center;gap:8px;min-width:0}
 body .atlas-card-host .vr-route-mini-heading .vr-route-mini-copy{min-height:44px}
-body .atlas-card-host .vr-route-mini-copy>small{font-size:11px}
-body .atlas-card-host .vr-route-mini-copy>strong{font-size:14px;white-space:normal;overflow-wrap:anywhere;line-height:1.25}
-body .atlas-card-host .vr-route-mini-heading>.vr-route-mini-close{flex:0 0 44px;width:44px;height:44px;min-width:44px;min-height:44px;border-radius:12px}
+body .atlas-card-host .vr-route-mini-copy>small{font-size:13px;font-weight:650;line-height:1.2}
+body .atlas-card-host .vr-route-mini-copy>strong{font-size:17px;font-weight:750;white-space:normal;overflow-wrap:anywhere;line-height:1.25}
+body .atlas-card-host .vr-route-mini-heading>.vr-route-mini-close{position:relative!important;isolation:isolate;box-sizing:border-box!important;flex:0 0 44px;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;max-width:44px!important;max-height:44px!important;display:grid!important;place-items:center!important;padding:0!important;margin:0 -5px 0 0!important;border:0!important;border-radius:50%!important;background:transparent!important;color:var(--text)!important;box-shadow:none!important}
+body .atlas-card-host .vr-route-mini-heading>.vr-route-mini-close::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--control-bg,var(--panel));z-index:-1;pointer-events:none}
+body .atlas-card-host .vr-route-mini-heading>.vr-route-mini-close>svg{display:block!important;width:18px!important;height:18px!important;position:relative;pointer-events:none}
+body .atlas-card-host .vr-route-mini-heading>.vr-route-mini-close:active{scale:.95;opacity:.8}
 body .atlas-card-host .vr-route-mini-row{display:flex;align-items:stretch;gap:8px;min-width:0}
 body .atlas-card-host .vr-route-mini-row>.vr-route-mini-icon{display:flex;justify-content:center;align-items:center;gap:6px;flex:1 1 0;width:auto;height:auto;min-width:0;min-height:44px;padding:7px 8px;box-sizing:border-box;font-size:12px;line-height:1.2;font-weight:700;border-radius:12px}
 body .atlas-card-host .vr-route-mini-row>.vr-route-mini-next{flex:1.25 1 0}
