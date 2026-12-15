@@ -1546,7 +1546,7 @@ function mapThumb(owner,kind){if(atlasCardRendering)return '';if(owner.mapStatus
 function freddieMapLinks(){return '<section class="vr-freddie-map-events"><h4>Фредди · связанные события</h4>'+G.missions.filter(m=>m.sharedMapFind==='catalog-standout-vehicle-165').map(m=>`<button type="button" class="vr-map-mission-link" data-open="${esc(m.id)}"><span>${state.missions[m.id]?'✓ ':''}${esc(m.title)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>`).join('')+'</section>'}
 function vrAccessCodes(rows){
  if(!rows.length)return '';
- return '<span class="vr-access-codes'+(rows.length===1?' is-single':'')+'">'+rows.map(({label,value})=>'<span class="vr-access-code"><span class="vr-access-code-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(/двер|гараж|приёмн|люк/i.test(label)?'<path d="M5 21h14M7 21V4h10v17M14 12h.01"/>':'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>')+'</svg>'+esc(label)+'</span><strong class="vr-access-code-value">'+esc(value)+'</strong></span>').join('')+'</span>';
+ return '<span class="vr-access-codes'+(rows.length===1?' is-single':'')+'">'+rows.map(({label,value})=>'<span class="vr-access-code"><span class="vr-access-code-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(/двер|вход|гараж|приёмн|люк|сара/i.test(label)?'<path d="M5 21h14M7 21V4h10v17M14 12h.01"/>':'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>')+'</svg>'+esc(label)+'</span><strong class="vr-access-code-value">'+esc(value)+'</strong></span>').join('')+'</span>';
 }
 function vrPlayerText(input){
  let s=String(input??'');
@@ -1559,21 +1559,24 @@ function vrPlayerText(input){
 function vrAccessText(input){
  const source=vrPlayerText(input);
  const rows=[];
- const re=/(?<![\p{L}\d])((?:(?:безопасный|игровой)\s+)?код(?:ом|а|у)?(?:\s+(?:боковой двери|двери сарая|двери|сейфа|гаража|люка|замка|при[её]мной|кодовой панели))?|парол(?:ь|ем)\s+ноутбука|ввести|Компьютер President Russo)\s*(?:[:—–]\s*)?(обычно\s+)?(\d{3,8}|(?<=пароль ноутбука\s)[A-Za-z][A-Za-z0-9]{5,30})(?![\p{L}\d])/giu;
+ const re=/(?<![\p{L}\d])((?:(?:безопасный|игровой)\s+)?код(?:ом|а|у)?(?:\s+(?:боковой двери|двери сарая|двери|сейфа|гаража|люка|замка|при[её]мной|кодовой панели))?|парол(?:ь|ем)\s+ноутбука|ввести|введите|Компьютер President Russo|компьютер(?=\s+CLEAVES\b)|вход|дверь|сейф|люк|сарай на причале|комбинация|PIN)\s*(?:[:—–]\s*)?(обычно\s+)?(\d{3,8}|CLEAVES|(?<=пароль ноутбука\s)[A-Za-z][A-Za-z0-9]{5,30})(?![\p{L}\d])/giu;
  let out=source.replace(re,(whole,raw,qual,value,offset)=>{
   const low=raw.toLowerCase();
-  let label=/боковой двери/.test(low)?'Код боковой двери':/двери сарая/.test(low)?'Код двери сарая':/двери/.test(low)?'Код двери':/сейфа|безопасный/.test(low)?'Код сейфа':/гаража/.test(low)?'Код гаража':/люка/.test(low)?'Код люка':/замка/.test(low)?'Код замка':/при[её]мной/.test(low)?'Код приёмной':/парол/.test(low)?'Пароль ноутбука':/president russo/.test(low)?'Код компьютера':/кодовой панели/.test(low)?'Код панели':/сейф/i.test(source)?'Код сейфа':'Код';
+  let label=/боковой двери/.test(low)?'Код боковой двери':/двери сарая/.test(low)?'Код двери сарая':/двер[ьи]/.test(low)?'Код двери':/^вход$/.test(low)?'Код входа':/сейф|безопасный/.test(low)?'Код сейфа':/гаража/.test(low)?'Код гаража':/люк/.test(low)?'Код люка':/сарай на причале/.test(low)?'Код сарая':/замка/.test(low)?'Код замка':/при[её]мной/.test(low)?'Код приёмной':/парол/.test(low)?'Пароль ноутбука':/компьютер|president russo/.test(low)?'Код компьютера':/кодовой панели/.test(low)?'Код панели':/сейф/i.test(source)?'Код сейфа':'Код';
   if(qual)label+=' (обычно)';
   const existing=rows.find(r=>r.value===value&&(r.label===label||(r.label.startsWith('Код двери')&&label.startsWith('Код двери'))));
   if(!existing)rows.push({label,value});else if(label.length>existing.label.length)existing.label=label;
   const before=source.slice(0,offset),after=source.slice(offset+whole.length);
   const standalone=(!before.trim()||/[.;:!?(\n]\s*$/.test(before))&&/^\s*(?:[.;!?)]|$)/.test(after);
+  const bare=/^(?:вход|дверь|сейф|люк|сарай на причале|комбинация|PIN|компьютер)$/i.test(raw);
+  if(bare&&/^(?:вход|дверь|сейф|люк|сарай на причале|комбинация|PIN)$/i.test(raw)&&/(?:^|[:,;])\s*$/.test(before)&&/^\s*(?:[,.;!?]|$)/.test(after))return '';
   if(standalone)return '';
   if(/^ввести$/i.test(raw))return 'ввести код';
+  if(/^введите$/i.test(raw))return 'Введите код';
   return raw;
  });
  if(!rows.length)return esc(source);
- out=out.replace(/\(\s*\)/g,'').replace(/\s+([.,;!?])/g,'$1').replace(/([.!?])\s*[.;]+/g,'$1').replace(/;\s*[.;]+/g,';').replace(/^[\s.;]+|[\s;]+$/g,'').trim();
+ out=out.replace(/\(\s*\)/g,'').replace(/\s+([.,;!?])/g,'$1').replace(/([.!?])\s*[.;]+/g,'$1').replace(/;\s*[.;]+/g,';').replace(/([:;])\s*,+/g,'$1').replace(/,\s*([.,;!?])/g,'$1').replace(/:\s*[.]\s*$/g,'.').replace(/^[\s.;,]+|[\s;,:]+$/g,'').trim();
  return esc(out)+vrAccessCodes(rows);
 }
 function findCard(f){if(f.wymanStage)return wymanMapCard(f);if(f.cat==='Салоны красоты')return hairSalonCard(f);if(f.cat==='Тату-салоны')return tattooSalonCard(f);const status=state.items[f.id]||'todo';return `<article class="find ${status==='done'?'done':''}" id="find-${esc(f.id)}"><div class="card-badges"><span class="badge">${esc(f.catalogGroup||f.cat)}</span>${f.baseModel?'<span class="badge">Обычная модель</span>':badge(f.status)}</div><h3>${esc(f.name)}</h3>${f.nameEn&&f.nameEn!==f.name?`<div class="small muted">${esc(f.nameEn)}</div>`:""}${photoGallery(f)}<p class="take-label"><strong>Забрать / сделать:</strong> ${esc(f.name)}</p><div class="small mint">${esc(f.region)}</div><p class="where"><strong>Где:</strong> ${vrAccessText(f.where)}</p><p class="note">${vrAccessText(f.note)}</p>${f.deadline?`<div class="deadline">◷ ${esc(f.deadline)}</div>`:''}${f.deadline||f.missRisk?`<span class="find-risk ${esc(!f.missRisk||f.missRisk==='check'?'risk-check':f.missRisk)}">${esc(safetyLabel(f))}</span>`:''}${Object.entries(window.VICE_HIDEOUT_LINKS).filter(([,id])=>id===f.id||(window.VICE_HIDEOUT_ALIASES[id]||[]).includes(f.id)).map(([k])=>{const g=G.gangs.find(g=>g.id===k.split(':')[1]);return g?`<button class="open hideout-backlink" data-map="gang:${esc(g.id)}">${atlasIcon('hideout')} Притон: ${esc(g.nameRu||g.name)}</button>`:''}).join('')}${mapThumb(f,'find')}${f.mapNote?`<p class="map-caution">${esc(f.mapNote)}</p>`:''}${f.id==='catalog-standout-vehicle-165'?freddieMapLinks():''}${atlasCardRendering&&f.secretParent?secretRouteHtml(f.secretParent,f.id):''}<div class="bottom"><div class="links">${f.map||f.onlineMap||f.mapurl||f.externalMapImage?'':mapAction(f,'find')}${queueButton('find',f.id)}</div><label class="check find-check"><input type="checkbox" data-item="${esc(f.id)}" ${status==='done'?'checked':''} aria-label="${status==='done'?'Вернуть':'Нашёл'}: ${esc(f.name)}"><span>${status==='done'?'Найдено · вернуть':'Нашёл'}</span></label></div></article>`}
