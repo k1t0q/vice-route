@@ -23,7 +23,7 @@ async function warmVisiblePhotos(){
 }
 function registerCache(){
  if(registration||!root.navigator?.serviceWorker)return registration;
- const sw=new URL('../map-cache-sw.js',scriptURL||resolve('assets/atlas-cache.js'));sw.searchParams.set('map',version());sw.searchParams.set('photos','1');
+ const sw=new URL('../map-cache-sw.js',scriptURL||resolve('assets/atlas-cache.js'));sw.searchParams.set('map',version());sw.searchParams.set('photos','2');
  root.navigator.serviceWorker.addEventListener('controllerchange',()=>{warmVisiblePhotos().catch(()=>{})});
  registration=root.navigator.serviceWorker.register(sw.href,{scope:new URL('./',sw).href,updateViaCache:'none'}).catch(()=>null);
  root.navigator.storage?.persist?.().catch(()=>{});
@@ -33,7 +33,7 @@ function registerCache(){
 let photoJob=null,photoPauseUntil=0;
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 function preloadPhotos(data){
- if(photoJob||!root.caches||!root.navigator?.onLine)return photoJob;
+ if(photoJob||!root.caches||!root.navigator?.onLine||root.matchMedia?.('(pointer: coarse)').matches||root.navigator.connection?.saveData||/^(?:slow-)?2g|3g$/.test(root.navigator.connection?.effectiveType||''))return photoJob;
  photoJob=(async()=>{
   await sleep(2200);
   const base=new URL('./',document.baseURI),urls=new Set(),seen=new WeakSet();
@@ -41,8 +41,8 @@ function preloadPhotos(data){
   function visit(value){if(typeof value==='string'){if(value.startsWith('assets/'))add(value);return}if(!value||typeof value!=='object'||seen.has(value))return;seen.add(value);for(const v of Object.values(value))visit(v)}
   visit(root.VICE_PHOTOS);visit(data);
   const store=await root.caches.open('vice-route-photos-v1'),saved=new Set((await store.keys()).map(r=>r.url)),pending=[...urls].filter(u=>!saved.has(u));let cursor=0;
-  async function lane(){while(cursor<pending.length){while(document.hidden||Date.now()<photoPauseUntil||root.navigator.connection?.saveData)await sleep(800);const url=pending[cursor++];try{const response=await fetch(url,{cache:'force-cache',priority:'low'});if(response.ok&&/^image\//i.test(response.headers.get('content-type')||'')){const headers=new Headers(response.headers);headers.set('x-vice-cached-at',String(Date.now()));headers.delete('content-encoding');headers.delete('content-length');await store.put(url,new Response(response.body,{headers}))}}catch{}await sleep(160)}}
-  await Promise.all([lane(),lane()]);
+  async function lane(){while(cursor<pending.length){while(document.hidden||Date.now()<photoPauseUntil||root.navigator.connection?.saveData||[...document.images].some(img=>!img.complete&&img.loading==='eager'&&img.getBoundingClientRect().bottom>0&&img.getBoundingClientRect().top<root.innerHeight))await sleep(800);const url=pending[cursor++];try{const response=await fetch(url,{cache:'force-cache',priority:'low'});if(response.ok&&/^image\//i.test(response.headers.get('content-type')||'')){const headers=new Headers(response.headers);headers.set('x-vice-cached-at',String(Date.now()));headers.delete('content-encoding');headers.delete('content-length');await store.put(url,new Response(response.body,{headers}))}}catch{}await sleep(160)}}
+  await lane();
  })().catch(()=>{}).finally(()=>{photoJob=null});
  return photoJob;
 }
