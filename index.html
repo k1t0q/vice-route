@@ -2662,7 +2662,7 @@ const oldHud=atlasHudSync;atlasHudSync=function(){oldHud();document.body.classLi
 matchMedia('(max-width:760px)').addEventListener?.('change',()=>{if(view!=='atlas')return;atlasHudSync();const host=sel('.atlas-card-host');if(host&&!host.hidden)syncSheetLayout(host);atlasController?.refresh()});
 const oldRefresh=atlasRefresh;atlasRefresh=function(){oldRefresh();updateBar()};
 const oldInit=atlasInit;atlasInit=function(){oldInit();if(view==='atlas')updateBar()};
-const oldView=setView;setView=function(v){if(v!=='atlas'){document.body.classList.remove('vr-atlas-search-open','vr-atlas-full-mobile')}oldView(v)};
+const oldView=setView;setView=function(v,options){if(v!=='atlas'){document.body.classList.remove('vr-atlas-search-open','vr-atlas-full-mobile')}oldView(v,options)};
 const oldFocus=atlasFocus;atlasFocus=function(o){if(!mobile()){oldFocus(o);return}const m=getMap(o),v=sel('.atlas-viewport'),h=sel('.atlas-card-host');if(!m||!v||!Number.isFinite(m.x)||!Number.isFinite(m.y))return;const scale=Math.max(atlasController?.camera()?.scale||atlasCamera?.scale||1,4),offset=h&&!h.hidden?h.getBoundingClientRect().height/2:0;atlasController?.fly({x:(m.x+16384)/8,y:(16384-m.y)/8+offset/scale,scale},true)};
 let gesture=null,sheetSuppressClickUntil=0,sheetDragFrame=0;
 function sheetLimits(host){
