@@ -6259,4 +6259,40 @@ body.missions-view #content .vr-mission-cover-blur>.vr-mission-cover-photo{posit
  html body.atlas-view #filters :is(.atlas-filter-group-head,.atlas-only-row,.atlas-secret-master){transition:none!important}
 }
 </style>
+<style id="vr-filter-icon-spacing-20261216">
+/* Filter only: preserve map glyphs, selection state and gang artwork. */
+html body.atlas-view #filters .atlas-filter-group-head .atlas-filter-symbol>svg{
+ width:27px!important;height:27px!important;flex:none
+}
+html body.atlas-view #filters :is(.atlas-only-row,.atlas-secret-master)>.atlas-category-option>.atlas-filter-symbol>svg{
+ width:26px!important;height:26px!important;flex:none
+}
+html body.atlas-view #filters .atlas-filter-group-items{padding-inline-start:1px!important}
+html body.atlas-view #filters :is(.atlas-secret-children,.vr-gang-filter-children){margin-inline-start:0!important;padding-inline-start:6px!important}
+html body.atlas-view #filters :is(.atlas-only-row,.atlas-secret-master){--vr-filter-icon:26px;--vr-filter-count:43px;--vr-filter-solo:24px;--vr-filter-gap:3px;padding-inline:0!important}
+html body.atlas-view #filters .atlas-secret-master{grid-template-columns:var(--vr-filter-icon) minmax(0,1fr) var(--vr-filter-count) var(--vr-filter-solo) 16px var(--vr-filter-check)!important}
+html body.atlas-view #filters .atlas-secret-master>.atlas-category-option:has(input[data-atlas-category="Характеристики"])>.atlas-filter-name{
+ white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important;letter-spacing:-.25px
+}
+html body.atlas-view #filters .atlas-secret-master>.atlas-category-option:has(input[data-atlas-category="Секреты и бонусы"])>.atlas-filter-name{
+ white-space:normal!important;word-break:normal!important;overflow-wrap:normal!important;max-width:76px
+}
+html body.atlas-view #filters .vr-gang-filter-name{gap:6px!important}
+html body.atlas-view #filters .vr-filter-head{background:var(--panel,#17171d)!important;isolation:isolate}
+@media(min-width:761px){
+ html body.atlas-view main>#filters{overflow:hidden!important;min-height:0!important;background:var(--panel,#17171d)!important}
+ html body.atlas-view #filters .atlas-sidebar-filters{height:100%!important;max-height:100%!important;min-height:0!important;overflow:hidden!important;gap:0!important}
+ html body.atlas-view #filters .vr-filter-head{position:relative!important;top:auto!important;flex:0 0 auto!important;padding-bottom:8px!important;z-index:2!important}
+ html body.atlas-view #filters .vr-filter-scroll{display:block!important;flex:1 1 0%!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;scrollbar-width:none!important;overscroll-behavior:contain;overflow-anchor:none}
+ html body.atlas-view #filters .vr-filter-scroll::-webkit-scrollbar{display:none!important}
+}
+@media(max-width:760px){
+ html body.atlas-view #filters :is(.atlas-only-row,.atlas-secret-master){--vr-filter-count:49px;--vr-filter-solo:29px;--vr-filter-gap:4px}
+ html body.atlas-view #filters .atlas-secret-master>.atlas-category-option:has(input[data-atlas-category="Секреты и бонусы"])>.atlas-filter-name{max-width:94px}
+ html body.atlas-view #filters .atlas-secret-master>.atlas-category-option:has(input[data-atlas-category="Характеристики"])>.atlas-filter-name{font-size:clamp(12px,3.4vw,14px)!important}
+}
+@media(max-width:360px){
+ html body.atlas-view #filters :is(.atlas-only-row,.atlas-secret-master){--vr-filter-count:43px;--vr-filter-solo:26px;--vr-filter-gap:3px}
+}
+</style>
 </body></html>
