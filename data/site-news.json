@@ -5,6 +5,14 @@
     {
       "kind": "secret",
       "title": "Секреты и инструкции",
+      "summary": "Уточнено: Тайна острова Belpoint",
+      "view": "secrets",
+      "date": "2026-12-16",
+      "id": "auto-21ae5a90f7385cf4"
+    },
+    {
+      "kind": "secret",
+      "title": "Секреты и инструкции",
       "summary": "Добавлено: Скользящий человек — Gliding Man · Добавлено: La Llorona — проклятый автомобиль · Добавлено: Dino Golf — 18 лунок · Добавлено: Old Goliath — инициалы J+L · Добавлено: Фонтан молодости · Добавлено: Гонка с пантерой — Bonanza · Добавлено: Осушение водохранилища Калага · Добавлено: Прослушка Нэнси — гараж 6156 · Добавлено: Тайна острова Belpoint · Добавлено: Half Respirator — Black Paint Stained",
       "view": "secrets",
       "date": "2026-12-16",
@@ -4480,7 +4488,7 @@
       },
       "secret-belpoint-mystery": {
         "name": "Тайна острова Belpoint",
-        "hash": "6f19d2fc5e71b2a1"
+        "hash": "34697911da362221"
       },
       "secret-half-respirator": {
         "name": "Half Respirator — Black Paint Stained",
