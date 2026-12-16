@@ -6190,4 +6190,52 @@ body.missions-view #content .vr-mission-flip .vr-mission-front>.vr-front-title.v
 body.missions-view #content .vr-mission-front>.vr-mission-cover-blur{position:relative;overflow:hidden;isolation:isolate;min-width:0}
 body.missions-view #content .vr-mission-cover-blur>.vr-mission-cover-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(16px) brightness(.78);transform:scale(1.16);pointer-events:none}
 body.missions-view #content .vr-mission-cover-blur>.vr-mission-cover-photo{position:relative;z-index:1;display:block;width:100%;height:100%;max-height:100%;object-fit:contain;object-position:center;background:transparent}
-</style></body></html>
+</style>
+<style id="vr-desktop-filter-clean-surface-20261216">
+/* Desktop only: one flat panel and one hover surface per row. */
+@media(min-width:761px){
+ html body.atlas-view #filters :is(.atlas-category-options,.atlas-filter-group,.atlas-filter-group-items,.atlas-secret-filter,.atlas-secret-children,.vr-gang-filter-children),
+ html body.atlas-view #filters .atlas-filter-group:has(>.atlas-filter-group-head>button[aria-expanded=true]){
+  background:transparent!important;border:0!important;box-shadow:none!important;
+ }
+ html body.atlas-view #filters .atlas-category-options{margin:0!important;padding:0!important;min-inline-size:0!important}
+ html body.atlas-view #filters .atlas-filter-group{padding:2px 0!important;margin:0!important;border-radius:0!important}
+ html body.atlas-view #filters .atlas-filter-group-items{padding:0 0 4px 8px!important;margin:0!important;gap:0!important}
+ html body.atlas-view #filters .atlas-secret-children,
+ html body.atlas-view #filters .vr-gang-filter-children{padding:0 0 0 12px!important;margin:0!important;gap:0!important}
+ html body.atlas-view #filters :is(.atlas-filter-group-head,.atlas-only-row,.atlas-secret-master){
+  box-sizing:border-box!important;width:100%!important;min-width:0!important;
+  padding:2px 6px!important;margin:0!important;border:1px solid transparent!important;
+  border-radius:7px!important;background:transparent!important;box-shadow:none!important;
+  transition:background-color .15s ease!important;
+ }
+ html body.atlas-view #filters :is(.atlas-only-row,.atlas-secret-master)>.atlas-category-option,
+ html body.atlas-view #filters .atlas-filter-group-head>button,
+ html body.atlas-view #filters .atlas-secret-master>.atlas-secret-expand{
+  background:transparent!important;border:0!important;box-shadow:none!important;
+ }
+ html body.atlas-view #filters :is(.atlas-only-row,.atlas-secret-master):focus-within{
+  border-color:transparent!important;box-shadow:none!important;
+ }
+ html body.atlas-view #filters :is(.atlas-only-row,.atlas-secret-master):has(>.atlas-only-button.is-solo){
+  background:transparent!important;border-color:transparent!important;box-shadow:none!important;
+ }
+ html body.atlas-view #filters :is(.atlas-filter-group-head,.atlas-only-row,.atlas-secret-master) :is(button,input):focus-visible{
+  outline:2px solid var(--control-accent,#b9a2eb)!important;outline-offset:1px!important;
+ }
+}
+@media(min-width:761px) and (hover:hover) and (pointer:fine){
+ html body.atlas-view #filters :is(.atlas-filter-group-head,.atlas-only-row,.atlas-secret-master):hover{
+  background:color-mix(in srgb,var(--text) 6%,transparent)!important;
+  border-color:transparent!important;box-shadow:none!important;
+ }
+ html body.atlas-view #filters :is(.atlas-only-row,.atlas-secret-master):hover>.atlas-category-option,
+ html body.atlas-view #filters .atlas-filter-group-head>button:hover{
+  background:transparent!important;border:0!important;box-shadow:none!important;
+ }
+}
+@media(min-width:761px) and (prefers-reduced-motion:reduce){
+ html body.atlas-view #filters :is(.atlas-filter-group-head,.atlas-only-row,.atlas-secret-master){transition:none!important}
+}
+</style>
+</body></html>
