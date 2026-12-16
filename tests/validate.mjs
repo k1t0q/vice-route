@@ -134,7 +134,7 @@ const labels=A.labelLayout(crowded.map(p=>({...p,width:120})),390,740);const box
 for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++){const a=boxes[i],b=boxes[j];assert(!(a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y),'atlas labels overlap')}
 for(const key of context.window.VICE_ATLAS_DATA.tiles)assert(readFileSync(new URL('../assets/map/'+key.replaceAll('/','-')+'.webp',import.meta.url)).length,'missing local atlas detail');
 assert(!html.match(/function mapThumb\(owner,kind\)\{[^\n]*<img/),'nested map preview returned');
-assert(html.includes('navigateAtlas(kind,id)'),'unified map routing missing');
+assert(/function navigateAtlas\(kind,id(?:,source=null)?\)/.test(html)&&html.includes('navigateAtlas(kind,id,n)'),'unified map routing missing');
 console.log(`Passed: ${transport.length} vehicle photographs, local map detail, clusters, label collisions and zoom anchors.`);
 
 // Extra images must refer to existing finds and local files, with explicit provenance.
