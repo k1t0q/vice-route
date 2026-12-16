@@ -102,8 +102,8 @@ try{
    assert.equal(sheet.rows,1,'first tattoo is available in one salon');
    assert(sheet.height<height*.5,'one salon opens a compact sheet');
    const geometry=await page.locator('#modal').evaluate(d=>{const c=d.querySelector('#close'),r=c.getBoundingClientRect(),box=d.getBoundingClientRect(),g=getComputedStyle(d,'::before');return {width:r.width,height:r.height,top:r.top-box.top,right:box.right-r.right,radius:getComputedStyle(c).borderRadius,grip:g.width,gripTop:g.top}});
-   assert.equal(geometry.width,34);assert.equal(geometry.height,34);assert.equal(geometry.radius,'50%');assert.equal(geometry.grip,'38px');assert.equal(geometry.gripTop,'9.5px');
-   assert(Math.abs(geometry.top-14)<=1&&Math.abs(geometry.right-14)<=1,'map close offsets');
+   assert.equal(geometry.width,36);assert.equal(geometry.height,36);assert.equal(geometry.radius,'50%');assert.equal(geometry.grip,'38px');assert.equal(geometry.gripTop,'9.5px');
+   assert(Math.abs(geometry.top-12)<=1&&Math.abs(geometry.right-12)<=1,'map close offsets');
    const ordered=await page.evaluate(()=>{const root=document.createElement('div');root.innerHTML='<div class="vr-canonical-find"><div class="secret-route-row"><label class="check"><input type="checkbox" data-item="test">Example</label><button data-map="find:test">К метке</button></div><p>Info</p><figure>Photo</figure></div>';window.VRStyleChecklist(root);const step=root.firstElementChild;return [...step.children].map(n=>n.className||n.tagName)});
    assert.deepEqual(ordered,['secret-route-row vr-step-normalized','P','FIGURE','vr-step-actions'],'actions below information and photo');
    await page.locator('#modal #close').click();
