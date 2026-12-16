@@ -1410,7 +1410,7 @@ body .vr-measuring-closed-cards details[open]>:not(summary){display:none!importa
  c.counts[world]=c.rows.filter(r=>r.catalogGroup===world).length;c.counts[store]=c.rows.filter(r=>r.catalogGroup===store).length;delete c.counts['Оружие'];
 })(window.GUIDE,window.VICE_CATALOG);
 
-</script><script src="data/robberies.js?v=20261217"></script><script>(function(root){
+</script><script src="data/robberies.js?v=20261217-safe-audit2"></script><script>(function(root){
 const validMap=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 function normalize(x){return String(x??'').toLocaleLowerCase('ru').replace(/ё/g,'е').replace(/[’‘`]/g,"'").replace(/\s+/g,' ').trim()}
 function cleanState(input,guide){
@@ -1692,14 +1692,43 @@ function vrBunkerPrerequisites(f){
 function robberyIcon(kind){return ({bank:'robbery',jewelry:'jewelry',pawn:'pawn',store:'robberyStore',payday:'payday',safe:'robberySafe'})[kind]||'robbery'}
 function robberyFilterOptions(){return Object.entries(window.VICE_ROBBERY_TYPES).map(([kind,name])=>{const points=G.finds.filter(f=>f.robberyKind===kind&&f.catalogActive);return {id:'robbery-group:'+kind,name,kind,catalogGroup:'Ограбления',total:points.length,done:points.filter(f=>atlasMarkDone(f,'find')).length}}).filter(x=>x.total)}
 function robberyFilterHtml(){const groups=robberyFilterOptions(),chosen=atlasSalonSelected('Ограбления');return '<div class="atlas-secret-children vr-gang-filter-children">'+groups.map(g=>'<div class="atlas-only-row"><label class="atlas-category-option atlas-secret-option"><input type="checkbox" data-atlas-salon="'+esc(g.id)+'" data-salon-category="Ограбления" '+(chosen.has(g.id)?'checked':'')+'><span class="atlas-filter-name vr-gang-filter-name"><span class="atlas-filter-symbol">'+atlasIcon(robberyIcon(g.kind))+'</span><span>'+esc(g.name)+'</span></span><span class="atlas-filter-total">'+g.done+' / '+g.total+'</span></label>'+atlasSoloButton('salon',g.id)+'</div>').join('')+'</div>'}
+function robberySafeDetails(x){
+ const note=String(x.note||'').trim(),codes=[...new Set(x.codes||[])];
+ const count=Number((note.match(/Здесь\s+(два|три|четыре|пять|\d+)\s+сейф/i)||[])[1]?.replace('два','2').replace('три','3').replace('четыре','4').replace('пять','5'))||1;
+ const mixed=!!x.mixedCodes||/одному.*код.*другому.*код не нужен|код\s*[—–-]\s*один из.*другому код не нужен/i.test(note);
+ const needsCode=/нужен код|нужен.*ПИН|требуется код|код, заданный в игре|для сейфа нужен код/i.test(note);
+ let where=note.replace(/Здесь\s+(?:два|три|четыре|пять|\d+)\s+сейф[^.]*\.\s*/gi,'')
+ .replace(/(?:Одному\s+)?(?:Им\s+)?нужен код, заданный в игре:\s*искать поблизости, на записке, компьютере или у человека[.!?]?\s*/gi,'')
+ .replace(/(?:Другому\s+)?Код не нужен[.;]?\s*|Кода нет[.;]?\s*/gi,'')
+ .replace(/Код\s*[—–:-]\s*один из:\s*\d{3,8}(?:\s*,\s*\d{3,8})*[.!?]?\s*/gi,'')
+ .replace(/(?:Код(?: сейфа)?\s*\(\d{3,8}\)|Код(?: сейфа)?\s*[:—–-]?\s*\d{3,8})\s*[:—–-]?\s*/gi,'')
+ .replace(/^он\s+/i,'').replace(/^(?:[.;:]\s*)+/,'').trim();
+ if(/^(?:нужен код|код требуется|код не указан|код не известен)\.?$/i.test(where))where='';
+ if(where)where=where[0].toUpperCase()+where.slice(1);
+ return {codes,count,mixed,needsCode:!x.noCode&&(needsCode||mixed),where};
+}
 function robberyMapCard(f){
  const done=state.items[f.id]==='done',business=f.robberyKind!=='safe',extra=({'smash-n-grab-028':{story:'5853'},'smash-n-grab-024':{reported:['5200']},'smash-n-grab-032':{reported:['1282','0601']},'smash-n-grab-031':{reported:['2407']},'smash-n-grab-003':{reported:['4330']}})[f.sourceId]||{},story=f.robberyStoryCode||extra.story;
- const safes=f.robberySafes||[],reported=[...new Set([...safes.flatMap(x=>x.codes||[]),...(extra.reported||[])])];
- const intro=business?'Коды сейфов в свободной игре могут отличаться. Если код не подошёл, проверь подсказку в своём сохранении.':'Комбинация указана как справочная; если она не подходит, проверь подсказку в игре.';
- const safeRows=safes.map((x,i)=>'<div class="vr-robbery-safe-row"><strong>'+esc(business?x.name:'Сейф')+'</strong>'+(x.codes?.length?vrAccessCodes([{label:x.codes.length>1?'Варианты кода':'Код из каталога',value:x.codes.join(' / ')}]):x.noCode?'<p class="small mint">Код не требуется</p>':'<p class="small muted">Код не указан</p>')+(x.note?'<p>'+esc(x.note)+'</p>':'')+'</div>').join('');
- const extraCode=extra.reported?.length?vrAccessCodes([{label:'Другие варианты кода',value:extra.reported.join(' / ')}]):'';
- const safeBlock='<section class="vr-loot-section vr-robbery-safe-block"><div class="vr-loot-heading"><h4>Сейфы</h4>'+(safes.length?'<span class="vr-loot-count">'+safes.length+'</span>':'')+'</div>'+(story?vrAccessCodes([{label:'Код задания Ясмани',value:story}])+'<p class="small muted">Только во время соответствующего задания.</p>':'')+safeRows+extraCode+(!safes.length&&!story&&!extraCode?'<p class="small muted">Сведения о сейфе отсутствуют. Наличие и код не подтверждены.</p>':'')+((reported.length||business&&safes.length)?'<p class="small muted">'+esc(intro)+'</p>':'')+'</section>';
- return '<article class="find vr-robbery-card"><div class="card-badges"><span class="badge">Ограбления</span><span class="badge">'+esc(f.robberyType)+'</span></div><h3>'+esc(f.name)+'</h3>'+(f.photos?.length?photoGallery(f):'')+'<div class="small mint">'+esc(f.region)+'</div>'+(f.note?'<p class="note">'+esc(f.note)+'</p>':'')+safeBlock+mapAction(f,'find')+'<div class="bottom"><label class="check find-check"><input type="checkbox" data-item="'+esc(f.id)+'" '+(done?'checked':'')+'><span>'+(done?'Найдено · вернуть':'Нашёл')+'</span></label></div></article>';
+ const safes=f.robberySafes||[],details=safes.map(robberySafeDetails),total=details.reduce((n,x)=>n+x.count,0),codeRows=[],hints=[];
+ details.forEach((x,i)=>{
+  const label=total>1?'Код сейфа '+(details.slice(0,i).reduce((n,y)=>n+y.count,0)+1):'Код сейфа';
+  if(x.codes.length)codeRows.push({label:x.codes.length>1?label+' · варианты':label,value:x.codes.join(' / ')});
+  if(x.needsCode&&!x.codes.length)hints.push((total>1?'Один из сейфов: ':'')+'Код ищи на месте.');
+  if(x.where)hints.push(x.where);
+ });
+ if(story)codeRows.push({label:'Код задания Ясмани',value:story});
+ const other=(extra.reported||[]).filter(v=>!details.some(x=>x.codes.includes(v)));
+ if(other.length)codeRows.push({label:'Другие варианты кода',value:other.join(' / ')});
+ const facts=[];const note=String(f.note||'');
+ const security=note.match(/Охрана:\s*([^.;]+)/i),take=note.match(/Добыча:\s*([^.;]+)/i);
+ if(security)facts.push('Охрана: '+security[1].trim());
+ if(take)facts.push('Добыча: '+take[1].trim());
+ const brief=business?note.replace(/(?:Охрана|Добыча):\s*[^.]+\.?/gi,'').trim():'';
+ // Keep specific access instructions, not generic business descriptions.
+ if(business&&/^(?:вход|войти|зайти|подойти|находится|расположен|ограбление кассиров)/i.test(brief))hints.unshift(brief);
+ if(business&&total>1||!business&&total>1)hints.unshift('Сейфов: '+total+'.');
+ const safeBlock=vrAccessCodes(codeRows)+([...new Set(hints)].length?'<div class="vr-robbery-hints">'+[...new Set(hints)].map((t,i)=>'<p class="where">'+(i===0?'<span class="vr-robbery-where-label">ГДЕ</span>':'')+esc(t)+'</p>').join('')+'</div>':'');
+ return '<article class="find vr-robbery-card"><div class="card-badges"><span class="badge">Ограбления</span><span class="badge">'+esc(f.robberyType)+'</span></div><h3>'+esc(f.name)+'</h3>'+(f.photos?.length?photoGallery(f):'')+'<div class="small mint">'+esc(f.region)+'</div>'+(facts.length?'<p class="small muted vr-robbery-facts">'+esc(facts.join(' · '))+'</p>':'')+safeBlock+mapAction(f,'find')+'<div class="bottom"><label class="check find-check"><input type="checkbox" data-item="'+esc(f.id)+'" '+(done?'checked':'')+'><span>'+(done?'Найдено · вернуть':'Нашёл')+'</span></label></div></article>';
 }
 function findCard(f){if(f.robberyKind)return robberyMapCard(f);if(f.wymanStage)return wymanMapCard(f);if(f.cat==='Салоны красоты')return hairSalonCard(f);if(f.cat==='Тату-салоны')return tattooSalonCard(f);const status=state.items[f.id]||'todo';return `<article class="find ${status==='done'?'done':''}" id="find-${esc(f.id)}"><div class="card-badges"><span class="badge">${esc(f.catalogGroup||f.cat)}</span>${f.baseModel?'<span class="badge">Обычная модель</span>':badge(f.status)}</div><h3>${esc(f.name)}</h3>${f.nameEn&&f.nameEn!==f.name?`<div class="small muted">${esc(f.nameEn)}</div>`:""}${photoGallery(f)}<p class="take-label"><strong>Забрать / сделать:</strong> ${esc(f.name)}</p><div class="small mint">${esc(f.region)}</div>${vrBunkerPrerequisites(f)}<p class="where"><strong>Где:</strong> ${vrAccessText(f.where)}</p><p class="note">${vrAccessText(f.note)}</p>${f.deadline?`<div class="deadline">◷ ${esc(f.deadline)}</div>`:''}${f.deadline||f.missRisk?`<span class="find-risk ${esc(!f.missRisk||f.missRisk==='check'?'risk-check':f.missRisk)}">${esc(safetyLabel(f))}</span>`:''}${Object.entries(window.VICE_HIDEOUT_LINKS).filter(([,id])=>id===f.id||(window.VICE_HIDEOUT_ALIASES[id]||[]).includes(f.id)).map(([k])=>{const g=G.gangs.find(g=>g.id===k.split(':')[1]);return g?`<button class="open hideout-backlink" data-map="gang:${esc(g.id)}">${atlasIcon('hideout')} Притон: ${esc(g.nameRu||g.name)}</button>`:''}).join('')}${mapThumb(f,'find')}${f.mapNote?`<p class="map-caution">${esc(f.mapNote)}</p>`:''}${f.id==='catalog-standout-vehicle-165'?freddieMapLinks():''}${atlasCardRendering&&f.secretParent?secretRouteHtml(f.secretParent,f.id):''}<div class="bottom"><div class="links">${f.map||f.onlineMap||f.mapurl||f.externalMapImage?'':mapAction(f,'find')}${queueButton('find',f.id)}</div><label class="check find-check"><input type="checkbox" data-item="${esc(f.id)}" ${status==='done'?'checked':''} aria-label="${status==='done'?'Вернуть':'Нашёл'}: ${esc(f.name)}"><span>${status==='done'?'Найдено · вернуть':'Нашёл'}</span></label></div></article>`}
 function vrAutomaticCurrent(){const route=C.storyRoute(G);let i=route.length-1;while(i>=0&&!state.missions[route[i].id])i--;return route.slice(i+1).find(m=>!state.missions[m.id])||null}
@@ -6421,11 +6450,10 @@ html body :is(#content,#modal,.atlas-card-host) .vr-stat-location-row>.vr-loot-o
 <style id="vr-robbery-catalog">
 html body.atlas-view #filters #atlas-group-robberies .vr-gang-filter-name>.atlas-filter-symbol{flex:0 0 26px!important;width:26px!important;height:26px!important}
 html body.atlas-view #filters #atlas-group-robberies .vr-gang-filter-name>.atlas-filter-symbol>svg{width:26px!important;height:26px!important;flex:none}
-body .vr-robbery-safe-block{display:grid;gap:7px}
-body .vr-robbery-safe-row{display:grid;gap:6px;border:1px solid var(--line);border-radius:10px;padding:9px 11px}
-body .vr-robbery-safe-row p,body .vr-robbery-safe-block>p{margin:0!important}
-body .vr-robbery-safe-row>strong{font-size:13px;font-weight:650}
-body .vr-robbery-safe-row .vr-access-codes{margin:0!important}
+body .vr-robbery-card .vr-robbery-facts{margin:8px 0!important;letter-spacing:0!important;line-height:1.45}
+body .vr-robbery-card .vr-robbery-hints{display:grid;gap:4px;margin:6px 0}
+body .vr-robbery-card .vr-robbery-hints p{margin:0!important}
+body .vr-robbery-where-label{display:block;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.5px;margin-bottom:4px}
 body .atlas-pin:is(.robbery,.jewelry,.pawn,.robberyStore,.payday,.robberySafe),body .atlas-filter-symbol:is(.robbery,.jewelry,.pawn,.robberyStore,.payday,.robberySafe){background:transparent!important}
 </style>
 </body></html>
