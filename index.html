@@ -3080,7 +3080,7 @@ function syncRouteSheet(host){
  syncRouteSheet(host);
  for(const gallery of host.querySelectorAll('.photo-gallery')){
  const figs=[...gallery.children].filter(n=>n.matches('.item-photo'));if(figs.length<2||gallery.classList.contains('vr-photo-swipe'))continue;
- gallery.classList.add('vr-photo-swipe');const nav=document.createElement('div');nav.className='vr-photo-nav';nav.innerHTML='<button type="button" aria-label="Предыдущее фото">‹</button><span>1 / '+figs.length+'</span><button type="button" aria-label="Следующее фото">›</button>';gallery.after(nav);
+ gallery.classList.add('vr-photo-swipe');const nav=document.createElement('div');nav.className='vr-photo-nav';nav.innerHTML='<button type="button" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><span>1 / '+figs.length+'</span><button type="button" aria-label="Следующее фото"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>';gallery.after(nav);
  const [prev,next]=nav.querySelectorAll('button'),label=nav.querySelector('span');const index=()=>Math.min(figs.length-1,Math.max(0,Math.round(gallery.scrollLeft/Math.max(1,figs[0].getBoundingClientRect().width+8))));
  const sync=()=>{const i=index();label.textContent=(i+1)+' / '+figs.length;prev.disabled=i===0;next.disabled=i===figs.length-1};
  const go=n=>gallery.scrollTo({left:figs[Math.min(figs.length-1,Math.max(0,index()+n))].offsetLeft-figs[0].offsetLeft,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
@@ -6323,11 +6323,12 @@ html body.atlas-view #filters .vr-filter-head{background:var(--panel,#17171d)!im
 <style id="vr-gallery-and-compact-filter-20261216">
 html body .vr-photo-nav{gap:12px}
 html body .vr-photo-nav>button{appearance:none!important;-webkit-appearance:none!important;display:grid!important;place-items:center;box-sizing:border-box;width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;padding:0!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:50%!important;background:#303038!important;color:#fff!important;font-size:0!important;cursor:pointer;transition:background .15s,opacity .15s}
-html body .vr-photo-nav>button::before{content:"";width:8px;height:8px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(-135deg);margin-left:3px}
-html body .vr-photo-nav>button:last-child::before{transform:rotate(45deg);margin-left:0;margin-right:3px}
-html body .vr-photo-nav>button:disabled{opacity:.35!important;cursor:default}
+html body .vr-photo-nav>button::before,html body .vr-photo-nav>button::after{content:none!important;display:none!important}
+html body .vr-photo-nav>button{position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;line-height:1!important;transform:none!important;margin:0!important;opacity:1!important}
+html body .vr-photo-nav>button>svg{position:static!important;display:block!important;width:18px!important;height:18px!important;flex:0 0 18px;margin:0!important;padding:0!important;transform:none!important;pointer-events:none}
+html body .vr-photo-nav>button:disabled{opacity:1!important;color:rgba(255,255,255,.28)!important;background:#303038!important;cursor:default}
 html body .vr-photo-nav>button:focus-visible{outline:2px solid var(--control-accent,#b9a2eb);outline-offset:2px}
-html body .vr-photo-nav>span{font-variant-numeric:tabular-nums;min-width:34px;text-align:center}
+html body .vr-photo-nav>span{display:flex!important;align-items:center!important;justify-content:center!important;height:32px;line-height:1!important;margin:0!important;padding:0!important;font-variant-numeric:tabular-nums;min-width:34px;text-align:center}
 html body.atlas-view #filters .atlas-secret-master{grid-template-columns:var(--vr-filter-icon) minmax(0,1fr) 16px var(--vr-filter-count) var(--vr-filter-solo) var(--vr-filter-check)!important;grid-template-areas:"symbol name expand total solo check"!important}
 html body.atlas-view #filters :is(.atlas-only-row,.atlas-secret-master){padding-block:0!important;min-height:32px!important}
 html body.atlas-view #filters :is(.atlas-only-row,.atlas-secret-master)>.atlas-category-option{padding-block:2px!important;min-height:32px!important}
