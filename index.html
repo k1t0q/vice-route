@@ -1726,7 +1726,6 @@ function robberyMapCard(f){
  const brief=business?note.replace(/(?:Охрана|Добыча):\s*[^.]+\.?/gi,'').trim():'';
  // Keep specific access instructions, not generic business descriptions.
  if(business&&/^(?:вход|войти|зайти|подойти|находится|расположен|ограбление кассиров)/i.test(brief))hints.unshift(brief);
- if(business&&total>1||!business&&total>1)hints.unshift('Сейфов: '+total+'.');
  const safeBlock=vrAccessCodes(codeRows)+([...new Set(hints)].length?'<div class="vr-robbery-hints">'+[...new Set(hints)].map((t,i)=>'<p class="where">'+(i===0?'<span class="vr-robbery-where-label">ГДЕ</span>':'')+esc(t)+'</p>').join('')+'</div>':'');
  return '<article class="find vr-robbery-card"><div class="card-badges"><span class="badge">Ограбления</span><span class="badge">'+esc(f.robberyType)+'</span></div><h3>'+esc(f.name)+'</h3>'+(f.photos?.length?photoGallery(f):'')+'<div class="small mint">'+esc(f.region)+'</div>'+(facts.length?'<p class="small muted vr-robbery-facts">'+esc(facts.join(' · '))+'</p>':'')+safeBlock+mapAction(f,'find')+'<div class="bottom"><label class="check find-check"><input type="checkbox" data-item="'+esc(f.id)+'" '+(done?'checked':'')+'><span>'+(done?'Найдено · вернуть':'Нашёл')+'</span></label></div></article>';
 }
