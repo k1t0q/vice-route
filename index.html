@@ -1738,14 +1738,20 @@ function robberyBusinessSafes(f){
  return {items,loose};
 }
 function robberyBusinessSafeHtml(f){
- const {items,loose}=robberyBusinessSafes(f);
- if(!items.length&&!loose.length)return '';
- return (items.length?'<section class="vr-loot-section vr-robbery-loot" aria-label="Сейфы"><div class="vr-loot-heading"><h4>Сейфы</h4></div><div class="loot-list vr-loot-list">'+items.map((x,i)=>{
-  const label=items.length>1?'Сейф '+(i+1):'Сейф';
-  const type=x.type==='key'?'Без кода':x.type==='keypad'?'Кодовый':'Тип неизвестен';
-  const codes=[];if(x.fixed)codes.push({label:'Код сейфа',value:x.fixed});if(x.job)codes.push({label:'Код задания · '+x.job.label,value:x.job.value});if(x.codes.length)codes.push({label:'Варианты кода',value:x.codes.join(' / ')});
-  return '<div class="vr-robbery-loot-entry"><div class="hideout-loot-row vr-loot-row"><span class="vr-loot-icon">'+vrLootGlyph('safe')+'</span><span class="vr-loot-name">'+label+'</span><span class="vr-robbery-lock-type '+(x.type==='keypad'?'is-keypad':'')+'">'+type+'</span></div>'+vrAccessCodes(codes)+(x.type==='keypad'&&!codes.length?'<p class="small muted vr-robbery-code-hint">Код на месте</p>':'')+x.hints.map(t=>'<p class="where">'+esc(t)+'</p>').join('')+'</div>';
- }).join('')+'</div></section>':'')+vrAccessCodes(loose);
+ const {items,loose}=robberyBusinessSafes(f),codes=[],hints=[];
+ for(const x of items){
+  if(x.fixed)codes.push({label:'Код сейфа',value:x.fixed});
+  if(x.job)codes.push({label:'Код задания · '+x.job.label,value:x.job.value});
+  if(x.codes.length)codes.push({label:x.codes.length===1?'Код сейфа':'Варианты кода',value:x.codes.join(' / ')});
+  if(x.type==='keypad'&&!x.fixed&&!x.job&&!x.codes.length)hints.push('Код ищи на месте.');
+  hints.push(...x.hints);
+ }
+ codes.push(...loose);
+ const uniqueCodes=[...new Map(codes.map(x=>[x.label+'|'+x.value,x])).values()];
+ const count=items.length,done=state.items[f.id]==='done',label=({1:'Сейф',2:'Два сейфа',3:'Три сейфа',4:'Четыре сейфа',5:'Пять сейфов'})[count]||count+' сейфов';
+ const where=hints.length?'<div class="vr-robbery-hints"><span class="vr-robbery-where-label">ГДЕ</span>'+[...new Set(hints)].map(t=>'<p class="where">'+esc(t)+'</p>').join('')+'</div>':'';
+ const loot=count?'<section class="vr-loot-section vr-robbery-loot" aria-label="Добыча"><div class="vr-loot-heading"><h4>Добыча</h4></div><div class="loot-list vr-loot-list"><div class="hideout-loot-row vr-loot-row'+(done?' is-collected':'')+'"><span class="vr-loot-icon">'+vrLootGlyph('safe')+'</span><span class="vr-loot-name">'+esc(label)+'</span><label class="check vr-loot-check" title="'+(done?'Снять отметку':'Отметить находку')+'"><input type="checkbox" data-item="'+esc(f.id)+'" aria-label="'+esc(label)+(done?' — найдено':' — отметить')+'" '+(done?'checked':'')+'><span class="vr-loot-check-mark" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 10 3 3 7-7"/></svg></span></label></div></div></section>':'';
+ return vrAccessCodes(uniqueCodes)+where+loot;
 }
 function robberyMapCard(f){
  const done=state.items[f.id]==='done',business=f.robberyKind!=='safe',codeRows=[],hints=[];
@@ -6478,12 +6484,7 @@ html body :is(#content,#modal,.atlas-card-host) .vr-stat-location-row>.vr-loot-o
 <style id="vr-robbery-catalog">
 html body.atlas-view #filters #atlas-group-robberies .vr-gang-filter-name>.atlas-filter-symbol{flex:0 0 26px!important;width:26px!important;height:26px!important}
 html body.atlas-view #filters #atlas-group-robberies .vr-gang-filter-name>.atlas-filter-symbol>svg{width:26px!important;height:26px!important;flex:none}
-body .vr-robbery-loot .vr-robbery-loot-entry{display:grid;gap:5px;min-width:0}
-body .vr-robbery-loot .vr-robbery-loot-entry>.vr-loot-row{display:grid!important;grid-template-columns:20px minmax(0,1fr) auto!important;align-items:center!important;gap:10px!important;box-sizing:border-box;width:100%;min-height:48px!important;padding:5px 12px!important;border:1px solid color-mix(in srgb,var(--control-accent,#b9a2eb) 25%,var(--line))!important;border-radius:10px!important;background:color-mix(in srgb,var(--control-accent,#b9a2eb) 7%,var(--panel))!important}
-body .vr-robbery-lock-type{font-size:12px;color:var(--muted);white-space:nowrap;font-weight:600}
-body .vr-robbery-lock-type.is-keypad{color:var(--control-accent,#b9a2eb)}
-body .vr-robbery-loot .vr-robbery-loot-entry .vr-access-codes{margin:0!important}
-body .vr-robbery-loot .vr-robbery-loot-entry p{margin:0 2px!important}
+body :is(.find,.atlas-card-host) .vr-robbery-loot .vr-loot-list>.vr-loot-row{grid-template-columns:20px minmax(0,1fr) 24px!important}
 body .vr-robbery-card .vr-robbery-facts{margin:8px 0!important;letter-spacing:0!important;line-height:1.45}
 body .vr-robbery-card .vr-robbery-hints{display:grid;gap:4px;margin:6px 0}
 body .vr-robbery-card .vr-robbery-hints p{margin:0!important}
