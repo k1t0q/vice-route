@@ -1,14 +1,14 @@
 {
-  "checked": "2026-12-11",
+  "checked": "2026-12-16",
   "scope": "All active catalogue entries, including linked secret route points; previous audit records retained. Coordinates from saved map snapshots and current published listings, not in-game visits.",
-  "method": "Coordinates compared to current public map records. Shared GTADB provenance is not independent confirmation. No in-game testing claimed.",
+  "method": "Coordinates compared to current public map records. Shared GTADB provenance is not independent confirmation. No in-game testing claimed.; 34 existing community coordinates imported as provisional, not independently verified. Prior source matches retained.",
   "summary": {
     "source-match": 520,
     "no-coordinate": 12,
     "place-only": 23,
     "duplicate": 1,
-    "active": 555,
-    "mapped": 543,
+    "active": 589,
+    "mapped": 577,
     "missingPhotos": [
       "strawberry",
       "mural1",
@@ -17,6 +17,7 @@
       "mural4",
       "mural5",
       "bae-bat",
+      "catalog-luxury-watch-028",
       "alvan-longshot",
       "salon-blood-sugar",
       "salon-layin",
@@ -29,7 +30,6 @@
       "salon-hyper",
       "salon-inkomplete",
       "salon-twa",
-      "catalog-luxury-watch-028",
       "hair-barnacle-beauties",
       "hair-lori-scott",
       "hair-hair-by-clair",
@@ -48,9 +48,28 @@
       "hair-better-you",
       "hair-pearl",
       "hair-starlings",
-      "secret-flush-qr",
-      "secret-flush-waffles"
-    ]
+      "secret-flush-waffles",
+      "bunker-jose-memorial",
+      "bunker-jose-apartment",
+      "thrax-tag-7",
+      "thrax-tag-10",
+      "thrax-tag-9",
+      "thrax-tag-4",
+      "thrax-tag-15",
+      "thrax-tag-3",
+      "thrax-tag-11",
+      "thrax-tag-5",
+      "thrax-tag-12",
+      "thrax-tag-2",
+      "thrax-tag-13",
+      "thrax-tag-8",
+      "thrax-tag-1",
+      "thrax-tag-14",
+      "thrax-tag-6",
+      "thrax-nf-hq",
+      "secret-panther-race-grayson"
+    ],
+    "provisional": 34
   },
   "sources": {
     "gtabase": {
@@ -100,6 +119,54 @@
       "url": "https://gta6neonmap.com/ru/places/luxury-watch/",
       "retrieved": "2026-12-11",
       "description": "Две точки сообщества со статусом «Не проверено»; сохранены только как ориентиры, не как точные места подбора."
+    },
+    "community-20261216-six-mics-dev": {
+      "url": "https://six.mics.dev/",
+      "description": "Source references retained from the existing guide dataset; not independently remeasured or verified in game."
+    },
+    "community-20261216-gta6art-com": {
+      "url": "https://gta6art.com/",
+      "description": "Source references retained from the existing guide dataset; not independently remeasured or verified in game."
+    },
+    "community-20261216-gtaafterdark-com": {
+      "url": "https://gtaafterdark.com/",
+      "description": "Source references retained from the existing guide dataset; not independently remeasured or verified in game."
+    },
+    "community-20261216-gta6-dexo-gg": {
+      "url": "https://gta6.dexo.gg/",
+      "description": "Source references retained from the existing guide dataset; not independently remeasured or verified in game."
+    },
+    "community-20261216-gtatown-com": {
+      "url": "https://gtatown.com/",
+      "description": "Source references retained from the existing guide dataset; not independently remeasured or verified in game."
+    },
+    "community-20261216-www-leonidapedia-wiki": {
+      "url": "https://www.leonidapedia.wiki/",
+      "description": "Source references retained from the existing guide dataset; not independently remeasured or verified in game."
+    },
+    "community-20261216-leonidamapa-com": {
+      "url": "https://leonidamapa.com/",
+      "description": "Source references retained from the existing guide dataset; not independently remeasured or verified in game."
+    },
+    "community-20261216-gta-6-map-com": {
+      "url": "https://gta-6-map.com/",
+      "description": "Source references retained from the existing guide dataset; not independently remeasured or verified in game."
+    },
+    "community-20261216-wikily-gg": {
+      "url": "https://wikily.gg/",
+      "description": "Source references retained from the existing guide dataset; not independently remeasured or verified in game."
+    },
+    "community-20261216-vice-city-app": {
+      "url": "https://vice-city.app/",
+      "description": "Source references retained from the existing guide dataset; not independently remeasured or verified in game."
+    },
+    "community-20261216-gta6neonmap-com": {
+      "url": "https://gta6neonmap.com/",
+      "description": "Source references retained from the existing guide dataset; not independently remeasured or verified in game."
+    },
+    "community-20261216-rotaleonida-com": {
+      "url": "https://rotaleonida.com/",
+      "description": "Source references retained from the existing guide dataset; not independently remeasured or verified in game."
     }
   },
   "rows": [
@@ -11058,6 +11125,874 @@
         "x": -1585,
         "y": -3610
       }
+    },
+    {
+      "id": "secret-red-coveralls-location",
+      "group": "Секреты и бонусы",
+      "status": "provisional",
+      "evidence": [
+        {
+          "source": "community-20261216-six-mics-dev",
+          "id": "secret-red-coveralls-location",
+          "name": "Красный комбинезон — Big House Storage",
+          "x": -616,
+          "y": 740.7,
+          "url": "https://six.mics.dev/places/big-house-storage",
+          "qualification": "Imported community reference; independent verification pending."
+        }
+      ],
+      "hasPhoto": true,
+      "map": {
+        "x": -616,
+        "y": 740.7
+      }
+    },
+    {
+      "id": "bunker-jose-memorial",
+      "group": "Секреты и бонусы",
+      "status": "provisional",
+      "evidence": [
+        {
+          "source": "community-20261216-gta6art-com",
+          "id": "bunker-jose-memorial",
+          "name": "Хосе Бермудес — начало цепочки",
+          "x": -364,
+          "y": -84,
+          "url": "https://gta6art.com/blog/gta-6-bunker",
+          "qualification": "Imported community reference; independent verification pending."
+        }
+      ],
+      "hasPhoto": false,
+      "map": {
+        "x": -364,
+        "y": -84
+      }
+    },
+    {
+      "id": "bunker-jose-apartment",
+      "group": "Секреты и бонусы",
+      "status": "provisional",
+      "evidence": [
+        {
+          "source": "community-20261216-gtaafterdark-com",
+          "id": "bunker-jose-apartment",
+          "name": "Квартира Хосе — собрать улики",
+          "x": -1163,
+          "y": -220,
+          "url": "https://gtaafterdark.com/?spot=easter-egg-149",
+          "qualification": "Imported community reference; independent verification pending."
+        }
+      ],
+      "hasPhoto": false,
+      "map": {
+        "x": -1163,
+        "y": -220
+      }
+    },
+    {
+      "id": "thrax-tag-7",
+      "group": "Секреты и бонусы",
+      "status": "provisional",
+      "evidence": [
+        {
+          "source": "community-20261216-gta6-dexo-gg",
+          "id": "gb-waink-curiosity-049",
+          "name": "Метка №1 — Positano Towers",
+          "x": 1895,
+          "y": -261,
+          "url": "https://gta6.dexo.gg/collectibles/waink-curiosity",
+          "qualification": "Imported community reference; independent verification pending."
+        }
+      ],
+      "hasPhoto": false,
+      "map": {
+        "x": 1895,
+        "y": -261
+      }
+    },
+    {
+      "id": "thrax-tag-10",
+      "group": "Секреты и бонусы",
+      "status": "provisional",
+      "evidence": [
+        {
+          "source": "community-20261216-gta6-dexo-gg",
+          "id": "gb-waink-curiosity-050",
+          "name": "Метка №2 — Hathaway Apartments",
+          "x": 1892,
+          "y": 145,
+          "url": "https://gta6.dexo.gg/collectibles/waink-curiosity",
+          "qualification": "Imported community reference; independent verification pending."
+        }
+      ],
+      "hasPhoto": false,
+      "map": {
+        "x": 1892,
+        "y": 145
+      }
+    },
+    {
+      "id": "thrax-tag-9",
+      "group": "Секреты и бонусы",
+      "status": "provisional",
+      "evidence": [
+        {
+          "source": "community-20261216-gta6-dexo-gg",
+          "id": "gb-waink-curiosity-051",
+          "name": "Метка №3 — Luxx Artemis Heights",
+          "x": 1510,
+          "y": 149,
+          "url": "https://gta6.dexo.gg/collectibles/waink-curiosity",
+          "qualification": "Imported community reference; independent verification pending."
+        }
+      ],
+      "hasPhoto": false,
+      "map": {
+        "x": 1510,
+        "y": 149
+      }
+    },
+    {
+      "id": "thrax-tag-4",
+      "group": "Секреты и бонусы",
+      "status": "provisional",
+      "evidence": [
+        {
+          "source": "community-20261216-gta6-dexo-gg",
+          "id": "gb-waink-curiosity-052",
+          "name": "Метка №4 — The Banana Hole",
+          "x": 1948,
+          "y": 474,
+          "url": "https://gta6.dexo.gg/collectibles/waink-curiosity",
+          "qualification": "Imported community reference; independent verification pending."
+        }
+      ],
+      "hasPhoto": false,
+      "map": {
+        "x": 1948,
+        "y": 474
+      }
+    },
+    {
+      "id": "thrax-tag-15",
+      "group": "Секреты и бонусы",
+      "status": "provisional",
+      "evidence": [
+        {
+          "source": "community-20261216-gta6-dexo-gg",
+          "id": "gb-waink-curiosity-053",
+          "name": "Метка №5 — Bean Machine",
+          "x": 1636,
+          "y": 496,
+          "url": "https://gta6.dexo.gg/collectibles/waink-curiosity",
+          "qualification": "Imported community reference; independent verification pending."
+        }
+      ],
+      "hasPhoto": false,
+      "map": {
+        "x": 1636,
+        "y": 496
+      }
+    },
+    {
+      "id": "thrax-tag-3",
+      "group": "Секреты и бонусы",
+      "status": "provisional",
+      "evidence": [
+        {
+          "source": "community-20261216-gta6-dexo-gg",
+          "id": "gb-waink-curiosity-054",
+          "name": "Метка №6 — Portside Lane",
+          "x": 1302,
+          "y": 648,
+          "url": "https://gta6.dexo.gg/collectibles/waink-curiosity",
+          "qualification": "Imported community reference; independent verification pending."
+        }
+      ],
+      "hasPhoto": false,
+      "map": {
+        "x": 1302,
+        "y": 648
+      }
+    },
+    {
+      "id": "thrax-tag-11",
+      "group": "Секреты и бонусы",
+      "status": "provisional",
+      "evidence": [
+        {
+          "source": "community-20261216-gta6-dexo-gg",
+          "id": "thrax-tag-11",
+          "name": "Метка №7 — Jollies",
+          "x": 1763,
+          "y": 670,
+          "url": "https://gta6.dexo.gg/collectibles/waink-curiosity",
+          "qualification": "Imported community reference; independent verification pending."
+        }
+      ],
+      "hasPhoto": false,
+      "map": {
+        "x": 1763,
+        "y": 670
+      }
+    },
+    {
+      "id": "thrax-tag-5",
+      "group": "Секреты и бонусы",
+      "status": "provisional",
+      "evidence": [
+        {
+          "source": "community-20261216-gta6-dexo-gg",
+          "id": "gb-waink-curiosity-056",
+          "name": "Метка №8 — Fuji Kitchen",
+          "x": 1841,
+          "y": 1132,
+          "url": "https://gta6.dexo.gg/collectibles/waink-curiosity",
+          "qualification": "Imported community reference; independent verification pending."
+        }
+      ],
+      "hasPhoto": false,
+      "map": {
+        "x": 1841,
+        "y": 1132
+      }
+    },
+    {
+      "id": "thrax-tag-12",
+      "group": "Секреты и бонусы",
+      "status": "provisional",
+      "evidence": [
+        {
+          "source": "community-20261216-gta6-dexo-gg",
+          "id": "L2231",
+          "name": "Метка №9 — Tootsie Katz",
+          "x": 1602,
+          "y": 1234,
+          "url": "https://gta6.dexo.gg/collectibles/waink-curiosity",
+          "qualification": "Imported community reference; independent verification pending."
+        }
+      ],
+      "hasPhoto": false,
+      "map": {
+        "x": 1602,
+        "y": 1234
+      }
+    },
+    {
+      "id": "thrax-tag-2",
+      "group": "Секреты и бонусы",
+      "status": "provisional",
+      "evidence": [
+        {
+          "source": "community-20261216-gta6-dexo-gg",
+          "id": "gb-waink-curiosity-055",
+          "name": "Метка №10 — Maritime Court",
+          "x": 1333,
+          "y": 1278,
+          "url": "https://gta6.dexo.gg/collectibles/waink-curiosity",
+          "qualification": "Imported community reference; independent verification pending."
+        }
+      ],
+      "hasPhoto": false,
+      "map": {
+        "x": 1333,
+        "y": 1278
+      }
+    },
+    {
+      "id": "thrax-tag-13",
+      "group": "Секреты и бонусы",
+      "status": "provisional",
+      "evidence": [
+        {
+          "source": "community-20261216-gta6-dexo-gg",
+          "id": "gb-waink-curiosity-057",
+          "name": "Метка №11 — Sea Scoop Cafe",
+          "x": 2022,
+          "y": 1443,
+          "url": "https://gta6.dexo.gg/collectibles/waink-curiosity",
+          "qualification": "Imported community reference; independent verification pending."
+        }
+      ],
+      "hasPhoto": false,
+      "map": {
+        "x": 2022,
+        "y": 1443
+      }
+    },
+    {
+      "id": "thrax-tag-8",
+      "group": "Секреты и бонусы",
+      "status": "provisional",
+      "evidence": [
+        {
+          "source": "community-20261216-gta6-dexo-gg",
+          "id": "gb-waink-curiosity-058",
+          "name": "Метка №12 — Hotel Sapphire",
+          "x": 1627,
+          "y": 1788,
+          "url": "https://gta6.dexo.gg/collectibles/waink-curiosity",
+          "qualification": "Imported community reference; independent verification pending."
+        }
+      ],
+      "hasPhoto": false,
+      "map": {
+        "x": 1627,
+        "y": 1788
+      }
+    },
+    {
+      "id": "thrax-tag-1",
+      "group": "Секреты и бонусы",
+      "status": "provisional",
+      "evidence": [
+        {
+          "source": "community-20261216-gta6-dexo-gg",
+          "id": "gb-waink-curiosity-066",
+          "name": "Метка №13 — High Tide Hotel",
+          "x": 2020,
+          "y": 1850,
+          "url": "https://gta6.dexo.gg/collectibles/waink-curiosity",
+          "qualification": "Imported community reference; independent verification pending."
+        }
+      ],
+      "hasPhoto": false,
+      "map": {
+        "x": 2020,
+        "y": 1850
+      }
+    },
+    {
+      "id": "thrax-tag-14",
+      "group": "Секреты и бонусы",
+      "status": "provisional",
+      "evidence": [
+        {
+          "source": "community-20261216-gta6-dexo-gg",
+          "id": "gb-waink-curiosity-060",
+          "name": "Метка №14 — Wash Haus",
+          "x": 1670,
+          "y": 2279,
+          "url": "https://gta6.dexo.gg/collectibles/waink-curiosity",
+          "qualification": "Imported community reference; independent verification pending."
+        }
+      ],
+      "hasPhoto": false,
+      "map": {
+        "x": 1670,
+        "y": 2279
+      }
+    },
+    {
+      "id": "thrax-tag-6",
+      "group": "Секреты и бонусы",
+      "status": "provisional",
+      "evidence": [
+        {
+          "source": "community-20261216-gta6-dexo-gg",
+          "id": "gb-waink-noflusher-001",
+          "name": "Метка №15 — Mariposa Avenue",
+          "x": 1316,
+          "y": 2562,
+          "url": "https://gta6.dexo.gg/collectibles/waink-curiosity",
+          "qualification": "Imported community reference; independent verification pending."
+        }
+      ],
+      "hasPhoto": false,
+      "map": {
+        "x": 1316,
+        "y": 2562
+      }
+    },
+    {
+      "id": "thrax-nf-hq",
+      "group": "Секреты и бонусы",
+      "status": "provisional",
+      "evidence": [
+        {
+          "source": "community-20261216-gtatown-com",
+          "id": "thrax-nf-hq",
+          "name": "Штаб Несмывателей (NF HQ)",
+          "x": 1342,
+          "y": 508,
+          "url": "https://gtatown.com/locations/manhole-tags-hq",
+          "qualification": "Imported community reference; independent verification pending."
+        }
+      ],
+      "hasPhoto": false,
+      "map": {
+        "x": 1342,
+        "y": 508
+      }
+    },
+    {
+      "id": "secret-gliding-switchback",
+      "group": "Секреты и бонусы",
+      "status": "provisional",
+      "evidence": [
+        {
+          "source": "community-20261216-www-leonidapedia-wiki",
+          "id": "secret-gliding-switchback",
+          "name": "Switchback Tower — журнал",
+          "x": -2555.7,
+          "y": 6288.5,
+          "url": "https://www.leonidapedia.wiki/easter-eggs/mount-kalaga-tower-bunker",
+          "qualification": "Imported community reference; independent verification pending."
+        }
+      ],
+      "hasPhoto": true,
+      "map": {
+        "x": -2555.7,
+        "y": 6288.5
+      }
+    },
+    {
+      "id": "secret-gliding-stone-hills",
+      "group": "Секреты и бонусы",
+      "status": "provisional",
+      "evidence": [
+        {
+          "source": "community-20261216-www-leonidapedia-wiki",
+          "id": "secret-gliding-stone-hills",
+          "name": "Stone Hills Tower — сарай 69185",
+          "x": -4254.1,
+          "y": 6543.9,
+          "url": "https://www.leonidapedia.wiki/easter-eggs/mount-kalaga-tower-bunker",
+          "qualification": "Imported community reference; independent verification pending."
+        }
+      ],
+      "hasPhoto": true,
+      "map": {
+        "x": -4254.1,
+        "y": 6543.9
+      }
+    },
+    {
+      "id": "secret-gliding-kalaga",
+      "group": "Секреты и бонусы",
+      "status": "provisional",
+      "evidence": [
+        {
+          "source": "community-20261216-www-leonidapedia-wiki",
+          "id": "secret-gliding-kalaga",
+          "name": "Kalaga Tower — журнал",
+          "x": -3054.3,
+          "y": 7102.1,
+          "url": "https://www.leonidapedia.wiki/easter-eggs/mount-kalaga-tower-bunker",
+          "qualification": "Imported community reference; independent verification pending."
+        }
+      ],
+      "hasPhoto": true,
+      "map": {
+        "x": -3054.3,
+        "y": 7102.1
+      }
+    },
+    {
+      "id": "secret-gliding-moreau",
+      "group": "Секреты и бонусы",
+      "status": "provisional",
+      "evidence": [
+        {
+          "source": "community-20261216-www-leonidapedia-wiki",
+          "id": "secret-gliding-moreau",
+          "name": "Moreau Tower — сгоревшая вышка",
+          "x": -3793.6,
+          "y": 7780.6,
+          "url": "https://www.leonidapedia.wiki/easter-eggs/mount-kalaga-tower-bunker",
+          "qualification": "Imported community reference; independent verification pending."
+        }
+      ],
+      "hasPhoto": true,
+      "map": {
+        "x": -3793.6,
+        "y": 7780.6
+      }
+    },
+    {
+      "id": "secret-la-llorona-road",
+      "group": "Секреты и бонусы",
+      "status": "provisional",
+      "evidence": [
+        {
+          "source": "community-20261216-leonidamapa-com",
+          "id": "secret-la-llorona-road",
+          "name": "La Llorona — ночная дорога",
+          "x": -2754,
+          "y": 7524,
+          "url": "https://leonidamapa.com/en/easter-eggs/la-llorona-ghost",
+          "qualification": "Imported community reference; independent verification pending."
+        }
+      ],
+      "hasPhoto": true,
+      "map": {
+        "x": -2754,
+        "y": 7524
+      }
+    },
+    {
+      "id": "secret-dino-golf-course",
+      "group": "Секреты и бонусы",
+      "status": "provisional",
+      "evidence": [
+        {
+          "source": "community-20261216-gta-6-map-com",
+          "id": "secret-dino-golf-course",
+          "name": "Dino Golf",
+          "x": -4507,
+          "y": 3829,
+          "url": "https://gta-6-map.com/place/dino-golf",
+          "qualification": "Imported community reference; independent verification pending."
+        }
+      ],
+      "hasPhoto": true,
+      "map": {
+        "x": -4507,
+        "y": 3829
+      }
+    },
+    {
+      "id": "secret-old-goliath-tree",
+      "group": "Секреты и бонусы",
+      "status": "provisional",
+      "evidence": [
+        {
+          "source": "community-20261216-wikily-gg",
+          "id": "secret-old-goliath-tree",
+          "name": "Old Goliath",
+          "x": -3353.4,
+          "y": 4244.4,
+          "url": "https://wikily.gg/gta-6/collectibles/waink-locations?wpage=2",
+          "qualification": "Imported community reference; independent verification pending."
+        }
+      ],
+      "hasPhoto": true,
+      "map": {
+        "x": -3353.4,
+        "y": 4244.4
+      }
+    },
+    {
+      "id": "secret-fountain-youth-point",
+      "group": "Секреты и бонусы",
+      "status": "provisional",
+      "evidence": [
+        {
+          "source": "community-20261216-leonidamapa-com",
+          "id": "secret-fountain-youth-point",
+          "name": "Фонтан под беседкой",
+          "x": -6839,
+          "y": -63,
+          "url": "https://leonidamapa.com/en/easter-eggs/fountain-of-youth",
+          "qualification": "Imported community reference; independent verification pending."
+        }
+      ],
+      "hasPhoto": true,
+      "map": {
+        "x": -6839,
+        "y": -63
+      }
+    },
+    {
+      "id": "secret-panther-race-kalaga",
+      "group": "Секреты и бонусы",
+      "status": "provisional",
+      "evidence": [
+        {
+          "source": "community-20261216-gta6-dexo-gg",
+          "id": "secret-panther-race-kalaga",
+          "name": "Paleo Bro — Mount Kalaga",
+          "x": -2271,
+          "y": 7944,
+          "url": "https://gta6.dexo.gg/place/gb-random-event-144",
+          "qualification": "Imported community reference; independent verification pending."
+        }
+      ],
+      "hasPhoto": true,
+      "map": {
+        "x": -2271,
+        "y": 7944
+      }
+    },
+    {
+      "id": "secret-panther-race-grayson",
+      "group": "Секреты и бонусы",
+      "status": "provisional",
+      "evidence": [
+        {
+          "source": "community-20261216-gta6-dexo-gg",
+          "id": "secret-panther-race-grayson",
+          "name": "Paleo Bro — Grayson",
+          "x": -4967,
+          "y": 7110,
+          "url": "https://gta6.dexo.gg/place/gb-random-event-491",
+          "qualification": "Imported community reference; independent verification pending."
+        }
+      ],
+      "hasPhoto": false,
+      "map": {
+        "x": -4967,
+        "y": 7110
+      }
+    },
+    {
+      "id": "secret-kalaga-dam",
+      "group": "Секреты и бонусы",
+      "status": "provisional",
+      "evidence": [
+        {
+          "source": "community-20261216-vice-city-app",
+          "id": "secret-kalaga-dam",
+          "name": "Dawson Dam — управление",
+          "x": -2878,
+          "y": 6824,
+          "url": "https://vice-city.app/map/places/dawson-dam",
+          "qualification": "Imported community reference; independent verification pending."
+        }
+      ],
+      "hasPhoto": true,
+      "map": {
+        "x": -2878,
+        "y": 6824
+      }
+    },
+    {
+      "id": "secret-nancy-tower",
+      "group": "Секреты и бонусы",
+      "status": "provisional",
+      "evidence": [
+        {
+          "source": "community-20261216-gta6neonmap-com",
+          "id": "secret-nancy-tower",
+          "name": "Вышка — записка с кодом",
+          "x": -5238,
+          "y": 5567,
+          "url": "https://gta6neonmap.com/en/places/easter-egg/manifest-canyon-cell-tower-nancys-tapped-call-mystery/",
+          "qualification": "Imported community reference; independent verification pending."
+        }
+      ],
+      "hasPhoto": true,
+      "map": {
+        "x": -5238,
+        "y": 5567
+      }
+    },
+    {
+      "id": "secret-belpoint-cabin",
+      "group": "Секреты и бонусы",
+      "status": "provisional",
+      "evidence": [
+        {
+          "source": "community-20261216-gta6-dexo-gg",
+          "id": "secret-belpoint-cabin",
+          "name": "Хижина Макса — Max Manhours Bro",
+          "x": -8778,
+          "y": 507,
+          "url": "https://gta6.dexo.gg/locations/belpoint",
+          "qualification": "Imported community reference; independent verification pending."
+        }
+      ],
+      "hasPhoto": true,
+      "map": {
+        "x": -8778,
+        "y": 507
+      }
+    },
+    {
+      "id": "secret-belpoint-phone",
+      "group": "Секреты и бонусы",
+      "status": "provisional",
+      "evidence": [
+        {
+          "source": "community-20261216-gta6-dexo-gg",
+          "id": "secret-belpoint-phone",
+          "name": "Телефон с видеозаписью — лагерь",
+          "x": -8067,
+          "y": -435,
+          "url": "https://gta6.dexo.gg/place/gb-easter-egg-060",
+          "qualification": "Imported community reference; independent verification pending."
+        }
+      ],
+      "hasPhoto": true,
+      "map": {
+        "x": -8067,
+        "y": -435
+      }
+    },
+    {
+      "id": "secret-half-respirator-point",
+      "group": "Секреты и бонусы",
+      "status": "provisional",
+      "evidence": [
+        {
+          "source": "community-20261216-rotaleonida-com",
+          "id": "secret-half-respirator-point",
+          "name": "Верстак за разноцветным домом",
+          "x": -7196,
+          "y": 621,
+          "url": "https://rotaleonida.com/en/location/half-respirator",
+          "qualification": "Imported community reference; independent verification pending."
+        }
+      ],
+      "hasPhoto": true,
+      "map": {
+        "x": -7196,
+        "y": 621
+      }
     }
-  ]
+  ],
+  "externalPhotos": {
+    "watch-ashore-navy": [
+      {
+        "url": "https://gta6-bulgaria.com/assets/art/yahta-belpoint-otbrega.webp",
+        "source": "https://gta6-bulgaria.com/en/guides/gta-6-belpoint-yacht-wreck-safe-code",
+        "caption": "Перевёрнутая яхта в южной лагуне"
+      },
+      {
+        "url": "https://gta6-bulgaria.com/assets/art/yahta-belpoint-kod-kartina.webp",
+        "source": "https://gta6-bulgaria.com/en/guides/gta-6-belpoint-yacht-wreck-safe-code",
+        "caption": "Код 731997 слева от зелёной картины"
+      },
+      {
+        "url": "https://gta6-bulgaria.com/assets/art/yahta-belpoint-seyf-chasovnik.webp",
+        "source": "https://gta6-bulgaria.com/en/guides/gta-6-belpoint-yacht-wreck-safe-code",
+        "caption": "Открытый сейф и получение часов"
+      }
+    ],
+    "secret-red-coveralls-location": [
+      {
+        "url": "https://gta6spot.ru/_astro/fioletovyj-napitok-gta-6-9.BbrBdrRU_LV4O.webp",
+        "source": "https://gta6spot.ru/fioletovyj-napitok-gta-6/",
+        "caption": "Красный комбинезон в гардеробе"
+      },
+      {
+        "url": "https://gta6spot.ru/_astro/fioletovyj-napitok-gta-6-6.BRqa13ae_ZGVhVR.webp",
+        "source": "https://gta6spot.ru/fioletovyj-napitok-gta-6/",
+        "caption": "Стеклянные двери и лифты"
+      },
+      {
+        "url": "https://gta6spot.ru/_astro/fioletovyj-napitok-gta-6-13.C4JkelLx_Z1GXNka.webp",
+        "source": "https://gta6spot.ru/fioletovyj-napitok-gta-6/",
+        "caption": "Бокс с красной наклейкой"
+      }
+    ],
+    "secret-gliding-switchback": [
+      {
+        "url": "https://gameta.gg/_ipx/w_1720%26q_80/media/guides/gliding-man/02.webp",
+        "source": "https://gameta.gg/gta6/guides/gliding-man/",
+        "caption": "Журнал Switchback Tower"
+      }
+    ],
+    "secret-gliding-stone-hills": [
+      {
+        "url": "https://gameta.gg/_ipx/w_1720%26q_80/media/guides/gliding-man/05.webp",
+        "source": "https://gameta.gg/gta6/guides/gliding-man/",
+        "caption": "Журнал в сарае Stone Hills"
+      }
+    ],
+    "secret-gliding-kalaga": [
+      {
+        "url": "https://gameta.gg/_ipx/w_960%26q_80/media/guides/gliding-man/07.webp",
+        "source": "https://gameta.gg/gta6/guides/gliding-man/",
+        "caption": "Журнал Kalaga Tower"
+      }
+    ],
+    "secret-gliding-moreau": [
+      {
+        "url": "https://gta6-bulgaria.com/assets/art/gliding-man-moreau-izgoryala-kula.webp",
+        "source": "https://gta6-bulgaria.com/en/guides/gta-6-plazgashtiyat-se-chovek-gliding-man-4-kuli",
+        "caption": "Внутри сгоревшей вышки Moreau ночью"
+      }
+    ],
+    "secret-la-llorona-road": [
+      {
+        "url": "https://cdn.holdtoreset.com/wp-content/uploads/2026/11/24133106/gta-6-la-lorona-ghost-encounter-1-1024x576.jpg",
+        "source": "https://holdtoreset.com/where-to-find-the-la-llorona-ghost-in-gta-6/",
+        "caption": "Начало встречи — зелёный туман и фигура на дороге"
+      }
+    ],
+    "secret-dino-golf-course": [
+      {
+        "url": "https://static.allthings.how/wp-content/uploads/2026/12/03-golf-dino.webp",
+        "source": "https://gta-6-map.com/place/dino-golf",
+        "caption": "Dino Golf"
+      }
+    ],
+    "secret-old-goliath-tree": [
+      {
+        "url": "https://ultimategta6guide.com/img/shots/easter-egg-049.webp",
+        "source": "https://wikily.gg/gta-6/collectibles/waink-locations?wpage=2",
+        "caption": "Old Goliath"
+      }
+    ],
+    "secret-fountain-youth-point": [
+      {
+        "url": "https://gtanswers.com/images/guides/fountain-of-youth-capri/fountain-gazebo.webp",
+        "source": "https://gtanswers.com/guides/fountain-of-youth-capri/",
+        "caption": "Фонтан под беседкой"
+      },
+      {
+        "url": "https://gtanswers.com/images/guides/fountain-of-youth-capri/fountain-drink.webp",
+        "source": "https://gtanswers.com/guides/fountain-of-youth-capri/",
+        "caption": "Фонтан — действие DRINK"
+      }
+    ],
+    "secret-panther-race-kalaga": [
+      {
+        "url": "https://gta6-bulgaria.com/assets/art/paleo-bro-begane-pateka-hd.webp",
+        "source": "https://gta6.dexo.gg/place/gb-random-event-144",
+        "caption": "Paleo Bro — Mount Kalaga"
+      }
+    ],
+    "secret-kalaga-dam": [
+      {
+        "url": "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-drain-kalaga-reservoir-dam-building-1024x576.png",
+        "source": "https://rarethief.com/how-to-drain-kalaga-reservoir-in-gta-vi/",
+        "caption": "Dawson Dam — управление"
+      },
+      {
+        "url": "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-drain-kalaga-reservoir-roof-access-1024x576.png",
+        "source": "https://rarethief.com/how-to-drain-kalaga-reservoir-in-gta-vi/",
+        "caption": "Люк на крыше"
+      }
+    ],
+    "secret-nancy-tower": [
+      {
+        "url": "https://gta6neonmap.com/img/ref/points/secret-manifest-canyon-tower.webp",
+        "source": "https://gta6neonmap.com/en/places/easter-egg/manifest-canyon-cell-tower-nancys-tapped-call-mystery/",
+        "caption": "Вышка — записка с кодом"
+      }
+    ],
+    "secret-belpoint-cabin": [
+      {
+        "url": "https://leonidaarchive.com/dossiers/north-cabin/place.webp",
+        "source": "https://leonidaarchive.com/en/guide/max-manhours-cabin-belpoint-island/",
+        "caption": "Хижина Макса — Max Manhours Bro"
+      },
+      {
+        "url": "https://files.gtavillage.com/store/7ebac7c57b4b46ef04c8c84f9152275f.jpeg",
+        "source": "https://gtavillage.com/gta-6/guides/9848-belpoint-max-manhours-cabin-window",
+        "caption": "Окно слева от двери — появление диалога"
+      }
+    ],
+    "secret-belpoint-phone": [
+      {
+        "url": "https://leonidaarchive.com/img/maps/camp-phone.jpg",
+        "source": "https://leonidaarchive.com/en/guide/phone-with-a-murder-video/",
+        "caption": "Обзор острова — фрагмент карты, не игровой кадр"
+      }
+    ],
+    "secret-half-respirator-point": [
+      {
+        "url": "https://media.gta6-pocket.com/spots/6c5ec181-72e6-4d00-ba82-1b2d47b6e326.webp",
+        "source": "https://gta6-pocket.com/en/spot/half-respirator-1099478",
+        "caption": "Верстак за разноцветным домом"
+      },
+      {
+        "url": "https://media.gta6-pocket.com/spots/d8dc1cdf-1e33-42e0-91ee-b90461eb70c3.webp",
+        "source": "https://gta6-pocket.com/en/spot/half-respirator-1099478",
+        "caption": "Респиратор в гардеробе Люсии"
+      }
+    ]
+  }
 }
