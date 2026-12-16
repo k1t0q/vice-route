@@ -1,7 +1,38 @@
 {
   "schema": 1,
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "entries": [
+    {
+      "kind": "secret",
+      "title": "Секреты и инструкции",
+      "summary": "Добавлено: Скользящий человек — Gliding Man · Добавлено: La Llorona — проклятый автомобиль · Добавлено: Dino Golf — 18 лунок · Добавлено: Old Goliath — инициалы J+L · Добавлено: Фонтан молодости · Добавлено: Гонка с пантерой — Bonanza · Добавлено: Осушение водохранилища Калага · Добавлено: Прослушка Нэнси — гараж 6156 · Добавлено: Тайна острова Belpoint · Добавлено: Half Respirator — Black Paint Stained",
+      "view": "secrets",
+      "date": "2026-12-16",
+      "id": "auto-9a149fa3e2965679"
+    },
+    {
+      "kind": "map",
+      "title": "Изменения карты",
+      "summary": "Новых меток: 13",
+      "points": [
+        "secret-gliding-switchback",
+        "secret-gliding-stone-hills",
+        "secret-gliding-kalaga",
+        "secret-gliding-moreau",
+        "secret-la-llorona-road",
+        "secret-dino-golf-course",
+        "secret-old-goliath-tree",
+        "secret-fountain-youth-point",
+        "secret-panther-race-kalaga",
+        "secret-panther-race-grayson",
+        "secret-kalaga-dam",
+        "secret-nancy-tower",
+        "secret-half-respirator-point"
+      ],
+      "view": "atlas",
+      "date": "2026-12-16",
+      "id": "auto-14324652f848a971"
+    },
     {
       "kind": "map",
       "title": "Изменения карты",
@@ -4277,6 +4308,97 @@
         "x": -1585,
         "y": -3610,
         "hash": "71521a7886b448e4"
+      },
+      "secret-gliding-switchback": {
+        "name": "Switchback Tower — журнал",
+        "group": "Секреты и бонусы",
+        "x": -2555.7,
+        "y": 6288.5,
+        "hash": "bda848c8f41141ed"
+      },
+      "secret-gliding-stone-hills": {
+        "name": "Stone Hills Tower — сарай 69185",
+        "group": "Секреты и бонусы",
+        "x": -4254.1,
+        "y": 6543.9,
+        "hash": "d73cecb786d5ae24"
+      },
+      "secret-gliding-kalaga": {
+        "name": "Kalaga Tower — журнал",
+        "group": "Секреты и бонусы",
+        "x": -3054.3,
+        "y": 7102.1,
+        "hash": "9fcefb49c49846fe"
+      },
+      "secret-gliding-moreau": {
+        "name": "Moreau Tower — сгоревшая вышка",
+        "group": "Секреты и бонусы",
+        "x": -3793.6,
+        "y": 7780.6,
+        "hash": "94f94294a62d6031"
+      },
+      "secret-la-llorona-road": {
+        "name": "La Llorona — ночная дорога",
+        "group": "Секреты и бонусы",
+        "x": -2754,
+        "y": 7524,
+        "hash": "85c588ed5fd4a89f"
+      },
+      "secret-dino-golf-course": {
+        "name": "Dino Golf",
+        "group": "Секреты и бонусы",
+        "x": -4507,
+        "y": 3829,
+        "hash": "24811a46715a0c0a"
+      },
+      "secret-old-goliath-tree": {
+        "name": "Old Goliath",
+        "group": "Секреты и бонусы",
+        "x": -3353.4,
+        "y": 4244.4,
+        "hash": "53de71ae3e37327f"
+      },
+      "secret-fountain-youth-point": {
+        "name": "Фонтан под беседкой",
+        "group": "Секреты и бонусы",
+        "x": -6839,
+        "y": -63,
+        "hash": "63167dbd28aa5b61"
+      },
+      "secret-panther-race-kalaga": {
+        "name": "Paleo Bro — Mount Kalaga",
+        "group": "Секреты и бонусы",
+        "x": -2271,
+        "y": 7944,
+        "hash": "46d314404d394f3f"
+      },
+      "secret-panther-race-grayson": {
+        "name": "Paleo Bro — Grayson",
+        "group": "Секреты и бонусы",
+        "x": -4967,
+        "y": 7110,
+        "hash": "35f9cee3f651dc3b"
+      },
+      "secret-kalaga-dam": {
+        "name": "Dawson Dam — управление",
+        "group": "Секреты и бонусы",
+        "x": -2878,
+        "y": 6824,
+        "hash": "b57e6556eb21a4bf"
+      },
+      "secret-nancy-tower": {
+        "name": "Вышка — записка с кодом",
+        "group": "Секреты и бонусы",
+        "x": -5238,
+        "y": 5567,
+        "hash": "bb6d6a53d0f72f53"
+      },
+      "secret-half-respirator-point": {
+        "name": "Верстак за разноцветным домом",
+        "group": "Секреты и бонусы",
+        "x": -7196,
+        "y": 621,
+        "hash": "4acfe9ecb5d01d81"
       }
     },
     "secrets": {
@@ -4323,6 +4445,46 @@
       "secret-portal": {
         "name": "Портал в Vice City 2002",
         "hash": "92f365fe65a54147"
+      },
+      "secret-gliding-man": {
+        "name": "Скользящий человек — Gliding Man",
+        "hash": "397123edf2a08eb7"
+      },
+      "secret-la-llorona": {
+        "name": "La Llorona — проклятый автомобиль",
+        "hash": "6bfd1798b3bc471f"
+      },
+      "secret-dino-golf": {
+        "name": "Dino Golf — 18 лунок",
+        "hash": "bf55c21909488fc6"
+      },
+      "secret-old-goliath": {
+        "name": "Old Goliath — инициалы J+L",
+        "hash": "0a95a92285b1e053"
+      },
+      "secret-fountain-youth": {
+        "name": "Фонтан молодости",
+        "hash": "26332334aab04686"
+      },
+      "secret-panther-race": {
+        "name": "Гонка с пантерой — Bonanza",
+        "hash": "982e67557f998a92"
+      },
+      "secret-kalaga-drain": {
+        "name": "Осушение водохранилища Калага",
+        "hash": "38c4130ee204d3a7"
+      },
+      "secret-nancy-garage": {
+        "name": "Прослушка Нэнси — гараж 6156",
+        "hash": "154656f5f57962e4"
+      },
+      "secret-belpoint-mystery": {
+        "name": "Тайна острова Belpoint",
+        "hash": "6f19d2fc5e71b2a1"
+      },
+      "secret-half-respirator": {
+        "name": "Half Respirator — Black Paint Stained",
+        "hash": "1750beb1b2dfed60"
       }
     },
     "bugs": {
