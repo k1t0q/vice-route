@@ -2089,6 +2089,7 @@ function renderCatalogProgress(){return `<div class="catalog-overview"><h3>Тв�
 
 function vrAtlasRouteTarget(kind,id){const raw=kind==='secret'?({'gps-98':'russo','gps-66':'brainwasher'}[id]):kind==='stat'&&G.secretRoutes?.[id.replace(/^stat-/,'')]?.length>1?G.secretRoutes[id.replace(/^stat-/,'')][0]:null;const target=window.VICE_CATALOG.duplicates?.[raw]||window.VICE_CATALOG.aliases?.[raw]||raw;const f=target&&mediaOwner('find',target);const m=f&&(f.catalogMap||f.map||f.onlineMap);return f&&G.secretRoutes?.[f.secretParent]?.includes(target)&&m&&Number.isFinite(m.x)&&Number.isFinite(m.y)?{kind:'find',id:target}:{kind,id};}
 function activeSecretRoute(){const id=atlasSelection?.kind==='find'&&mediaOwner('find',atlasSelection.id)?.secretParent;return id&&id!=='secret-panther-race'&&G.secretRoutes?.[id]?.length>1?id:null}
+function vrCanKeepAtlasMini(){return !!atlasSelection&&(!!activeSecretRoute()||(['missions','secrets'].includes(vrAtlasOrigin?.view)&&vrAtlasOrigin.guidedKey===atlasSelection.key))}
 function routeNumber(id){const route=activeSecretRoute();if(!route)return 0;const i=G.secretRoutes[route].indexOf(id);return i<0?0:(G.secretRouteNumbers?.[route]?.[i]??i+1)}
 function weaponShopItems(o){return o.weaponShop?G.finds.filter(f=>f.catalogActive&&f.weaponShop===o.weaponShop):[]}
 function weaponShopPins(rows){const byShop=new Map(),other=[];for(const r of rows){if(!r.o.weaponShop){other.push(r);continue}const old=byShop.get(r.o.weaponShop);if(!old||atlasSelection?.key===r.kind+':'+r.o.id)byShop.set(r.o.weaponShop,r)}return other.concat([...byShop.values()])}
@@ -2239,7 +2240,7 @@ function focusAppearanceLocation(id){const f=mediaOwner('find',id);if(!f)return;
 function vrFocusRouteOrPoint(o,priorRoute){const route=activeSecretRoute(),host=$('.atlas-card-host');if(route&&host){if(matchMedia('(min-width:761px)').matches)window.VRExpandRouteSheet?.(host);else if(route!==priorRoute)window.VRCollapseRouteSheet?.(host)}atlasFocus(o)}
 function atlasOpen(key,locate=true,fromSearch=false){const [requestedKind,requestedId]=key.split(':');const {kind,id}=vrAtlasRouteTarget(requestedKind,requestedId);key=kind+':'+id;const o=mediaOwner(kind,id);if(!o)return;if(!fromSearch)atlasSearchReturn=null;if(matchMedia('(max-width:760px)').matches&&atlasPanelOpen){atlasPanelOpen=false;atlasPanelSync()}if(kind==='gang'){history.replaceState(null,'','#atlas')}if(kind==='find'&&o.catalogActive){const m=o.catalogMap||o.map||o.onlineMap;history.replaceState(null,'',m&&Number.isFinite(m.x)&&Number.isFinite(m.y)?'#atlas/find/'+encodeURIComponent(id):'#atlas')}closeAtlasSearch();$('#search').blur();const priorRoute=activeSecretRoute();atlasSelection={kind,id,key};if((o.weaponShop||priorRoute!==activeSecretRoute())&&atlasController?.setPins){atlasRefresh();if(locate)vrFocusRouteOrPoint(o,priorRoute);return}atlasController?.select(key);for(const p of document.querySelectorAll('[data-atlas-pin]'))p.classList.toggle('is-selected',p.dataset.atlasPin===key);atlasShowCard();if(locate)vrFocusRouteOrPoint(o,priorRoute)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-vr-route-start],[data-atlas-route-start]');if(!b)return;const id=b.dataset.vrRouteStart||b.dataset.atlasRouteStart,first=G.secretRoutes?.[id]?.[0];if(first){e.preventDefault();navigateAtlas('find',first,b)}});
-function navigateAtlas(kind,id,source=null){const priorRoute=view==='atlas'?activeSecretRoute():null;({kind,id}=vrAtlasRouteTarget(kind,id));const o=mediaOwner(kind,id);if(!o)return;const m=o.catalogMap||o.map||o.onlineMap;if(!m||!Number.isFinite(m.x)||!Number.isFinite(m.y)){toast('Точная метка пока не подтверждена');return}const origin=vrCaptureAtlasOrigin(source);if($('#modal').open)$('#modal').close();if(view!=='atlas'){atlasSelection=null;setView('atlas',{atlasTrip:true});vrAtlasOrigin=origin}closeAtlasSearch();atlasSelection={kind,id,key:kind+':'+id};render();history.replaceState(null,'',kind==='find'&&o.catalogActive?'#atlas/find/'+encodeURIComponent(id):'#atlas');vrFocusRouteOrPoint(o,priorRoute)}
+function navigateAtlas(kind,id,source=null){const priorRoute=view==='atlas'?activeSecretRoute():null;({kind,id}=vrAtlasRouteTarget(kind,id));const o=mediaOwner(kind,id);if(!o)return;const m=o.catalogMap||o.map||o.onlineMap;if(!m||!Number.isFinite(m.x)||!Number.isFinite(m.y)){toast('Точная метка пока не подтверждена');return}const origin=vrCaptureAtlasOrigin(source),guidedLink=!!source?.closest?.('.atlas-card-host')&&vrCanKeepAtlasMini();if($('#modal').open)$('#modal').close();if(view!=='atlas'){atlasSelection=null;setView('atlas',{atlasTrip:true});vrAtlasOrigin=origin}closeAtlasSearch();atlasSelection={kind,id,key:kind+':'+id};if((origin||guidedLink)&&['missions','secrets'].includes(vrAtlasOrigin?.view))vrAtlasOrigin.guidedKey=atlasSelection.key;render();history.replaceState(null,'',kind==='find'&&o.catalogActive?'#atlas/find/'+encodeURIComponent(id):'#atlas');vrFocusRouteOrPoint(o,priorRoute)}
 // Expandable filter rows are disclosure controls, not checkbox labels.
 // Leaf rows retain their existing selection behavior; explicit checkboxes and solo buttons remain independent.
 function atlasDisclosureTarget(target){
@@ -3018,7 +3019,8 @@ function syncRouteSheet(host){
   root.querySelector(':scope>.vr-route-controls')?.remove();
   let panel=host.querySelector(':scope>.vr-route-mini-panel');
   if(!panel){panel=document.createElement('div');panel.className='vr-route-mini-panel';host.append(panel)}
-  if(panel.dataset.key!==atlasSelection.key){
+  const wasPlace=panel.classList.contains('vr-place-mini-panel');panel.classList.remove('vr-place-mini-panel');
+  if(wasPlace||panel.dataset.key!==atlasSelection.key){
    panel.dataset.key=atlasSelection.key;
    panel.innerHTML='<button type="button" class="vr-route-mini-grip" data-vr-route-expand aria-label="Развернуть карточку"></button><div class="vr-route-mini-heading"><button type="button" class="vr-route-mini-copy" data-vr-route-expand><small>Точка '+(index+1)+' / '+route.length+'</small><strong>'+esc(name)+'</strong></button><button type="button" class="vr-route-mini-icon vr-route-mini-close" data-atlas-close aria-label="Закрыть маршрут"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="vr-route-mini-row"><button type="button" class="vr-route-mini-icon vr-route-mini-overview" data-vr-route-overview aria-label="Показать весь маршрут" title="Весь маршрут"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg><span>Весь маршрут</span></button>'+(next?'<button type="button" class="vr-route-mini-icon vr-route-mini-next" data-vr-route-step="'+esc(next)+'" aria-label="Следующая точка" title="Следующая точка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg><span>Следующая точка</span></button>':'')+'</div>';
   }
@@ -3027,7 +3029,7 @@ function syncRouteSheet(host){
  function syncPlaceMini(host){
   const key=atlasSelection?.key, article=host.querySelector(':scope>article');
   if(vrPlaceMiniKey!==key)vrPlaceMiniKey=null;
-  const mini=!!key&&!!article&&vrPlaceMiniKey===key;
+  const mini=vrCanKeepAtlasMini()&&!!key&&!!article&&vrPlaceMiniKey===key;
   let panel=host.querySelector(':scope>.vr-route-mini-panel');
   host.classList.toggle('vr-route-mini',mini);
   if(!mini){panel?.remove();return}
@@ -3042,6 +3044,7 @@ function syncRouteSheet(host){
  }
  function setRouteMini(host,mini){
   const route=activeSecretRoute();if(!host||!atlasSelection)return;
+  if(mini&&!vrCanKeepAtlasMini()){atlasDismissCard();return}
   if(!route){
    const key=atlasSelection.key,scroll=host.querySelector('.vr-sheet-scroll')||host;
    if(mini&&!host.classList.contains('vr-route-mini'))routeScrollPositions.set(key,scroll.scrollTop);
@@ -3213,7 +3216,7 @@ function sheetIntent(g,dx,dy){
 function sheetDestination(g){
  if(g.mini&&g.dy<=-26)return 'normal';
   if(g.dy<=-26&&g.max-g.base>3&&!g.expanded)return 'expand';
- if(g.dy>=36)return g.route?(g.expanded&&g.dy<120?'normal':'mini'):'mini';
+ if(g.dy>=36)return g.route?(g.expanded&&g.dy<120?'normal':'mini'):g.keepMini?'mini':'close';
  return 'restore';
 }
 function paintSheetDrag(g){
@@ -3240,7 +3243,7 @@ window.VRCloseMapSheet=closeSheetWithMotion;
  if(header&&target.closest('button:not([data-vr-sheet]):not([data-vr-route-expand]),a,input,select,textarea'))return;
  if(!header&&target.closest('.vr-atlas-unified-actions,.vr-map-mission-link,.vr-related-card-link,input,select,textarea,[contenteditable="true"]'))return;
  const sizes=sheetLimits(host);
- gesture={id,x,y,host,...sizes,expanded,mini,route,body:!header,scrollStart:sizes.scroll.scrollTop,dy:0,active:false};
+ gesture={id,x,y,host,...sizes,expanded,mini,route,keepMini:vrCanKeepAtlasMini(),body:!header,scrollStart:sizes.scroll.scrollTop,dy:0,active:false};
 }
 function sheetMove(x,y,id,e){
  const g=gesture;if(!g||g.id!==id)return;
