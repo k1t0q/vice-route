@@ -10,10 +10,9 @@ try {
   await page.evaluate(()=>{const r=GuideCore.storyRoute(GUIDE),missions=Object.fromEntries(r.slice(0,r.findIndex(m=>m.id==='m117')).map(m=>[m.id,true]));for(const id of ['m121','m136'])missions[id]=true;localStorage.setItem('vice-route-v1',JSON.stringify({missions,items:{}}))});
   await page.reload();await page.locator('#vr-startup').waitFor({state:'hidden',timeout:30000});
   await page.locator('#mission-chapter').selectOption('4');
-  const panel=page.locator('#content > .next-safety');
-  assert.equal(await page.locator('[data-chapter-check]').count(),0);
-  assert.equal(await panel.locator('h3').innerText(),'Работа в охране клуба');
-  assert.equal(await panel.locator('[data-open="m120"],[data-find="francisco"],[data-find="jack-sheepe"]').count(),0);
+  assert.equal(await page.locator('[data-chapter-check],#content > .next-safety').count(),0,'removed redundant banners stay absent');
+  assert.equal(await page.evaluate(()=>nextSafetyData().next.title),'Работа в охране клуба','next-mission calculation preserved');
+  assert.equal(await page.locator('[data-card-mission="m117"] .vr-mission-front h3').innerText(),'Работа в охране клуба');
   await page.locator('[data-card-mission="m117"] input[data-mission="m117"]').click();
   const modal=page.locator('#modal .next-safety');
   await modal.waitFor();
