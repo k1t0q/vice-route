@@ -2164,7 +2164,7 @@ let atlasBlankPress=null;
 document.addEventListener('pointerdown',e=>{atlasBlankPress=null;if(view!=='atlas'||e.button!==0||!e.isPrimary||!e.target.closest('.atlas-viewport')||e.target.closest('[data-atlas-pin],.atlas-cluster'))return;const host=$('.atlas-card-host');if(host?.open&&!host.hidden)atlasBlankPress={x:e.clientX,y:e.clientY,id:e.pointerId,host,markup:host._vrCardMarkup,selection:atlasSelection}},true);
 document.addEventListener('pointermove',e=>{const p=atlasBlankPress;if(p&&p.id===e.pointerId&&Math.hypot(e.clientX-p.x,e.clientY-p.y)>7)atlasBlankPress=null},true);
 document.addEventListener('pointercancel',()=>{atlasBlankPress=null},true);
-document.addEventListener('click',e=>{const p=atlasBlankPress;atlasBlankPress=null;if(!p||view!=='atlas'||!e.target.closest('.atlas-viewport')||e.target.closest('[data-atlas-pin],.atlas-cluster')||Math.hypot(e.clientX-p.x,e.clientY-p.y)>7)return;const host=$('.atlas-card-host');if(host===p.host&&host.open&&!host.hidden&&atlasSelection===p.selection&&host._vrCardMarkup===p.markup){if(activeSecretRoute()){window.VRCollapseRouteSheet?.(host);return}atlasDismissCard()}});
+document.addEventListener('click',e=>{const p=atlasBlankPress;atlasBlankPress=null;if(!p||view!=='atlas'||!e.target.closest('.atlas-viewport')||e.target.closest('[data-atlas-pin],.atlas-cluster')||Math.hypot(e.clientX-p.x,e.clientY-p.y)>7)return;const host=$('.atlas-card-host');if(host===p.host&&host.open&&!host.hidden&&atlasSelection===p.selection&&host._vrCardMarkup===p.markup){if(atlasSelection){window.VRCollapseRouteSheet?.(host);return}atlasDismissCard()}});
 function atlasShowGroup(keys){const cardHost=$('.atlas-card-host');if(cardHost){cardHost._vrCardKey=null;cardHost._vrCardMarkup=null}const rows=keys.map(key=>{const [kind,id]=key.split(':');return {key,kind,o:mediaOwner(kind,id)}}).filter(r=>r.o),host=$('.atlas-card-host');if(!host)return;host.hidden=false;host.scrollTop=0;host.innerHTML=`<div class="atlas-card-top"><strong>${rows.length} мест рядом</strong><button class="atlas-close-button" data-atlas-close aria-label="Закрыть список мест"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><p class="atlas-group-hint">Выбери место, чтобы открыть фото и описание.</p><div class="atlas-group-list">${rows.map(({key,o})=>`<button data-atlas-choice="${esc(key)}">${atlasPreviewPhoto(o)?`<img src="${esc(window.vicePhoto(atlasPreviewPhoto(o)))}" alt="" decoding="async">`:`<span class="atlas-group-icon">${atlasIcon(key.startsWith('secret:')?'easter':o.catalogGroup==='Машины из контейнеров'?'container':o.catalogGroup==='Мотоциклы'?'motorcycle':o.catalogGroup==='Воздушный транспорт'?'air':o.catalogGroup==='Водный транспорт'?'boat':o.catalogGroup==='Велосипеды'?'bike':o.catalogGroup==='Машины Рэнди'?'randy':o.catalogGroup==='Машины Уаймана'?'wyman':o.catalogGroup==='Машины'?'car':o.catalogGroup==='Оружие в мире'?'weapon':o.catalogGroup==='Оружие в магазинах'?'weaponshop':o.catalogGroup==='Часы'?'watch':'find')}</span>`}<span><strong>${esc(o.nameRu||o.name||o.title)}</strong><small>${o.nameEn?esc(o.nameEn)+' / '+esc(o.region||'Леонида'):esc(o.catalogGroup||o.cat||o.region||o.where||'Место')}</small></span><b aria-hidden="true">›</b></button>`).join('')}</div>`;$('.atlas-shell')?.classList.add('has-place-card');atlasPresentCard(host)}
 // Walkthrough landmarks take precedence over catalogue reward photos.
 {
@@ -2968,7 +2968,7 @@ function restoreLocation(){vrTemporarySalonMap=false;atlasCamera=atlasReadCamera
 'use strict';
 const mobile=()=>matchMedia('(max-width:760px)').matches;
 const sel=(q,r=document)=>r.querySelector(q);
-let lastHost=null,vrRouteMiniId=null,vrRouteOverviewId=null,vrRouteOverviewScale=0;
+let lastHost=null,vrRouteMiniId=null,vrPlaceMiniKey=null,vrRouteOverviewId=null,vrRouteOverviewScale=0;
  const routeScrollPositions=new Map();
 const getMap=o=>o.catalogMap||o.map||o.onlineMap;
 
@@ -3010,7 +3010,8 @@ function updateBar(){
 }
 function syncRouteSheet(host){
   const routeId=activeSecretRoute(),article=host.querySelector(':scope>article.vr-atlas-chain');
-  if(!routeId||!article){host.classList.remove('vr-route-mini');host.querySelector(':scope>.vr-route-mini-panel')?.remove();if(!routeId)vrRouteMiniId=null;return}
+  if(!routeId||!article){syncPlaceMini(host);if(!routeId)vrRouteMiniId=null;return}
+  vrPlaceMiniKey=null;
   const route=G.secretRoutes[routeId],index=route.indexOf(atlasSelection.id),f=mediaOwner('find',atlasSelection.id),next=route[index+1],name=(f?.nameRu||f?.name||'Текущий этап').replace(/^Портал Vice City 2002 — /,'').replace(/^(НЛО|Последний смыв|Круги ада) — \d+\. /,'');
   if(vrRouteMiniId&&vrRouteMiniId!==routeId)vrRouteMiniId=null;
   const root=article.querySelector(':scope>.vr-sheet-scroll')||article;
@@ -3023,8 +3024,32 @@ function syncRouteSheet(host){
   }
   host.classList.toggle('vr-route-mini',vrRouteMiniId===routeId);panel.hidden=vrRouteMiniId!==routeId;
  }
+ function syncPlaceMini(host){
+  const key=atlasSelection?.key, article=host.querySelector(':scope>article');
+  if(vrPlaceMiniKey!==key)vrPlaceMiniKey=null;
+  const mini=!!key&&!!article&&vrPlaceMiniKey===key;
+  let panel=host.querySelector(':scope>.vr-route-mini-panel');
+  host.classList.toggle('vr-route-mini',mini);
+  if(!mini){panel?.remove();return}
+  if(!panel){panel=document.createElement('div');panel.className='vr-route-mini-panel';host.append(panel)}
+  if(panel.dataset.key!==key||!panel.classList.contains('vr-place-mini-panel')){
+   const o=mediaOwner(atlasSelection.kind,atlasSelection.id), title=article.querySelector('h3')?.textContent||o?.nameRu||o?.name||o?.title||'Выбранная метка';
+   const point=[...article.querySelectorAll('p,small')].map(n=>n.textContent.trim()).find(t=>/^Точка\s+\d+\s*\/\s*\d+$/.test(t));
+   panel.dataset.key=key;panel.classList.add('vr-place-mini-panel');
+   panel.innerHTML='<button type="button" class="vr-route-mini-grip" data-vr-route-expand aria-label="Развернуть карточку"></button><div class="vr-route-mini-heading"><button type="button" class="vr-route-mini-copy" data-vr-route-expand>'+(point?'<small>'+esc(point)+'</small>':'')+'<strong>'+esc(title)+'</strong></button><button type="button" class="vr-route-mini-icon vr-route-mini-close" data-atlas-close aria-label="Закрыть карточку"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>';
+  }
+  panel.hidden=false;
+ }
  function setRouteMini(host,mini){
-  const route=activeSecretRoute();if(!route||!host)return;
+  const route=activeSecretRoute();if(!host||!atlasSelection)return;
+  if(!route){
+   const key=atlasSelection.key,scroll=host.querySelector('.vr-sheet-scroll')||host;
+   if(mini&&!host.classList.contains('vr-route-mini'))routeScrollPositions.set(key,scroll.scrollTop);
+   vrPlaceMiniKey=mini?key:null;host.classList.remove('vr-sheet-expanded');host.style.removeProperty('--vr-sheet-expanded-height');syncPlaceMini(host);
+   clearTimeout(sheetMapTimer);sheetMapKey=key;sheetMapHeight=host.getBoundingClientRect().height;
+   if(!mini&&routeScrollPositions.has(key))requestAnimationFrame(()=>{if(atlasSelection?.key===key&&!host.classList.contains('vr-route-mini'))scroll.scrollTop=routeScrollPositions.get(key)||0});
+   return;
+  }
   const scroll=host.querySelector('.vr-sheet-scroll')||host;
   if(mini&&!host.classList.contains('vr-route-mini'))routeScrollPositions.set(atlasSelection.key,scroll.scrollTop);
   vrRouteMiniId=mini?route:null;host.classList.remove('vr-sheet-expanded');host.style.removeProperty('--vr-sheet-expanded-height');syncRouteSheet(host);
@@ -3032,7 +3057,7 @@ function syncRouteSheet(host){
  }
  window.VRCollapseRouteSheet=host=>setRouteMini(host,true);
  window.VRExpandRouteSheet=host=>{if(host?.classList.contains('vr-route-mini')||vrRouteMiniId)setRouteMini(host,false)};
- window.VRResetRouteSheet=()=>{vrRouteMiniId=null;vrRouteOverviewId=null;vrRouteOverviewScale=0;routeScrollPositions.clear()};
+ window.VRResetRouteSheet=()=>{vrPlaceMiniKey=null;vrRouteMiniId=null;vrRouteOverviewId=null;vrRouteOverviewScale=0;routeScrollPositions.clear()};
  function showFullRoute(host){
   const route=activeSecretRoute(),v=sel('.atlas-viewport');if(!route||!v||!atlasController||!host)return;
   const points=G.secretRoutes[route].map(id=>mediaOwner('find',id)).filter(Boolean).map(getMap).filter(m=>m&&Number.isFinite(m.x)&&Number.isFinite(m.y)).map(m=>({x:(m.x+16384)/8,y:(16384-m.y)/8}));if(!points.length)return;
@@ -3188,7 +3213,7 @@ function sheetIntent(g,dx,dy){
 function sheetDestination(g){
  if(g.mini&&g.dy<=-26)return 'normal';
   if(g.dy<=-26&&g.max-g.base>3&&!g.expanded)return 'expand';
- if(g.dy>=36)return g.route?(g.expanded&&g.dy<120?'normal':'mini'):'close';
+ if(g.dy>=36)return g.route?(g.expanded&&g.dy<120?'normal':'mini'):'mini';
  return 'restore';
 }
 function paintSheetDrag(g){
@@ -3260,7 +3285,7 @@ document.addEventListener('click',e=>{if(view!=='atlas')return;const b=e.target.
  if(b.hasAttribute('data-vr-route-collapse')){setRouteMini(b.closest('.atlas-card-host'),true);return}
  if(b.hasAttribute('data-vr-route-expand')){setRouteMini(b.closest('.atlas-card-host'),false);return}
  if(b.hasAttribute('data-vr-route-step')){navigateAtlas('find',b.dataset.vrRouteStep,b);return}
- if(b.hasAttribute('data-vr-sheet')){const host=b.closest('.atlas-card-host');if(!host)return;if(host.classList.contains('vr-sheet-expanded'))host.classList.remove('vr-sheet-expanded');else{const sizes=sheetLimits(host);if(sizes.max-sizes.base>3){host.style.setProperty('--vr-sheet-expanded-height',sizes.max+'px');host.classList.add('vr-sheet-expanded')}}return}
+ if(b.hasAttribute('data-vr-sheet')){const host=b.closest('.atlas-card-host');if(!host)return;if(!mobile()&&atlasSelection){setRouteMini(host,true);return}if(host.classList.contains('vr-sheet-expanded'))host.classList.remove('vr-sheet-expanded');else{const sizes=sheetLimits(host);if(sizes.max-sizes.base>3){host.style.setProperty('--vr-sheet-expanded-height',sizes.max+'px');host.classList.add('vr-sheet-expanded')}}return}
  if(b.hasAttribute('data-vr-mobile-search')){if(document.body.classList.contains('vr-atlas-search-open')){dismissAtlasSearchPanel();return}document.body.classList.add('vr-atlas-search-open');b.setAttribute('aria-pressed','true');if(atlasPanelOpen){atlasPanelOpen=false;atlasPanelSync()}startAtlasSearch();sel('#search')?.focus();return}
  if(b.hasAttribute('data-vr-mobile-filters')){b.setAttribute('aria-pressed','true');if(document.body.classList.contains('vr-atlas-search-open'))dismissAtlasSearchPanel();else closeAtlasSearch();sel('#atlas-panel-toggle')?.click();return}
 
@@ -6342,5 +6367,10 @@ html body.atlas-view #filters .atlas-filter-group-items{margin-inline-start:10px
 html body.atlas-view #filters .atlas-secret-children:not(.vr-gang-filter-children){margin-inline-start:6px!important;padding-inline-start:5px!important}
 html body.atlas-view #filters .vr-gang-filter-children{border:0!important;margin-inline:0!important;padding-inline:0!important}
 html body.atlas-view #filters .atlas-filter-group-items .atlas-secret-master>.atlas-category-option:has(input[data-atlas-category="Характеристики"])>.atlas-filter-name{white-space:nowrap!important;overflow-wrap:normal!important;letter-spacing:-.3px!important;font-size:11.5px!important}
+</style>
+<style id="vr-place-mini-shared-20261216">
+body.atlas-view #content .atlas-shell .atlas-card-host.vr-route-mini>article{display:none!important}
+body.atlas-view #content .atlas-shell .atlas-card-host.vr-route-mini>.vr-place-mini-panel:not([hidden]){padding-bottom:12px!important}
+@media(max-width:760px){body.atlas-view #content .atlas-shell .atlas-card-host.vr-route-mini>.vr-place-mini-panel:not([hidden]){padding-bottom:calc(env(safe-area-inset-bottom,0px) + 10px)!important}}
 </style>
 </body></html>
