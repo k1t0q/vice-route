@@ -4,8 +4,8 @@ import vm from 'node:vm';
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
 const scripts=[...html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)].map(x=>{const src=x[1].match(/\bsrc="([^"]+)"/);return src?readFileSync(new URL('../'+src[1].split('?')[0],import.meta.url),'utf8'):x[2]});
 for(const source of scripts)new vm.Script(source);
-const context=vm.createContext({window:{}});
-for(const script of scripts){vm.runInContext(script,context);if(context.window.GuideCore)break;}
+const context=vm.createContext({window:{},matchMedia:()=>({matches:false})});
+for(const script of scripts){if(script.includes('window.VRBootCoverUrl=')&&script.includes('document.head.append(preload)'))continue;vm.runInContext(script,context);if(context.window.GuideCore)break;}
 const G=context.window.GUIDE,C=context.window.GuideCore;
 // Legacy map images are now loaded on demand in the browser; load fixtures here.
 for(const [prefix,count] of [['modalMapTiles',6],['mapThumbTiles',2]])for(let i=1;i<=count;i++)vm.runInContext(readFileSync(new URL('../data/'+prefix+'-'+i+'.js',import.meta.url),'utf8'),context);

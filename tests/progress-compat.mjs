@@ -5,9 +5,10 @@ import vm from 'node:vm';
 const baseline='7b74e4f2bec76760787485f4b24676873b742224';
 const read=(path,rev)=>rev?execFileSync('git',['show',rev+':'+path],{encoding:'utf8',maxBuffer:128*1024*1024}):readFileSync(new URL('../'+path,import.meta.url),'utf8');
 function load(rev){
- const html=read('index.html',rev),context=vm.createContext({window:{}});
+ const html=read('index.html',rev),context=vm.createContext({window:{},matchMedia:()=>({matches:false})});
  for(const script of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)){
   const src=script[1].match(/\bsrc="([^"]+)"/);
+  if(!src&&script[2].includes('window.VRBootCoverUrl=')&&script[2].includes('document.head.append(preload)'))continue;
   vm.runInContext(src?read(src[1].split('?')[0],rev):script[2],context);
   if(context.window.GuideCore)break;
  }
