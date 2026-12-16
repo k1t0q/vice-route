@@ -1688,8 +1688,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-vr-focus-m
 function openNextSafety(){const a=nextSafetyData();if(!a.next&&!a.active.length){if($('#modal').open)$('#modal').close();return}showDialog('<h2 id="dialog-title" class="dialog-title">Перед продолжением сюжета</h2>'+nextSafetyHtml(a,true),{kind:'next-safety',id:'next'})}
 function missionSafety(m){const plan=C.missionSafetyPlan(state,G,m);return {cutoff:plan.chapterGate||plan.early,fs:safetyFinds([...plan.before,...plan.during]),jobs:safetyJobs([...new Set([...plan.jobs,...plan.review])]),plan}}
 function linkedAheadChapterHtml(rows){
- const ids=new Set(rows.filter(m=>!state.missions[m.id]).map(m=>m.id));
- const pairs=(G.linkedTransitions||[]).filter(x=>ids.has(x.from)).map(x=>({from:G.missions.find(m=>m.id===x.from),to:G.missions.find(m=>m.id===x.to)})).filter(x=>x.from&&x.to);
+ const next=nextSafetyData().next;
+ const ids=new Set(rows.filter(m=>!state.missions[m.id]&&m.id===next?.id).map(m=>m.id));
+ const pairs=(G.linkedTransitions||[]).filter(x=>ids.has(x.from)&&!state.missions[x.to]).map(x=>({from:G.missions.find(m=>m.id===x.from),to:G.missions.find(m=>m.id===x.to)})).filter(x=>x.from&&x.to);
  if(!pairs.length)return '';
  const seen=new Set(),links=pairs.filter(x=>{const key=x.from.id+'|'+x.to.id;if(seen.has(key))return false;seen.add(key);return true});
  return '<section class="vr-chapter-auto-warning" aria-label="Перед автоматическим продолжением"><h4>Перед автоматическим продолжением</h4><p>Следующая часть может начаться без свободного окна. Прочитай её памятку до запуска связанной миссии.</p><div class="vr-chapter-auto-links">'+links.map(x=>'<button type="button" class="open" data-open="'+esc(x.to.id)+'"><span>'+esc(x.from.title)+' → '+esc(x.to.title)+'</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>').join('')+'</div></section>';
