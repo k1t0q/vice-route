@@ -6058,4 +6058,7 @@ body :is(#content,#modal-body,.atlas-card-host,.vr-catalog-dialog) .vr-detail-se
  const observer=new MutationObserver(records=>{for(const r of records){for(const node of r.addedNodes){if(node.nodeType!==1)continue;const root=node.closest(roots);if(root)pending.add(root);node.querySelectorAll(roots).forEach(x=>pending.add(x));}}if(pending.size&&!queued){queued=true;requestAnimationFrame(()=>{queued=false;const batch=[...pending];pending.clear();for(const root of batch)if(root.isConnected)decorate(root)})}});
  observer.observe(document.body,{childList:true,subtree:true});document.querySelectorAll(roots).forEach(decorate);
 })();
-</script></body></html>
+</script><style id="vr-card-hidden-scrollbars-20261216">
+body :is(.vr-mission-scroll,.vr-secret-back-scroll,.vr-catalog-scroll,.vr-ach-back-scroll),body.missions-view #content .vr-mission-scroll,body>dialog.vr-catalog-dialog .vr-catalog-scroll{scrollbar-width:none!important;-ms-overflow-style:none!important}
+body :is(.vr-mission-scroll,.vr-secret-back-scroll,.vr-catalog-scroll,.vr-ach-back-scroll)::-webkit-scrollbar,body.missions-view #content .vr-mission-scroll::-webkit-scrollbar,body>dialog.vr-catalog-dialog .vr-catalog-scroll::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+</style></body></html>
