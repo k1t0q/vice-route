@@ -118,6 +118,25 @@ vm.runInContext("atlasSalonSelection={};category=[]",atlasScope);
 const robberySave=C.cleanState({items:Object.fromEntries(robberyPoints.map(f=>[f.id,'done'])),missions:{}},G);assert(robberyPoints.every(f=>robberySave.items[f.id]==='done'),'robbery progress not preserved');
 console.log('Passed: robbery catalogue, coordinates, type filters, story codes, independent progress.');
 
+const robberyDataById=id=>robberyPoints.find(f=>f.sourceId===id);
+assert.deepEqual(Array.from(robberyDataById('smash-n-grab-014').robberySafePlan),['keypad','key']);
+assert.deepEqual(Array.from(robberyDataById('smash-n-grab-022').robberySafePlan),['keypad']);
+assert.equal(robberyDataById('smash-n-grab-022').robberyJob.value,'1632');
+assert.equal(robberyDataById('smash-n-grab-023').robberyJob.value,'7256');
+assert.equal(robberyDataById('smash-n-grab-024').robberyJob.value,'0502');
+assert.equal(robberyDataById('safe-140').robberySafes[0].codes[0],'9010');
+const robberyRenderSource=html.slice(html.indexOf('function robberySafeDetails('),html.indexOf('\nfunction findCard(f)',html.indexOf('function robberySafeDetails(')));
+const robberyRender=new Function('state','vrAccessCodes','esc','photoGallery','mapAction','vrLootGlyph',robberyRenderSource+';return robberyMapCard')({items:{}},rows=>rows.map(r=>r.label+' '+r.value).join(' '),String,()=>'',()=>'',()=>'');
+const fastCashCard=robberyRender(robberyDataById('smash-n-grab-014'));
+assert(fastCashCard.includes('Сейф 1')&&fastCashCard.includes('Сейф 2')&&fastCashCard.includes('Кодовый')&&fastCashCard.includes('Без кода')&&fastCashCard.includes('3476'));
+const noCodeCard=robberyRender(robberyDataById('safe-103'));
+assert(!/Сейфы<\/h4>|Без кода|Код не нужен|Код на месте|Код сейфа/.test(noCodeCard));
+const codedCard=robberyRender(robberyDataById('safe-140'));
+assert(codedCard.includes('9010')&&!codedCard.includes('Сейфы</h4>'));
+for(const f of robberyPoints)assert(robberyRender(f).includes('data-item="'+f.id+'"'));
+console.log('Passed: named safe plans, mission combinations, minimal standalone cards.');
+
+
 
 assert(!html.includes('src="data/clothing-map.js'),'clothing map must not be loaded');
 assert(!html.includes("['clothes','Одежда']"),'clothing catalog must not be visible');
