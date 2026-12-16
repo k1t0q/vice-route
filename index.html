@@ -1738,27 +1738,21 @@ function robberyBusinessSafes(f){
  return {items,loose};
 }
 function robberyBusinessSafeHtml(f){
- const {items,loose}=robberyBusinessSafes(f),codes=[],hints=[];
+ const {items,loose}=robberyBusinessSafes(f),codes=[];
  for(const x of items){
   if(x.fixed)codes.push({label:'Код сейфа',value:x.fixed});
   if(x.job)codes.push({label:'Код задания · '+x.job.label,value:x.job.value});
-  if(x.codes.length)codes.push({label:x.codes.length===1?'Код сейфа':'Варианты кода',value:x.codes.join(' / ')});
-  if(x.type==='keypad'&&!x.fixed&&!x.job&&!x.codes.length)hints.push('Код ищи на месте.');
-  hints.push(...x.hints);
+  if(x.codes.length)codes.push({label:x.codes.length===1?'Сообщавшийся код':'Сообщавшиеся коды',value:x.codes.join(' / ')});
  }
- codes.push(...loose);
- const uniqueCodes=[...new Map(codes.map(x=>[x.label+'|'+x.value,x])).values()];
- const count=items.length,done=state.items[f.id]==='done',label=({1:'Сейф',2:'Два сейфа',3:'Три сейфа',4:'Четыре сейфа',5:'Пять сейфов'})[count]||count+' сейфов';
- const where=hints.length?'<div class="vr-robbery-hints"><span class="vr-robbery-where-label">ГДЕ</span>'+[...new Set(hints)].map(t=>'<p class="where">'+esc(t)+'</p>').join('')+'</div>':'';
- const loot=count?'<section class="vr-loot-section vr-robbery-loot" aria-label="Добыча"><div class="vr-loot-heading"><h4>Добыча</h4></div><div class="loot-list vr-loot-list"><div class="hideout-loot-row vr-loot-row'+(done?' is-collected':'')+'"><span class="vr-loot-icon">'+vrLootGlyph('safe')+'</span><span class="vr-loot-name">'+esc(label)+'</span><label class="check vr-loot-check" title="'+(done?'Снять отметку':'Отметить находку')+'"><input type="checkbox" data-item="'+esc(f.id)+'" aria-label="'+esc(label)+(done?' — найдено':' — отметить')+'" '+(done?'checked':'')+'><span class="vr-loot-check-mark" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 10 3 3 7-7"/></svg></span></label></div></div></section>':'';
- return vrAccessCodes(uniqueCodes)+where+loot;
+ codes.push(...loose.map(x=>({label:x.label==='Варианты кода'?'Сообщавшиеся коды':x.label,value:x.value})));
+ return vrAccessCodes([...new Map(codes.map(x=>[x.label+'|'+x.value,x])).values()]);
 }
 function robberyMapCard(f){
  const done=state.items[f.id]==='done',business=f.robberyKind!=='safe',codeRows=[],hints=[];
  const details=(f.robberySafes||[]).map(robberySafeDetails);
- if(!business)for(const d of details){if(d.codes.length)codeRows.push({label:d.codes.length>1?'Варианты кода':'Код сейфа',value:d.codes.join(' / ')});else if(d.needsCode)hints.push('Код на месте.');if(d.where)hints.push(d.where);}
- const facts=[],note=String(f.note||''),security=note.match(/Охрана:\s*([^.;]+)/i),take=note.match(/Добыча:\s*([^.;]+)/i);
- if(security)facts.push('Охрана: '+security[1].trim());if(take)facts.push('Добыча: '+take[1].trim());
+ if(!business)for(const d of details){if(d.codes.length)codeRows.push({label:d.codes.length>1?'Варианты кода':'Код сейфа',value:d.codes.join(' / ')});}
+ const facts=[],note=String(f.note||''),security=note.match(/Охрана:\s*([^.;]+)/i);
+ if(security)facts.push('Охрана: '+security[1].trim());
  const brief=business?note.replace(/(?:Охрана|Добыча):\s*[^.]+\.?/gi,'').trim():'';
  if(business&&/^(?:вход|войти|зайти|подойти|находится|расположен|ограбление кассиров)/i.test(brief))hints.unshift(brief);
  const safeBlock=(business?robberyBusinessSafeHtml(f):vrAccessCodes(codeRows))+([...new Set(hints)].length?'<div class="vr-robbery-hints">'+[...new Set(hints)].map((t,i)=>'<p class="where">'+(i===0?'<span class="vr-robbery-where-label">ГДЕ</span>':'')+esc(t)+'</p>').join('')+'</div>':'');
