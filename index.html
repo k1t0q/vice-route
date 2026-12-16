@@ -6295,4 +6295,19 @@ html body.atlas-view #filters .vr-filter-head{background:var(--panel,#17171d)!im
  html body.atlas-view #filters :is(.atlas-only-row,.atlas-secret-master){--vr-filter-count:43px;--vr-filter-solo:26px;--vr-filter-gap:3px}
 }
 </style>
+<style id="vr-gallery-and-compact-filter-20261216">
+html body .vr-photo-nav{gap:12px}
+html body .vr-photo-nav>button{appearance:none!important;-webkit-appearance:none!important;display:grid!important;place-items:center;box-sizing:border-box;width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;padding:0!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:50%!important;background:#303038!important;color:#fff!important;font-size:0!important;cursor:pointer;transition:background .15s,opacity .15s}
+html body .vr-photo-nav>button::before{content:"";width:8px;height:8px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(-135deg);margin-left:3px}
+html body .vr-photo-nav>button:last-child::before{transform:rotate(45deg);margin-left:0;margin-right:3px}
+html body .vr-photo-nav>button:disabled{opacity:.35!important;cursor:default}
+html body .vr-photo-nav>button:focus-visible{outline:2px solid var(--control-accent,#b9a2eb);outline-offset:2px}
+html body .vr-photo-nav>span{font-variant-numeric:tabular-nums;min-width:34px;text-align:center}
+html body.atlas-view #filters .atlas-secret-master{grid-template-columns:var(--vr-filter-icon) minmax(0,1fr) 16px var(--vr-filter-count) var(--vr-filter-solo) var(--vr-filter-check)!important;grid-template-areas:"symbol name expand total solo check"!important}
+html body.atlas-view #filters :is(.atlas-only-row,.atlas-secret-master){padding-block:0!important;min-height:32px!important}
+html body.atlas-view #filters :is(.atlas-only-row,.atlas-secret-master)>.atlas-category-option{padding-block:2px!important;min-height:32px!important}
+html body.atlas-view #filters :is(.atlas-only-row,.atlas-secret-master)>.atlas-only-button,html body.atlas-view #filters .atlas-secret-master>.atlas-secret-expand{height:32px!important;min-height:32px!important;max-height:32px!important}
+html body.atlas-view #filters .atlas-secret-master>.atlas-category-option:has(input[data-atlas-category="Характеристики"])>.atlas-filter-name{white-space:normal!important;overflow-wrap:anywhere!important}
+@media(prefers-reduced-motion:reduce){html body .vr-photo-nav>button{transition:none}}
+</style>
 </body></html>
