@@ -106,6 +106,19 @@ vm.runInContext("category=['Машины','Машины из контейнер�
 assert.equal(vm.runInContext('atlasRows().length',atlasScope),G.finds.filter(f=>f.catalogActive&&['Машины','Машины из контейнеров'].includes(f.catalogGroup)).length,'combined car/container filter must be a union');
 vm.runInContext("category=[]",atlasScope);assert.equal(vm.runInContext('atlasRows().length',atlasScope),0,'no checked categories must hide every marker');
 
+const robberyPoints=G.finds.filter(f=>f.robberyKind&&f.catalogActive),robberyKinds={bank:22,jewelry:20,pawn:15,store:87,payday:7};
+for(const [kind,n] of Object.entries(robberyKinds))assert.equal(robberyPoints.filter(f=>f.robberyKind===kind).length,n,kind+': robbery places incomplete');
+assert(robberyPoints.filter(f=>f.robberyKind==='safe').length>=175,'standalone safes missing');
+assert.equal(new Set(robberyPoints.map(f=>f.id)).size,robberyPoints.length);
+assert(robberyPoints.every(f=>f.catalogGroup==='Ограбления'&&Number.isFinite(f.catalogMap.x)&&Number.isFinite(f.catalogMap.y)&&f.robberySafes.every(x=>x.codes.every(v=>/^\d{3,8}$/.test(v)))));
+for(const [id,code] of [['smash-n-grab-027','1680'],['smash-n-grab-011','6815'],['smash-n-grab-007','0104']])assert.equal(robberyPoints.find(f=>f.sourceId===id)?.robberyStoryCode,code);
+vm.runInContext("category=['Ограбления'];atlasSalonSelection={}",atlasScope);assert.equal(vm.runInContext('atlasRows().length',atlasScope),robberyPoints.length);
+vm.runInContext("atlasSalonSelection={'Ограбления':['robbery-group:bank']}",atlasScope);assert.equal(vm.runInContext('atlasRows().length',atlasScope),22);
+vm.runInContext("atlasSalonSelection={};category=[]",atlasScope);
+const robberySave=C.cleanState({items:Object.fromEntries(robberyPoints.map(f=>[f.id,'done'])),missions:{}},G);assert(robberyPoints.every(f=>robberySave.items[f.id]==='done'),'robbery progress not preserved');
+console.log('Passed: robbery catalogue, coordinates, type filters, story codes, independent progress.');
+
+
 assert(!html.includes('src="data/clothing-map.js'),'clothing map must not be loaded');
 assert(!html.includes("['clothes','Одежда']"),'clothing catalog must not be visible');
 vm.runInContext("category=['Магазины одежды'];query='';findOnly='Все'",atlasScope);assert.equal(vm.runInContext('atlasRows().length',atlasScope),0,'removed clothing shops must not appear on map');
@@ -149,7 +162,7 @@ for(const [id,p] of Object.entries(placesContext.window.VICE_PLACE_MEDIA)){
 console.log('Passed: 10 additional local gameplay photographs with source captions.');
 
 const catalog=context.window.VICE_CATALOG;
-assert.equal(catalog.groups.length,12);for(const group of ['Мотоциклы','Воздушный транспорт','Водный транспорт','Велосипеды','Секреты и бонусы'])assert(catalog.groups.includes(group),group);
+assert.equal(catalog.groups.length,13);for(const group of ['Мотоциклы','Воздушный транспорт','Водный транспорт','Велосипеды','Секреты и бонусы','Ограбления'])assert(catalog.groups.includes(group),group);
 assert.equal(new Set(catalog.rows.map(r=>r.id)).size,catalog.rows.length,'duplicate collection IDs');
 assert(catalog.rows.length>=500,'expanded collection missing');
 assert(catalog.rows.every(r=>catalog.groups.includes(r.catalogGroup)),'unrequested category returned');
