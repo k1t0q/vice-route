@@ -8,6 +8,26 @@
       "summary": "Уточнено: Тайна острова Belpoint",
       "view": "secrets",
       "date": "2026-12-16",
+      "id": "auto-5f87f83c497e25df"
+    },
+    {
+      "kind": "map",
+      "title": "Изменения карты",
+      "summary": "Новых меток: 2",
+      "points": [
+        "secret-belpoint-cabin",
+        "secret-belpoint-phone"
+      ],
+      "view": "atlas",
+      "date": "2026-12-16",
+      "id": "auto-4617a150821a522e"
+    },
+    {
+      "kind": "secret",
+      "title": "Секреты и инструкции",
+      "summary": "Уточнено: Тайна острова Belpoint",
+      "view": "secrets",
+      "date": "2026-12-16",
       "id": "auto-21ae5a90f7385cf4"
     },
     {
@@ -4401,6 +4421,20 @@
         "y": 5567,
         "hash": "bb6d6a53d0f72f53"
       },
+      "secret-belpoint-cabin": {
+        "name": "Хижина Макса — Max Manhours Bro",
+        "group": "Секреты и бонусы",
+        "x": -8778,
+        "y": 507,
+        "hash": "edc9d978b0b4a9a3"
+      },
+      "secret-belpoint-phone": {
+        "name": "Телефон с видеозаписью — лагерь",
+        "group": "Секреты и бонусы",
+        "x": -8067,
+        "y": -435,
+        "hash": "fca9f95b9ae5e383"
+      },
       "secret-half-respirator-point": {
         "name": "Верстак за разноцветным домом",
         "group": "Секреты и бонусы",
@@ -4488,7 +4522,7 @@
       },
       "secret-belpoint-mystery": {
         "name": "Тайна острова Belpoint",
-        "hash": "34697911da362221"
+        "hash": "bee7b0cb188b3daf"
       },
       "secret-half-respirator": {
         "name": "Half Respirator — Black Paint Stained",
