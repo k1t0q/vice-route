@@ -17,7 +17,7 @@ for(const config of configurations){
   await page.route('https://**/*',r=>r.abort());
   await page.addInitScript(()=>{localStorage.setItem('vice-route-v1',JSON.stringify({items:{revolver:'done'},missions:{prologue:true},notes:{prologue:'Keep'},queue:[]}));});
   await page.goto(base+'#atlas',{waitUntil:'domcontentloaded'});
-  await page.locator('.vr-atlas-bottom-bar').waitFor({state:'visible',timeout:45000});
+  await page.locator('.atlas-viewport').waitFor({state:'visible',timeout:45000});
   await page.locator('#vr-startup').waitFor({state:'hidden',timeout:45000});
   const filterSnapshot=()=>page.evaluate(()=>JSON.stringify({cats:[...document.querySelectorAll('#filters [data-atlas-category]')].map(e=>[e.dataset.atlasCategory,e.checked,e.indeterminate]),salons:[...document.querySelectorAll('#filters [data-atlas-salon]')].map(e=>[e.dataset.atlasSalon,e.checked]),status:document.querySelector('#filters [data-find-status].selected')?.dataset.findStatus}));
   const before=await filterSnapshot();
@@ -42,11 +42,14 @@ for(const config of configurations){
    assert(await page.locator('.atlas-toolbox.is-open').count(),'tools remain open on fullscreen exit');
    await page.locator('[data-atlas-tools-toggle]').click();
   }
-  assert.equal(await page.locator('.vr-atlas-bottom-bar button:visible').count(),2,'two Atlas controls');
+  assert.equal(await page.locator('.vr-atlas-bottom-bar button:visible').count(),config.mobile?2:0,'mobile-only Atlas controls');
   assert.equal(await page.locator('[data-vr-regions],[data-vr-nearby],.vr-map-fullscreen,.vr-territory-labels,.vr-near-overlay,.vr-region-panel').count(),0,'removed map features absent');
   if(config.mobile)await page.locator('[data-vr-mobile-filters]').click();
   const quick=await page.locator('.vr-filter-quick').evaluate(el=>({width:el.getBoundingClientRect().width,head:el.parentElement.clientWidth,children:[...el.children].map(c=>c.getBoundingClientRect().width)}));
   assert(Math.abs(quick.children[0]-quick.children[1])<2&&Math.abs(quick.width-quick.head)<10,'equal full-width filter buttons');
+  assert.deepEqual(await page.locator('.vr-filter-group-name').allTextContents(),['Банды','Ограбления','Транспорт','Оружие','Внешность','Коллекции','Исследование']);
+  assert.equal(await page.locator('#atlas-group-robberies [data-atlas-salon]').count(),6,'six robbery subtypes');
+  assert.equal(await page.locator('#atlas-group-secrets [data-salon-category="Ограбления"]').count(),0,'robberies not nested under exploration');
   const group=page.locator('[data-atlas-group-toggle]').first(),initial=await group.getAttribute('aria-expanded');
   await group.click();assert.notEqual(await group.getAttribute('aria-expanded'),initial,'group toggles');
   await group.click();assert.equal(await group.getAttribute('aria-expanded'),initial,'group restores');

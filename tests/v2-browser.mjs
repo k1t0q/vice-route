@@ -9,10 +9,8 @@ try{
   await page.addInitScript(()=>{if(!localStorage.getItem('vice-route-v1'))localStorage.setItem('vice-route-v1',JSON.stringify({items:{rum:'done'},missions:{prologue:true},queue:[]}))});
   await page.goto(base+'#missions');await page.locator('#vr-startup').waitFor({state:'hidden',timeout:30000});
   await page.locator('#mission-status').selectOption('Все');assert(await page.locator('[data-mission="prologue"]').isChecked());
-  await page.locator('[data-mission-layout="list"]').click();assert(await page.locator('body.mission-list-view').count());
-  assert.equal(await page.locator('.tracker-card .tracker-thumb').first().isVisible(),false);
-  await page.locator('[data-mission-layout="cards"]').click();
-  assert(await page.locator('.tracker-card .tracker-thumb').first().isVisible());
+  assert.equal(await page.locator('[data-mission-layout]').count(),0,'removed layout switches must stay absent');
+  assert(await page.locator('.tracker-card .vr-secret-cover').first().isVisible(),'mission photo cards visible');
   if(mobile)await page.locator('#mobile-menu').click();
   await page.locator('#vr-global-open').click();await page.locator('#vr-global-query').fill('Пролог');
   await page.locator('[data-vr-global-result="mission:prologue"]').waitFor();
