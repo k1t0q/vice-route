@@ -1,0 +1,36 @@
+name: Watch localization media review
+on:
+  push:
+    branches: [watch-localization-review]
+    paths: ['data/watch-localization.json','scripts/apply-watch-localization.py','.github/workflows/watch-localization-review.yml']
+permissions:
+  contents: write
+concurrency:
+  group: watch-localization-review
+  cancel-in-progress: true
+jobs:
+  import-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install Pillow
+      - run: python scripts/apply-watch-localization.py
+      - run: node tests/validate.mjs
+      - run: node tests/progress-compat.mjs
+      - run: |
+          git config user.name "vice-route watch media"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/catalog.js assets/catalog/watches
+          if ! git diff --cached --quiet; then
+            git commit -m "Add 34 verified local watch reference renders"
+            git push origin HEAD:watch-localization-review
+          fi
