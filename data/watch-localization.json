@@ -1,0 +1,336 @@
+{
+  "source": "https://gtafits.com/ru/items/collectibles/watches",
+  "checked": "2026-12-18",
+  "models": {
+    "B&G Ark Royal Ashore (Белое золото и изумрудное паве)": {
+      "source": "https://gtafits.com/ru/items/b-and-g-ark-royal-ashore-white-gold-and-emerald-pave",
+      "url": "https://cdn.gtafits.com/gta6/items/renders-v2/256/5bee36d9.webp",
+      "path": "assets/catalog/watches/5bee36d9.webp"
+    },
+    "B&G Ark Royal Ashore (Белое золото и сапфировое паве)": {
+      "source": "https://gtafits.com/ru/items/b-and-g-ark-royal-ashore-white-gold-and-sapphire-pave",
+      "url": "https://cdn.gtafits.com/gta6/items/renders-v2/256/de00e343.webp",
+      "path": "assets/catalog/watches/de00e343.webp"
+    },
+    "B&G Ark Royal Ashore «Квант» (Титан и серый)": {
+      "source": "https://gtafits.com/ru/items/b-and-g-ark-royal-quantum-titanium-and-gray",
+      "url": "https://cdn.gtafits.com/gta6/items/renders-v2/256/d05adc09.webp",
+      "path": "assets/catalog/watches/d05adc09.webp"
+    },
+    "B&G Ark Royal Ashore «Квант» (Титан и синий)": {
+      "source": "https://gtafits.com/ru/items/b-and-g-ark-royal-quantum-titanium-and-blue",
+      "url": "https://cdn.gtafits.com/gta6/items/renders-v2/256/a7c2bd02.webp",
+      "path": "assets/catalog/watches/a7c2bd02.webp"
+    },
+    "B&G Ark Royal Ashore «Квант» (Титан и черный)": {
+      "source": "https://gtafits.com/ru/items/b-and-g-ark-royal-quantum-titanium-and-black",
+      "url": "https://cdn.gtafits.com/gta6/items/renders-v2/256/9287928c.webp",
+      "path": "assets/catalog/watches/9287928c.webp"
+    },
+    "B&G Ark Royal Ashore (Розовое золото и синий)": {
+      "source": "https://gtafits.com/ru/items/b-and-g-ark-royal-ashore-rose-gold-and-blue",
+      "url": "https://cdn.gtafits.com/gta6/items/renders-v2/256/617aea39.webp",
+      "path": "assets/catalog/watches/617aea39.webp"
+    },
+    "B&G Ark Royal Ashore (Розовое золото и черный)": {
+      "source": "https://gtafits.com/ru/items/b-and-g-ark-royal-ashore-rose-gold-and-black",
+      "url": "https://cdn.gtafits.com/gta6/items/renders-v2/256/4a5c93b6.webp",
+      "path": "assets/catalog/watches/4a5c93b6.webp"
+    },
+    "B&G Ark Royal Ashore (Стальной синий)": {
+      "source": "https://gtafits.com/ru/items/b-and-g-ark-royal-ashore-steel-blue",
+      "url": "https://cdn.gtafits.com/gta6/items/renders-v2/256/484bb7db.webp",
+      "path": "assets/catalog/watches/484bb7db.webp"
+    },
+    "B&G Ark Royal Ashore «Хронограф» (Платина и белый)": {
+      "source": "https://gtafits.com/ru/items/b-and-g-ark-royal-ashore-chrono-platinum-and-white",
+      "url": "https://cdn.gtafits.com/gta6/items/renders-v2/256/98d147cd.webp",
+      "path": "assets/catalog/watches/98d147cd.webp"
+    },
+    "B&G Ark Royal Ashore «Хронограф» (Платина и синий)": {
+      "source": "https://gtafits.com/ru/items/b-and-g-ark-royal-ashore-chrono-platinum-and-blue",
+      "url": "https://cdn.gtafits.com/gta6/items/renders-v2/256/7b0f8c4a.webp",
+      "path": "assets/catalog/watches/7b0f8c4a.webp"
+    },
+    "B&G Ark Royal Ashore «Хронограф» (Розовое золото и синий)": {
+      "source": "https://gtafits.com/ru/items/b-and-g-ark-royal-ashore-chrono-rose-gold-and-blue",
+      "url": "https://cdn.gtafits.com/gta6/items/renders-v2/256/89072839.webp",
+      "path": "assets/catalog/watches/89072839.webp"
+    },
+    "B&G Ark Royal Ashore (Черная керамика)": {
+      "source": "https://gtafits.com/ru/items/b-and-g-ark-royal-ashore-black-ceramic",
+      "url": "https://cdn.gtafits.com/gta6/items/renders-v2/256/ddaa75d6.webp",
+      "path": "assets/catalog/watches/ddaa75d6.webp"
+    },
+    "Crowex Ambassador Sprunk (Белое золото и зеленый)": {
+      "source": "https://gtafits.com/ru/items/crowex-ambassador-sprunk-white-gold-and-green",
+      "url": "https://cdn.gtafits.com/gta6/items/renders-v2/256/c4b12183.webp",
+      "path": "assets/catalog/watches/c4b12183.webp"
+    },
+    "Crowex Ambassador «Завтрак» (Платиновый и льдисто-синий)": {
+      "source": "https://gtafits.com/ru/items/crowex-ambassador-breakfast-platinum-and-icy-blue",
+      "url": "https://cdn.gtafits.com/gta6/items/renders-v2/256/fe46ac8e.webp",
+      "path": "assets/catalog/watches/fe46ac8e.webp"
+    },
+    "Crowex Ambassador (Золотистый и белый)": {
+      "source": "https://gtafits.com/ru/items/crowex-ambassador-gold-and-white",
+      "url": "https://cdn.gtafits.com/gta6/items/renders-v2/256/7df8abe8.webp",
+      "path": "assets/catalog/watches/7df8abe8.webp"
+    },
+    "Crowex Ambassador (Золото с бриллиантами)": {
+      "source": "https://gtafits.com/ru/items/crowex-ambassador-gold-and-diamond",
+      "url": "https://cdn.gtafits.com/gta6/items/renders-v2/256/d9bfe381.webp",
+      "path": "assets/catalog/watches/d9bfe381.webp"
+    },
+    "Crowex Ambassador (Платина и алмазы)": {
+      "source": "https://gtafits.com/ru/items/crowex-ambassador-platinum-and-diamond",
+      "url": "https://cdn.gtafits.com/gta6/items/renders-v2/256/d683c528.webp",
+      "path": "assets/catalog/watches/d683c528.webp"
+    },
+    "Crowex Ambassador (Розовое золото и бирюзовый камень)": {
+      "source": "https://gtafits.com/ru/items/crowex-ambassador-rose-gold-and-turquoise-stone",
+      "url": "https://cdn.gtafits.com/gta6/items/renders-v2/256/0f864f0d.webp",
+      "path": "assets/catalog/watches/0f864f0d.webp"
+    },
+    "Crowex Octane «Калейдоскоп» (Золото и сапфир)": {
+      "source": "https://gtafits.com/ru/items/crowex-octane-kaleidoscope-gold-and-sapphire",
+      "url": "https://cdn.gtafits.com/gta6/items/renders-v2/256/a01e4c13.webp",
+      "path": "assets/catalog/watches/a01e4c13.webp"
+    },
+    "Crowex Octane «Косатка» (Сталь и черный)": {
+      "source": "https://gtafits.com/ru/items/crowex-octane-orca-steel-and-black",
+      "url": "https://cdn.gtafits.com/gta6/items/renders-v2/256/4fe62ba4.webp",
+      "path": "assets/catalog/watches/4fe62ba4.webp"
+    },
+    "Crowex Octane «Мидас» (Золото с бриллиантами)": {
+      "source": "https://gtafits.com/ru/items/crowex-octane-midas-gold-and-diamond",
+      "url": "https://cdn.gtafits.com/gta6/items/renders-v2/256/1ccf08bd.webp",
+      "path": "assets/catalog/watches/1ccf08bd.webp"
+    },
+    "Crowex Octane «Плутос» (Платиновый и льдисто-синий)": {
+      "source": "https://gtafits.com/ru/items/crowex-octane-plutus-platinum-and-icy-blue",
+      "url": "https://cdn.gtafits.com/gta6/items/renders-v2/256/2c012721.webp",
+      "path": "assets/catalog/watches/2c012721.webp"
+    },
+    "Crowex Octane «Элита» (Золотистый и черный)": {
+      "source": "https://gtafits.com/ru/items/crowex-octane-elite-gold-and-black",
+      "url": "https://cdn.gtafits.com/gta6/items/renders-v2/256/147077f4.webp",
+      "path": "assets/catalog/watches/147077f4.webp"
+    },
+    "Crowex Submerge (Желтое золото и зеленый)": {
+      "source": "https://gtafits.com/ru/items/crowex-submerge-yellow-gold-and-green",
+      "url": "https://cdn.gtafits.com/gta6/items/renders-v2/256/1dbc24ac.webp",
+      "path": "assets/catalog/watches/1dbc24ac.webp"
+    },
+    "Crowex Submerge «Крысоморд» (Сталь и черный)": {
+      "source": "https://gtafits.com/ru/items/crowex-submerge-ratface-steel-and-black",
+      "url": "https://cdn.gtafits.com/gta6/items/renders-v2/256/96bcbc6a.webp",
+      "path": "assets/catalog/watches/96bcbc6a.webp"
+    },
+    "Novak Laurent Haute Grandeur (Желтое золото и опаловый белый)": {
+      "source": "https://gtafits.com/ru/items/novak-laurent-haute-grandeur-yellow-gold-and-opaline-white",
+      "url": "https://cdn.gtafits.com/gta6/items/renders-v2/256/3c90732c.webp",
+      "path": "assets/catalog/watches/3c90732c.webp"
+    },
+    "Novak Laurent Haute Grandeur (Платина и зеленая глазурь)": {
+      "source": "https://gtafits.com/ru/items/novak-laurent-haute-grandeur-platinum-and-lacquered-green",
+      "url": "https://cdn.gtafits.com/gta6/items/renders-v2/256/2dabd563.webp",
+      "path": "assets/catalog/watches/2dabd563.webp"
+    },
+    "Novak Laurent Haute Grandeur (Платина и красная глазурь)": {
+      "source": "https://gtafits.com/ru/items/novak-laurent-haute-grandeur-platinum-and-lacquered-red",
+      "url": "https://cdn.gtafits.com/gta6/items/renders-v2/256/1faa9401.webp",
+      "path": "assets/catalog/watches/1faa9401.webp"
+    },
+    "Novak Laurent Haute Grandeur (Платина и синяя глазурь)": {
+      "source": "https://gtafits.com/ru/items/novak-laurent-haute-grandeur-platinum-and-lacquered-blue",
+      "url": "https://cdn.gtafits.com/gta6/items/renders-v2/256/e04d3aa7.webp",
+      "path": "assets/catalog/watches/e04d3aa7.webp"
+    },
+    "Novak Laurent «Алказар» (Сталь и опаловый оранжевый)": {
+      "source": "https://gtafits.com/ru/items/novak-laurent-alcazar-steel-and-opaline-salmon",
+      "url": "https://cdn.gtafits.com/gta6/items/renders-v2/256/b0319c82.webp",
+      "path": "assets/catalog/watches/b0319c82.webp"
+    },
+    "Novak Laurent «Аргонавт» (Платина и алмазы)": {
+      "source": "https://gtafits.com/ru/items/novak-laurent-argonaut-platinum-and-diamond",
+      "url": "https://cdn.gtafits.com/gta6/items/renders-v2/256/2d4cf867.webp",
+      "path": "assets/catalog/watches/2d4cf867.webp"
+    },
+    "Novak Laurent «Аргонавт» (Платина и сапфир)": {
+      "source": "https://gtafits.com/ru/items/novak-laurent-argonaut-platinum-and-sapphire",
+      "url": "https://cdn.gtafits.com/gta6/items/renders-v2/256/6f88a32d.webp",
+      "path": "assets/catalog/watches/6f88a32d.webp"
+    },
+    "Novak Laurent «Аргонавт» (Розовое золото и синий)": {
+      "source": "https://gtafits.com/ru/items/novak-laurent-argonaut-rose-gold-and-blue",
+      "url": "https://cdn.gtafits.com/gta6/items/renders-v2/256/c1bec798.webp",
+      "path": "assets/catalog/watches/c1bec798.webp"
+    },
+    "Novak Laurent «Аргонавт» (Стальной и серый)": {
+      "source": "https://gtafits.com/ru/items/novak-laurent-argonaut-steel-and-gray",
+      "url": "https://cdn.gtafits.com/gta6/items/renders-v2/256/4314ca46.webp",
+      "path": "assets/catalog/watches/4314ca46.webp"
+    }
+  },
+  "entries": {
+    "watch-argonaut-haute": {
+      "nameRu": "Novak Laurent «Аргонавт» (Платина и сапфир)",
+      "nameEn": "Novak Laurent Argonaut (Haute Fantaisie)"
+    },
+    "watch-croc": {
+      "nameRu": "B&G Ark Royal Ashore (Белое золото и изумрудное паве)",
+      "nameEn": "B&G Ark Royal Ashore «Croc-O-Dial» (Seafoam)"
+    },
+    "watch-sprunk": {
+      "nameRu": "Crowex Ambassador Sprunk (Белое золото и зеленый)",
+      "nameEn": "Crowex Ambassador «Sprunk»"
+    },
+    "watch-titanic": {
+      "nameRu": "B&G Ark Royal Ashore (Розовое золото и черный)",
+      "nameEn": "B&G Ark Royal Ashore «Titanic» (Black Rose)"
+    },
+    "orca-watch": {
+      "nameRu": "Crowex Octane «Косатка» (Сталь и черный)",
+      "nameEn": "Crowex Octane «Orca»"
+    },
+    "vr-watch": {
+      "nameRu": "B&G Ark Royal Ashore «Квант» (Титан и серый)",
+      "nameEn": "B&G Ark Royal Quantum (Red)"
+    },
+    "breakfast-watch": {
+      "nameRu": "Crowex Ambassador «Завтрак» (Платиновый и льдисто-синий)",
+      "nameEn": "Crowex Ambassador «Breakfast»"
+    },
+    "watch-argonaut-steel": {
+      "nameRu": "Novak Laurent «Аргонавт» (Стальной и серый)",
+      "nameEn": "Novak Laurent Argonaut (Steel)"
+    },
+    "rainbow": {
+      "nameRu": "Crowex Octane «Калейдоскоп» (Золото и сапфир)",
+      "nameEn": "Crowex Octane «Kaleidoscope»"
+    },
+    "watch-alcazar": {
+      "nameRu": "Novak Laurent «Алказар» (Сталь и опаловый оранжевый)",
+      "nameEn": "Novak Laurent Alcazar (Steel & Opaline Salmon)"
+    },
+    "watch-chrono-rose": {
+      "nameRu": "B&G Ark Royal Ashore «Хронограф» (Розовое золото и синий)",
+      "nameEn": "B&G Ark Royal Ashore Chronograph (Rose)"
+    },
+    "watch-ambassador-diamond-gold": {
+      "nameRu": "Crowex Ambassador (Золото с бриллиантами)",
+      "nameEn": "Crowex Ambassador (Diamonds & Gold)"
+    },
+    "catalog-luxury-watch-014": {
+      "nameRu": "B&G Ark Royal Ashore «Квант» (Титан и серый)",
+      "nameEn": "B&G Ark Royal Quantum (VR gamer's safe)"
+    },
+    "catalog-luxury-watch-016": {
+      "nameRu": "B&G Ark Royal Ashore «Хронограф» (Платина и синий)",
+      "nameEn": "B&G Ark Royal Ashore (Mariana)"
+    },
+    "watch-midas": {
+      "nameRu": "Crowex Octane «Мидас» (Золото с бриллиантами)",
+      "nameEn": "Crowex Octane «Midas» (Diamonds & Gold)"
+    },
+    "watch-haute-white": {
+      "nameRu": "Novak Laurent Haute Grandeur (Желтое золото и опаловый белый)",
+      "nameEn": "Novak Laurent Haute Grandeur (Yellow Gold & Opaline White)"
+    },
+    "elite": {
+      "nameRu": "Crowex Octane «Элита» (Золотистый и черный)",
+      "nameEn": "Crowex Octane «Elite» (Gold)"
+    },
+    "watch-ambassador-rose": {
+      "nameRu": "Crowex Ambassador (Розовое золото и бирюзовый камень)",
+      "nameEn": "Crowex Ambassador (Rose Gold)"
+    },
+    "watch-quantum-black": {
+      "nameRu": "B&G Ark Royal Ashore «Квант» (Титан и черный)",
+      "nameEn": "B&G Ark Royal Quantum (Black)"
+    },
+    "watch-quantum-navy": {
+      "nameRu": "B&G Ark Royal Ashore «Квант» (Титан и синий)",
+      "nameEn": "B&G Ark Royal Quantum (Navy)"
+    },
+    "watch-argonaut-rose": {
+      "nameRu": "Novak Laurent «Аргонавт» (Розовое золото и синий)",
+      "nameEn": "Novak Laurent Argonaut (Rose Gold)"
+    },
+    "watch-ambassador-diamond-platinum": {
+      "nameRu": "Crowex Ambassador (Платина и алмазы)",
+      "nameEn": "Crowex Ambassador (Diamonds & Platinum)"
+    },
+    "catalog-luxury-watch-028": {
+      "nameRu": "B&G Ark Royal Ashore «Квант» (Титан и серый)",
+      "nameEn": "B&G Ark Royal (VR gamer's safe)"
+    },
+    "watch-ambassador-gold": {
+      "nameRu": "Crowex Ambassador (Золотистый и белый)",
+      "nameEn": "Crowex Ambassador (Gold)"
+    },
+    "dog-watch": {
+      "nameRu": "B&G Ark Royal Ashore «Хронограф» (Платина и белый)",
+      "nameEn": "B&G Ark Royal Ashore Chronograph «Charlie» (Ocean Fog / Silver)"
+    },
+    "watch-battleship": {
+      "nameRu": "B&G Ark Royal Ashore (Черная керамика)",
+      "nameEn": "B&G Ark Royal Ashore (Black Ceramic / Commodore Battleship)"
+    },
+    "watch-argonaut-bijoux": {
+      "nameRu": "Novak Laurent «Аргонавт» (Платина и алмазы)",
+      "nameEn": "Novak Laurent Argonaut (Bijoux Fantaisie)"
+    },
+    "watch-haute-green": {
+      "nameRu": "Novak Laurent Haute Grandeur (Платина и зеленая глазурь)",
+      "nameEn": "Novak Laurent Haute Grandeur (Platinum & Lacquered Green)"
+    },
+    "watch-plutus": {
+      "nameRu": "Crowex Octane «Плутос» (Платиновый и льдисто-синий)",
+      "nameEn": "Crowex Octane «Plutus» (Platinum)"
+    },
+    "watch-ashore-navy": {
+      "nameRu": "B&G Ark Royal Ashore (Стальной синий)",
+      "nameEn": "B&G Ark Royal Ashore (Navy)"
+    },
+    "ratface-watch": {
+      "nameRu": "Crowex Submerge «Крысоморд» (Сталь и черный)",
+      "nameEn": "Crowex Submerge «Ratface»"
+    },
+    "robot-watch": {
+      "nameRu": "Crowex Submerge (Желтое золото и зеленый)",
+      "nameEn": "Crowex Submerge (Yellow Gold & Green)"
+    },
+    "watch-ashore-rose": {
+      "nameRu": "B&G Ark Royal Ashore (Розовое золото и синий)",
+      "nameEn": "B&G Ark Royal Ashore (Rose)"
+    },
+    "watch-crystal": {
+      "nameRu": "B&G Ark Royal Ashore (Белое золото и сапфировое паве)",
+      "nameEn": "B&G Ark Royal Ashore «Crystal Meth» (Crystal Seas)"
+    },
+    "watch-haute-blue": {
+      "nameRu": "Novak Laurent Haute Grandeur (Платина и синяя глазурь)",
+      "nameEn": "Novak Laurent Haute Grandeur (Platinum & Lacquered Blue)"
+    },
+    "catalog-luxury-watch-043": {
+      "nameRu": "B&G Ark Royal Ashore «Хронограф» (Платина и белый)",
+      "nameEn": "B&G Ark Royal Ashore (Silver, dog on the beach, south)"
+    },
+    "watch-ashore-navy-chrono": {
+      "nameRu": "B&G Ark Royal Ashore «Хронограф» (Платина и синий)",
+      "nameEn": "B&G Ark Royal Ashore Chronograph (Navy)"
+    },
+    "watch-gene": {
+      "nameRu": "Novak Laurent Haute Grandeur (Платина и красная глазурь)",
+      "nameEn": "Novak Laurent Haute Grandeur (Platinum & Lacquered Red)"
+    }
+  },
+  "aliases": {
+    "catalog-luxury-watch-014": "vr-watch",
+    "catalog-luxury-watch-028": "vr-watch",
+    "catalog-luxury-watch-043": "dog-watch",
+    "catalog-luxury-watch-016": "watch-ashore-navy-chrono"
+  }
+}
