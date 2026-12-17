@@ -1,0 +1,71 @@
+name: Test 1024px raster compatibility locally
+on:
+  push:
+    branches: ['research/gtamap-satellite-20261217']
+    paths: ['.github/workflows/gtamap-raster-fixture.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  raster-fixture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Test VICE ROUTE vendored MapLibre with synthetic 1024px raster
+        run: |
+          node --input-type=module <<'JS'
+          import { chromium } from 'playwright';
+          import { createServer } from 'node:http';
+          import { readFile } from 'node:fs/promises';
+          import assert from 'node:assert/strict';
+          const server=createServer(async(req,res)=>{
+            try{
+              const p=new URL(req.url,'http://localhost').pathname;
+              if(p==='/'){res.setHeader('content-type','text/html');res.end('<html><body style="margin:0"><div id="map" style="width:100vw;height:100vh"></div></body></html>');return}
+              if(!p.startsWith('/assets/vendor/maplibre/')||p.includes('..')){res.writeHead(404).end();return}
+              res.setHeader('content-type','text/javascript');res.end(await readFile('.'+p));
+            }catch{res.writeHead(404).end()}
+          });
+          await new Promise(r=>server.listen(0,'127.0.0.1',r));
+          const browser=await chromium.launch({args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+          try{
+            for(const profile of [{name:'desktop',width:1200,height:800,dpr:1},{name:'mobile',width:390,height:844,dpr:3}]){
+              const page=await browser.newPage({viewport:{width:profile.width,height:profile.height},deviceScaleFactor:profile.dpr});
+              await page.goto('http://127.0.0.1:'+server.address().port);
+              const result=await page.evaluate(async()=>{
+                const M=await import('/assets/vendor/maplibre/maplibre-gl.mjs');
+                M.setWorkerUrl(location.origin+'/assets/vendor/maplibre/maplibre-gl-worker.mjs');
+                const center=[(16384-5714)/32768*360-180,Math.atan(Math.sinh(Math.PI*(1-2*(16384-3003)/32768)))*180/Math.PI];
+                const canvas=document.createElement('canvas');canvas.width=canvas.height=1024;
+                const ctx=canvas.getContext('2d');ctx.fillStyle='#386f82';ctx.fillRect(0,0,1024,1024);ctx.strokeStyle='#fff';ctx.lineWidth=6;
+                for(let i=0;i<1024;i+=64){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i,1024);ctx.moveTo(0,i);ctx.lineTo(1024,i);ctx.stroke()}
+                const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));
+                const out=[];
+                for(const tileSize of [1024,512,256]){
+                  const requests=[];
+                  const errors=[];
+                  const protocol='fixture'+tileSize;
+                  M.addProtocol(protocol,async p=>{requests.push(p.url);return {data:await createImageBitmap(blob)}});
+                  const map=new M.Map({container:'map',center,zoom:9,minZoom:0,maxZoom:9,renderWorldCopies:false,attributionControl:false,fadeDuration:0,style:{version:8,sources:{sat:{type:'raster',tiles:[protocol+'://{z}/{x}/{y}'],tileSize,minzoom:0,maxzoom:9}},layers:[{id:'sat',type:'raster',source:'sat'}]}});
+                  map.on('error',e=>errors.push(String(e.error||e)));
+                  await new Promise((resolve,reject)=>{const timeout=setTimeout(()=>reject(Error('Fixture idle timeout: '+tileSize)),12000);map.once('idle',()=>{clearTimeout(timeout);resolve()})});
+                  const p=map.project(center);const c=map.getCanvas();
+                  out.push({tileSize,requests,errors,centerError:Math.hypot(p.x-c.clientWidth/2,p.y-c.clientHeight/2),loaded:map.isSourceLoaded('sat')});
+                  map.remove();M.removeProtocol(protocol);
+                }
+                return out;
+              });
+              console.log('RASTER_FIXTURE_RESULT',profile.name,JSON.stringify(result));
+              const native=result.find(x=>x.tileSize===512);
+              assert(native.loaded&&native.centerError<1&&native.errors.length===0);
+              assert(native.requests.some(u=>u.includes('://9/166/209')),'expected central level-9 tile');
+              await page.close();
+            }
+          }finally{await browser.close();server.close()}
+          JS
