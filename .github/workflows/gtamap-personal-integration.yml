@@ -1,7 +1,7 @@
 name: Verify website Satellite opt-in
 on:
   push:
-    branches: ['fix/satellite-remember-and-credit-20261217', 'fix/hybrid-map-cache-20261217', 'fix/satellite-credit-compact-20261217']
+    branches: ['fix/satellite-remember-and-credit-20261217', 'fix/hybrid-map-cache-20261217', 'fix/satellite-credit-compact-20261217', 'fix/satellite-progress-20261217']
     paths: ['.github/workflows/gtamap-personal-integration.yml','assets/atlas-webgl.js','index.html']
   workflow_dispatch:
 permissions:
@@ -38,6 +38,7 @@ jobs:
                 const url=route.request().url();
                 if(url.startsWith('https://tiles.gtamap.io/gta6/satellite-r2/')){
                   requests.push(url);
+                  await new Promise(resolve=>setTimeout(resolve,150));
                   if(deny){await route.fulfill({status:503,headers:{'access-control-allow-origin':'*'},body:'fixture unavailable'});return}
                   await route.fulfill({status:200,contentType:'image/png',headers:{'access-control-allow-origin':'*','cache-control':'public, max-age=3600'},body:Buffer.from(fixture,'base64')});return;
                 }
@@ -52,11 +53,12 @@ jobs:
               assert.equal(requests.length,0);
               await button.click();
               await page.waitForFunction(()=>document.querySelector('[data-atlas-map-style]')?.getAttribute('aria-pressed')==='true');
-              try{await page.waitForFunction(()=>document.querySelector('.atlas-satellite-status')?.textContent.includes('готово'),{},{timeout:20000})}catch(e){console.log('READY_TIMEOUT_DIAGNOSTIC',JSON.stringify({requests,errors,status:await page.locator('.atlas-satellite-status').allTextContents()}));throw e}
+              await page.waitForFunction(()=>/Satellite · (?:[0-9]|[1-9][0-9])%$/.test(document.querySelector('.atlas-satellite-status')?.textContent||''));
+              try{await page.waitForFunction(()=>document.querySelector('.atlas-satellite-status')?.textContent.includes('100%'),{},{timeout:20000})}catch(e){console.log('READY_TIMEOUT_DIAGNOSTIC',JSON.stringify({requests,errors,status:await page.locator('.atlas-satellite-status').allTextContents()}));throw e}
               console.log('SATELLITE_DIAGNOSTIC',JSON.stringify({profile:profile.name,requests,errors,url:page.url(),renderer:await page.locator('.atlas-viewport').getAttribute('data-renderer'),attribution:await page.locator('.maplibregl-ctrl-attrib').count()}));
               assert(requests.length>0,'preview did not request satellite tiles');
               assert.equal(await count(),before,'pin elements changed');
-              assert.equal(await page.locator('.atlas-satellite-status').innerText(),'Satellite · готово');
+              assert.equal(await page.locator('.atlas-satellite-status').innerText(),'Satellite · 100%');
               assert.equal(await page.locator('.atlas-caption .atlas-satellite-status').count(),1);
               assert.equal(await page.evaluate(()=>localStorage.getItem('vice-route-map-style')),'aerial');
               assert.equal(await page.locator('.atlas-satellite-credit').count(),1);
@@ -82,7 +84,7 @@ jobs:
               await page.waitForSelector('.atlas-viewport[data-renderer="webgl"]',{timeout:45000});
               const beforeCachedReload=requests.length;
               await button.click();
-              await page.waitForFunction(()=>document.querySelector('.atlas-satellite-status')?.textContent.includes('готово'),{},{timeout:20000});
+              await page.waitForFunction(()=>document.querySelector('.atlas-satellite-status')?.textContent.includes('100%'),{},{timeout:20000});
               const cachedReloadRequests=requests.length-beforeCachedReload;
               assert(cachedReloadRequests<firstRequests,'cache did not reduce requests');
               await button.click();
