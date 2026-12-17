@@ -2548,7 +2548,7 @@ function appearanceChoices(){
  return `<div class="appearance-switch appearance-identity"><span class="appearance-active-name">${name}</span><div class="appearance-identity-actions"><button type="button" class="appearance-nav-home" data-appearance-home aria-label="Выбор персонажа" title="Выбор персонажа">${gridIcon}<span>Все герои</span></button><button type="button" class="appearance-nav-other" data-appearance-hero="${other}" ${appearanceBusy?'disabled':''}>${appearanceHero==='lucia'?arrow('left'):''}<span>${otherName}</span>${appearanceHero==='jason'?arrow('right'):''}</button></div></div>`;
 }
 function appearanceShell(controls,content){
- if(appearanceCompact&&!appearanceMobileMode.matches)return `<div class="appearance-workspace vr-appearance-direct ${appearanceHero}"><div class="appearance-tabs"><div class="vr-appearance-heading"><h2>Внешность</h2></div><div class="vr-appearance-heroes" role="group" aria-label="Персонаж">${[['jason','Джейсон'],['lucia','Люсия']].map(([id,name])=>`<button type="button" data-appearance-hero="${id}" aria-pressed="${id===appearanceHero}"><img src="${appearanceMedia+id+'.webp'}" alt="" decoding="async"><span>${name}</span>${id===appearanceHero?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>':''}</button>`).join('')}</div></div><section class="appearance-catalog" aria-label="Каталог внешности"><div class="appearance-catalog-controls">${controls}</div><div class="appearance-catalog-scroll" tabindex="0" aria-label="Каталог внешности">${content}</div></section></div>`;
+ if(appearanceCompact&&!appearanceMobileMode.matches)return `<div class="appearance-workspace vr-appearance-direct ${appearanceHero}"><div class="appearance-tabs"><div class="vr-appearance-heading"><h2>Внешность</h2></div><div class="vr-appearance-heroes" role="group" aria-label="Персонаж">${[['jason','Джейсон'],['lucia','Люсия']].map(([id,name])=>`<button type="button" data-appearance-hero="${id}" aria-pressed="${id===appearanceHero}"><span class="vr-appearance-portrait" aria-hidden="true"></span><span>${name}</span>${id===appearanceHero?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>':''}</button>`).join('')}</div></div><section class="appearance-catalog" aria-label="Каталог внешности"><div class="appearance-catalog-controls">${controls}</div><div class="appearance-catalog-scroll" tabindex="0" aria-label="Каталог внешности">${content}</div></section></div>`;
  if(appearanceMobileMode.matches)return `<div class="appearance-workspace appearance-mobile-list ${appearanceHero}"><div class="appearance-tabs"><div class="appearance-mobile-heroes" role="group" aria-label="Персонаж">${[['jason','Джейсон'],['lucia','Люсия']].map(([id,name])=>`<button type="button" data-appearance-hero="${id}" aria-pressed="${id===appearanceHero}">${name}</button>`).join('')}</div></div><section class="appearance-catalog" aria-label="Каталог внешности"><div class="appearance-catalog-controls">${controls}</div><div class="appearance-catalog-scroll" tabindex="0" aria-label="Каталог внешности">${content}</div></section></div>`;
  return `<div class="appearance-workspace ${appearanceHero}${appearanceIntro?' is-intro':''}${appearanceCleanReady?' has-clean-media':''}"><div class="appearance-tabs">${appearanceChoices()}</div>${appearanceHeroSelector()}<section class="appearance-catalog" ${appearanceIntro?'inert':''} aria-label="Каталог внешности"><div class="appearance-catalog-controls">${controls}</div><div class="appearance-catalog-scroll" tabindex="0" aria-label="Каталог внешности">${content}</div></section></div>`;
 }
@@ -2695,7 +2695,7 @@ function renderTattoos(){
  const section=appearanceSegments(sections,'data-style-section',styleSection,'Вид внешности','vr-appearance-sections');
  const mode=appearanceSegments([['catalog','Каталог'],['salons','По салонам']],'data-appearance-mode',appearanceMode,'Вид каталога','vr-appearance-modes');
  const mapButton=`<button type="button" class="open appearance-map-button vr-appearance-map-icon" ${styleSection==='hair'?'data-hair-map':'data-tattoo-map'} aria-label="Салоны на карте" title="Салоны на карте">${vrAppearancePin}</button>`;
- const heading=section+`<div class="appearance-menu-row vr-appearance-nav">${mode}</div>`;
+ const heading=(appearanceCompact&&!appearanceMobileMode.matches)?`<div class="vr-appearance-tabbar">${section}<div class="appearance-menu-row vr-appearance-nav">${mode}</div></div>`:section+`<div class="appearance-menu-row vr-appearance-nav">${mode}</div>`;
  if(appearanceMode==='salons'){const salons=G.finds.filter(f=>f.cat===(styleSection==='hair'?'Салоны красоты':'Тату-салоны')&&[f.name,f.nameRu,f.nameEn,f.region].join(' ').toLowerCase().includes(appearanceQuery.trim().toLowerCase()));return appearanceShell(heading+`<div class="appearance-filter-row vr-appearance-filters vr-salon-filters">${appearanceSearchHtml()}${mapButton}</div>`,`<div class="find-grid beauty-salon-grid">${salons.map(styleSection==='hair'?hairSalonCard:tattooSalonTile).join('')||empty()}</div>`)}
  const categories=zones;
  const zoneLabel=appearanceZone==='Все'?(styleSection==='tattoos'?'Зона тела':'Категория'):tattooZoneName(appearanceZone);
@@ -6516,5 +6516,33 @@ body.appearance-view #content .vr-appearance-direct .vr-appearance-filters>.appe
 }
 @media(min-width:1050px){body.appearance-view #content .vr-appearance-direct .appearance-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
 @media(min-width:1400px){body.appearance-view #content .vr-appearance-direct .appearance-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}body.appearance-view #content .vr-appearance-direct .beauty-salon-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+</style>
+<style id="vr-appearance-direct-polish">
+@media(min-width:761px){
+body.appearance-view #content .appearance-workspace.vr-appearance-direct{gap:9px!important}
+body.appearance-view #content .vr-appearance-direct .vr-appearance-heading h2{margin-bottom:10px}
+body.appearance-view #content .vr-appearance-direct .vr-appearance-heroes{grid-template-columns:repeat(2,minmax(0,240px));gap:10px;justify-content:start}
+body.appearance-view #content .vr-appearance-direct .vr-appearance-heroes button{height:64px!important;gap:12px!important;font-size:15px!important;padding:5px 12px 5px 5px!important}
+body.appearance-view #content .vr-appearance-portrait{display:block;width:52px;height:52px;flex:0 0 52px;border-radius:8px;background-size:195% auto;background-repeat:no-repeat;background-color:#5d416b}
+body.appearance-view #content [data-appearance-hero="jason"]>.vr-appearance-portrait{background-image:url("assets/appearance/jason-hd.jpg");background-position:63% 0}
+body.appearance-view #content [data-appearance-hero="lucia"]>.vr-appearance-portrait{background-image:url("assets/appearance/lucia-hd.jpg");background-position:42% 0}
+body.appearance-view #content .vr-appearance-direct .vr-appearance-tabbar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;border-bottom:1px solid var(--line);margin:0 0 9px;padding:0 0 5px}
+body.appearance-view #content .vr-appearance-direct .vr-appearance-tabbar>.vr-appearance-sections{flex:1 1 auto;min-width:0;border-bottom:0;margin:0!important;gap:28px!important}
+body.appearance-view #content .vr-appearance-direct .vr-appearance-tabbar .vr-appearance-sections>button{font-size:15px!important;min-height:42px}
+body.appearance-view #content .vr-appearance-direct .vr-appearance-tabbar>.vr-appearance-nav{flex:0 1 270px;width:270px!important;margin:0!important}
+body.appearance-view #content .vr-appearance-direct .vr-appearance-tabbar .vr-appearance-modes{flex:1 1 auto!important;width:100%!important}
+body.appearance-view #content .vr-appearance-direct .appearance-catalog-controls>.vr-appearance-filters{justify-content:flex-start!important;gap:8px!important;margin-bottom:12px!important}
+body.appearance-view #content .vr-appearance-direct .vr-appearance-filters>.appearance-local-search{flex:0 1 480px!important;max-width:480px!important}
+body.appearance-view #content .vr-appearance-direct .vr-appearance-filters>.appearance-picker{flex:0 1 240px!important;max-width:240px!important}
+body.appearance-view #content .vr-appearance-direct .appearance-grid{grid-auto-rows:auto!important}
+body.appearance-view #content .vr-appearance-direct .appearance-item-info{gap:3px!important;padding:8px!important}
+body.appearance-view #content .vr-appearance-direct .appearance-item-info h3{min-height:0!important}
+body.appearance-view #content .vr-appearance-direct .appearance-item-info>small{min-height:0!important}
+body.appearance-view #content .vr-appearance-direct .appearance-item-info .appearance-meta{min-height:18px!important;margin:4px 0 0!important;padding:0!important}
+body.appearance-view #content .vr-appearance-direct .appearance-item-info>.open{margin-top:auto!important}
+body.appearance-view #content .vr-appearance-direct .appearance-photo>.appearance-heart{width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;max-width:36px!important;max-height:36px!important}
+body.appearance-view #content .vr-appearance-direct .appearance-photo>.appearance-heart svg{width:20px!important;height:20px!important}
+}
+@media(min-width:761px) and (max-width:1000px){body.appearance-view #content .vr-appearance-direct .vr-appearance-tabbar{gap:8px}body.appearance-view #content .vr-appearance-direct .vr-appearance-tabbar>.vr-appearance-nav{flex-basis:220px;width:220px!important}}
 </style>
 </body></html>
