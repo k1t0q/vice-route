@@ -1,7 +1,7 @@
 name: Verify website Satellite opt-in
 on:
   push:
-    branches: ['fix/satellite-remember-and-credit-20261217']
+    branches: ['perf/satellite-medium-cache-20261217']
     paths: ['.github/workflows/gtamap-personal-integration.yml']
   workflow_dispatch:
 permissions:
@@ -66,6 +66,9 @@ jobs:
               await page.locator('.atlas-satellite-credit summary').click();
               assert.equal(await page.evaluate(()=>localStorage.getItem('vice-route-satellite-preview')),'1');
               const firstRequests=requests.length;
+              assert(requests.some(u=>u.includes('/6/')),'missing medium layer');
+              await page.waitForFunction(async()=>{const c=await caches.open('vice-route-satellite-r2-medium-v1');return (await c.keys()).length>=2});
+              const mediumCached=await page.evaluate(async()=>{const c=await caches.open('vice-route-satellite-r2-medium-v1');return (await c.keys()).length});
               assert(requests.some(u=>u.includes('/1/')),'missing same-source overview');
               await page.waitForFunction(async()=>{const c=await caches.open('vice-route-satellite-r2-v1');return (await c.keys()).length>0});
               const cachedBefore=await page.evaluate(async()=>{const c=await caches.open('vice-route-satellite-r2-v1');return (await c.keys()).length});
@@ -80,8 +83,16 @@ jobs:
               await page.waitForFunction(()=>document.querySelector('.atlas-satellite-status')?.textContent.includes('готово'),{},{timeout:20000});
               const cachedReloadRequests=requests.length-beforeCachedReload;
               assert(cachedReloadRequests<firstRequests,'cache did not reduce requests');
+              await page.locator('.atlas-satellite-credit summary').click();
+              await page.getByRole('button',{name:'Сохранить карту',exact:true}).click();
+              await page.waitForFunction(()=>document.querySelector('.atlas-satellite-credit button')?.textContent==='Приостановить сохранение');
+              await page.waitForFunction(async()=>{const c=await caches.open('vice-route-satellite-r2-medium-v1');return (await c.keys()).length>=3});
+              await page.getByRole('button',{name:'Приостановить сохранение',exact:true}).click();
+              assert.equal(await page.evaluate(()=>localStorage.getItem('vice-route-satellite-medium-download-v1')),'0');
+              await page.locator('.atlas-satellite-credit summary').click();
               await button.click();
-              await page.evaluate(()=>caches.delete('vice-route-satellite-r2-v1'));
+              await page.locator('.atlas-satellite-credit summary').count();
+              await page.evaluate(async()=>{await caches.delete('vice-route-satellite-r2-v1');await caches.delete('vice-route-satellite-r2-medium-v1')});
               deny=true;
               await page.reload({waitUntil:'domcontentloaded'});
               await page.waitForSelector('.atlas-viewport[data-renderer="webgl"]',{timeout:45000});
@@ -93,7 +104,7 @@ jobs:
               assert.equal(await page.locator('.atlas-satellite-status').count(),0);
               const fatal=errors.filter(e=>/gtamap-research|syncSatellitePreview|satelliteAttribution/.test(e));
               assert.equal(fatal.length,0);
-              console.log('PERSONAL_INTEGRATION_RESULT',JSON.stringify({profile:profile.name,pinCount:before,firstRequests,allRequests:requests.length,errors,renderer:'webgl',fallbackDisabled:true,cachedBefore,cachedReloadRequests,rememberedWithoutQuery:true}));
+              console.log('PERSONAL_INTEGRATION_RESULT',JSON.stringify({profile:profile.name,pinCount:before,firstRequests,allRequests:requests.length,errors,renderer:'webgl',fallbackDisabled:true,cachedBefore,cachedReloadRequests,rememberedWithoutQuery:true,mediumCached,downloadPause:true}));
               await page.close();
             }
           }finally{await browser.close()}
