@@ -75,7 +75,16 @@ function start(viewport){
   try{worker=new root.Worker(workerURL());worker.onmessage=e=>{if(e.data.type==='saved'){saving.delete(e.data.key);encoding=Math.max(0,encoding-1)}else if(e.data.type==='status'){status=e.data;if(status.failed)writable=false;show()}};worker.onerror=()=>{workerFailed=true;saving.clear();encoding=0;worker.terminate()};worker.postMessage({type:'start',cache:name(),manifest:resolve('data/map-cache-manifest.json'),base:resolve('./'),mobile:touchOnly});document.addEventListener('visibilitychange',()=>worker?.postMessage({type:'visible',visible:!document.hidden}))}catch{workerFailed=true}
  });
 }
-root.ViceMapCache={fetch:fetchFile,readTile,saveTile,start,pause,preloadPhotos};
+let aerialJob=null,aerialOverview=null;
+function preloadAerial(){
+ if(aerialJob)return aerialJob;
+ const overview=resolve('assets/map-aerial/overview-full-v1.webp');
+ aerialOverview=new Image();aerialOverview.src=overview;aerialOverview.decode?.().catch(()=>{});
+ aerialJob=Promise.all([fetchFile('assets/map-aerial/tiles-v1.json').then(r=>{if(!r.ok)throw Error('Aerial index');return r.json()}),fetchFile('assets/map-aerial/tiles-v1.bin').then(r=>{if(!r.ok)throw Error('Aerial pack');return r.blob()})]).then(([index,pack])=>{if(Object.keys(index).length!==5461)throw Error('Incomplete aerial index');return {index,pack}}).catch(()=>{aerialJob=null;return null});
+ return aerialJob;
+}
+async function aerialTile(z,x,y){const key=z+'-'+x+'-'+y,loaded=await preloadAerial();const entry=loaded?.index[key];if(entry)return loaded.pack.slice(entry[0],entry[0]+entry[1],'image/webp');const response=await fetchFile('assets/map-aerial/'+key+'.webp');if(!response.ok)throw Error('Aerial tile '+response.status);return response.blob()}
+root.ViceMapCache={fetch:fetchFile,readTile,saveTile,start,pause,preloadPhotos,preloadAerial,aerialTile};
 // Register even when opening a mission, appearance or secrets deep link directly.
 registerCache();
 })(window);
