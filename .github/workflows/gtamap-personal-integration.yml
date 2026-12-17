@@ -51,10 +51,11 @@ jobs:
               assert.equal(requests.length,0);
               await button.click();
               await page.waitForFunction(()=>document.querySelector('[data-atlas-map-style]')?.getAttribute('aria-pressed')==='true');
-              await page.waitForTimeout(3500);
+              await page.waitForFunction(()=>document.querySelector('.atlas-satellite-status')?.textContent.includes('готово'),{},{timeout:20000});
               console.log('SATELLITE_DIAGNOSTIC',JSON.stringify({profile:profile.name,requests,errors,url:page.url(),renderer:await page.locator('.atlas-viewport').getAttribute('data-renderer'),attribution:await page.locator('.maplibregl-ctrl-attrib').count()}));
               assert(requests.length>0,'preview did not request satellite tiles');
               assert.equal(await count(),before,'pin elements changed');
+              assert.equal(await page.locator('.atlas-satellite-status').innerText(),'Satellite · готово');
               assert.equal(await page.evaluate(()=>localStorage.getItem('vice-route-map-style')),'aerial');
               const firstRequests=requests.length;
               await button.click();
@@ -63,10 +64,11 @@ jobs:
               assert.equal(await count(),before);
               deny=true;
               await button.click();
-              await page.waitForTimeout(1500);
+              await page.waitForFunction(()=>document.querySelector('.atlas-satellite-status')?.textContent.includes('резервная'),{},{timeout:20000});
               assert.equal(await page.locator('.atlas-viewport').getAttribute('data-renderer'),'webgl');
               await button.click();
               assert.equal(await button.getAttribute('aria-pressed'),'false');
+              assert.equal(await page.locator('.atlas-satellite-status').count(),0);
               const fatal=errors.filter(e=>/gtamap-research|syncSatellitePreview|satelliteAttribution/.test(e));
               assert.equal(fatal.length,0);
               console.log('PERSONAL_INTEGRATION_RESULT',JSON.stringify({profile:profile.name,pinCount:before,firstRequests,allRequests:requests.length,errors,fallbackRenderer:'webgl'}));
