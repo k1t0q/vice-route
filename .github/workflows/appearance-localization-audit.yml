@@ -1,0 +1,22 @@
+name: Audit appearance localization
+on:
+  push:
+    branches: ['fix/appearance-native-names-20261217']
+    paths: ['scripts/audit-appearance-localization.py','.github/workflows/appearance-localization-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch pinned English and Russian game strings
+        run: |
+          curl -fL --retry 3 'https://raw.githubusercontent.com/psviethoa/gta6-text-lang/932ac7cd076d67017eab4272c4fa7429243da638/en-US.tsv' -o /tmp/vr-en.tsv
+          curl -fL --retry 3 'https://raw.githubusercontent.com/psviethoa/gta6-text-lang/932ac7cd076d67017eab4272c4fa7429243da638/ru-RU.tsv' -o /tmp/vr-ru.tsv
+      - run: python3 scripts/audit-appearance-localization.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: appearance-localization-audit
+          path: /tmp/vr-*-audit.json
