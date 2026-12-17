@@ -89,7 +89,7 @@ function start(viewport){
 }
 let aerialJob=null,aerialOverview=null;
 async function readAerialPack(){
- const path='assets/map-aerial/tiles-v1.bin',cached=await match(resolve(path));
+ const path='assets/map-aerial/tiles-v2.bin',cached=await match(resolve(path));
  if(cached?.ok){aerialStatus.percent=99;show();return cached.blob()}
  const response=await fetchFile(path);if(!response.ok)throw Error('Aerial pack');
  const total=Number(response.headers.get('content-length'))||0;
@@ -104,10 +104,10 @@ function preloadAerial(){
  const overview=resolve('assets/map-aerial/overview-full-v1.webp');
  aerialOverview=new Image();aerialOverview.src=overview;
  const overviewReady=aerialOverview.decode?aerialOverview.decode().catch(()=>{}):Promise.resolve();
- aerialJob=Promise.all([fetchFile('assets/map-aerial/tiles-v1.json').then(r=>{if(!r.ok)throw Error('Aerial index');return r.json()}),readAerialPack(),overviewReady]).then(([index,pack])=>{if(Object.keys(index).length!==5461)throw Error('Incomplete aerial index');const end=Math.max(...Object.values(index).map(([offset,length])=>offset+length));if(end!==pack.size)throw Error('Incomplete aerial pack');aerialStatus={ready:true,percent:100};show();return {index,pack}}).catch(()=>{aerialStatus={failed:true};show();aerialJob=null;return null});
+ aerialJob=Promise.all([fetchFile('assets/map-aerial/tiles-v2.json').then(r=>{if(!r.ok)throw Error('Aerial index');return r.json()}),readAerialPack(),overviewReady]).then(([index,pack])=>{if(Object.keys(index).length!==21845)throw Error('Incomplete aerial index');const end=Math.max(...Object.values(index).map(([offset,length])=>offset+length));if(end!==pack.size)throw Error('Incomplete aerial pack');aerialStatus={ready:true,percent:100};show();return {index,pack}}).catch(()=>{aerialStatus={failed:true};show();aerialJob=null;return null});
  return aerialJob;
 }
-async function aerialTile(z,x,y){const key=z+'-'+x+'-'+y,loaded=await preloadAerial();const entry=loaded?.index[key];if(entry)return loaded.pack.slice(entry[0],entry[0]+entry[1],'image/webp');const response=await fetchFile('assets/map-aerial/'+key+'.webp');if(!response.ok)throw Error('Aerial tile '+response.status);return response.blob()}
+async function aerialTile(z,x,y){const key=z+'-'+x+'-'+y,loaded=await preloadAerial();const entry=loaded?.index[key];if(entry)return loaded.pack.slice(entry[0],entry[0]+entry[1],'image/webp');if(z===7){const parent=await aerialTile(6,Math.floor(x/2),Math.floor(y/2)),bitmap=await createImageBitmap(parent);try{const canvas=document.createElement('canvas');canvas.width=canvas.height=192;canvas.getContext('2d').drawImage(bitmap,(x%2)*bitmap.width/2,(y%2)*bitmap.height/2,bitmap.width/2,bitmap.height/2,0,0,192,192);return await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('Aerial fallback encoding')),'image/webp',.92))}finally{bitmap.close()}}const response=await fetchFile('assets/map-aerial/'+key+'.webp');if(!response.ok)throw Error('Aerial tile '+response.status);return response.blob()}
 root.ViceMapCache={fetch:fetchFile,readTile,saveTile,start,pause,preloadPhotos,preloadAerial,aerialTile,setDisplayLoading,show};
 // Register even when opening a mission, appearance or secrets deep link directly.
 registerCache();
