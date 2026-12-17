@@ -1,0 +1,43 @@
+name: Complete rare vehicle photos
+on:
+  push:
+    branches: [fix/vehicle-photo-completion-20261218]
+    paths: ['data/vehicle-photo-supplement.json','scripts/import-rare-vehicle-photos.py','.github/workflows/rare-vehicle-photos.yml']
+permissions:
+  contents: write
+jobs:
+  import-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install Pillow
+      - run: python scripts/import-rare-vehicle-photos.py
+      - run: |
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('index.html')
+          s=p.read_text()
+          anchor='<script src="data/robberies.js?v=20261218-no-stores"></script>'
+          addition='<script src="data/vehicle-photo-supplement.js?v=20261218-1"></script>'
+          assert s.count(anchor)==1
+          if addition not in s: p.write_text(s.replace(anchor,anchor+addition))
+          PY
+      - run: node tests/validate.mjs
+      - run: node tests/progress-compat.mjs
+      - run: |
+          git config user.name "vice-route vehicle media"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/vehicle-photo-supplement.js assets/vehicles/steam-pixel-*.webp index.html
+          if ! git diff --cached --quiet; then
+            git commit -m "Add source-matched rare vehicle photographs"
+            git push origin HEAD:fix/vehicle-photo-completion-20261218
+          fi
