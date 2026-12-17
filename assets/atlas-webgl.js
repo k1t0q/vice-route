@@ -85,6 +85,8 @@ function create(opts){
  const isMedium=path=>path.startsWith(mediumZoom+'/');
  let satelliteStore=null,satelliteWrites=Promise.resolve(),satelliteWarmTimer=0,satelliteWarmAbort=null,satelliteLastCamera=null;
  const satelliteUrl=path=>'https://tiles.gtamap.io/gta6/satellite-r2/'+path+'.webp';
+ function connectSatellite(){if(!document.head||document.head.querySelector('[data-vr-satellite-connect]'))return;const link=document.createElement('link');link.rel='preconnect';link.href='https://tiles.gtamap.io';link.crossOrigin='anonymous';link.dataset.vrSatelliteConnect='1';document.head.append(link)}
+ if(satellitePreview&&aerial)connectSatellite();
  const satelliteCache=()=>satelliteStore||(satelliteStore=Promise.resolve().then(()=>root.caches?.open(satelliteCacheName)).catch(()=>null));
  const mediumCache=()=>mediumStore||(mediumStore=Promise.resolve().then(()=>root.caches?.open(mediumName)).catch(()=>null));
  // The first visible tile must not wait for a full inventory of the disk cache.
@@ -112,7 +114,7 @@ function create(opts){
  }
  // Coalesce overlapping overview/detail and adjacent prefetch requests for the same URL.
  const satelliteFlights=new Map();
- function satelliteBlob(path,signal,lowPriority=false){if(signal.aborted)return Promise.reject(new DOMException('Aborted','AbortError'));let job=satelliteFlights.get(path);if(!job||job.controller.signal.aborted){const controller=new AbortController();job={controller,users:0,promise:null};const entry=job;job.promise=fetchSatelliteBlob(path,controller.signal,lowPriority).finally(()=>{if(satelliteFlights.get(path)===entry)satelliteFlights.delete(path)});satelliteFlights.set(path,job)}job.users++;return new Promise((resolve,reject)=>{let released=false;const release=()=>{if(released)return;released=true;signal.removeEventListener('abort',cancel);job.users--;if(!job.users&&satelliteFlights.get(path)===job)job.controller.abort()};const cancel=()=>{release();reject(new DOMException('Aborted','AbortError'))};signal.addEventListener('abort',cancel,{once:true});job.promise.then(blob=>{if(!released){release();resolve(blob)}},error=>{if(!released){release();reject(error)}});if(signal.aborted)cancel()})}
+ function satelliteBlob(path,signal,lowPriority=false){if(signal.aborted)return Promise.reject(new DOMException('Aborted','AbortError'));let job=satelliteFlights.get(path);if(!job||job.controller.signal.aborted){const controller=new AbortController();job={controller,users:0,promise:null};const entry=job;job.promise=fetchSatelliteBlob(path,controller.signal,lowPriority).finally(()=>{if(satelliteFlights.get(path)===entry)satelliteFlights.delete(path)});satelliteFlights.set(path,job)}job.users++;return new Promise((resolve,reject)=>{let released=false;const release=()=>{if(released)return;released=true;signal.removeEventListener('abort',cancel);job.users--;if(!job.users&&satelliteFlights.get(path)===job)job.controller.abort()};const cancel=()=>{release();reject(new DOMException('Aborted','AbortError'))};signal.addEventListener('abort',cancel,{once:true});job.promise.then(blob=>{if(!released){release();if(lowPriority&&isMedium(path))satelliteWrites.then(()=>resolve(blob),()=>resolve(blob));else resolve(blob)}},error=>{if(!released){release();reject(error)}});if(signal.aborted)cancel()})}
  function cancelSatelliteWarm(){clearTimeout(satelliteWarmTimer);satelliteWarmAbort?.abort();satelliteWarmAbort=null}
  function warmSatellite(){
   if(!satellitePreview||!aerial||!map||dead||document.hidden||root.navigator?.connection?.saveData||/^(slow-)?2g$|^3g$/.test(root.navigator?.connection?.effectiveType||''))return;
@@ -153,7 +155,7 @@ function create(opts){
   if(!satellitePreview||!map)return;
   if(aerial){
    if(!map.getSource('gtamap-research')){
-    satelliteGeneration++;satellitePending.clear();satelliteErrors.clear();satelliteDone=0;satelliteReady=false;satelliteLastCamera=snapshot();root.ViceMapCache?.pause?.();reportSatellite('Satellite · 0%');
+    satelliteGeneration++;satellitePending.clear();satelliteErrors.clear();satelliteDone=0;satelliteReady=false;satelliteLastCamera=snapshot();connectSatellite();root.ViceMapCache?.pause?.();reportSatellite('Satellite · 0%');
     map.on('sourcedataloading',satelliteLoading);map.on('sourcedata',settleSatellite);map.on('idle',settleSatellite);map.on('movestart',satelliteMove);document.addEventListener('visibilitychange',mediumVisibility);root.addEventListener('online',mediumVisibility);
     map.addSource('gtamap-overview',{type:'raster',tiles:[protocol+'://satellite/{z}/{x}/{y}'],tileSize:512,minzoom:1,maxzoom:1});
     map.addLayer({id:'gtamap-overview',type:'raster',source:'gtamap-overview',paint:{'raster-fade-duration':0}},'secret-route-outline');
