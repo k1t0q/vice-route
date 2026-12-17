@@ -1,7 +1,7 @@
 name: Verify website Satellite opt-in
 on:
   push:
-    branches: ['feature/gtamap-site-optin-20261217']
+    branches: ['fix/satellite-no-fallback-20261217']
     paths: ['.github/workflows/gtamap-personal-integration.yml']
   workflow_dispatch:
 permissions:
@@ -57,6 +57,7 @@ jobs:
               assert(requests.length>0,'preview did not request satellite tiles');
               assert.equal(await count(),before,'pin elements changed');
               assert.equal(await page.locator('.atlas-satellite-status').innerText(),'Satellite · готово');
+              assert.equal(await page.locator('.atlas-caption .atlas-satellite-status').count(),1);
               assert.equal(await page.evaluate(()=>localStorage.getItem('vice-route-map-style')),'aerial');
               const firstRequests=requests.length;
               await button.click();
@@ -67,14 +68,14 @@ jobs:
               await page.reload({waitUntil:'domcontentloaded'});
               await page.waitForSelector('.atlas-viewport[data-renderer="webgl"]',{timeout:45000});
               await button.click();
-              await page.waitForFunction(()=>document.querySelector('.atlas-satellite-status')?.textContent.includes('резервная'),{},{timeout:20000});
+              await page.waitForFunction(()=>document.querySelector('.atlas-satellite-status')?.textContent.includes('часть тайлов недоступна'),{},{timeout:20000});
               assert.equal(await page.locator('.atlas-viewport').getAttribute('data-renderer'),'webgl');
               await button.click();
               assert.equal(await button.getAttribute('aria-pressed'),'false');
               assert.equal(await page.locator('.atlas-satellite-status').count(),0);
               const fatal=errors.filter(e=>/gtamap-research|syncSatellitePreview|satelliteAttribution/.test(e));
               assert.equal(fatal.length,0);
-              console.log('PERSONAL_INTEGRATION_RESULT',JSON.stringify({profile:profile.name,pinCount:before,firstRequests,allRequests:requests.length,errors,fallbackRenderer:'webgl'}));
+              console.log('PERSONAL_INTEGRATION_RESULT',JSON.stringify({profile:profile.name,pinCount:before,firstRequests,allRequests:requests.length,errors,renderer:'webgl',fallbackDisabled:true}));
               await page.close();
             }
           }finally{await browser.close()}
