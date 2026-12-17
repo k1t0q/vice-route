@@ -128,6 +128,7 @@ for(const [from,to] of Object.entries(watchRefs.aliases)){
   assert.equal(save.items[from],'done');assert.equal(save.items[to],'done');
  }
 }
+vm.runInContext(html.match(/function browseSalon\(o\)\{[^\n]*\}/)[0],atlasScope);
 vm.runInContext(html.match(/function atlasWatchBrandKey\(f\)\{[^\n]*\}/)[0],atlasScope);
 vm.runInContext(html.match(/function atlasWatchBrandOptions\(\)\{[^\n]*\}/)[0],atlasScope);
 const brandCounts=vm.runInContext('atlasWatchBrandOptions().map(f=>f.total).join(",")',atlasScope);
