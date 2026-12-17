@@ -24,7 +24,7 @@ async function warmVisiblePhotos(){
 }
 function registerCache(){
  if(registration||!root.navigator?.serviceWorker)return registration;
- const sw=new URL('../map-cache-sw.js',scriptURL||resolve('assets/atlas-cache.js'));sw.searchParams.set('map',version());sw.searchParams.set('photos','2');
+ const sw=new URL('../map-cache-sw.js',scriptURL||resolve('assets/atlas-cache.js'));sw.searchParams.set('map',version());sw.searchParams.set('photos','2');sw.searchParams.set('aerial','2');
  root.navigator.serviceWorker.addEventListener('controllerchange',()=>{warmVisiblePhotos().catch(()=>{})});
  registration=root.navigator.serviceWorker.register(sw.href,{scope:new URL('./',sw).href,updateViaCache:'none'}).catch(()=>null);
  root.navigator.storage?.persist?.().catch(()=>{});
