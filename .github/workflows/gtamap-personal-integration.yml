@@ -1,7 +1,7 @@
 name: Verify website Satellite opt-in
 on:
   push:
-    branches: ['fix/satellite-remember-and-credit-20261217', 'fix/hybrid-map-cache-20261217', 'fix/satellite-credit-compact-20261217', 'fix/satellite-progress-20261217']
+    branches: ['fix/satellite-remember-and-credit-20261217', 'fix/hybrid-map-cache-20261217', 'fix/satellite-credit-compact-20261217', 'fix/satellite-progress-20261217', 'fix/mobile-satellite-default-20261217']
     paths: ['.github/workflows/gtamap-personal-integration.yml','assets/atlas-webgl.js','index.html']
   workflow_dispatch:
 permissions:
@@ -31,7 +31,7 @@ jobs:
               const fixture=await page.evaluate(()=>{const c=document.createElement('canvas');c.width=c.height=1024;const ctx=c.getContext('2d');ctx.fillStyle='#386f82';ctx.fillRect(0,0,1024,1024);return c.toDataURL('image/png').split(',')[1]});
               page.on('console',m=>{if(m.type()==='error')console.log('BROWSER_ERROR',m.text().slice(0,500))});
               page.on('pageerror',e=>errors.push(String(e)));
-              await page.addInitScript(()=>{localStorage.setItem('vice-route-map-style','normal')});
+              await page.addInitScript(standalone=>{localStorage.setItem('vice-route-map-style','normal');if(standalone)Object.defineProperty(navigator,'standalone',{value:true,configurable:true})},profile.name==='mobile');
               // All external requests are intercepted; no third-party satellite traffic.
               let deny=false;
               await page.route('https://**/*',async route=>{
@@ -44,7 +44,7 @@ jobs:
                 }
                 await route.abort();
               });
-              await page.goto('http://127.0.0.1:8765/?gtamap-preview=1&map=1884.75,1182.375,64#atlas',{waitUntil:'domcontentloaded'});
+              await page.goto('http://127.0.0.1:8765/?'+(profile.name==='mobile'?'':'gtamap-preview=1&')+'map=1884.75,1182.375,64#atlas',{waitUntil:'domcontentloaded'});
               await page.waitForSelector('.atlas-viewport[data-renderer="webgl"]',{timeout:45000});
               const button=page.locator('[data-atlas-map-style]').first();
               const count=()=>page.locator('[data-atlas-pin]').count();
