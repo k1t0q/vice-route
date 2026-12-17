@@ -36,9 +36,9 @@ jobs:
                 const url=route.request().url();
                 if(url.startsWith('https://tiles.gtamap.io/gta6/satellite-r2/')){
                   requests.push(url);
-                  if(deny){await route.abort();return}
+                  if(deny){await route.fulfill({status:503,headers:{'access-control-allow-origin':'*'},body:'fixture unavailable'});return}
                   const svg='<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024"><rect width="1024" height="1024" fill="#386f82"/></svg>';
-                  await route.fulfill({status:200,contentType:'image/svg+xml',headers:{'access-control-allow-origin':'*'},body:svg});return;
+                  await route.fulfill({status:200,contentType:'image/svg+xml',headers:{'access-control-allow-origin':'*','cache-control':'no-store'},body:svg});return;
                 }
                 await route.abort();
               });
@@ -63,6 +63,8 @@ jobs:
               assert.equal(await button.getAttribute('aria-pressed'),'false');
               assert.equal(await count(),before);
               deny=true;
+              await page.reload({waitUntil:'domcontentloaded'});
+              await page.waitForSelector('.atlas-viewport[data-renderer="webgl"]',{timeout:45000});
               await button.click();
               await page.waitForFunction(()=>document.querySelector('.atlas-satellite-status')?.textContent.includes('резервная'),{},{timeout:20000});
               assert.equal(await page.locator('.atlas-viewport').getAttribute('data-renderer'),'webgl');
