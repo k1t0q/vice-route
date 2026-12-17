@@ -25,3 +25,20 @@ for group,rows in [('hair',hair),('tattoo',tat)]:
     for x in result:
         if len(x['matches'])!=1 or x['current']!=x['matches'][0]:
             print('VRNAME '+json.dumps(x,ensure_ascii=False,separators=(',',':')))
+
+# Inspect the actual appearance UI table for punctuation, aliases and variant cases.
+import difflib
+def loose(s):
+    return ''.join(c for c in norm(s) if c.isalnum())
+table=[]
+with open('/tmp/vr-en.tsv',encoding='utf-8',newline='') as e, open('/tmp/vr-ru.tsv',encoding='utf-8',newline='') as r:
+    for a,b in zip(csv.DictReader(e,delimiter='\t'),csv.DictReader(r,delimiter='\t'),strict=True):
+        if a['id'].startswith('core/0912/') and a['text'] and b['text']:
+            table.append((a['id'],a['text'],b['text'],b['variants']))
+for x in hair+tat:
+    opts=matches[norm(x['en'])]
+    if len({v[1] for v in opts})==1 and any(v[0].startswith('core/0912/') for v in opts):
+        continue
+    n=loose(x['en'])
+    cand=sorted(((difflib.SequenceMatcher(None,n,loose(y[1])).ratio(),y) for y in table),key=lambda z:z[0],reverse=True)[:5]
+    print('VRCAND '+json.dumps({'id':x['id'],'en':x['en'],'current':x['name'],'candidates':[{'score':round(score,3),'key':y[0],'en':y[1],'ru':y[2],'variants':y[3]} for score,y in cand if score>=0.58]},ensure_ascii=False,separators=(',',':')))
