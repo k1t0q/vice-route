@@ -68,51 +68,52 @@ function create(opts){
  function chosen(){const p=pins.find(p=>p.key===selected);return {type:'FeatureCollection',features:p?[{type:'Feature',properties:{key:p.key,icon:iconKey(p)},geometry:{type:'Point',coordinates:toLngLat(displayPoint(p))}}]:[]}}
  // Explicit opt-in online satellite view on the existing site; default remains unchanged.
  const satellitePreview=(['localhost','127.0.0.1','[::1]'].includes(root.location?.hostname)||root.location?.origin==='https://k1t0q.github.io'&&root.location.pathname.startsWith('/vice-route/'))&&new URLSearchParams(root.location.search).get('gtamap-preview')==='1';
- let satelliteAttribution=null,satelliteStatus=null,satelliteTimer=0,satelliteFailed=false,satelliteGeneration=0;
+ let satelliteAttribution=null,satelliteStatus=null,satelliteTimer=0,satelliteGeneration=0;
+ const satellitePending=new Set(),satelliteErrors=new Set();
  function reportSatellite(label){
   if(!satellitePreview)return;
-  const host=el.closest('.atlas-shell')?.querySelector('.atlas-toolbox');
+  const host=el.closest('.atlas-shell')?.querySelector('.atlas-caption');
   if(!host)return;
-  if(!satelliteStatus){satelliteStatus=document.createElement('span');satelliteStatus.className='atlas-satellite-status';satelliteStatus.setAttribute('role','status');satelliteStatus.style.cssText='display:block;color:inherit;font-size:11px;max-width:145px;padding:4px 6px;background:#18212be8;border:1px solid #536478;border-radius:6px;line-height:1.3';host.append(satelliteStatus)}
-  satelliteStatus.textContent=label;satelliteStatus.hidden=!label;
+  if(!satelliteStatus){satelliteStatus=document.createElement('small');satelliteStatus.className='atlas-satellite-status';satelliteStatus.setAttribute('role','status');satelliteStatus.style.cssText='display:block;color:inherit;font-size:11px;width:max-content;max-width:100%;white-space:nowrap;line-height:1.4;margin-top:3px'}
+  if(satelliteStatus.parentNode!==host)host.append(satelliteStatus);
+  satelliteStatus.textContent=label;
  }
  function settleSatellite(){
-  if(!aerial||!map?.getSource('gtamap-research')||satelliteFailed)return;
-  if(map.isSourceLoaded('gtamap-research')){clearTimeout(satelliteTimer);reportSatellite('Satellite · готово')}
- }
- function failSatellite(e){
   if(!aerial||!map?.getSource('gtamap-research'))return;
-  if(e&&e.sourceId!=='gtamap-research'&&e.source?.id!=='gtamap-research')return;
-  satelliteFailed=true;clearTimeout(satelliteTimer);
-  if(map.getLayer('gtamap-research'))map.setLayoutProperty('gtamap-research','visibility','none');
-  reportSatellite('Satellite · резервная карта');
+  if(satellitePending.size){reportSatellite('Satellite · загрузка…');return}
+  if(satelliteErrors.size){reportSatellite('Satellite · часть тайлов недоступна');return}
+  if(map.isSourceLoaded('gtamap-research'))reportSatellite('Satellite · готово');
  }
  function satelliteLoading(e){
-  if(e.sourceId!=='gtamap-research'||!aerial||satelliteFailed)return;
-  reportSatellite('Satellite · загрузка…');clearTimeout(satelliteTimer);
-  satelliteTimer=setTimeout(()=>{if(!map?.getSource('gtamap-research'))return;if(map.isSourceLoaded('gtamap-research'))settleSatellite();else failSatellite()},12000);
+  if(e.sourceId!=='gtamap-research'||!aerial)return;
+  reportSatellite('Satellite · загрузка…');
  }
+ function satelliteMove(){if(aerial&&map?.getSource('gtamap-research')){satelliteErrors.clear();settleSatellite()}}
  function syncSatellitePreview(){
   if(!satellitePreview||!map)return;
   if(aerial){
    if(!map.getSource('gtamap-research')){
-    satelliteGeneration++;satelliteFailed=false;reportSatellite('Satellite · загрузка…');
-    map.on('sourcedataloading',satelliteLoading);map.on('sourcedata',settleSatellite);map.on('error',failSatellite);
+    satelliteGeneration++;satellitePending.clear();satelliteErrors.clear();reportSatellite('Satellite · загрузка…');
+    map.on('sourcedataloading',satelliteLoading);map.on('sourcedata',settleSatellite);map.on('idle',settleSatellite);map.on('movestart',satelliteMove);
     map.addSource('gtamap-research',{type:'raster',tiles:[protocol+'://satellite/{z}/{x}/{y}'],tileSize:512,minzoom:1,maxzoom:9,attribution:'<a href="https://gtamap.io/credits/" target="_blank" rel="noopener noreferrer">GTAMap.io Satellite</a> · © Rockstar Games / Take-Two'});
     map.addLayer({id:'gtamap-research',type:'raster',source:'gtamap-research',paint:{'raster-fade-duration':0}},'secret-route-outline');
     satelliteAttribution=new M.AttributionControl({compact:true});
     map.addControl(satelliteAttribution,'bottom-left');
-    satelliteTimer=setTimeout(()=>{if(!map?.getSource('gtamap-research'))return;if(map.isSourceLoaded('gtamap-research'))settleSatellite();else failSatellite()},12000);
    }
   }else{
-   satelliteGeneration++;clearTimeout(satelliteTimer);map.off('sourcedataloading',satelliteLoading);map.off('sourcedata',settleSatellite);map.off('error',failSatellite);
+   satelliteGeneration++;satellitePending.clear();satelliteErrors.clear();clearTimeout(satelliteTimer);map.off('sourcedataloading',satelliteLoading);map.off('sourcedata',settleSatellite);map.off('idle',settleSatellite);map.off('movestart',satelliteMove);
    if(map.getLayer('gtamap-research'))map.removeLayer('gtamap-research');
    if(map.getSource('gtamap-research'))map.removeSource('gtamap-research');
    if(satelliteAttribution){map.removeControl(satelliteAttribution);satelliteAttribution=null}
-   satelliteStatus?.remove();satelliteStatus=null;satelliteFailed=false;
+   satelliteStatus?.remove();satelliteStatus=null;
   }
  }
- function setMapStyle(value){const changed=aerial!==(value==='aerial');aerial=value==='aerial';if(changed){root.ViceMapCache?.setDisplayLoading?.(aerial?'normal':'aerial',false);root.ViceMapCache?.setDisplayLoading?.(aerial?'aerial':'normal',true)}if(fallback){fallback.setMapStyle?.(value);return}if(!ready||!map)return;if(!aerial&&!map.getSource('aerial-overview')){root.ViceMapCache?.setDisplayLoading?.('normal',false);syncSatellitePreview();return}if(aerial)root.ViceMapCache?.preloadAerial?.();if(!aerial)for(const id of ['overview','basemap'])map.setLayoutProperty(id,'visibility','visible');if(aerial){if(!map.getSource('aerial-overview')){map.addSource('aerial-overview',{type:'image',url:asset('map-aerial/overview-full-v1.webp'),coordinates:[[-180,85.0511287798],[180,85.0511287798],[180,-85.0511287798],[-180,-85.0511287798]]});map.addLayer({id:'aerial-overview',type:'raster',source:'aerial-overview',paint:{'raster-fade-duration':0}},'secret-route-outline');map.addSource('aerial-map',{type:'raster',tiles:[protocol+'://aerial/{z}/{x}/{y}'],tileSize:256,minzoom:0,maxzoom:7});map.addLayer({id:'aerial-map',type:'raster',source:'aerial-map',paint:{'raster-fade-duration':0}},'secret-route-outline')}const hideNormal=()=>{if(!aerial||!map?.getSource('aerial-overview')){map?.off?.('sourcedata',hideNormal);return}if(map.isSourceLoaded&&!map.isSourceLoaded('aerial-overview'))return;for(const id of ['overview','basemap'])map.setLayoutProperty(id,'visibility','none');map.off?.('sourcedata',hideNormal);root.ViceMapCache?.setDisplayLoading?.('aerial',false)};if(map.isSourceLoaded){map.on('sourcedata',hideNormal);hideNormal()}else hideNormal()}else{for(const id of ['aerial-map','aerial-overview']){if(map.getLayer(id))map.removeLayer(id);if(map.getSource(id))map.removeSource(id)}root.ViceMapCache?.setDisplayLoading?.('normal',false)}syncSatellitePreview();setTheme(dark)}
+ function setMapStyle(value){const changed=aerial!==(value==='aerial');aerial=value==='aerial';if(changed){root.ViceMapCache?.setDisplayLoading?.(aerial?'normal':'aerial',false);root.ViceMapCache?.setDisplayLoading?.(aerial?'aerial':'normal',true)}if(fallback){fallback.setMapStyle?.(value);return}if(!ready||!map)return;if(satellitePreview){
+  for(const id of ['overview','basemap'])if(map.getLayer(id))map.setLayoutProperty(id,'visibility',aerial?'none':'visible');
+  for(const id of ['aerial-map','aerial-overview']){if(map.getLayer(id))map.removeLayer(id);if(map.getSource(id))map.removeSource(id)}
+  root.ViceMapCache?.setDisplayLoading?.('aerial',false);root.ViceMapCache?.setDisplayLoading?.('normal',false);
+  syncSatellitePreview();setTheme(dark);return
+ }if(!aerial&&!map.getSource('aerial-overview')){root.ViceMapCache?.setDisplayLoading?.('normal',false);syncSatellitePreview();return}if(aerial)root.ViceMapCache?.preloadAerial?.();if(!aerial)for(const id of ['overview','basemap'])map.setLayoutProperty(id,'visibility','visible');if(aerial){if(!map.getSource('aerial-overview')){map.addSource('aerial-overview',{type:'image',url:asset('map-aerial/overview-full-v1.webp'),coordinates:[[-180,85.0511287798],[180,85.0511287798],[180,-85.0511287798],[-180,-85.0511287798]]});map.addLayer({id:'aerial-overview',type:'raster',source:'aerial-overview',paint:{'raster-fade-duration':0}},'secret-route-outline');map.addSource('aerial-map',{type:'raster',tiles:[protocol+'://aerial/{z}/{x}/{y}'],tileSize:256,minzoom:0,maxzoom:7});map.addLayer({id:'aerial-map',type:'raster',source:'aerial-map',paint:{'raster-fade-duration':0}},'secret-route-outline')}const hideNormal=()=>{if(!aerial||!map?.getSource('aerial-overview')){map?.off?.('sourcedata',hideNormal);return}if(map.isSourceLoaded&&!map.isSourceLoaded('aerial-overview'))return;for(const id of ['overview','basemap'])map.setLayoutProperty(id,'visibility','none');map.off?.('sourcedata',hideNormal);root.ViceMapCache?.setDisplayLoading?.('aerial',false)};if(map.isSourceLoaded){map.on('sourcedata',hideNormal);hideNormal()}else hideNormal()}else{for(const id of ['aerial-map','aerial-overview']){if(map.getLayer(id))map.removeLayer(id);if(map.getSource(id))map.removeSource(id)}root.ViceMapCache?.setDisplayLoading?.('normal',false)}syncSatellitePreview();setTheme(dark)}
  function setTheme(value){dark=!!value;if(fallback){fallback.setTheme?.(dark);return}if(!map?.getLayer('ocean'))return;const instant={duration:0,delay:0};for(const layer of ['overview','basemap','aerial-overview','aerial-map','gtamap-research'])if(map.getLayer(layer)){for(const [key,val] of Object.entries({'raster-brightness-max':dark ? .43 : 1,'raster-saturation':dark?-.12:0,'raster-contrast':0})){map.setPaintProperty(layer,key+'-transition',instant);map.setPaintProperty(layer,key,val)}}map.setPaintProperty('ocean','background-color-transition',instant);map.setPaintProperty('ocean','background-color',aerial?(dark?'#050f14':'#0c222f'):(dark?'#183d47':'#2d92ab'));map.triggerRepaint?.()}
  let focusKey=null,focusIcon=null,focusPosition=null,routeSignature=null;
  function refreshFocus(){if(!ready||!map)return;const p=pins.find(p=>p.key===selected),key=p?.key??null,icon=p?iconKey(p):null,position=p?displayPoint(p).x+':'+displayPoint(p).y:null;if(focusKey===key&&focusIcon===icon&&focusPosition===position)return;if(focusKey!==key)map.setFilter('places',p?['!=',['get','key'],key]:null);focusKey=key;focusIcon=icon;focusPosition=position;focusMarker?.remove();focusMarker=null;if(p){const element=document.createElement('div');element.className='vr-selected-marker';element.setAttribute('aria-hidden','true');const glyph=p.el.querySelector('.atlas-pin-icon')||p.el.querySelector('svg');if(glyph)element.append(glyph.cloneNode(true));focusMarker=new M.Marker({element,anchor:'bottom',offset:[0,-9]});if(mobile)focusMarker.setSubpixelPositioning?.(true);focusMarker.setLngLat(toLngLat(displayPoint(p))).addTo(map)}}
@@ -124,16 +125,26 @@ function create(opts){
  loadLibrary().then(async lib=>{
   if(dead)return;M=lib;tiles=createTiles(opts);protocol='vice-map-'+Math.random().toString(36).slice(2);M.addProtocol(protocol,async(params,abort)=>{
   if(params.url.includes('://satellite/')){
-   const generation=satelliteGeneration;
+   const generation=satelliteGeneration,path=params.url.split('://satellite/')[1],request={path};
+   if(!satellitePreview||!/^\d+\/\d+\/\d+$/.test(path))throw Error('Invalid satellite request');
+   satellitePending.add(request);reportSatellite('Satellite · загрузка…');
    try{
-    const path=params.url.split('://satellite/')[1];
-    if(!satellitePreview||!/^\d+\/\d+\/\d+$/.test(path))throw Error('Invalid personal satellite request');
-    const response=await fetch('https://tiles.gtamap.io/gta6/satellite-r2/'+path+'.webp',{signal:abort.signal,credentials:'omit'});
-    if(!response.ok)throw Error('Satellite HTTP '+response.status);
-    const data=await createImageBitmap(await response.blob());
-    if(abort.signal.aborted){data.close();throw new DOMException('Aborted','AbortError')}
-    return {data};
-   }catch(error){if(!abort.signal.aborted&&generation===satelliteGeneration)failSatellite();throw error}
+    for(let attempt=0;;attempt++){
+     try{
+      const response=await fetch('https://tiles.gtamap.io/gta6/satellite-r2/'+path+'.webp',{signal:abort.signal,credentials:'omit'});
+      if(!response.ok){const error=Error('Satellite HTTP '+response.status);error.noRetry=response.status<500;throw error}
+      const data=await createImageBitmap(await response.blob());
+      if(abort.signal.aborted){data.close();throw new DOMException('Aborted','AbortError')}
+      if(generation===satelliteGeneration)satelliteErrors.delete(path);
+      return {data};
+     }catch(error){
+      if(abort.signal.aborted||generation!==satelliteGeneration||error.noRetry||attempt>=1)throw error;
+      await new Promise(resolve=>setTimeout(resolve,700));
+      if(abort.signal.aborted)throw new DOMException('Aborted','AbortError');
+     }
+    }
+   }catch(error){if(!abort.signal.aborted&&generation===satelliteGeneration)satelliteErrors.add(path);throw error}
+   finally{satellitePending.delete(request);if(generation===satelliteGeneration)settleSatellite()}
   }
   if(!params.url.includes('://aerial/'))return tiles.load(params,abort);const [z,x,y]=params.url.split('://aerial/')[1].split('/').map(Number);const blob=root.ViceMapCache?.aerialTile?await root.ViceMapCache.aerialTile(z,x,y):await fetch(asset('map-aerial/'+z+'-'+x+'-'+y+'.webp'),{signal:abort.signal}).then(r=>r.blob());if(abort.signal.aborted)throw new DOMException('Aborted','AbortError');const data=await createImageBitmap(blob);if(abort.signal.aborted){data.close();throw new DOMException('Aborted','AbortError')}return {data}});
   // Transparent sea fragments must not crossfade with opaque parent tiles.
@@ -156,7 +167,7 @@ function create(opts){
     map.addLayer({id:'places',type:'symbol',source:'places',layout:{'icon-image':['get','icon'],'icon-allow-overlap':true,'icon-ignore-placement':true,...(linearProbe?{'icon-size':1.0001}:{})}});
 
     map.addLayer({id:'selected',type:'symbol',source:'chosen',layout:{'icon-image':['get','icon'],'icon-allow-overlap':true,'icon-ignore-placement':true,...(linearProbe?{'icon-size':1.0001}:{})}});
-    ready=true;refreshFocus();setMapStyle(aerial?'aerial':'normal');setTheme(dark);opts.onCamera?.(snapshot());const showMap=()=>{if(dead||!map)return;el.dataset.renderer='webgl';reveal();if(!root.navigator?.connection?.saveData)root.ViceMapCache?.preloadAerial?.();root.dispatchEvent(new Event('vr-atlas-ready'))};map.once('idle',showMap);revealTimer=setTimeout(showMap,2500);map.triggerRepaint();
+    ready=true;refreshFocus();setMapStyle(aerial?'aerial':'normal');setTheme(dark);opts.onCamera?.(snapshot());const showMap=()=>{if(dead||!map)return;el.dataset.renderer='webgl';reveal();if(!satellitePreview&&!root.navigator?.connection?.saveData)root.ViceMapCache?.preloadAerial?.();root.dispatchEvent(new Event('vr-atlas-ready'))};map.once('idle',showMap);revealTimer=setTimeout(showMap,2500);map.triggerRepaint();
     map.on('click',e=>{const hits=map.queryRenderedFeatures([[e.point.x-12,e.point.y-12],[e.point.x+12,e.point.y+12]],{layers:['selected','places']}),keys=[...new Set(hits.map(f=>f.properties.key))];if(keys.length>1&&keys.every(key=>pins.find(p=>p.key===key)?.routeNumber)){const nearest=keys.map(key=>{const p=map.project(toLngLat(displayPoint(pins.find(p=>p.key===key))));return {key,d:Math.hypot(p.x-e.point.x,p.y-e.point.y)}}).sort((a,b)=>a.d-b.d);opts.onOpen(nearest[0].key)}else if(keys.length>1&&opts.onCluster)opts.onCluster(keys);else if(keys.length)opts.onOpen(keys[0])});
     if(!mobile){map.on('mousemove',queueHover);map.on('mouseout',()=>{cancelHover();if(map)map.getCanvas().style.cursor=''})}
    }catch(error){console.warn('GPU atlas fallback',error);recover()}
