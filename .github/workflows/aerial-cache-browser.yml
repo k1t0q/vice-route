@@ -1,0 +1,35 @@
+name: Aerial HD persistent cache browser checks
+on:
+  push:
+    branches: [main, 'test/aerial-webkit-cache-20261217']
+    paths:
+      - 'assets/atlas-cache.js'
+      - 'assets/atlas-engine.js'
+      - 'assets/atlas-webgl.js'
+      - 'assets/map-aerial/**'
+      - 'index.html'
+      - 'tests/aerial-persistent-cache-browser.mjs'
+      - '.github/workflows/aerial-cache-browser.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium webkit
+      - name: Validate cold and cached HD map
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 &
+          node tests/aerial-persistent-cache-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aerial-cache-browser-screenshots
+          path: /tmp/vr-aerial-*.png
+          if-no-files-found: ignore
