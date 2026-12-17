@@ -1,7 +1,7 @@
 name: Verify website Satellite opt-in
 on:
   push:
-    branches: ['fix/satellite-remember-and-credit-20261217', 'fix/hybrid-map-cache-20261217']
+    branches: ['fix/satellite-remember-and-credit-20261217', 'fix/hybrid-map-cache-20261217', 'fix/satellite-credit-compact-20261217']
     paths: ['.github/workflows/gtamap-personal-integration.yml','assets/atlas-webgl.js','index.html']
   workflow_dispatch:
 permissions:
@@ -61,8 +61,9 @@ jobs:
               assert.equal(await page.evaluate(()=>localStorage.getItem('vice-route-map-style')),'aerial');
               assert.equal(await page.locator('.atlas-satellite-credit').count(),1);
               assert.equal(await page.locator('.atlas-satellite-credit').getAttribute('open'),null);
+              const creditBox=await page.locator('.atlas-satellite-credit').boundingBox();assert.equal(creditBox.width,28);assert.equal(creditBox.height,28);assert.equal(await page.locator('.atlas-satellite-credit a').isVisible(),false);
               await page.locator('.atlas-satellite-credit summary').click();
-              assert.equal(await page.locator('.atlas-satellite-credit a').innerText(),'GTAMap.io Satellite');
+              await page.locator('.atlas-satellite-credit a').waitFor({state:'visible'});assert.equal(await page.locator('.atlas-satellite-credit a').innerText(),'GTAMap.io Satellite');
               await page.locator('.atlas-satellite-credit summary').click();
               assert.equal(await page.evaluate(()=>localStorage.getItem('vice-route-satellite-preview')),'1');
               assert(requests.some(u=>u.includes('/4/')),'missing medium fallback source');
