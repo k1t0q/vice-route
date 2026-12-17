@@ -1,7 +1,7 @@
 name: Verify website Satellite opt-in
 on:
   push:
-    branches: ['fix/satellite-remember-and-credit-20261217', 'fix/hybrid-map-cache-20261217', 'fix/satellite-credit-compact-20261217', 'fix/satellite-progress-20261217', 'fix/mobile-satellite-default-20261217']
+    branches: ['fix/satellite-remember-and-credit-20261217', 'fix/hybrid-map-cache-20261217', 'fix/satellite-credit-compact-20261217', 'fix/satellite-progress-20261217', 'fix/mobile-satellite-default-20261217', 'fix/satellite-visible-first-20261217']
     paths: ['.github/workflows/gtamap-personal-integration.yml','assets/atlas-webgl.js','index.html']
   workflow_dispatch:
 permissions:
@@ -57,6 +57,8 @@ jobs:
               try{await page.waitForFunction(()=>document.querySelector('.atlas-satellite-status')?.textContent.includes('100%'),{},{timeout:20000})}catch(e){console.log('READY_TIMEOUT_DIAGNOSTIC',JSON.stringify({requests,errors,status:await page.locator('.atlas-satellite-status').allTextContents()}));throw e}
               console.log('SATELLITE_DIAGNOSTIC',JSON.stringify({profile:profile.name,requests,errors,url:page.url(),renderer:await page.locator('.atlas-viewport').getAttribute('data-renderer'),attribution:await page.locator('.maplibregl-ctrl-attrib').count()}));
               assert(requests.length>0,'preview did not request satellite tiles');
+              assert.equal(new Set(requests).size,requests.length,'overlapping satellite requests must be coalesced');
+              assert.equal(await page.locator('head link[data-vr-satellite-connect]').count(),1);
               assert.equal(await count(),before,'pin elements changed');
               assert.equal(await page.locator('.atlas-satellite-status').innerText(),'Satellite · 100%');
               assert.equal(await page.locator('.atlas-caption .atlas-satellite-status').count(),1);
