@@ -41,6 +41,21 @@ jobs:
             console.log('STYLE_LABELS',await page.locator('select').allTextContents());
             console.log('CANVAS_COUNT',await page.locator('canvas').count());
             console.log('PUBLIC_RESOURCES',seen.size);
+            // Inspect only one image already requested by the public viewer.
+            const sample=[...seen].find(u=>u.includes('/satellite-r2/8/'));
+            if(sample){
+              const dimensions=await page.evaluate(async src=>{
+                const im=new Image();im.src=src;await im.decode();
+                return {width:im.naturalWidth,height:im.naturalHeight};
+              },sample);
+              console.log('SAMPLE_SIZE',sample,JSON.stringify(dimensions));
+            }
+            const publicConfig=await page.locator('gta-map').evaluate(el=>{
+              const attrs=Object.fromEntries([...el.attributes].filter(a=>!/(token|secret|key|auth|session)/i.test(a.name)&&a.value.length<12000).map(a=>[a.name,a.value]));
+              return Object.fromEntries(Object.entries(attrs).filter(([k,v])=>/bound|coord|tile|zoom|style|config|origin|extent|scale/i.test(k)));
+            });
+            console.log('PUBLIC_MAP_CONFIGURATION',JSON.stringify(publicConfig).slice(0,16000));
+            console.log('VIEWPORT_COORDINATE_LABEL',await page.locator('body').innerText().then(s=>s.split('\n').filter(l=>/X\s*-?\d+.*Y\s*-?\d+/.test(l)).slice(0,5)));
             await page.screenshot({path:'/tmp/gtamap-preview.png'});
           } finally {await browser.close()}
           JS
