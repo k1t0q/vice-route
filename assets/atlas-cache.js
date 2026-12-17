@@ -67,7 +67,8 @@ function show(){
  const caption=typeof document!=='undefined'&&document.querySelector('.atlas-caption');if(!caption)return;
  const rows=[];
  if(status&&!status.ready)rows.push(status.failed?'Обычная карта · ошибка сохранения':status.finished?'Обычная карта · сохранена частично':('Обычная карта · '+Math.min(99,Math.round(status.percent||0))+'%'));
- if(aerialStatus&&!aerialStatus.ready)rows.push(aerialStatus.failed?'Цветная карта · ошибка загрузки':aerialStatus.percent==null?'Цветная карта · загрузка…':('Цветная карта · '+Math.min(99,Math.floor(aerialStatus.percent))+'%'));
+ if(aerialStatus?.degraded)rows.push(aerialStatus.ready?'Цветная карта · базовая детализация':'Цветная карта · резервная загрузка…');
+ else if(aerialStatus&&!aerialStatus.ready)rows.push(aerialStatus.failed?'Цветная карта · ошибка загрузки':aerialStatus.percent==null?'Цветная карта · загрузка…':('Цветная карта · '+Math.min(99,Math.floor(aerialStatus.percent))+'%'));
  if(displayLoading&&!rows.some(t=>t.startsWith(displayLoading==='aerial'?'Цветная карта':'Обычная карта')))rows.push((displayLoading==='aerial'?'Цветная карта':'Обычная карта')+' · подготовка…');
  let text=caption.querySelector('[data-map-cache-status]');
  if(!rows.length){text?.remove();return}
@@ -87,24 +88,51 @@ function start(viewport){
   status={percent:0};show();try{worker=new root.Worker(workerURL());worker.onmessage=e=>{if(e.data.type==='saved'){saving.delete(e.data.key);encoding=Math.max(0,encoding-1)}else if(e.data.type==='status'){status=e.data;if(status.failed)writable=false;show()}};worker.onerror=()=>{workerFailed=true;status={failed:true};show();saving.clear();encoding=0;worker.terminate()};worker.postMessage({type:'start',cache:name(),manifest:resolve('data/map-cache-manifest.json'),base:resolve('./'),mobile:touchOnly});document.addEventListener('visibilitychange',()=>worker?.postMessage({type:'visible',visible:!document.hidden}))}catch{workerFailed=true;status={failed:true};show()}
  });
 }
+// Keep a single HD request per page. If it fails, reuse the previous packed map
+// rather than starting another 38 MB request for every visible tile.
 let aerialJob=null,aerialOverview=null;
-async function readAerialPack(){
- const path='assets/map-aerial/tiles-v2.bin',cached=await match(resolve(path));
- if(cached?.ok){aerialStatus.percent=99;show();return cached.blob()}
- const response=await fetchFile(path);if(!response.ok)throw Error('Aerial pack');
+const aerialPacks={hd:{version:2,count:21845},base:{version:1,count:5461}};
+async function readAerialPack(response,report){
  const total=Number(response.headers.get('content-length'))||0;
- if(!response.body?.getReader)return response.blob();
+ if(!report||!response.body?.getReader)return response.blob();
  const reader=response.body.getReader(),chunks=[];let loaded=0,last=0;
  while(true){const {done,value}=await reader.read();if(done)break;chunks.push(value);loaded+=value.byteLength;const now=Date.now();if(now-last>=180){last=now;aerialStatus.percent=total?100*loaded/total:null;show()}}
  aerialStatus.percent=99;show();return new Blob(chunks,{type:'application/octet-stream'});
 }
+function validAerialIndex(index,pack,count){
+ const entries=Object.entries(index||{});if(entries.length!==count)return false;
+ let end=0;
+ for(const [key,entry] of entries){if(!Array.isArray(entry)||entry.length!==2)return false;const [offset,length]=entry;if(!/^\d+-\d+-\d+$/.test(key)||!Number.isSafeInteger(offset)||!Number.isSafeInteger(length)||offset<0||length<=0||offset+length>pack.size)return false;end=Math.max(end,offset+length)}
+ return end===pack.size;
+}
+async function loadAerialPack(spec,report){
+ const indexURL=resolve('assets/map-aerial/tiles-v'+spec.version+'.json'),packURL=resolve('assets/map-aerial/tiles-v'+spec.version+'.bin');
+ const store=await cache();
+ const read=async(cached)=>{
+  const [ir,pr]=cached?await Promise.all([store?.match(indexURL),store?.match(packURL)]):await Promise.all([fetch(indexURL,{cache:'reload'}),fetch(packURL,{cache:'reload'})]);
+  if(!ir?.ok||!pr?.ok)throw Error('Aerial pack unavailable');
+  const [index,pack]=await Promise.all([ir.json(),readAerialPack(pr,report&&!cached)]);
+  if(!validAerialIndex(index,pack,spec.count))throw Error('Incomplete aerial pack');
+  if(!cached&&store){try{await Promise.all([store.put(indexURL,new Response(JSON.stringify(index),{headers:{'content-type':'application/json'}})),store.put(packURL,new Response(pack,{headers:{'content-type':'application/octet-stream'}}))])}catch{}}
+  return {index,pack,version:spec.version};
+ };
+ try{return await read(true)}catch{}
+ // Only remove these two version-specific aerial entries, never other map
+ // assets, photos or saved progress. Cache the replacement only once validated.
+ if(store){try{await Promise.all([store.delete(indexURL),store.delete(packURL)])}catch{}}
+ return read(false);
+}
 function preloadAerial(){
  if(aerialJob)return aerialJob;
  aerialStatus={percent:null};show();
- const overview=resolve('assets/map-aerial/overview-full-v1.webp');
- aerialOverview=new Image();aerialOverview.src=overview;
+ aerialOverview=new Image();aerialOverview.src=resolve('assets/map-aerial/overview-full-v1.webp');
  const overviewReady=aerialOverview.decode?aerialOverview.decode().catch(()=>{}):Promise.resolve();
- aerialJob=Promise.all([fetchFile('assets/map-aerial/tiles-v2.json').then(r=>{if(!r.ok)throw Error('Aerial index');return r.json()}),readAerialPack(),overviewReady]).then(([index,pack])=>{if(Object.keys(index).length!==21845)throw Error('Incomplete aerial index');const end=Math.max(...Object.values(index).map(([offset,length])=>offset+length));if(end!==pack.size)throw Error('Incomplete aerial pack');aerialStatus={ready:true,percent:100};show();return {index,pack}}).catch(()=>{aerialStatus={failed:true};show();aerialJob=null;return null});
+ aerialJob=(async()=>{
+  try{const [loaded]=await Promise.all([loadAerialPack(aerialPacks.hd,true),overviewReady]);aerialStatus={ready:true,percent:100};show();return loaded}
+  catch{aerialStatus={degraded:true,percent:null};show()}
+  try{const loaded=await loadAerialPack(aerialPacks.base,false);aerialStatus={degraded:true,ready:true};show();return loaded}
+  catch{aerialStatus={failed:true};show();return null}
+ })();
  return aerialJob;
 }
 async function aerialTile(z,x,y){const key=z+'-'+x+'-'+y,loaded=await preloadAerial();const entry=loaded?.index[key];if(entry)return loaded.pack.slice(entry[0],entry[0]+entry[1],'image/webp');if(z===7){const parent=await aerialTile(6,Math.floor(x/2),Math.floor(y/2)),bitmap=await createImageBitmap(parent);try{const canvas=document.createElement('canvas');canvas.width=canvas.height=192;canvas.getContext('2d').drawImage(bitmap,(x%2)*bitmap.width/2,(y%2)*bitmap.height/2,bitmap.width/2,bitmap.height/2,0,0,192,192);return await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('Aerial fallback encoding')),'image/webp',.92))}finally{bitmap.close()}}const response=await fetchFile('assets/map-aerial/'+key+'.webp');if(!response.ok)throw Error('Aerial tile '+response.status);return response.blob()}
