@@ -11,57 +11,47 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: npm install --no-save playwright
       - run: npx playwright install --with-deps chromium
-      - name: Inspect a single publicly visible map viewport
+      - name: Validate coordinates at four public viewports
         run: |
+          node tests/gtamap-coordinate-preview.mjs
           node --input-type=module <<'JS'
           import { chromium } from 'playwright';
+          import { gameToTile } from './tests/gtamap-coordinate-preview.mjs';
           const browser=await chromium.launch({args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
-          try {
-            const page=await browser.newPage({viewport:{width:1100,height:750}});
-            const seen=new Set();
-            page.on('response',async r=>{
-              const u=new URL(r.url());
-              if(!/(?:^|\.)gtamap\.io$/.test(u.hostname))return;
-              const type=r.headers()['content-type']||'';
-              if(!/image\/|protobuf|octet-stream/.test(type)&&!/tile|style|satellite|pmtiles/i.test(u.pathname))return;
-              const safe=u.origin+u.pathname;
-              if(seen.has(safe)||seen.size>=45)return;
-              seen.add(safe);
-              console.log('PUBLIC_RESOURCE',r.status(),type,safe);
-            });
-            const response=await page.goto('https://gtamap.io/?x=-5714&y=3003&z=8.73&style=satellite',{waitUntil:'domcontentloaded',timeout:45000});
-            console.log('PAGE_STATUS',response?.status(),page.url());
-            if(!response?.ok())throw Error('Public page unavailable; no bypass attempted');
-            await page.waitForTimeout(10000);
-            console.log('STYLE_LABELS',await page.locator('select').allTextContents());
-            console.log('CANVAS_COUNT',await page.locator('canvas').count());
-            console.log('PUBLIC_RESOURCES',seen.size);
-            // Inspect only one image already requested by the public viewer.
-            const sample=[...seen].find(u=>u.includes('/satellite-r2/8/'));
-            if(sample){
-              const dimensions=await page.evaluate(async src=>{
-                const im=new Image();im.src=src;await im.decode();
-                return {width:im.naturalWidth,height:im.naturalHeight};
-              },sample);
-              console.log('SAMPLE_SIZE',sample,JSON.stringify(dimensions));
+          const points=[
+            {name:'north',x:-1306,y:6925},
+            {name:'west',x:-6488,y:3475},
+            {name:'east',x:1329,y:2233},
+            {name:'south',x:-2777,y:-6496}
+          ];
+          try{
+            for(const point of points){
+              const page=await browser.newPage({viewport:{width:950,height:700}});
+              const seen=new Set();
+              page.on('response',r=>{
+                const u=new URL(r.url());
+                const m=u.pathname.match(/^\/gta6\/satellite-r2\/(\d+)\/(\d+)\/(\d+)\.webp$/);
+                if(u.hostname==='tiles.gtamap.io'&&r.ok()&&m)seen.add(m.slice(1).join('/'));
+              });
+              const url=new URL('https://gtamap.io/');
+              for(const [k,v] of Object.entries({x:point.x,y:point.y,z:9.73,style:'satellite'}))url.searchParams.set(k,String(v));
+              const response=await page.goto(url.href,{waitUntil:'domcontentloaded',timeout:45000});
+              if(!response?.ok()){console.log('VIEWPORT_UNAVAILABLE',point.name,response?.status());await page.close();continue}
+              await page.waitForTimeout(7000);
+              const tiles=[...seen].map(s=>s.split('/').map(Number));
+              const levels=[...new Set(tiles.map(t=>t[0]))].sort((a,b)=>a-b);
+              const max=levels.at(-1);
+              const predicted=max===undefined?null:gameToTile(point.x,point.y,max);
+              const exact=predicted?seen.has([max,predicted.x,predicted.y].join('/')):false;
+              const coords=(await page.locator('body').innerText()).split('\n').filter(l=>/X\s*-?\d+.*Y\s*-?\d+/.test(l)).slice(0,2);
+              console.log('VIEWPORT_RESULT',JSON.stringify({point,levels,predicted,exact,coords,tiles:[...seen].slice(0,30)}));
+              await page.close();
             }
-            const publicConfig=await page.locator('gta-map').evaluate(el=>{
-              const attrs=Object.fromEntries([...el.attributes].filter(a=>!/(token|secret|key|auth|session)/i.test(a.name)&&a.value.length<12000).map(a=>[a.name,a.value]));
-              return Object.fromEntries(Object.entries(attrs).filter(([k,v])=>/bound|coord|tile|zoom|style|config|origin|extent|scale/i.test(k)));
-            });
-            console.log('PUBLIC_MAP_CONFIGURATION',JSON.stringify(publicConfig).slice(0,16000));
-            console.log('VIEWPORT_COORDINATE_LABEL',await page.locator('body').innerText().then(s=>s.split('\n').filter(l=>/X\s*-?\d+.*Y\s*-?\d+/.test(l)).slice(0,5)));
-            await page.screenshot({path:'/tmp/gtamap-preview.png'});
-          } finally {await browser.close()}
+          }finally{await browser.close()}
           JS
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: gtamap-public-viewport
-          path: /tmp/gtamap-preview.png
-          if-no-files-found: ignore
