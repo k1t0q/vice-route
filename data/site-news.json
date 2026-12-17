@@ -7,6 +7,51 @@
       "title": "Изменения карты",
       "summary": "Уточнено: 35",
       "points": [
+        "vr-watch",
+        "elite",
+        "orca-watch",
+        "rainbow",
+        "robot-watch",
+        "breakfast-watch",
+        "ratface-watch",
+        "dog-watch",
+        "watch-alcazar",
+        "watch-quantum-black",
+        "watch-ashore-navy-chrono",
+        "watch-argonaut-steel",
+        "watch-croc",
+        "watch-ambassador-diamond-platinum",
+        "watch-ashore-navy",
+        "watch-ashore-rose",
+        "watch-argonaut-bijoux",
+        "watch-argonaut-haute",
+        "watch-midas",
+        "watch-crystal",
+        "watch-argonaut-rose",
+        "watch-ambassador-gold",
+        "watch-haute-white",
+        "watch-plutus",
+        "watch-battleship",
+        "watch-ambassador-rose",
+        "watch-haute-green",
+        "watch-quantum-navy",
+        "watch-ambassador-diamond-gold",
+        "watch-chrono-rose",
+        "watch-titanic",
+        "watch-sprunk",
+        "watch-haute-blue",
+        "watch-gene",
+        "catalog-luxury-watch-044"
+      ],
+      "view": "atlas",
+      "date": "2026-12-17",
+      "id": "auto-a73caadb23cfd454"
+    },
+    {
+      "kind": "map",
+      "title": "Изменения карты",
+      "summary": "Уточнено: 35",
+      "points": [
         "catalog-standout-vehicle-004",
         "catalog-standout-vehicle-025",
         "catalog-standout-vehicle-029",
@@ -900,18 +945,18 @@
         "hash": "61f9672c01c69819"
       },
       "vr-watch": {
-        "name": "B&G Ark Royal Quantum (Red)",
+        "name": "B&G Ark Royal Ashore «Квант» (Титан и серый)",
         "group": "Часы",
         "x": -1942.2,
         "y": -5440.6,
-        "hash": "0066e490fe7a2c3f"
+        "hash": "ab3c23ac72271c57"
       },
       "elite": {
-        "name": "Crowex Octane «Elite» (Gold)",
+        "name": "Crowex Octane «Элита» (Золотистый и черный)",
         "group": "Часы",
         "x": -5391,
         "y": -3108,
-        "hash": "72115bd17f958843"
+        "hash": "159fd2691dc453b4"
       },
       "penumbra": {
         "name": "’97 Penumbra FF — «Форсаж»",
@@ -935,11 +980,11 @@
         "hash": "6dcdd2a0937696e8"
       },
       "orca-watch": {
-        "name": "Crowex Octane «Orca»",
+        "name": "Crowex Octane «Косатка» (Сталь и черный)",
         "group": "Часы",
         "x": -6374.7,
         "y": 3203.9,
-        "hash": "3b8cb1a5a4676291"
+        "hash": "8944bf52def3c974"
       },
       "gutterball": {
         "name": "Gutterball Moreland 850",
@@ -949,11 +994,11 @@
         "hash": "f95c34b92227080e"
       },
       "rainbow": {
-        "name": "Crowex Octane «Kaleidoscope»",
+        "name": "Crowex Octane «Калейдоскоп» (Золото и сапфир)",
         "group": "Часы",
         "x": 800,
         "y": 1411,
-        "hash": "4273d75efdd76595"
+        "hash": "d7a2e078612c7e45"
       },
       "hell": {
         "name": "Круги ада — 1. Жёлтый дом / красный гараж",
@@ -1075,32 +1120,32 @@
         "hash": "3a57389140c36460"
       },
       "robot-watch": {
-        "name": "Crowex Submerge (Yellow Gold & Green)",
+        "name": "Crowex Submerge (Желтое золото и зеленый)",
         "group": "Часы",
         "x": -1738,
         "y": 335,
-        "hash": "f7b5bc117a2c18cc"
+        "hash": "b7849e6e9f27e42a"
       },
       "breakfast-watch": {
-        "name": "Crowex Ambassador «Breakfast»",
+        "name": "Crowex Ambassador «Завтрак» (Платиновый и льдисто-синий)",
         "group": "Часы",
         "x": -652,
         "y": 653,
-        "hash": "f3eda055ac0c2b14"
+        "hash": "24da922d27c3912c"
       },
       "ratface-watch": {
-        "name": "Crowex Submerge «Ratface»",
+        "name": "Crowex Submerge «Крысоморд» (Сталь и черный)",
         "group": "Часы",
         "x": 1445,
         "y": 111,
-        "hash": "6828924089ac1be2"
+        "hash": "ae3872ccd5bed48c"
       },
       "dog-watch": {
-        "name": "B&G Ark Royal Ashore Chronograph «Charlie» (Ocean Fog / Silver)",
+        "name": "B&G Ark Royal Ashore «Хронограф» (Платина и белый)",
         "group": "Часы",
         "x": 2128,
         "y": 1375,
-        "hash": "b99b092c32edc638"
+        "hash": "dfe11b41c263be5e"
       },
       "swamp": {
         "name": "Akulus «Болотная приманка»",
@@ -2090,186 +2135,186 @@
         "hash": "a6af031c3392c573"
       },
       "watch-alcazar": {
-        "name": "Novak Laurent Alcazar (Steel & Opaline Salmon)",
+        "name": "Novak Laurent «Алказар» (Сталь и опаловый оранжевый)",
         "group": "Часы",
         "x": -1853,
         "y": -5333,
-        "hash": "7178460a6b650dd1"
+        "hash": "c65f906f8ff84653"
       },
       "watch-quantum-black": {
-        "name": "B&G Ark Royal Quantum (Black)",
+        "name": "B&G Ark Royal Ashore «Квант» (Титан и черный)",
         "group": "Часы",
         "x": -4578,
         "y": -2926,
-        "hash": "f78d2a4545362cfc"
+        "hash": "38670923c0cf91de"
       },
       "watch-ashore-navy-chrono": {
-        "name": "B&G Ark Royal Ashore Chronograph (Navy)",
+        "name": "B&G Ark Royal Ashore «Хронограф» (Платина и синий)",
         "group": "Часы",
         "x": -6846,
         "y": -51,
-        "hash": "0a39a5680099c864"
+        "hash": "643fdc7691d7faf2"
       },
       "watch-argonaut-steel": {
-        "name": "Novak Laurent Argonaut (Steel)",
+        "name": "Novak Laurent «Аргонавт» (Стальной и серый)",
         "group": "Часы",
         "x": -7084,
         "y": 448,
-        "hash": "13f1cb04942f60c3"
+        "hash": "dde674a39ab7b2a2"
       },
       "watch-croc": {
-        "name": "B&G Ark Royal Ashore «Croc-O-Dial» (Seafoam)",
+        "name": "B&G Ark Royal Ashore (Белое золото и изумрудное паве)",
         "group": "Часы",
         "x": -7340,
         "y": 297,
-        "hash": "dfe7af8af4c7e0dd"
+        "hash": "b7e8647cb55ff1ce"
       },
       "watch-ambassador-diamond-platinum": {
-        "name": "Crowex Ambassador (Diamonds & Platinum)",
+        "name": "Crowex Ambassador (Платина и алмазы)",
         "group": "Часы",
         "x": -7433,
         "y": 443,
-        "hash": "99e21c1a680275d2"
+        "hash": "9f878648cb933869"
       },
       "watch-ashore-navy": {
-        "name": "B&G Ark Royal Ashore (Navy)",
+        "name": "B&G Ark Royal Ashore (Стальной синий)",
         "group": "Часы",
         "x": -8343,
         "y": -327,
-        "hash": "2f6a95fcbb87733b"
+        "hash": "f94a7045f3846c7a"
       },
       "watch-ashore-rose": {
-        "name": "B&G Ark Royal Ashore (Rose)",
+        "name": "B&G Ark Royal Ashore (Розовое золото и синий)",
         "group": "Часы",
         "x": -1718.7,
         "y": -2158.1,
-        "hash": "fea481c50aed27c5"
+        "hash": "af39c8627438020a"
       },
       "watch-argonaut-bijoux": {
-        "name": "Novak Laurent Argonaut (Bijoux Fantaisie)",
+        "name": "Novak Laurent «Аргонавт» (Платина и алмазы)",
         "group": "Часы",
         "x": -1685,
         "y": -1962,
-        "hash": "e3e2eeffad2c69ea"
+        "hash": "8f4790975a5e173d"
       },
       "watch-argonaut-haute": {
-        "name": "Novak Laurent Argonaut (Haute Fantaisie)",
+        "name": "Novak Laurent «Аргонавт» (Платина и сапфир)",
         "group": "Часы",
         "x": -454,
         "y": -2783,
-        "hash": "91d72d0f376b9a7f"
+        "hash": "b37e2f882693e77a"
       },
       "watch-midas": {
-        "name": "Crowex Octane «Midas» (Diamonds & Gold)",
+        "name": "Crowex Octane «Мидас» (Золото с бриллиантами)",
         "group": "Часы",
         "x": -2357,
         "y": 705,
-        "hash": "f0367d000a1c309e"
+        "hash": "6836f7494cb6d6d7"
       },
       "watch-crystal": {
-        "name": "B&G Ark Royal Ashore «Crystal Meth» (Crystal Seas)",
+        "name": "B&G Ark Royal Ashore (Белое золото и сапфировое паве)",
         "group": "Часы",
         "x": -1551.8,
         "y": 596.9,
-        "hash": "2b4a388ac958eaba"
+        "hash": "6c36ba2731546431"
       },
       "watch-argonaut-rose": {
-        "name": "Novak Laurent Argonaut (Rose Gold)",
+        "name": "Novak Laurent «Аргонавт» (Розовое золото и синий)",
         "group": "Часы",
         "x": -1054,
         "y": 763,
-        "hash": "d3a879dd180663b4"
+        "hash": "f55349d7a2d1c59d"
       },
       "watch-ambassador-gold": {
-        "name": "Crowex Ambassador (Gold)",
+        "name": "Crowex Ambassador (Золотистый и белый)",
         "group": "Часы",
         "x": -1138,
         "y": 396,
-        "hash": "98c28df808425fe7"
+        "hash": "a1dd4226e3eae775"
       },
       "watch-haute-white": {
-        "name": "Novak Laurent Haute Grandeur (Yellow Gold & Opaline White)",
+        "name": "Novak Laurent Haute Grandeur (Желтое золото и опаловый белый)",
         "group": "Часы",
         "x": -1211.6,
         "y": -44.5,
-        "hash": "9cc35054f2f0c703"
+        "hash": "5c04eef95773eee0"
       },
       "watch-plutus": {
-        "name": "Crowex Octane «Plutus» (Platinum)",
+        "name": "Crowex Octane «Плутос» (Платиновый и льдисто-синий)",
         "group": "Часы",
         "x": -1635.3,
         "y": -583.7,
-        "hash": "711789e043ad17c7"
+        "hash": "c5fe70dddc0ac2da"
       },
       "watch-battleship": {
-        "name": "B&G Ark Royal Ashore (Black Ceramic / Commodore Battleship)",
+        "name": "B&G Ark Royal Ashore (Черная керамика)",
         "group": "Часы",
         "x": -2334,
         "y": -773,
-        "hash": "58f6e4a60d5f0302"
+        "hash": "c3f4287c72ea43b1"
       },
       "watch-ambassador-rose": {
-        "name": "Crowex Ambassador (Rose Gold)",
+        "name": "Crowex Ambassador (Розовое золото и бирюзовый камень)",
         "group": "Часы",
         "x": 237,
         "y": -328,
-        "hash": "e5038aed9e371bbb"
+        "hash": "726e1b5a9faf9a4d"
       },
       "watch-haute-green": {
-        "name": "Novak Laurent Haute Grandeur (Platinum & Lacquered Green)",
+        "name": "Novak Laurent Haute Grandeur (Платина и зеленая глазурь)",
         "group": "Часы",
         "x": 1627,
         "y": -178,
-        "hash": "e1e2278aa80dd234"
+        "hash": "ee471f753e726494"
       },
       "watch-quantum-navy": {
-        "name": "B&G Ark Royal Quantum (Navy)",
+        "name": "B&G Ark Royal Ashore «Квант» (Титан и синий)",
         "group": "Часы",
         "x": 889.1,
         "y": 2394.1,
-        "hash": "83b660ad202b5a6e"
+        "hash": "a61718e5dde6b074"
       },
       "watch-ambassador-diamond-gold": {
-        "name": "Crowex Ambassador (Diamonds & Gold)",
+        "name": "Crowex Ambassador (Золото с бриллиантами)",
         "group": "Часы",
         "x": 426,
         "y": 1409,
-        "hash": "a0d414f5973f48ef"
+        "hash": "97aaa4279fd61a71"
       },
       "watch-chrono-rose": {
-        "name": "B&G Ark Royal Ashore Chronograph (Rose)",
+        "name": "B&G Ark Royal Ashore «Хронограф» (Розовое золото и синий)",
         "group": "Часы",
         "x": 654.1,
         "y": 1152.3,
-        "hash": "28c33b22f43c58fe"
+        "hash": "f45fe0e799942106"
       },
       "watch-titanic": {
-        "name": "B&G Ark Royal Ashore «Titanic» (Black Rose)",
+        "name": "B&G Ark Royal Ashore (Розовое золото и черный)",
         "group": "Часы",
         "x": -11,
         "y": 3512,
-        "hash": "ac3b6f8c9ed4b0be"
+        "hash": "d8c1a19447bc8bf5"
       },
       "watch-sprunk": {
-        "name": "Crowex Ambassador «Sprunk»",
+        "name": "Crowex Ambassador Sprunk (Белое золото и зеленый)",
         "group": "Часы",
         "x": -1917.2,
         "y": 7000.9,
-        "hash": "0ef601ca467ed707"
+        "hash": "46cd5587391ef861"
       },
       "watch-haute-blue": {
-        "name": "Novak Laurent Haute Grandeur (Platinum & Lacquered Blue)",
+        "name": "Novak Laurent Haute Grandeur (Платина и синяя глазурь)",
         "group": "Часы",
         "x": -942,
         "y": 7102,
-        "hash": "d25f03ad859a400d"
+        "hash": "6e7f280c8b929aad"
       },
       "watch-gene": {
-        "name": "Novak Laurent Haute Grandeur (Platinum & Lacquered Red)",
+        "name": "Novak Laurent Haute Grandeur (Платина и красная глазурь)",
         "group": "Часы",
         "x": 1745,
         "y": 520,
-        "hash": "3cb1486b1c9b2df0"
+        "hash": "a97ff3def4657274"
       },
       "catalog-standout-vehicle-004": {
         "name": "Bravado Alpha Bison",
@@ -4285,7 +4330,7 @@
         "group": "Часы",
         "x": -7450,
         "y": 359,
-        "hash": "d532fb8312f1fee4"
+        "hash": "6867661bab3cd954"
       },
       "catalog-unique-weapon-092": {
         "name": "DWNPLY's K17",
