@@ -26,5 +26,9 @@
     34,
     47
   ],
-  "max_native_zoom": 6
+  "max_native_zoom": 7,
+  "high_detail_tile_pixels": 192,
+  "high_detail_atlas_pixels": 24576,
+  "source_resolution_m_per_pixel": 1.5,
+  "pack_version": 2
 }

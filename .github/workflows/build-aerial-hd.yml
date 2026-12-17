@@ -1,0 +1,38 @@
+name: Build full-resolution aerial pack
+on:
+  push:
+    branches: ['experiment/aerial-native-hd-20261217']
+    paths: ['.github/workflows/build-aerial-hd.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: pip install pillow numpy
+      - run: curl -fL --retry 2 'https://leonidapedia.wiki/media/map-aerial/poster/leonida-aerial-1.5m.jpg' -o /tmp/vr-aerial-full.jpg
+      - run: python3 scripts/build-aerial-hd-pack.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/validate.mjs && node tests/progress-compat.mjs
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 &
+          node tests/aerial-map-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aerial-hd-comparison
+          path: /tmp/aerial-hd-comparison.png
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/map-aerial/tiles-v2.bin assets/map-aerial/tiles-v2.json assets/map-aerial/source.json
+          git diff --cached --quiet || git commit -m "Add full available resolution aerial tile pack"
+          git push origin HEAD:refs/heads/experiment/aerial-native-hd-20261217

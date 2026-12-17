@@ -12,15 +12,15 @@ try {
  const read=()=>page.evaluate(()=>({style:localStorage.getItem('vice-route-map-style'),camera:localStorage.getItem('vice-route-atlas-camera-v1'),progress:localStorage.getItem('vice-route-v1')}));
  const before=await read();
  const toggle=page.locator('[data-atlas-map-style]');
- await page.locator('[data-atlas-tools-toggle]').click();
+ assert(await toggle.isVisible(),'map style switch visible without opening settings');
  await toggle.click();
  await page.waitForFunction(()=>localStorage.getItem('vice-route-map-style')==='aerial');
  await page.waitForFunction(async()=>!!(await window.ViceMapCache.preloadAerial()),null,{timeout:60000});
  await page.waitForTimeout(1200);
- assert(requests.some(u=>u.includes('tiles-v1.bin')),'full packed map requested');
+ assert(requests.some(u=>u.includes('tiles-v2.bin')),'full packed map requested');
  assert(requests.some(u=>u.includes('overview-full-v1.webp')),'continuous overview requested');
  assert.equal(failed.length,0,failed.join('\n'));
- assert.equal(requests.filter(u=>/\/map-aerial\/[0-6]-\d+-\d+\.webp$/.test(u)).length,0,'no separate tile network downloads with packed cache');
+ assert.equal(requests.filter(u=>/\/map-aerial\/[0-7]-\d+-\d+\.webp$/.test(u)).length,0,'no separate tile network downloads with packed cache');
  await page.screenshot({path:'/tmp/vr-aerial-desktop.png'});
  const after=await read();
  assert.equal(after.progress,before.progress);
@@ -34,7 +34,8 @@ try {
  const phone=await browser.newPage({viewport:{width:393,height:852},isMobile:true,hasTouch:true,deviceScaleFactor:2});
  await phone.goto('http://127.0.0.1:8765/#atlas',{waitUntil:'domcontentloaded'});
  await phone.waitForFunction(()=>['webgl','leaflet'].includes(document.querySelector('.atlas-viewport')?.dataset.renderer),null,{timeout:60000});
- await phone.locator('[data-atlas-tools-toggle]').click();await phone.locator('[data-atlas-map-style]').click();
+ assert(await phone.locator('[data-atlas-map-style]').isVisible(),'mobile map style switch visible without opening settings');
+ await phone.locator('[data-atlas-map-style]').click();
  await phone.waitForFunction(async()=>!!(await window.ViceMapCache.preloadAerial()),null,{timeout:60000});
  await phone.waitForTimeout(1200);await phone.screenshot({path:'/tmp/vr-aerial-mobile.png'});
  assert.equal(await phone.locator('[data-atlas-map-style]').getAttribute('aria-pressed'),'true');
