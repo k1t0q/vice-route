@@ -2695,12 +2695,12 @@ function renderTattoos(){
  const section=appearanceSegments(sections,'data-style-section',styleSection,'Вид внешности','vr-appearance-sections');
  const mode=appearanceSegments([['catalog','Каталог'],['salons','По салонам']],'data-appearance-mode',appearanceMode,'Вид каталога','vr-appearance-modes');
  const mapButton=`<button type="button" class="open appearance-map-button vr-appearance-map-icon" ${styleSection==='hair'?'data-hair-map':'data-tattoo-map'} aria-label="Салоны на карте" title="Салоны на карте">${vrAppearancePin}</button>`;
- const heading=(appearanceCompact&&!appearanceMobileMode.matches)?`<div class="vr-appearance-tabbar">${section}<div class="appearance-menu-row vr-appearance-nav">${mode}</div></div>`:section+`<div class="appearance-menu-row vr-appearance-nav">${mode}</div>`;
- if(appearanceMode==='salons'){const salons=G.finds.filter(f=>f.cat===(styleSection==='hair'?'Салоны красоты':'Тату-салоны')&&[f.name,f.nameRu,f.nameEn,f.region].join(' ').toLowerCase().includes(appearanceQuery.trim().toLowerCase()));return appearanceShell(heading+`<div class="appearance-filter-row vr-appearance-filters vr-salon-filters">${appearanceSearchHtml()}${mapButton}</div>`,`<div class="find-grid beauty-salon-grid">${salons.map(styleSection==='hair'?hairSalonCard:tattooSalonTile).join('')||empty()}</div>`)}
+ const directAppearance=appearanceCompact&&!appearanceMobileMode.matches; const modeNav=`<div class="appearance-menu-row vr-appearance-nav">${mode}</div>`; const heading=directAppearance?`<div class="vr-appearance-tabbar">${section}</div>`:section+modeNav; const inlineMode=directAppearance?modeNav:"";
+ if(appearanceMode==='salons'){const salons=G.finds.filter(f=>f.cat===(styleSection==='hair'?'Салоны красоты':'Тату-салоны')&&[f.name,f.nameRu,f.nameEn,f.region].join(' ').toLowerCase().includes(appearanceQuery.trim().toLowerCase()));return appearanceShell(heading+`<div class="appearance-filter-row vr-appearance-filters vr-salon-filters">${appearanceSearchHtml()}${mapButton}${inlineMode}</div>`,`<div class="find-grid beauty-salon-grid">${salons.map(styleSection==='hair'?hairSalonCard:tattooSalonTile).join('')||empty()}</div>`)}
  const categories=zones;
  const zoneLabel=appearanceZone==='Все'?(styleSection==='tattoos'?'Зона тела':'Категория'):tattooZoneName(appearanceZone);
  const zone=categories.length>1?(appearanceMobileMode.matches?`<button type="button" class="vr-appearance-zone" data-appearance-zone-open><span>${esc(zoneLabel)}</span>${appearanceChevron}</button>`:appearancePicker(zoneLabel,[['Все',styleSection==='tattoos'?'Все зоны':'Все категории'],...categories.filter(z=>z!=='Все').map(z=>[z,tattooZoneName(z)])],'data-appearance-zone',appearanceZone,false)):'';
- return appearanceShell(heading+`<div class="appearance-filter-row vr-appearance-filters">${appearanceSearchHtml()}${zone}<button type="button" class="pill appearance-favorite-toggle ${appearanceFavOnly?'selected':''}" data-appearance-fav-filter aria-pressed="${appearanceFavOnly}" aria-label="Избранное" title="Избранное">${appearanceHeartIcon}</button>${mapButton}</div>`,`<div class="appearance-grid">${rows.map(appearanceCard).join('')||empty()}</div>`);
+ return appearanceShell(heading+`<div class="appearance-filter-row vr-appearance-filters">${appearanceSearchHtml()}${zone}<button type="button" class="pill appearance-favorite-toggle ${appearanceFavOnly?'selected':''}" data-appearance-fav-filter aria-pressed="${appearanceFavOnly}" aria-label="Избранное" title="Избранное">${appearanceHeartIcon}</button>${mapButton}${inlineMode}</div>`,`<div class="appearance-grid">${rows.map(appearanceCard).join('')||empty()}</div>`);
 }
 document.addEventListener('click',e=>{
  const n=e.target.closest('[data-appearance-hero],[data-appearance-mode],[data-appearance-zone],[data-appearance-zone-open],[data-appearance-fav],[data-appearance-fav-filter],[data-appearance-more],[data-appearance-item],[data-appearance-photo],[data-appearance-locate]');if(!n)return;
@@ -6544,5 +6544,21 @@ body.appearance-view #content .vr-appearance-direct .appearance-photo>.appearanc
 body.appearance-view #content .vr-appearance-direct .appearance-photo>.appearance-heart svg{width:20px!important;height:20px!important}
 }
 @media(min-width:761px) and (max-width:1000px){body.appearance-view #content .vr-appearance-direct .vr-appearance-tabbar{gap:8px}body.appearance-view #content .vr-appearance-direct .vr-appearance-tabbar>.vr-appearance-nav{flex-basis:220px;width:220px!important}}
+</style>
+
+<style id="vr-appearance-final-polish">
+@media(min-width:761px){
+body.appearance-view #content .vr-appearance-direct .vr-appearance-heroes button{height:56px!important;min-height:56px!important;padding:1px 12px 1px 4px!important}
+body.appearance-view #content .vr-appearance-direct .vr-appearance-tabbar .vr-appearance-sections>button{font-size:17px!important;min-height:42px}
+body.appearance-view #content .vr-appearance-direct .vr-appearance-filters>.vr-appearance-nav{margin:0 0 0 auto!important;flex:0 0 240px!important;width:240px!important;min-width:0!important}
+body.appearance-view #content .vr-appearance-direct .vr-appearance-filters>.vr-appearance-nav>.vr-appearance-modes{width:100%!important;flex:1 1 auto!important}
+body.appearance-view #content .vr-appearance-direct .appearance-grid{gap:13px!important}
+body.appearance-view #content .vr-appearance-direct .appearance-image img{filter:brightness(1.13)}
+body.appearance-view #content .vr-appearance-direct .appearance-item-info>small{font-size:12px!important;opacity:.88}
+body.appearance-view #content .vr-appearance-direct .appearance-meta strong{font-size:13px!important;font-weight:750;color:var(--text)}
+body.appearance-view #content .vr-appearance-direct .appearance-item-info>.open{border:1px solid var(--line)!important;border-radius:8px!important;gap:6px!important;color:var(--text)!important}
+body.appearance-view #content .vr-appearance-direct .appearance-item-info>.open svg{width:17px;height:17px}
+}
+@media(min-width:761px) and (max-width:1050px){body.appearance-view #content .vr-appearance-direct .appearance-catalog-controls>.vr-appearance-filters{flex-wrap:wrap!important}body.appearance-view #content .vr-appearance-direct .vr-appearance-filters>.vr-appearance-nav{flex-basis:210px!important;width:210px!important}}
 </style>
 </body></html>
