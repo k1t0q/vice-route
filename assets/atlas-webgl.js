@@ -14,7 +14,7 @@ const tilePlan=(z,x,y)=>z>=6?{kind:'hd',key:'5/'+Math.floor(x/2**(z-5))+'/'+Math
 const mobileMap=()=>!!root.matchMedia?.('(pointer: coarse) and (hover: none)').matches;
 let library;
 function gpuAvailable(){try{if(typeof root.WebGL2RenderingContext!=='function')return false;const canvas=document.createElement('canvas'),gl=canvas.getContext('webgl2',{antialias:false});if(!gl)return false;gl.getExtension('WEBGL_lose_context')?.loseContext();return true}catch{return false}}
-function loadLibrary(){return library||(library=import(asset('vendor/maplibre/maplibre-gl.mjs')).then(M=>{M.setWorkerUrl(asset('vendor/maplibre/maplibre-gl-worker.mjs'));M.setWorkerCount(2);M.setMaxParallelImageRequests(mobileMap()?4:8);return M}))}
+function loadLibrary(){return library||(library=import(asset('vendor/maplibre/maplibre-gl.mjs')).then(M=>{M.setWorkerUrl(asset('vendor/maplibre/maplibre-gl-worker.mjs'));M.setWorkerCount(2);M.setMaxParallelImageRequests(mobileMap()?6:10);return M}))}
 function createTiles(opts){
  const mobile=mobileMap(),requests=new AbortController(),parents=new Map(),small=new Map();let dead=false;const active={hd:0,small:0},waiters={hd:[],small:[]};
  const url=path=>new URL(path,document.baseURI).href;
@@ -81,18 +81,20 @@ function create(opts){
  // Store only cacheable tiles actually viewed or immediately adjacent to the viewport.
  const satelliteCacheName='vice-route-satellite-r2-v1',satelliteLimit=mobile?192:384;
  const mediumName='vice-route-satellite-r2-medium-z4-v1',mediumZoom=4,mediumSide=2**mediumZoom,mediumCount=mediumSide**2,mediumLimit=64*1024*1024;
- let mediumStore=null,mediumBytes=0,mediumTimer=0,mediumAbort=null,mediumJob=null,mediumComplete=false,mediumRetryAt=0,mediumStatus=null;
+ let mediumStore=null,mediumInventory=null,mediumBytes=0,mediumTimer=0,mediumAbort=null,mediumJob=null,mediumComplete=false,mediumRetryAt=0,mediumStatus=null;
  const isMedium=path=>path.startsWith(mediumZoom+'/');
  let satelliteStore=null,satelliteWrites=Promise.resolve(),satelliteWarmTimer=0,satelliteWarmAbort=null,satelliteLastCamera=null;
  const satelliteUrl=path=>'https://tiles.gtamap.io/gta6/satellite-r2/'+path+'.webp';
  const satelliteCache=()=>satelliteStore||(satelliteStore=Promise.resolve().then(()=>root.caches?.open(satelliteCacheName)).catch(()=>null));
- const mediumCache=()=>mediumStore||(mediumStore=(async()=>{try{const store=await root.caches?.open(mediumName);if(!store)return null;for(const key of await store.keys()){const r=await store.match(key);mediumBytes+=Number(r?.headers.get('x-vr-bytes'))||0}return store}catch{return null}})());
+ const mediumCache=()=>mediumStore||(mediumStore=Promise.resolve().then(()=>root.caches?.open(mediumName)).catch(()=>null));
+ // The first visible tile must not wait for a full inventory of the disk cache.
+ const inventory=store=>mediumInventory||(mediumInventory=(async()=>{const keys=await store.keys();let bytes=0;for(let i=0;i<keys.length;i+=16){const rows=await Promise.all(keys.slice(i,i+16).map(key=>store.match(key)));for(const r of rows)bytes+=Number(r?.headers.get('x-vr-bytes'))||0}mediumBytes=bytes})().catch(()=>{mediumInventory=null;throw Error('Medium cache inventory unavailable')}));
  const fresh=saved=>saved&&Number(saved.headers.get('x-vr-expires'))>Date.now();
  function mediumAllowed(){return satellitePreview&&aerial&&!!map&&!dead&&!moving&&!document.hidden&&!root.navigator?.connection?.saveData&&!/^(?:slow-)?2g$|^3g$/.test(root.navigator?.connection?.effectiveType||'')&&root.navigator?.onLine!==false}
  function mediumLabel(done){if(done===null){mediumStatus?.remove();mediumStatus=null;return}const host=el.closest?.('.atlas-shell')?.querySelector('.atlas-caption');if(!host)return;if(!mediumStatus){mediumStatus=document.createElement('small');mediumStatus.className='atlas-cache-status';mediumStatus.setAttribute('role','status');host.append(mediumStatus)}mediumStatus.textContent='Кеш · '+Math.floor(100*done/mediumCount)+'%'}
  function cancelMedium(){clearTimeout(mediumTimer);mediumTimer=0;mediumAbort?.abort();mediumLabel(null)}
- function scheduleMedium(){if(!mediumAllowed()||mediumComplete||mediumJob||mediumTimer||Date.now()<mediumRetryAt)return;mediumTimer=setTimeout(()=>{mediumTimer=0;if(!mediumAllowed()||satellitePending.size){scheduleMedium();return}const controller=new AbortController();mediumAbort=controller;mediumJob=(async()=>{const store=await mediumCache();if(!store){mediumRetryAt=Date.now()+60000;return}const saved=new Set();for(const key of await store.keys()){if(fresh(await store.match(key)))saved.add(key.url)}let done=saved.size;const c=snapshot(),span=4096/mediumSide,paths=[];for(let x=0;x<mediumSide;x++)for(let y=0;y<mediumSide;y++)paths.push({path:mediumZoom+'/'+x+'/'+y,d:Math.hypot(x+.5-c.x/span,y+.5-c.y/span)});paths.sort((a,b)=>a.d-b.d);for(const {path} of paths){if(controller.signal.aborted||!mediumAllowed()||satellitePending.size)return;const url=satelliteUrl(path);if(saved.has(url))continue;mediumLabel(done);await satelliteBlob(path,controller.signal,true);if(controller.signal.aborted)return;if(!fresh(await store.match(url))){mediumRetryAt=Date.now()+60000;return}done++;await new Promise(r=>setTimeout(r,mobile?400:250))}mediumComplete=true})().catch(()=>{if(!controller.signal.aborted)mediumRetryAt=Date.now()+30000}).finally(()=>{mediumJob=null;mediumAbort=null;mediumLabel(null);if(!mediumComplete&&mediumAllowed()&&Date.now()>=mediumRetryAt)scheduleMedium()})},1200)}
- async function satelliteBlob(path,signal,lowPriority=false){
+ function scheduleMedium(){if(!mediumAllowed()||mediumComplete||mediumJob||mediumTimer||Date.now()<mediumRetryAt)return;mediumTimer=setTimeout(()=>{mediumTimer=0;if(!mediumAllowed()||satellitePending.size){scheduleMedium();return}const controller=new AbortController();mediumAbort=controller;mediumJob=(async()=>{const store=await mediumCache();if(!store){mediumRetryAt=Date.now()+60000;return}const saved=new Set();const keys=await store.keys();for(let i=0;i<keys.length;i+=16){if(controller.signal.aborted)return;const batch=keys.slice(i,i+16),rows=await Promise.all(batch.map(key=>store.match(key)));rows.forEach((r,j)=>{if(fresh(r))saved.add(batch[j].url)})}let done=saved.size;const c=snapshot(),span=4096/mediumSide,paths=[];for(let x=0;x<mediumSide;x++)for(let y=0;y<mediumSide;y++)paths.push({path:mediumZoom+'/'+x+'/'+y,d:Math.hypot(x+.5-c.x/span,y+.5-c.y/span)});paths.sort((a,b)=>a.d-b.d);for(const {path} of paths){if(controller.signal.aborted||!mediumAllowed()||satellitePending.size)return;const url=satelliteUrl(path);if(saved.has(url))continue;mediumLabel(done);await satelliteBlob(path,controller.signal,true);if(controller.signal.aborted)return;if(!fresh(await store.match(url))){mediumRetryAt=Date.now()+60000;return}done++;await new Promise(r=>setTimeout(r,mobile?400:250))}mediumComplete=true})().catch(()=>{if(!controller.signal.aborted)mediumRetryAt=Date.now()+30000}).finally(()=>{mediumJob=null;mediumAbort=null;mediumLabel(null);if(!mediumComplete&&mediumAllowed()&&Date.now()>=mediumRetryAt)scheduleMedium()})},1200)}
+ async function fetchSatelliteBlob(path,signal,lowPriority=false){
   const url=satelliteUrl(path),mid=isMedium(path),store=await (mid?mediumCache():satelliteCache());
   if(signal.aborted)throw new DOMException('Aborted','AbortError');
   if(store){
@@ -103,11 +105,14 @@ function create(opts){
   // Respect origin caching instructions; no-store, private/no-cache or absent lifetime are not persisted.
   if(store&&blob.size>0&&blob.size<2*1024*1024&&maxAge>age&&!/(?:no-store|no-cache|private)/i.test(control)&&!signal.aborted){
    const expires=Date.now()+Math.min(maxAge-age,86400*7)*1000;
-   satelliteWrites=satelliteWrites.catch(()=>{}).then(async()=>{try{if(mid){const old=await store.match(url),oldBytes=Number(old?.headers.get('x-vr-bytes'))||0;if(mediumBytes-oldBytes+blob.size>mediumLimit)return;await store.put(url,new Response(blob,{headers:{'content-type':blob.type,'x-vr-expires':String(expires),'x-vr-bytes':String(blob.size)}}));mediumBytes+=blob.size-oldBytes;return}await store.put(url,new Response(blob,{headers:{'content-type':blob.type,'x-vr-expires':String(expires)}}));const keys=await store.keys();for(const key of keys.slice(0,Math.max(0,keys.length-satelliteLimit)))await store.delete(key)}catch{}});
+   satelliteWrites=satelliteWrites.catch(()=>{}).then(async()=>{try{if(mid){await inventory(store);const old=await store.match(url),oldBytes=Number(old?.headers.get('x-vr-bytes'))||0;if(mediumBytes-oldBytes+blob.size>mediumLimit)return;await store.put(url,new Response(blob,{headers:{'content-type':blob.type,'x-vr-expires':String(expires),'x-vr-bytes':String(blob.size)}}));mediumBytes+=blob.size-oldBytes;return}await store.put(url,new Response(blob,{headers:{'content-type':blob.type,'x-vr-expires':String(expires)}}));const keys=await store.keys();for(const key of keys.slice(0,Math.max(0,keys.length-satelliteLimit)))await store.delete(key)}catch{}});
    if(mid&&lowPriority)await satelliteWrites;
   }
   return blob;
  }
+ // Coalesce overlapping overview/detail and adjacent prefetch requests for the same URL.
+ const satelliteFlights=new Map();
+ function satelliteBlob(path,signal,lowPriority=false){if(signal.aborted)return Promise.reject(new DOMException('Aborted','AbortError'));let job=satelliteFlights.get(path);if(!job||job.controller.signal.aborted){const controller=new AbortController();job={controller,users:0,promise:null};const entry=job;job.promise=fetchSatelliteBlob(path,controller.signal,lowPriority).finally(()=>{if(satelliteFlights.get(path)===entry)satelliteFlights.delete(path)});satelliteFlights.set(path,job)}job.users++;return new Promise((resolve,reject)=>{let released=false;const release=()=>{if(released)return;released=true;signal.removeEventListener('abort',cancel);job.users--;if(!job.users&&satelliteFlights.get(path)===job)job.controller.abort()};const cancel=()=>{release();reject(new DOMException('Aborted','AbortError'))};signal.addEventListener('abort',cancel,{once:true});job.promise.then(blob=>{if(!released){release();resolve(blob)}},error=>{if(!released){release();reject(error)}});if(signal.aborted)cancel()})}
  function cancelSatelliteWarm(){clearTimeout(satelliteWarmTimer);satelliteWarmAbort?.abort();satelliteWarmAbort=null}
  function warmSatellite(){
   if(!satellitePreview||!aerial||!map||dead||document.hidden||root.navigator?.connection?.saveData||/^(slow-)?2g$|^3g$/.test(root.navigator?.connection?.effectiveType||''))return;
@@ -148,7 +153,7 @@ function create(opts){
   if(!satellitePreview||!map)return;
   if(aerial){
    if(!map.getSource('gtamap-research')){
-    satelliteGeneration++;satellitePending.clear();satelliteErrors.clear();satelliteDone=0;satelliteReady=false;satelliteLastCamera=snapshot();reportSatellite('Satellite · 0%');
+    satelliteGeneration++;satellitePending.clear();satelliteErrors.clear();satelliteDone=0;satelliteReady=false;satelliteLastCamera=snapshot();root.ViceMapCache?.pause?.();reportSatellite('Satellite · 0%');
     map.on('sourcedataloading',satelliteLoading);map.on('sourcedata',settleSatellite);map.on('idle',settleSatellite);map.on('movestart',satelliteMove);document.addEventListener('visibilitychange',mediumVisibility);root.addEventListener('online',mediumVisibility);
     map.addSource('gtamap-overview',{type:'raster',tiles:[protocol+'://satellite/{z}/{x}/{y}'],tileSize:512,minzoom:1,maxzoom:1});
     map.addLayer({id:'gtamap-overview',type:'raster',source:'gtamap-overview',paint:{'raster-fade-duration':0}},'secret-route-outline');
@@ -193,7 +198,7 @@ function create(opts){
   if(params.url.includes('://satellite/')){
    const generation=satelliteGeneration,path=params.url.split('://satellite/')[1],request={path};
    if(!satellitePreview||!/^\d+\/\d+\/\d+$/.test(path))throw Error('Invalid satellite request');
-   if(satelliteReady&&!satellitePending.size){satelliteDone=0;satelliteReady=false}satellitePending.add(request);settleSatellite();
+   if(satelliteReady&&!satellitePending.size){satelliteDone=0;satelliteReady=false}satellitePending.add(request);root.ViceMapCache?.pause?.();settleSatellite();
    try{
     for(let attempt=0;;attempt++){
      try{
@@ -208,7 +213,7 @@ function create(opts){
      }
     }
    }catch(error){if(!abort.signal.aborted&&generation===satelliteGeneration)satelliteErrors.add(path);throw error}
-   finally{satellitePending.delete(request);if(generation===satelliteGeneration)settleSatellite()}
+   finally{satellitePending.delete(request);if(generation===satelliteGeneration){root.ViceMapCache?.pause?.();settleSatellite()}}
   }
   if(!params.url.includes('://aerial/'))return tiles.load(params,abort);const [z,x,y]=params.url.split('://aerial/')[1].split('/').map(Number);const blob=root.ViceMapCache?.aerialTile?await root.ViceMapCache.aerialTile(z,x,y):await fetch(asset('map-aerial/'+z+'-'+x+'-'+y+'.webp'),{signal:abort.signal}).then(r=>r.blob());if(abort.signal.aborted)throw new DOMException('Aborted','AbortError');const data=await createImageBitmap(blob);if(abort.signal.aborted){data.close();throw new DOMException('Aborted','AbortError')}return {data}});
   // Transparent sea fragments must not crossfade with opaque parent tiles.
