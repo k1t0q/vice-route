@@ -5,7 +5,7 @@ on:
     paths: ['.github/workflows/build-aerial-map.yml']
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -15,15 +15,11 @@ jobs:
           fetch-depth: 0
       - name: Check existing aerial assets
         run: test -f assets/map-aerial/overview.webp && test -f assets/map-aerial/6-32-32.webp
-      - name: Prepare single-download aerial pack
+      - name: Verify packaged aerial map
         run: |
-          pip install pillow
-          python3 scripts/pack-aerial-map.py
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/map-aerial/tiles-v1.bin assets/map-aerial/tiles-v1.json assets/map-aerial/overview-full-v1.webp
-          git diff --cached --quiet || git commit -m "Pack aerial tiles for instant local access"
-          git push origin HEAD:refs/heads/experiment/aerial-map-20261217
+          test -s assets/map-aerial/tiles-v1.bin
+          test -s assets/map-aerial/tiles-v1.json
+          test -s assets/map-aerial/overview-full-v1.webp
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
