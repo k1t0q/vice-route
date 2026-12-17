@@ -1,7 +1,7 @@
 name: Verify website Satellite opt-in
 on:
   push:
-    branches: ['perf/satellite-ahead-cache-20261217']
+    branches: ['fix/satellite-remember-and-credit-20261217']
     paths: ['.github/workflows/gtamap-personal-integration.yml']
   workflow_dispatch:
 permissions:
@@ -59,6 +59,12 @@ jobs:
               assert.equal(await page.locator('.atlas-satellite-status').innerText(),'Satellite · готово');
               assert.equal(await page.locator('.atlas-caption .atlas-satellite-status').count(),1);
               assert.equal(await page.evaluate(()=>localStorage.getItem('vice-route-map-style')),'aerial');
+              assert.equal(await page.locator('.atlas-satellite-credit').count(),1);
+              assert.equal(await page.locator('.atlas-satellite-credit').getAttribute('open'),null);
+              await page.locator('.atlas-satellite-credit summary').click();
+              assert.equal(await page.locator('.atlas-satellite-credit a').innerText(),'GTAMap.io Satellite');
+              await page.locator('.atlas-satellite-credit summary').click();
+              assert.equal(await page.evaluate(()=>localStorage.getItem('vice-route-satellite-preview')),'1');
               const firstRequests=requests.length;
               assert(requests.some(u=>u.includes('/1/')),'missing same-source overview');
               await page.waitForFunction(async()=>{const c=await caches.open('vice-route-satellite-r2-v1');return (await c.keys()).length>0});
@@ -67,7 +73,7 @@ jobs:
               await page.waitForTimeout(900);
               assert.equal(await button.getAttribute('aria-pressed'),'false');
               assert.equal(await count(),before);
-              await page.reload({waitUntil:'domcontentloaded'});
+              await page.goto('http://127.0.0.1:8765/?map=1884.75,1182.375,64#atlas',{waitUntil:'domcontentloaded'});
               await page.waitForSelector('.atlas-viewport[data-renderer="webgl"]',{timeout:45000});
               const beforeCachedReload=requests.length;
               await button.click();
@@ -87,7 +93,7 @@ jobs:
               assert.equal(await page.locator('.atlas-satellite-status').count(),0);
               const fatal=errors.filter(e=>/gtamap-research|syncSatellitePreview|satelliteAttribution/.test(e));
               assert.equal(fatal.length,0);
-              console.log('PERSONAL_INTEGRATION_RESULT',JSON.stringify({profile:profile.name,pinCount:before,firstRequests,allRequests:requests.length,errors,renderer:'webgl',fallbackDisabled:true,cachedBefore,cachedReloadRequests}));
+              console.log('PERSONAL_INTEGRATION_RESULT',JSON.stringify({profile:profile.name,pinCount:before,firstRequests,allRequests:requests.length,errors,renderer:'webgl',fallbackDisabled:true,cachedBefore,cachedReloadRequests,rememberedWithoutQuery:true}));
               await page.close();
             }
           }finally{await browser.close()}
