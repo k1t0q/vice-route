@@ -166,6 +166,20 @@ const robberySave=C.cleanState({items:Object.fromEntries(robberyPoints.map(f=>[f
 console.log('Passed: robbery catalogue, coordinates, type filters, story codes, independent progress.');
 
 const robberyDataById=id=>robberyPoints.find(f=>f.sourceId===id);
+const linkedRobberySafes=context.window.VICE_ROBBERY_SAFE_LINKS;
+assert.equal(Object.keys(linkedRobberySafes).length,47);
+for(const [from,to] of Object.entries(linkedRobberySafes)){
+ const old=G.finds.find(f=>f.id===from),parent=G.finds.find(f=>f.id===to);
+ assert(old&&!old.catalogActive&&parent?.catalogActive&&parent.robberyKind!=='safe');
+ assert(old.robberySafes.every(x=>parent.robberySafes.some(y=>x.id===y.id&&x.codes.every(c=>y.codes.includes(c)))));
+ const save=C.cleanState({items:{[from]:'done'},missions:{}},G);C.syncCatalogMarks(save);assert.equal(save.items[to],'done');
+}
+assert.equal(linkedRobberySafes['robbery-safe-117'],'robbery-smash-n-grab-003');
+assert(robberyDataById('smash-n-grab-003').robberySafes.some(s=>s.codes.includes('1237')));
+assert(!robberyDataById('safe-117'));
+assert(robberyDataById('safe-135'),'unrelated nearby studio safe remains separate');
+assert(robberyDataById('safe-140'),'uncertain Decor Plaza safe remains separate');
+
 assert.deepEqual(Array.from(robberyDataById('smash-n-grab-014').robberySafePlan),['keypad','key']);
 assert.deepEqual(Array.from(robberyDataById('smash-n-grab-022').robberySafePlan),['keypad']);
 assert.equal(robberyDataById('smash-n-grab-022').robberyJob.value,'1632');
