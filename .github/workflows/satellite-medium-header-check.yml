@@ -1,0 +1,19 @@
+name: Satellite medium cache header check
+on:
+  push:
+    branches: ['perf/satellite-medium-cache-20261217']
+    paths: ['.github/workflows/satellite-medium-header-check.yml']
+permissions:
+  contents: read
+jobs:
+  headers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Inspect four representative headers only
+        run: |
+          for tile in 6/29/18 6/19/25 6/34/27 6/26/44; do
+            echo "MEDIUM_TILE $tile"
+            curl --head --silent --show-error --max-time 10 "https://tiles.gtamap.io/gta6/satellite-r2/$tile.webp" | grep -Ei 'HTTP/|cache-control:|content-length:|access-control-allow-origin:|expires:|retry-after:'
+            sleep 1
+          done
