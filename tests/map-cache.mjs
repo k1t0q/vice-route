@@ -26,6 +26,13 @@ const bitmap={width:512,height:512,closed:false,close(){this.closed=true;closed=
 await worker.self.onmessage({data:{type:'tile',key:'https://example.test/native.png',bitmap}});await new Promise(r=>setTimeout(r,20));assert(closed,'encoder must release its transferred bitmap');assert(await (await caches.open('worker-test')).match('https://example.test/native.png'));
 const warm=vm.createContext({caches,URL,Response,Date:{now:()=>Date.now()+10000},setTimeout:fn=>setTimeout(fn,0),fetch:async url=>{assert(url.endsWith('.json'),'a complete saved map must not be downloaded again');return new Response(JSON.stringify(manifest))},self:{postMessage(){}}});vm.runInContext(workerCode,warm);vm.runInContext('resumeAt=0;',warm);await warm.self.onmessage({data:{type:'start',cache:'worker-test',base:'https://example.test/vice-route/',manifest:'https://example.test/manifest.json'}});
 
+// The hybrid preload stores only ordinary medium files; HD is still fetched on demand.
+let mediumNetwork=[];
+const hybrid=vm.createContext({caches,URL,Response,Date:{now:()=>Date.now()+10000},setTimeout:fn=>setTimeout(fn,0),fetch:async url=>{if(url.endsWith('.json'))return new Response(JSON.stringify(manifest));mediumNetwork.push(url);return new Response('data')},self:{postMessage(){}}});
+vm.runInContext(workerCode,hybrid);vm.runInContext('resumeAt=0;',hybrid);
+await hybrid.self.onmessage({data:{type:'start',cache:'hybrid-worker-test',base:'https://example.test/vice-route/',manifest:'https://example.test/manifest.json',mediumOnly:true}});
+assert.equal(mediumNetwork.length,1);assert(mediumNetwork[0].includes('/assets/map/'));assert(!(await (await caches.open('hybrid-worker-test')).match('https://example.test/vice-route/assets/map-hd/b.webp')));
+
 const listeners={},scope={location:{href:'https://example.test/vice-route/map-cache-sw.js?map=day-test',origin:'https://example.test'},addEventListener:(name,fn)=>listeners[name]=fn,skipWaiting(){},clients:{claim(){}}};
 vm.runInNewContext(readFileSync(new URL('../map-cache-sw.js',import.meta.url),'utf8'),{self:scope,caches,URL,fetch:async()=>{requests++;return new Response('network')}});
 let response,pending=[];listeners.fetch({request:{url:'https://example.test/vice-route/'+path,method:'GET'},respondWith:p=>response=p,waitUntil:p=>pending.push(p)});assert.equal(await (await response).text(),'tile');await Promise.all(pending);
