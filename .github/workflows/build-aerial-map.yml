@@ -2,7 +2,7 @@ name: Build local aerial map layer
 on:
   push:
     branches: ['experiment/aerial-map-20261217']
-    paths: ['.github/workflows/build-aerial-map.yml']
+    paths: ['.github/workflows/build-aerial-map.yml', 'tests/aerial-map-browser.mjs']
   workflow_dispatch:
 permissions:
   contents: read
@@ -31,3 +31,8 @@ jobs:
       - run: |
           python3 -m http.server 8765 --bind 127.0.0.1 &
           node tests/aerial-map-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aerial-browser-previews
+          path: /tmp/vr-aerial-*.png
