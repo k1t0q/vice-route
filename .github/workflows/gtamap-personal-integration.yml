@@ -1,0 +1,81 @@
+name: Verify website Satellite opt-in
+on:
+  push:
+    branches: ['feature/gtamap-site-optin-20261217']
+    paths: ['.github/workflows/gtamap-personal-integration.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Exercise website adapter without external tile traffic
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/vr-server.log 2>&1 &
+          node --input-type=module <<'JS'
+          import { chromium } from 'playwright';
+          import assert from 'node:assert/strict';
+          const browser=await chromium.launch({args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+          try{
+            for(const profile of [{name:'desktop',width:1200,height:800,dpr:1},{name:'mobile',width:390,height:844,dpr:3}]){
+              const page=await browser.newPage({viewport:{width:profile.width,height:profile.height},deviceScaleFactor:profile.dpr,serviceWorkers:'block'});
+              const errors=[],requests=[];
+              const fixture=await page.evaluate(()=>{const c=document.createElement('canvas');c.width=c.height=1024;const ctx=c.getContext('2d');ctx.fillStyle='#386f82';ctx.fillRect(0,0,1024,1024);return c.toDataURL('image/png').split(',')[1]});
+              page.on('console',m=>{if(m.type()==='error')console.log('BROWSER_ERROR',m.text().slice(0,500))});
+              page.on('pageerror',e=>errors.push(String(e)));
+              await page.addInitScript(()=>{localStorage.setItem('vice-route-map-style','normal')});
+              // All external requests are intercepted; no third-party satellite traffic.
+              let deny=false;
+              await page.route('https://**/*',async route=>{
+                const url=route.request().url();
+                if(url.startsWith('https://tiles.gtamap.io/gta6/satellite-r2/')){
+                  requests.push(url);
+                  if(deny){await route.fulfill({status:503,headers:{'access-control-allow-origin':'*'},body:'fixture unavailable'});return}
+                  await route.fulfill({status:200,contentType:'image/png',headers:{'access-control-allow-origin':'*','cache-control':'no-store'},body:Buffer.from(fixture,'base64')});return;
+                }
+                await route.abort();
+              });
+              await page.goto('http://127.0.0.1:8765/?gtamap-preview=1&map=1884.75,1182.375,64#atlas',{waitUntil:'domcontentloaded'});
+              await page.waitForSelector('.atlas-viewport[data-renderer="webgl"]',{timeout:45000});
+              const button=page.locator('[data-atlas-map-style]').first();
+              const count=()=>page.locator('[data-atlas-pin]').count();
+              const before=await count();
+              assert.equal(await button.getAttribute('aria-pressed'),'false');
+              assert.equal(requests.length,0);
+              await button.click();
+              await page.waitForFunction(()=>document.querySelector('[data-atlas-map-style]')?.getAttribute('aria-pressed')==='true');
+              try{await page.waitForFunction(()=>document.querySelector('.atlas-satellite-status')?.textContent.includes('готово'),{},{timeout:20000})}catch(e){console.log('READY_TIMEOUT_DIAGNOSTIC',JSON.stringify({requests,errors,status:await page.locator('.atlas-satellite-status').allTextContents()}));throw e}
+              console.log('SATELLITE_DIAGNOSTIC',JSON.stringify({profile:profile.name,requests,errors,url:page.url(),renderer:await page.locator('.atlas-viewport').getAttribute('data-renderer'),attribution:await page.locator('.maplibregl-ctrl-attrib').count()}));
+              assert(requests.length>0,'preview did not request satellite tiles');
+              assert.equal(await count(),before,'pin elements changed');
+              assert.equal(await page.locator('.atlas-satellite-status').innerText(),'Satellite · готово');
+              assert.equal(await page.evaluate(()=>localStorage.getItem('vice-route-map-style')),'aerial');
+              const firstRequests=requests.length;
+              await button.click();
+              await page.waitForTimeout(900);
+              assert.equal(await button.getAttribute('aria-pressed'),'false');
+              assert.equal(await count(),before);
+              deny=true;
+              await page.reload({waitUntil:'domcontentloaded'});
+              await page.waitForSelector('.atlas-viewport[data-renderer="webgl"]',{timeout:45000});
+              await button.click();
+              await page.waitForFunction(()=>document.querySelector('.atlas-satellite-status')?.textContent.includes('резервная'),{},{timeout:20000});
+              assert.equal(await page.locator('.atlas-viewport').getAttribute('data-renderer'),'webgl');
+              await button.click();
+              assert.equal(await button.getAttribute('aria-pressed'),'false');
+              assert.equal(await page.locator('.atlas-satellite-status').count(),0);
+              const fatal=errors.filter(e=>/gtamap-research|syncSatellitePreview|satelliteAttribution/.test(e));
+              assert.equal(fatal.length,0);
+              console.log('PERSONAL_INTEGRATION_RESULT',JSON.stringify({profile:profile.name,pinCount:before,firstRequests,allRequests:requests.length,errors,fallbackRenderer:'webgl'}));
+              await page.close();
+            }
+          }finally{await browser.close()}
+          JS
