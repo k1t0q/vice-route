@@ -26,7 +26,7 @@ jobs:
           const browser=await chromium.launch({args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
           try{
             for(const profile of [{name:'desktop',width:1200,height:800,dpr:1},{name:'mobile',width:390,height:844,dpr:3}]){
-              const page=await browser.newPage({viewport:{width:profile.width,height:profile.height},deviceScaleFactor:profile.dpr});
+              const page=await browser.newPage({viewport:{width:profile.width,height:profile.height},deviceScaleFactor:profile.dpr,serviceWorkers:'block'});
               const errors=[],requests=[];
               page.on('pageerror',e=>errors.push(String(e)));
               await page.addInitScript(()=>{localStorage.setItem('vice-route-map-style','normal')});
@@ -42,7 +42,7 @@ jobs:
                 }
                 await route.abort();
               });
-              await page.goto('http://127.0.0.1:8765/?gtamap-preview=1#atlas',{waitUntil:'domcontentloaded'});
+              await page.goto('http://127.0.0.1:8765/?gtamap-preview=1&map=1884.75,1182.375,64#atlas',{waitUntil:'domcontentloaded'});
               await page.waitForSelector('.atlas-viewport[data-renderer="webgl"]',{timeout:45000});
               const button=page.locator('[data-atlas-map-style]').first();
               const count=()=>page.locator('[data-atlas-pin]').count();
@@ -52,6 +52,7 @@ jobs:
               await button.click();
               await page.waitForFunction(()=>document.querySelector('[data-atlas-map-style]')?.getAttribute('aria-pressed')==='true');
               await page.waitForTimeout(3500);
+              console.log('SATELLITE_DIAGNOSTIC',JSON.stringify({profile:profile.name,requests,errors,url:page.url(),renderer:await page.locator('.atlas-viewport').getAttribute('data-renderer'),attribution:await page.locator('.maplibregl-ctrl-attrib').count()}));
               assert(requests.length>0,'preview did not request satellite tiles');
               assert.equal(await count(),before,'pin elements changed');
               assert.equal(await page.evaluate(()=>localStorage.getItem('vice-route-map-style')),'aerial');
