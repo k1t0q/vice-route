@@ -39,3 +39,20 @@ jobs:
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 &
           node tests/wyman-browser.mjs
+      - name: Aerial HD browser dependencies
+        if: github.ref_name == 'experiment/aerial-native-hd-20261217'
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+      - name: Aerial HD desktop and mobile regression
+        if: github.ref_name == 'experiment/aerial-native-hd-20261217'
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 &
+          node tests/aerial-map-browser.mjs
+      - name: Aerial HD screenshot artifacts
+        if: always() && github.ref_name == 'experiment/aerial-native-hd-20261217'
+        uses: actions/upload-artifact@v4
+        with:
+          name: aerial-hd-browser
+          path: /tmp/vr-aerial-*.png
+          if-no-files-found: ignore
