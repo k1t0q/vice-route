@@ -56,3 +56,13 @@ startPhotoWorker();failPhoto=true;assert.equal(await photoRequest(photo),'photo-
 for(const p of ['index.html','data/mission-media.js','assets/appearance/hero.mp4','assets/atlas-cache.js'])assert.equal(await photoRequest(p),null,p+' must not be cached');
 failPhoto=false;quota=true;assert.equal(await photoRequest('assets/beauty/new.webp'),'photo-4','quota errors do not block uncached photos');quota=false;
 console.log('Passed: persistent photo cache, immediate warm hits, weekly background refresh, offline fallback, quota handling and no HTML/data/video interception.');
+
+// Only retired retail photos are removed from persistent browser caches.
+const retiredPhoto='https://gta6.fbritoferreira.com/screenshots/gta6-convenience-store-002.webp',retainedPhoto='https://gta6.fbritoferreira.com/screenshots/gta6-safe-327.webp';
+const retailCacheName='vice-route-external-photos-stable-v2',retailEntries=new Map([[retiredPhoto,new Response('old')],[retainedPhoto,new Response('safe')]]),retailListeners={};
+const retailCaches={async keys(){return [retailCacheName,'vice-route-map-day-test']},async open(name){assert.equal(name,retailCacheName,'must not open map caches for photo cleanup');return {async keys(){return [...retailEntries.keys()].map(url=>({url}))},async delete(r){return retailEntries.delete(r.url)}}}};
+vm.runInNewContext(readFileSync(new URL('../map-cache-sw.js',import.meta.url),'utf8'),{self:{...scope,addEventListener:(name,fn)=>retailListeners[name]=fn},caches:retailCaches,URL,fetch:async()=>{throw Error('must not fetch retired photos')}});
+let purge;retailListeners.activate({waitUntil:p=>purge=p});await purge;
+assert(!retailEntries.has(retiredPhoto));assert(retailEntries.has(retainedPhoto));
+let intercepted=false;retailListeners.fetch({request:{url:retiredPhoto,method:'GET',destination:'image',headers:new Headers()},respondWith(){intercepted=true}});assert(!intercepted,'retired shop images must not be cached again');
+console.log('Passed: retired retail photos removed without evicting safe photos or map data.');

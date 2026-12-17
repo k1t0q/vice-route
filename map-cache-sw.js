@@ -5,7 +5,17 @@ const photoName='vice-route-photos-v1',photoAge=7*24*60*60*1000;
 const photoPath=/^assets\/(?:photos|mission-photos|beauty|tattoos|appearance|vehicles|catalog|responsive|icons)\/(?:[^/]+\/)*[^/]+\.(?:webp|avif|png|jpe?g|gif)$/i;
 const refreshes=new Map(),refreshAttempts=new Set();
 self.addEventListener('install',()=>self.skipWaiting());
-self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
+function retiredShopPhoto(value){
+ try{const u=new URL(typeof value==='string'?value:value.url);return u.hostname==='gta6.fbritoferreira.com'&&/^\/screenshots\/(?:gta6-)?(?:convenience-store|liquor-store)-\d+\.webp$/i.test(u.pathname)}catch{return false}
+}
+async function purgeRetiredShopPhotos(){
+ try{for(const name of await caches.keys()){
+  if(!name.startsWith('vice-route-external-photos-')&&name!=='vice-route-photos-v1')continue;
+  const cache=await caches.open(name);
+  for(const key of await cache.keys())if(retiredShopPhoto(key))await cache.delete(key);
+ }}catch{}
+}
+self.addEventListener('activate',event=>event.waitUntil((async()=>{await purgeRetiredShopPhotos();await self.clients.claim()})()));
 async function savePhoto(cache,request,response){
  if(!cache||!response.ok||!/^image\//i.test(response.headers.get('content-type')||''))return;
  const headers=new Headers(response.headers);
@@ -47,6 +57,7 @@ async function externalPhotoResponse(event){
 self.addEventListener('fetch',event=>{
  const url=new URL(event.request.url),root=new URL('./',self.location.href).pathname;
  if(event.request.method!=='GET')return;
+ if(retiredShopPhoto(event.request))return;
  if(url.origin!==self.location.origin){if(url.protocol==='https:'&&event.request.destination==='image'&&!event.request.headers.has('range'))event.respondWith(externalPhotoResponse(event));return}
  if(!url.pathname.startsWith(root))return;
  const path=url.pathname.slice(root.length);

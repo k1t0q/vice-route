@@ -146,7 +146,14 @@ vm.runInContext("query='';atlasSalonSelection={};category=[]",atlasScope);
 console.log('Passed: 34 watch variants, local model photos, shared progress, brand filters and bilingual search.');
 
 
-const robberyPoints=G.finds.filter(f=>f.robberyKind&&f.catalogActive),robberyKinds={bank:22,jewelry:20,pawn:15,store:87,payday:7};
+const robberyPoints=G.finds.filter(f=>f.robberyKind&&f.catalogActive),robberyKinds={bank:22,jewelry:20,pawn:15,payday:7};
+assert(!('store' in context.window.VICE_ROBBERY_TYPES),'removed store filter');
+assert(!G.finds.some(f=>f.robberyKind==='store'||/^robbery-(?:convenience|liquor)-store-\d+$/.test(f.id)),'removed store records');
+assert.equal(G.retiredFindIds.length,87);
+const retiredShop=G.retiredFindIds[0],retiredSave=C.cleanState({items:{[retiredShop]:'done'},missions:{}},G);assert.equal(retiredSave.items[retiredShop],'done','legacy save retained without store record');
+assert(robberyPoints.some(f=>f.robberySafes.some(s=>s.codes.includes('7869'))),'preserve safe code from removed shop');
+assert(robberyPoints.some(f=>f.robberySafes.some(s=>s.codes.includes('1739'))),'preserve reported safe code from removed shop');
+assert(!robberyPoints.some(f=>f.photos.some(p=>/\/(?:gta6-)?(?:convenience-store|liquor-store)-\d+\.webp$/.test(p.url))),'retired shop images');
 for(const [kind,n] of Object.entries(robberyKinds))assert.equal(robberyPoints.filter(f=>f.robberyKind===kind).length,n,kind+': robbery places incomplete');
 assert(robberyPoints.filter(f=>f.robberyKind==='safe').length>=175,'standalone safes missing');
 assert.equal(new Set(robberyPoints.map(f=>f.id)).size,robberyPoints.length);
