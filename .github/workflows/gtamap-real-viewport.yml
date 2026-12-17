@@ -1,0 +1,51 @@
+name: Personal Satellite real viewport smoke test
+on:
+  push:
+    branches: ['research/gtamap-satellite-20261217']
+    paths: ['.github/workflows/gtamap-real-viewport.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  viewport:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install chromium --with-deps
+      - name: Load one real visible viewport
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/vr-server.log 2>&1 &
+          node --input-type=module <<'JS'
+          import { chromium } from 'playwright';
+          import assert from 'node:assert/strict';
+          const browser=await chromium.launch({args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+          try {
+            const page=await browser.newPage({viewport:{width:1200,height:800},serviceWorkers:'block'});
+            const errors=[],tiles=[];
+            page.on('pageerror',e=>errors.push(String(e)));
+            page.on('response',r=>{if(r.url().startsWith('https://tiles.gtamap.io/gta6/satellite-r2/'))tiles.push({url:r.url(),status:r.status()})});
+            await page.addInitScript(()=>localStorage.setItem('vice-route-map-style','normal'));
+            await page.route('https://**/*',r=>r.request().url().startsWith('https://tiles.gtamap.io/gta6/satellite-r2/')?r.continue():r.abort());
+            await page.goto('http://127.0.0.1:8765/?gtamap-preview=1&map=1884.75,1182.375,64#atlas',{waitUntil:'domcontentloaded'});
+            await page.waitForSelector('.atlas-viewport[data-renderer="webgl"]',{timeout:45000});
+            const before=await page.locator('[data-atlas-pin]').count();
+            const start=Date.now();
+            await page.locator('[data-atlas-map-style]').first().click();
+            await page.waitForFunction(()=>document.querySelector('.atlas-satellite-status')?.textContent.includes('готово'),{},{timeout:20000});
+            const elapsed=Date.now()-start;
+            assert(tiles.some(t=>t.status===200&&t.url.includes('/9/235/147.webp')));
+            assert.equal(await page.locator('[data-atlas-pin]').count(),before);
+            assert.equal(errors.length,0);
+            console.log('REAL_VIEWPORT_RESULT',JSON.stringify({elapsed,tiles,pins:before,errors,status:await page.locator('.atlas-satellite-status').innerText()}));
+            await page.screenshot({path:'/tmp/personal-satellite.png'});
+          }finally{await browser.close()}
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: personal-satellite-screenshot
+          path: /tmp/personal-satellite.png
