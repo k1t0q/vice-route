@@ -62,7 +62,19 @@ function saveTile(z,x,y,bitmap){
  saving.add(key);encoding++;
  createImageBitmap(bitmap).then(copy=>{try{worker.postMessage({type:'tile',key,bitmap:copy},[copy])}catch{copy.close();saving.delete(key);encoding--}}).catch(()=>{saving.delete(key);encoding--});
 }
-let deferredStatus=0;function show(){if(touchOnly&&Date.now()<photoPauseUntil){clearTimeout(deferredStatus);deferredStatus=setTimeout(show,Math.max(100,photoPauseUntil-Date.now()+30));return}const caption=typeof document!=='undefined'&&document.querySelector('.atlas-caption');if(!caption||!status)return;let text=caption.querySelector('[data-map-cache-status]');if(status.ready){text?.remove();return}if(!text){text=document.createElement('small');text.dataset.mapCacheStatus='';text.className='atlas-cache-status';caption.append(text)}text.textContent=status.failed?'Не удалось сохранить карту':status.finished?'Карта сохранена частично':('Сохраняю карту · '+Math.round(status.percent||0)+'%')}
+let deferredStatus=0,aerialStatus=null,displayLoading=null;
+function show(){
+ const caption=typeof document!=='undefined'&&document.querySelector('.atlas-caption');if(!caption)return;
+ const rows=[];
+ if(status&&!status.ready)rows.push(status.failed?'Обычная карта · ошибка сохранения':status.finished?'Обычная карта · сохранена частично':('Обычная карта · '+Math.min(99,Math.round(status.percent||0))+'%'));
+ if(aerialStatus&&!aerialStatus.ready)rows.push(aerialStatus.failed?'Цветная карта · ошибка загрузки':aerialStatus.percent==null?'Цветная карта · загрузка…':('Цветная карта · '+Math.min(99,Math.floor(aerialStatus.percent))+'%'));
+ if(displayLoading&&!rows.some(t=>t.startsWith(displayLoading==='aerial'?'Цветная карта':'Обычная карта')))rows.push((displayLoading==='aerial'?'Цветная карта':'Обычная карта')+' · подготовка…');
+ let text=caption.querySelector('[data-map-cache-status]');
+ if(!rows.length){text?.remove();return}
+ if(!text){text=document.createElement('small');text.dataset.mapCacheStatus='';text.className='atlas-cache-status';text.setAttribute('role','status');caption.append(text)}
+ const value=rows.join('\n');if(text.textContent!==value)text.textContent=value;
+}
+function setDisplayLoading(mode,active){if(active)displayLoading=mode;else if(displayLoading===mode)displayLoading=null;show()}
 function pause(){const now=Date.now();photoPauseUntil=now+(touchOnly?2000:1200);if(worker&&now-lastPause>200){lastPause=now;worker.postMessage({type:'pause',until:photoPauseUntil})}}
 function start(viewport){
  show();if(viewport&&!viewport.dataset.mapCacheBound){viewport.dataset.mapCacheBound='1';viewport.addEventListener('pointerdown',pause,{passive:true});viewport.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')pause()},{passive:true});viewport.addEventListener('wheel',pause,{passive:true})}
@@ -72,19 +84,31 @@ function start(viewport){
   root.navigator?.storage?.persist?.().catch(()=>{});
   registerCache();
   if(typeof root.Worker!=='function')return;
-  try{worker=new root.Worker(workerURL());worker.onmessage=e=>{if(e.data.type==='saved'){saving.delete(e.data.key);encoding=Math.max(0,encoding-1)}else if(e.data.type==='status'){status=e.data;if(status.failed)writable=false;show()}};worker.onerror=()=>{workerFailed=true;saving.clear();encoding=0;worker.terminate()};worker.postMessage({type:'start',cache:name(),manifest:resolve('data/map-cache-manifest.json'),base:resolve('./'),mobile:touchOnly});document.addEventListener('visibilitychange',()=>worker?.postMessage({type:'visible',visible:!document.hidden}))}catch{workerFailed=true}
+  status={percent:0};show();try{worker=new root.Worker(workerURL());worker.onmessage=e=>{if(e.data.type==='saved'){saving.delete(e.data.key);encoding=Math.max(0,encoding-1)}else if(e.data.type==='status'){status=e.data;if(status.failed)writable=false;show()}};worker.onerror=()=>{workerFailed=true;status={failed:true};show();saving.clear();encoding=0;worker.terminate()};worker.postMessage({type:'start',cache:name(),manifest:resolve('data/map-cache-manifest.json'),base:resolve('./'),mobile:touchOnly});document.addEventListener('visibilitychange',()=>worker?.postMessage({type:'visible',visible:!document.hidden}))}catch{workerFailed=true;status={failed:true};show()}
  });
 }
 let aerialJob=null,aerialOverview=null;
+async function readAerialPack(){
+ const path='assets/map-aerial/tiles-v1.bin',cached=await match(resolve(path));
+ if(cached?.ok){aerialStatus.percent=99;show();return cached.blob()}
+ const response=await fetchFile(path);if(!response.ok)throw Error('Aerial pack');
+ const total=Number(response.headers.get('content-length'))||0;
+ if(!response.body?.getReader)return response.blob();
+ const reader=response.body.getReader(),chunks=[];let loaded=0,last=0;
+ while(true){const {done,value}=await reader.read();if(done)break;chunks.push(value);loaded+=value.byteLength;const now=Date.now();if(now-last>=180){last=now;aerialStatus.percent=total?100*loaded/total:null;show()}}
+ aerialStatus.percent=99;show();return new Blob(chunks,{type:'application/octet-stream'});
+}
 function preloadAerial(){
  if(aerialJob)return aerialJob;
+ aerialStatus={percent:null};show();
  const overview=resolve('assets/map-aerial/overview-full-v1.webp');
- aerialOverview=new Image();aerialOverview.src=overview;aerialOverview.decode?.().catch(()=>{});
- aerialJob=Promise.all([fetchFile('assets/map-aerial/tiles-v1.json').then(r=>{if(!r.ok)throw Error('Aerial index');return r.json()}),fetchFile('assets/map-aerial/tiles-v1.bin').then(r=>{if(!r.ok)throw Error('Aerial pack');return r.blob()})]).then(([index,pack])=>{if(Object.keys(index).length!==5461)throw Error('Incomplete aerial index');return {index,pack}}).catch(()=>{aerialJob=null;return null});
+ aerialOverview=new Image();aerialOverview.src=overview;
+ const overviewReady=aerialOverview.decode?aerialOverview.decode().catch(()=>{}):Promise.resolve();
+ aerialJob=Promise.all([fetchFile('assets/map-aerial/tiles-v1.json').then(r=>{if(!r.ok)throw Error('Aerial index');return r.json()}),readAerialPack(),overviewReady]).then(([index,pack])=>{if(Object.keys(index).length!==5461)throw Error('Incomplete aerial index');const end=Math.max(...Object.values(index).map(([offset,length])=>offset+length));if(end!==pack.size)throw Error('Incomplete aerial pack');aerialStatus={ready:true,percent:100};show();return {index,pack}}).catch(()=>{aerialStatus={failed:true};show();aerialJob=null;return null});
  return aerialJob;
 }
 async function aerialTile(z,x,y){const key=z+'-'+x+'-'+y,loaded=await preloadAerial();const entry=loaded?.index[key];if(entry)return loaded.pack.slice(entry[0],entry[0]+entry[1],'image/webp');const response=await fetchFile('assets/map-aerial/'+key+'.webp');if(!response.ok)throw Error('Aerial tile '+response.status);return response.blob()}
-root.ViceMapCache={fetch:fetchFile,readTile,saveTile,start,pause,preloadPhotos,preloadAerial,aerialTile};
+root.ViceMapCache={fetch:fetchFile,readTile,saveTile,start,pause,preloadPhotos,preloadAerial,aerialTile,setDisplayLoading,show};
 // Register even when opening a mission, appearance or secrets deep link directly.
 registerCache();
 })(window);
