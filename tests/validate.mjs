@@ -112,6 +112,39 @@ vm.runInContext("category=['Машины','Машины из контейнер�
 assert.equal(vm.runInContext('atlasRows().length',atlasScope),G.finds.filter(f=>f.catalogActive&&['Машины','Машины из контейнеров'].includes(f.catalogGroup)).length,'combined car/container filter must be a union');
 vm.runInContext("category=[]",atlasScope);assert.equal(vm.runInContext('atlasRows().length',atlasScope),0,'no checked categories must hide every marker');
 
+const watchRefs=JSON.parse(readFileSync(new URL('../data/watch-localization.json',import.meta.url),'utf8'));
+const watchRows=G.finds.filter(f=>f.catalogActive&&f.catalogGroup==='Часы');
+assert.equal(new Set(watchRows.filter(f=>f.nameRu).map(f=>f.nameRu)).size,34,'unique localized watches');
+for(const [id,names] of Object.entries(watchRefs.entries)){
+ const f=watchRows.find(f=>f.id===id),media=watchRefs.models[names.nameRu];
+ assert.equal(f.nameRu,names.nameRu,id);assert.equal(f.nameEn,names.nameEn,id);
+ assert(f.photos.some(p=>p.url===media.path),id+': missing model render');
+ const bytes=readFileSync(new URL('../'+media.path,import.meta.url));
+ assert.equal(bytes.subarray(0,4).toString(),'RIFF',id);assert.equal(bytes.subarray(8,12).toString(),'WEBP',id);
+}
+for(const [from,to] of Object.entries(watchRefs.aliases)){
+ for(const id of [from,to]){
+  const save=C.cleanState({items:{[id]:'done'},missions:{}},G);C.syncCatalogMarks(save);
+  assert.equal(save.items[from],'done');assert.equal(save.items[to],'done');
+ }
+}
+vm.runInContext(html.match(/function atlasWatchBrandKey\(f\)\{[^\n]*\}/)[0],atlasScope);
+vm.runInContext(html.match(/function atlasWatchBrandOptions\(\)\{[^\n]*\}/)[0],atlasScope);
+const brandCounts=vm.runInContext('atlasWatchBrandOptions().map(f=>f.total).join(",")',atlasScope);
+assert.equal(brandCounts,'12,13,9');
+for(const key of ['bg','crowex','novak']){
+ atlasScope.category=['Часы'];atlasScope.atlasSalonSelection={'Часы':['watch-brand:'+key]};
+ const filtered=vm.runInContext('atlasRows()',atlasScope);
+ assert(filtered.length>0&&filtered.every(r=>vm.runInContext('atlasWatchBrandKey',atlasScope)(r.o)==='watch-brand:'+key));
+}
+vm.runInContext("category=['Часы'];atlasSalonSelection={};query='Платина и синий'",atlasScope);
+assert(vm.runInContext("atlasRows().some(r=>r.o.id==='watch-ashore-navy-chrono')",atlasScope),'Russian watch search');
+vm.runInContext("query='Chronograph (Navy)'",atlasScope);
+assert(vm.runInContext("atlasRows().some(r=>r.o.id==='watch-ashore-navy-chrono')",atlasScope),'original watch search');
+vm.runInContext("query='';atlasSalonSelection={};category=[]",atlasScope);
+console.log('Passed: 34 watch variants, local model photos, shared progress, brand filters and bilingual search.');
+
+
 const robberyPoints=G.finds.filter(f=>f.robberyKind&&f.catalogActive),robberyKinds={bank:22,jewelry:20,pawn:15,store:87,payday:7};
 for(const [kind,n] of Object.entries(robberyKinds))assert.equal(robberyPoints.filter(f=>f.robberyKind===kind).length,n,kind+': robbery places incomplete');
 assert(robberyPoints.filter(f=>f.robberyKind==='safe').length>=175,'standalone safes missing');
