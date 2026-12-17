@@ -7,6 +7,12 @@ for(const source of scripts)new vm.Script(source);
 const context=vm.createContext({window:{},matchMedia:()=>({matches:false})});
 for(const script of scripts){if(script.includes('window.VRBootCoverUrl=')&&script.includes('document.head.append(preload)'))continue;vm.runInContext(script,context);if(context.window.GuideCore)break;}
 const G=context.window.GUIDE,C=context.window.GuideCore;
+const brandNav=html.match(/<nav id="main-nav"[\s\S]*?<\/nav>/)[0];
+assert.equal((brandNav.match(/class="nav-icon vr-nav-brand-icon"/g)||[]).length,7);
+for(const view of ['home','atlas','missions','tattoos','secrets','achievements','news'])assert(brandNav.includes('data-view="'+view+'"><svg class="nav-icon vr-nav-brand-icon" viewBox="0 0 24 24"'));
+assert(html.includes('id="vr-brand-navigation-icons"'));
+assert(html.includes('M3.9 18.4 17.1 5.2'));
+console.log('Passed: seven custom navigation SVGs and pawn price tag.');
 // Legacy map images are now loaded on demand in the browser; load fixtures here.
 for(const [prefix,count] of [['modalMapTiles',6],['mapThumbTiles',2]])for(let i=1;i<=count;i++)vm.runInContext(readFileSync(new URL('../data/'+prefix+'-'+i+'.js',import.meta.url),'utf8'),context);
 const owners=['finds','gangs','missions','secretIndex'].flatMap(k=>G[k]);
@@ -128,8 +134,9 @@ assert.equal(robberyDataById('safe-140').robberySafes[0].codes[0],'9010');
 const robberyRenderSource=html.slice(html.indexOf('function robberySafeDetails('),html.indexOf('\nfunction findCard(f)',html.indexOf('function robberySafeDetails(')));
 const robberyRender=new Function('state','vrAccessCodes','esc','photoGallery','mapAction','vrLootGlyph',robberyRenderSource+';return robberyMapCard')({items:{}},rows=>rows.map(r=>r.label+' '+r.value).join(' '),String,()=>'',()=>'',()=>'');
 const fastCashCard=robberyRender(robberyDataById('smash-n-grab-014'));
-assert(fastCashCard.includes('Добыча')&&fastCashCard.includes('Два сейфа')&&fastCashCard.includes('3476')&&!/Сейф 1|Сейф 2|>Кодовый<|>Без кода</.test(fastCashCard));
-assert(fastCashCard.indexOf('3476')<fastCashCard.indexOf('Добыча'),'code panel must precede loot section');
+assert(fastCashCard.includes('3476')&&!/Добыча|Два сейфа|vr-robbery-loot|Сейф 1|Сейф 2|>Кодовый<|>Без кода</.test(fastCashCard));
+const uncodedBusiness=robberyPoints.find(f=>f.robberyKind!=='safe'&&!f.robberyJob&&!f.robberyStoryCode&&!f.robberyFixedCode&&!f.robberyReportedCodes?.length&&!f.robberySafes.some(s=>s.codes.length));
+assert(uncodedBusiness&&!/vr-robbery-loot|Код сейфа|Сообщавшийся код|Код ищи на месте|Код не нужен/.test(robberyRender(uncodedBusiness)));
 const noCodeCard=robberyRender(robberyDataById('safe-103'));
 assert(!/Сейфы<\/h4>|Без кода|Код не нужен|Код на месте|Код сейфа/.test(noCodeCard));
 const codedCard=robberyRender(robberyDataById('safe-140'));
