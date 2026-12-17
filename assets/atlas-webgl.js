@@ -76,24 +76,100 @@ function create(opts){
  const satellitePending=new Set(),satelliteErrors=new Set();
  // Store only cacheable tiles actually viewed or immediately adjacent to the viewport.
  const satelliteCacheName='vice-route-satellite-r2-v1',satelliteLimit=mobile?96:192;
- let satelliteStore=null,satelliteWrites=Promise.resolve(),satelliteWarmTimer=0,satelliteWarmAbort=null,satelliteLastCamera=null;
+ const mediumCacheName='vice-route-satellite-r2-medium-v1',mediumMaxZoom=6,mediumTotal=5460,mediumBudget=(mobile?1280:2048)*1024*1024;
+ let satelliteStore=null,mediumStore=null,satelliteWrites=Promise.resolve(),satelliteWarmTimer=0,satelliteWarmAbort=null,satelliteLastCamera=null;
+ let mediumIndex=null,mediumIndexJob=null,mediumBytes=0,mediumRun=null,mediumButton=null,mediumNote=null,mediumLabel='',mediumEnabled=false,viewportLabel='';
+ const mediumSetting='vice-route-satellite-medium-download-v1';
+ try{mediumEnabled=root.localStorage.getItem(mediumSetting)==='1'}catch{}
  const satelliteUrl=path=>'https://tiles.gtamap.io/gta6/satellite-r2/'+path+'.webp';
  const satelliteCache=()=>satelliteStore||(satelliteStore=Promise.resolve().then(()=>root.caches?.open(satelliteCacheName)).catch(()=>null));
- async function satelliteBlob(path,signal,lowPriority=false){
-  const url=satelliteUrl(path),store=await satelliteCache();
+ const mediumCache=()=>mediumStore||(mediumStore=Promise.resolve().then(()=>root.caches?.open(mediumCacheName)).catch(()=>null));
+ const mediumPath=path=>Number(path.split('/')[0])<=mediumMaxZoom;
+ function setMediumEnabled(value){mediumEnabled=value;try{root.localStorage.setItem(mediumSetting,value?'1':'0')}catch{}}
+ function renderMedium(){
+  if(mediumButton)mediumButton.textContent=mediumEnabled?'Приостановить сохранение':'Сохранить карту';
+  if(mediumNote)mediumNote.textContent=mediumLabel||'Средняя детализация · до '+(mobile?'1,25':'2')+' ГБ. Только на этом устройстве.';
+  if(satelliteStatus&&viewportLabel)satelliteStatus.textContent=viewportLabel+(mediumLabel?' · '+mediumLabel:'');
+ }
+ function mediumReport(label){mediumLabel=label;renderMedium()}
+ async function loadMediumIndex(){
+  if(mediumIndex)return mediumIndex;
+  return mediumIndexJob||(mediumIndexJob=(async()=>{
+   const store=await mediumCache();if(!store)throw Error('Хранилище браузера недоступно');
+   const index=new Map(),now=Date.now();let bytes=0;
+   for(const response of await store.matchAll()){
+    const url=response.headers.get('x-vr-url'),expires=Number(response.headers.get('x-vr-expires')),size=Number(response.headers.get('x-vr-bytes'));
+    if(!url||!Number.isFinite(size)||size<=0)continue;
+    if(expires<=now){await store.delete(url);continue}
+    index.set(url,size);bytes+=size;
+   }
+   mediumIndex=index;mediumBytes=bytes;return index;
+  })().catch(error=>{mediumIndexJob=null;throw error}));
+ }
+ async function satelliteBlob(path,signal,lowPriority=false,requireStored=false){
+  const url=satelliteUrl(path),isMedium=mediumPath(path),store=await (isMedium?mediumCache():satelliteCache());
   if(signal.aborted)throw new DOMException('Aborted','AbortError');
   if(store){
-   try{const saved=await store.match(url);if(saved){if(Number(saved.headers.get('x-vr-expires'))>Date.now())return await saved.blob();await store.delete(url)}}catch{}
+   try{const saved=await store.match(url);if(saved){if(Number(saved.headers.get('x-vr-expires'))>Date.now())return await saved.blob();await store.delete(url);if(isMedium&&mediumIndex?.has(url)){mediumBytes-=mediumIndex.get(url);mediumIndex.delete(url)}}}catch{}
   }
   const response=await fetch(url,{signal,credentials:'omit',priority:lowPriority?'low':'auto'});
   if(!response.ok){const error=Error('Satellite HTTP '+response.status);error.noRetry=response.status<500;throw error}
   const blob=await response.blob(),control=response.headers.get('cache-control')||'',age=Number(response.headers.get('age')||0),maxAge=Number((control.match(/(?:^|,)\s*max-age=(\d+)/i)||[])[1]||0);
-  // Respect origin caching instructions; no-store, private/no-cache or absent lifetime are not persisted.
-  if(store&&blob.size>0&&blob.size<2*1024*1024&&maxAge>age&&!/(?:no-store|no-cache|private)/i.test(control)&&!signal.aborted){
-   const expires=Date.now()+Math.min(maxAge-age,86400*7)*1000;
-   satelliteWrites=satelliteWrites.then(async()=>{try{await store.put(url,new Response(blob,{headers:{'content-type':blob.type,'x-vr-expires':String(expires)}}));const keys=await store.keys();for(const key of keys.slice(0,Math.max(0,keys.length-satelliteLimit)))await store.delete(key)}catch{}});
-  }
+  const cacheable=store&&blob.size>0&&blob.size<2*1024*1024&&maxAge>age&&!/(?:no-store|no-cache|private)/i.test(control)&&!signal.aborted;
+  if(cacheable){
+   const expires=Date.now()+Math.min(maxAge-age,86400*(isMedium?365:7))*1000;
+   const write=satelliteWrites.then(async()=>{
+    if(isMedium){
+     await loadMediumIndex();
+     const extra=blob.size-(mediumIndex.get(url)||0);
+     if(mediumBytes+extra>mediumBudget)throw Error('Достигнут лимит хранения');
+     const estimate=await root.navigator.storage?.estimate?.().catch(()=>null);
+     if(estimate&&estimate.quota-estimate.usage<extra+64*1024*1024)throw Error('Недостаточно места в браузере');
+     await store.put(url,new Response(blob,{headers:{'content-type':blob.type,'x-vr-expires':String(expires),'x-vr-url':url,'x-vr-bytes':String(blob.size)}}));
+     mediumIndex.set(url,blob.size);mediumBytes+=extra;
+    }else{
+     await store.put(url,new Response(blob,{headers:{'content-type':blob.type,'x-vr-expires':String(expires)}}));
+     const keys=await store.keys();for(const key of keys.slice(0,Math.max(0,keys.length-satelliteLimit)))await store.delete(key);
+    }
+   });
+   satelliteWrites=write.catch(()=>{});
+   if(requireStored)await write;
+  }else if(requireStored)throw Error('Источник не разрешает сохранить этот тайл');
   return blob;
+ }
+ const mediumSleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+ function stopMedium(){mediumRun?.abort();mediumRun=null}
+ function startMedium(){
+  if(!mediumEnabled||mediumRun||!aerial||!satellitePreview||dead)return;
+  const controller=new AbortController();mediumRun=controller;
+  (async()=>{
+   const index=await loadMediumIndex(),signal=controller.signal;
+   function progress(){mediumReport('Сохранено '+Math.min(100,Math.floor(index.size/mediumTotal*100))+'% · '+Math.round(mediumBytes/1048576)+' МБ')}
+   progress();
+   // Only an explicitly enabled personal download, one request at a time; stop on source refusal or storage limit.
+   for(let z=1;z<=mediumMaxZoom;z++){
+    const n=2**z;
+    for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+     const path=z+'/'+x+'/'+y,url=satelliteUrl(path);
+     if(signal.aborted||dead||!mediumEnabled||!aerial)return;
+     if(index.has(url))continue;
+     while(document.hidden||moving||satellitePending.size||!root.navigator.onLine||root.navigator.connection?.saveData||/^(slow-)?2g$|^3g$/.test(root.navigator.connection?.effectiveType||'')){
+      if(signal.aborted||dead||!mediumEnabled||!aerial)return;
+      await mediumSleep(900);
+     }
+     if(signal.aborted||dead||!mediumEnabled||!aerial)return;
+     if(index.has(url))continue;
+     await satelliteBlob(path,signal,true,true);
+     if(signal.aborted)return;
+     progress();await mediumSleep(1100);
+    }
+   }
+   setMediumEnabled(false);mediumReport('Средняя карта сохранена');
+  })().catch(error=>{if(!controller.signal.aborted){setMediumEnabled(false);mediumReport('Сохранение приостановлено: '+(error.message||'ошибка загрузки'))}}).finally(()=>{if(mediumRun===controller)mediumRun=null;renderMedium()});
+ }
+ function toggleMedium(){
+  if(mediumEnabled){setMediumEnabled(false);stopMedium();mediumReport('Сохранение на паузе');return}
+  setMediumEnabled(true);mediumReport('Подготовка сохранения…');root.navigator.storage?.persist?.().catch(()=>{});startMedium();
  }
  function cancelSatelliteWarm(){clearTimeout(satelliteWarmTimer);satelliteWarmAbort?.abort();satelliteWarmAbort=null}
  function warmSatellite(){
@@ -117,7 +193,7 @@ function create(opts){
   if(!host)return;
   if(!satelliteStatus){satelliteStatus=document.createElement('small');satelliteStatus.className='atlas-satellite-status';satelliteStatus.setAttribute('role','status');satelliteStatus.style.cssText='display:block;color:inherit;font-size:11px;width:max-content;max-width:100%;white-space:nowrap;line-height:1.4;margin-top:3px'}
   if(satelliteStatus.parentNode!==host)host.append(satelliteStatus);
-  satelliteStatus.textContent=label;
+  viewportLabel=label;renderMedium();
  }
  function settleSatellite(){
   if(!aerial||!map?.getSource('gtamap-research'))return;
@@ -138,18 +214,24 @@ function create(opts){
     map.on('sourcedataloading',satelliteLoading);map.on('sourcedata',settleSatellite);map.on('idle',settleSatellite);map.on('movestart',satelliteMove);
     map.addSource('gtamap-overview',{type:'raster',tiles:[protocol+'://satellite/{z}/{x}/{y}'],tileSize:512,minzoom:1,maxzoom:1});
     map.addLayer({id:'gtamap-overview',type:'raster',source:'gtamap-overview',paint:{'raster-fade-duration':0}},'secret-route-outline');
+    map.addSource('gtamap-medium',{type:'raster',tiles:[protocol+'://satellite/{z}/{x}/{y}'],tileSize:512,minzoom:1,maxzoom:mediumMaxZoom});
+    map.addLayer({id:'gtamap-medium',type:'raster',source:'gtamap-medium',minzoom:2,paint:{'raster-fade-duration':0}},'secret-route-outline');
     map.addSource('gtamap-research',{type:'raster',tiles:[protocol+'://satellite/{z}/{x}/{y}'],tileSize:512,minzoom:1,maxzoom:9,attribution:'<a href="https://gtamap.io/credits/" target="_blank" rel="noopener noreferrer">GTAMap.io Satellite</a> · © Rockstar Games / Take-Two'});
-    map.addLayer({id:'gtamap-research',type:'raster',source:'gtamap-research',paint:{'raster-fade-duration':0}},'secret-route-outline');
+    map.addLayer({id:'gtamap-research',type:'raster',source:'gtamap-research',minzoom:6.5,paint:{'raster-fade-duration':0}},'secret-route-outline');
     satelliteAttribution=document.createElement('details');satelliteAttribution.className='atlas-satellite-credit';
     satelliteAttribution.style.cssText='position:absolute;left:10px;bottom:10px;z-index:4;display:flex;align-items:flex-start;max-width:calc(100% - 20px);color:#e9e9ee;font-size:11px;line-height:1.4;pointer-events:auto';
     const creditToggle=document.createElement('summary');creditToggle.setAttribute('aria-label','Источник спутниковой карты');creditToggle.style.cssText='display:grid;place-items:center;list-style:none;cursor:pointer;width:25px;height:25px;box-sizing:border-box;border:1px solid #ffffff44;background:#141821d9;border-radius:50%;font-weight:700;font-size:15px';creditToggle.textContent='i';
     const creditText=document.createElement('div');creditText.style.cssText='margin-top:4px;padding:5px 8px;border-radius:7px;background:#141821ed;max-width:100%;box-sizing:border-box';creditText.innerHTML='<a href="https://gtamap.io/credits/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">GTAMap.io Satellite</a> · © Rockstar Games / Take-Two';
-    satelliteAttribution.append(creditToggle,creditText);el.append(satelliteAttribution);
+    mediumNote=document.createElement('div');mediumNote.style.cssText='max-width:230px;margin:6px 0;white-space:normal';
+    mediumButton=document.createElement('button');mediumButton.type='button';mediumButton.style.cssText='display:block;width:100%;padding:7px;border:1px solid #ffffff44;border-radius:6px;background:#272233;color:inherit;cursor:pointer';mediumButton.addEventListener('click',toggleMedium);creditText.append(mediumNote,mediumButton);
+    satelliteAttribution.append(creditToggle,creditText);el.append(satelliteAttribution);renderMedium();startMedium();
    }
   }else{
-   cancelSatelliteWarm();satelliteGeneration++;satellitePending.clear();satelliteErrors.clear();clearTimeout(satelliteTimer);map.off('sourcedataloading',satelliteLoading);map.off('sourcedata',settleSatellite);map.off('idle',settleSatellite);map.off('movestart',satelliteMove);
+   stopMedium();mediumButton=null;mediumNote=null;cancelSatelliteWarm();satelliteGeneration++;satellitePending.clear();satelliteErrors.clear();clearTimeout(satelliteTimer);map.off('sourcedataloading',satelliteLoading);map.off('sourcedata',settleSatellite);map.off('idle',settleSatellite);map.off('movestart',satelliteMove);
    if(map.getLayer('gtamap-research'))map.removeLayer('gtamap-research');
    if(map.getSource('gtamap-research'))map.removeSource('gtamap-research');
+   if(map.getLayer('gtamap-medium'))map.removeLayer('gtamap-medium');
+   if(map.getSource('gtamap-medium'))map.removeSource('gtamap-medium');
    if(map.getLayer('gtamap-overview'))map.removeLayer('gtamap-overview');
    if(map.getSource('gtamap-overview'))map.removeSource('gtamap-overview');
    satelliteAttribution?.remove();satelliteAttribution=null;
@@ -162,13 +244,13 @@ function create(opts){
   root.ViceMapCache?.setDisplayLoading?.('aerial',false);root.ViceMapCache?.setDisplayLoading?.('normal',false);
   syncSatellitePreview();setTheme(dark);return
  }if(!aerial&&!map.getSource('aerial-overview')){root.ViceMapCache?.setDisplayLoading?.('normal',false);syncSatellitePreview();return}if(aerial)root.ViceMapCache?.preloadAerial?.();if(!aerial)for(const id of ['overview','basemap'])map.setLayoutProperty(id,'visibility','visible');if(aerial){if(!map.getSource('aerial-overview')){map.addSource('aerial-overview',{type:'image',url:asset('map-aerial/overview-full-v1.webp'),coordinates:[[-180,85.0511287798],[180,85.0511287798],[180,-85.0511287798],[-180,-85.0511287798]]});map.addLayer({id:'aerial-overview',type:'raster',source:'aerial-overview',paint:{'raster-fade-duration':0}},'secret-route-outline');map.addSource('aerial-map',{type:'raster',tiles:[protocol+'://aerial/{z}/{x}/{y}'],tileSize:256,minzoom:0,maxzoom:7});map.addLayer({id:'aerial-map',type:'raster',source:'aerial-map',paint:{'raster-fade-duration':0}},'secret-route-outline')}const hideNormal=()=>{if(!aerial||!map?.getSource('aerial-overview')){map?.off?.('sourcedata',hideNormal);return}if(map.isSourceLoaded&&!map.isSourceLoaded('aerial-overview'))return;for(const id of ['overview','basemap'])map.setLayoutProperty(id,'visibility','none');map.off?.('sourcedata',hideNormal);root.ViceMapCache?.setDisplayLoading?.('aerial',false)};if(map.isSourceLoaded){map.on('sourcedata',hideNormal);hideNormal()}else hideNormal()}else{for(const id of ['aerial-map','aerial-overview']){if(map.getLayer(id))map.removeLayer(id);if(map.getSource(id))map.removeSource(id)}root.ViceMapCache?.setDisplayLoading?.('normal',false)}syncSatellitePreview();setTheme(dark)}
- function setTheme(value){dark=!!value;if(fallback){fallback.setTheme?.(dark);return}if(!map?.getLayer('ocean'))return;const instant={duration:0,delay:0};for(const layer of ['overview','basemap','aerial-overview','aerial-map','gtamap-overview','gtamap-research'])if(map.getLayer(layer)){for(const [key,val] of Object.entries({'raster-brightness-max':dark ? .43 : 1,'raster-saturation':dark?-.12:0,'raster-contrast':0})){map.setPaintProperty(layer,key+'-transition',instant);map.setPaintProperty(layer,key,val)}}map.setPaintProperty('ocean','background-color-transition',instant);map.setPaintProperty('ocean','background-color',aerial?(dark?'#050f14':'#0c222f'):(dark?'#183d47':'#2d92ab'));map.triggerRepaint?.()}
+ function setTheme(value){dark=!!value;if(fallback){fallback.setTheme?.(dark);return}if(!map?.getLayer('ocean'))return;const instant={duration:0,delay:0};for(const layer of ['overview','basemap','aerial-overview','aerial-map','gtamap-overview','gtamap-medium','gtamap-research'])if(map.getLayer(layer)){for(const [key,val] of Object.entries({'raster-brightness-max':dark ? .43 : 1,'raster-saturation':dark?-.12:0,'raster-contrast':0})){map.setPaintProperty(layer,key+'-transition',instant);map.setPaintProperty(layer,key,val)}}map.setPaintProperty('ocean','background-color-transition',instant);map.setPaintProperty('ocean','background-color',aerial?(dark?'#050f14':'#0c222f'):(dark?'#183d47':'#2d92ab'));map.triggerRepaint?.()}
  let focusKey=null,focusIcon=null,focusPosition=null,routeSignature=null;
  function refreshFocus(){if(!ready||!map)return;const p=pins.find(p=>p.key===selected),key=p?.key??null,icon=p?iconKey(p):null,position=p?displayPoint(p).x+':'+displayPoint(p).y:null;if(focusKey===key&&focusIcon===icon&&focusPosition===position)return;if(focusKey!==key)map.setFilter('places',p?['!=',['get','key'],key]:null);focusKey=key;focusIcon=icon;focusPosition=position;focusMarker?.remove();focusMarker=null;if(p){const element=document.createElement('div');element.className='vr-selected-marker';element.setAttribute('aria-hidden','true');const glyph=p.el.querySelector('.atlas-pin-icon')||p.el.querySelector('svg');if(glyph)element.append(glyph.cloneNode(true));focusMarker=new M.Marker({element,anchor:'bottom',offset:[0,-9]});if(mobile)focusMarker.setSubpixelPositioning?.(true);focusMarker.setLngLat(toLngLat(displayPoint(p))).addTo(map)}}
  function refresh(pinsChanged=true){if(ready){if(pinsChanged){syncRouteDisplay(true);map.getSource('places').setData(features());map.getSource('route-leaders')?.setData(leaders());const route=routeData(),sig=JSON.stringify(route);if(sig!==routeSignature){routeSignature=sig;map.getSource('secret-route').setData(route)}}map.getSource('chosen').setData(chosen());refreshFocus()}}
  function cancelHover(){if(hoverTimer!==null)clearTimeout(hoverTimer);hoverTimer=null;hoverPoint=null}
  function queueHover(e){if(moving||!ready||!map)return;hoverPoint=e.point;if(hoverTimer!==null)return;hoverTimer=setTimeout(()=>{hoverTimer=null;const point=hoverPoint;hoverPoint=null;if(!point||moving||dead||!map||!ready)return;const cursor=map.queryRenderedFeatures(point,{layers:['selected','places']}).length?'pointer':'';const style=map.getCanvas().style;if(style.cursor!==cursor)style.cursor=cursor},50)}
- let warmTimer=0,warmAbort=null,previousWarmCamera=null;function cancelWarm(){clearTimeout(warmTimer);warmAbort?.abort();warmAbort=null}function warmAhead(){if(!mobile||!map||!root.ViceMapCache?.fetch||root.navigator?.connection?.saveData)return;cancelWarm();const c=snapshot(),old=previousWarmCamera;previousWarmCamera=c;if(!old)return;const dx=c.x-old.x,dy=c.y-old.y;if(Math.hypot(dx,dy)*c.scale<24)return;const size=128,x=Math.floor((c.x+Math.sign(dx)*(width/2+64)/c.scale)/size),y=Math.floor((c.y+Math.sign(dy)*(height/2+64)/c.scale)/size),hd=c.scale>=8;const paths=[opts[hd?'hdTile':'tile']?.('5/'+x+'/'+y),opts[hd?'hdTile':'tile']?.('5/'+(x+Math.sign(dx))+'/'+(y+Math.sign(dy)))].filter(Boolean);if(!paths.length)return;warmTimer=setTimeout(async()=>{if(dead||moving||!el.isConnected||document.hidden)return;const signal=(warmAbort=new AbortController()).signal;for(const path of new Set(paths)){if(signal.aborted||moving||dead)break;try{const response=await root.ViceMapCache.fetch(path,{signal,priority:'low'});await response.body?.cancel()}catch{}}},650)}let frameProbe=0,frameTimes=[],previousFrame=0,renderCount=0,probeStartedAt=0,probeEnabled=mobile&&new URLSearchParams(root.location?.search||'').has('mapfps');function frameSample(now){if(dead||!moving){frameProbe=0;return}if(previousFrame&&frameTimes.length<600)frameTimes.push(now-previousFrame);previousFrame=now;frameProbe=requestAnimationFrame(frameSample)}function probeStart(){if(!probeEnabled||frameProbe)return;previousFrame=0;frameTimes=[];renderCount=0;probeStartedAt=performance.now();frameProbe=requestAnimationFrame(frameSample)}function probeEnd(){if(!probeEnabled)return;if(frameProbe)cancelAnimationFrame(frameProbe);frameProbe=0;if(frameTimes.length<3)return;const sorted=frameTimes.slice().sort((a,b)=>a-b),avg=frameTimes.reduce((a,b)=>a+b,0)/frameTimes.length;let panel=el.querySelector('.vr-map-fps');if(!panel){panel=document.createElement('output');panel.className='vr-map-fps';el.append(panel)}const elapsed=performance.now()-probeStartedAt;panel.textContent=(fastProfile?'Быстрый режим':'Обычный режим')+' · '+renderRatio+'× · GPU '+Math.round(renderCount*1000/Math.max(1,elapsed))+' FPS · экран '+Math.round(1000/avg)+' FPS · 95% интервалов ≤ '+Math.round(sorted[Math.ceil(sorted.length*.95)-1])+' мс';}let revealTimer;function reveal(){if(dead||!stage)return;clearTimeout(revealTimer);stage.style.opacity='1';el.style.removeProperty('background-image');el.style.removeProperty('background-size');el.style.removeProperty('background-position');el.style.removeProperty('background-repeat')}function clean(){satelliteAttribution?.remove();satelliteAttribution=null;cancelSatelliteWarm();satelliteGeneration++;clearTimeout(satelliteTimer);satelliteStatus?.remove();satelliteStatus=null;cancelWarm();if(frameProbe)cancelAnimationFrame(frameProbe);frameProbe=0;el.querySelector('.vr-map-fps')?.remove();el.classList.remove('vr-mobile-map-moving');clearTimeout(revealTimer);el.style.removeProperty('background-image');el.style.removeProperty('background-size');el.style.removeProperty('background-position');el.style.removeProperty('background-repeat');cancelHover();resize?.disconnect();focusMarker?.remove();focusMarker=null;if(map){map.remove();map=null}tiles?.destroy();if(protocol)M.removeProtocol(protocol);stage?.remove()}
+ let warmTimer=0,warmAbort=null,previousWarmCamera=null;function cancelWarm(){clearTimeout(warmTimer);warmAbort?.abort();warmAbort=null}function warmAhead(){if(!mobile||!map||!root.ViceMapCache?.fetch||root.navigator?.connection?.saveData)return;cancelWarm();const c=snapshot(),old=previousWarmCamera;previousWarmCamera=c;if(!old)return;const dx=c.x-old.x,dy=c.y-old.y;if(Math.hypot(dx,dy)*c.scale<24)return;const size=128,x=Math.floor((c.x+Math.sign(dx)*(width/2+64)/c.scale)/size),y=Math.floor((c.y+Math.sign(dy)*(height/2+64)/c.scale)/size),hd=c.scale>=8;const paths=[opts[hd?'hdTile':'tile']?.('5/'+x+'/'+y),opts[hd?'hdTile':'tile']?.('5/'+(x+Math.sign(dx))+'/'+(y+Math.sign(dy)))].filter(Boolean);if(!paths.length)return;warmTimer=setTimeout(async()=>{if(dead||moving||!el.isConnected||document.hidden)return;const signal=(warmAbort=new AbortController()).signal;for(const path of new Set(paths)){if(signal.aborted||moving||dead)break;try{const response=await root.ViceMapCache.fetch(path,{signal,priority:'low'});await response.body?.cancel()}catch{}}},650)}let frameProbe=0,frameTimes=[],previousFrame=0,renderCount=0,probeStartedAt=0,probeEnabled=mobile&&new URLSearchParams(root.location?.search||'').has('mapfps');function frameSample(now){if(dead||!moving){frameProbe=0;return}if(previousFrame&&frameTimes.length<600)frameTimes.push(now-previousFrame);previousFrame=now;frameProbe=requestAnimationFrame(frameSample)}function probeStart(){if(!probeEnabled||frameProbe)return;previousFrame=0;frameTimes=[];renderCount=0;probeStartedAt=performance.now();frameProbe=requestAnimationFrame(frameSample)}function probeEnd(){if(!probeEnabled)return;if(frameProbe)cancelAnimationFrame(frameProbe);frameProbe=0;if(frameTimes.length<3)return;const sorted=frameTimes.slice().sort((a,b)=>a-b),avg=frameTimes.reduce((a,b)=>a+b,0)/frameTimes.length;let panel=el.querySelector('.vr-map-fps');if(!panel){panel=document.createElement('output');panel.className='vr-map-fps';el.append(panel)}const elapsed=performance.now()-probeStartedAt;panel.textContent=(fastProfile?'Быстрый режим':'Обычный режим')+' · '+renderRatio+'× · GPU '+Math.round(renderCount*1000/Math.max(1,elapsed))+' FPS · экран '+Math.round(1000/avg)+' FPS · 95% интервалов ≤ '+Math.round(sorted[Math.ceil(sorted.length*.95)-1])+' мс';}let revealTimer;function reveal(){if(dead||!stage)return;clearTimeout(revealTimer);stage.style.opacity='1';el.style.removeProperty('background-image');el.style.removeProperty('background-size');el.style.removeProperty('background-position');el.style.removeProperty('background-repeat')}function clean(){stopMedium();mediumButton=null;mediumNote=null;satelliteAttribution?.remove();satelliteAttribution=null;cancelSatelliteWarm();satelliteGeneration++;clearTimeout(satelliteTimer);satelliteStatus?.remove();satelliteStatus=null;cancelWarm();if(frameProbe)cancelAnimationFrame(frameProbe);frameProbe=0;el.querySelector('.vr-map-fps')?.remove();el.classList.remove('vr-mobile-map-moving');clearTimeout(revealTimer);el.style.removeProperty('background-image');el.style.removeProperty('background-size');el.style.removeProperty('background-position');el.style.removeProperty('background-repeat');cancelHover();resize?.disconnect();focusMarker?.remove();focusMarker=null;if(map){map.remove();map=null}tiles?.destroy();if(protocol)M.removeProtocol(protocol);stage?.remove()}
  function recover(){if(dead||fallback||recovering)return;recovering=true;camera=snapshot();clean();el.dataset.renderer='leaflet';fallback=legacy({...opts,pins,camera,selected,dark,mapStyle:aerial?'aerial':'normal'});root.dispatchEvent(new Event('vr-atlas-ready'))}
  loadLibrary().then(async lib=>{
   if(dead)return;M=lib;tiles=createTiles(opts);protocol='vice-map-'+Math.random().toString(36).slice(2);M.addProtocol(protocol,async(params,abort)=>{
