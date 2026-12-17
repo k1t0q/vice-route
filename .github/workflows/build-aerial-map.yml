@@ -1,0 +1,35 @@
+name: Build local aerial map layer
+on:
+  push:
+    branches: ['experiment/aerial-map-20261217']
+    paths: ['.github/workflows/build-aerial-map.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: pip install pillow numpy
+      - run: curl -fL --retry 3 'https://leonidapedia.wiki/media/map-aerial/poster/leonida-aerial-1.5m.jpg' -o /tmp/vr-aerial-full.jpg
+      - run: python3 scripts/build-aerial-tiles.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/map-aerial/
+          git diff --cached --quiet || git commit -m "Add calibrated aerial map tiles"
+          git push origin HEAD:refs/heads/experiment/aerial-map-20261217
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/validate.mjs
+      - run: node tests/progress-compat.mjs
+        if: always()
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 &
+          node tests/aerial-map-browser.mjs
