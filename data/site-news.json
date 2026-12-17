@@ -5,6 +5,15 @@
     {
       "kind": "map",
       "title": "Изменения карты",
+      "summary": "Снято с карты: 47",
+      "points": [],
+      "view": "atlas",
+      "date": "2026-12-17",
+      "id": "auto-ed3f725cadabb16a"
+    },
+    {
+      "kind": "map",
+      "title": "Изменения карты",
       "summary": "Новых меток: 16 · Снято с карты: 87",
       "points": [
         "robbery-safe-327",
@@ -6724,20 +6733,6 @@
         "y": 2405.7,
         "hash": "07b22fec1fe19c01"
       },
-      "robbery-safe-160": {
-        "name": "Сейф: Washington Beach",
-        "group": "Ограбления",
-        "x": 1506,
-        "y": 1834,
-        "hash": "da5ee3453a0d446b"
-      },
-      "robbery-safe-247": {
-        "name": "Сейф: Washington Beach #4",
-        "group": "Ограбления",
-        "x": 1514,
-        "y": 1811,
-        "hash": "8b5be0e61ed39587"
-      },
       "robbery-safe-170": {
         "name": "Сейф: Ocean Beach #3",
         "group": "Ограбления",
@@ -6780,68 +6775,12 @@
         "y": 1918,
         "hash": "df4ae4e43d8ab5a8"
       },
-      "robbery-safe-188": {
-        "name": "Сейф: Watson Bay",
-        "group": "Ограбления",
-        "x": -5063,
-        "y": -3284,
-        "hash": "f0bbf6ca290464c9"
-      },
-      "robbery-safe-186": {
-        "name": "Сейф: Capri #2",
-        "group": "Ограбления",
-        "x": -6940,
-        "y": 287,
-        "hash": "da7baaacc54c53c5"
-      },
-      "robbery-safe-205": {
-        "name": "Сейф: Peacock Bay #5",
-        "group": "Ограбления",
-        "x": -1329,
-        "y": -1788,
-        "hash": "c30ded915440acb7"
-      },
       "robbery-safe-150": {
         "name": "Сейф: Peacock Bay",
         "group": "Ограбления",
         "x": -1283,
         "y": -1688,
         "hash": "7e5d770e2226511f"
-      },
-      "robbery-safe-200": {
-        "name": "Сейф: Peacock Bay #4",
-        "group": "Ограбления",
-        "x": -1264,
-        "y": -1689,
-        "hash": "58b5a68da0d6efb8"
-      },
-      "robbery-safe-148": {
-        "name": "Сейф: Little Cuba",
-        "group": "Ограбления",
-        "x": -774,
-        "y": -228,
-        "hash": "90138950d8b6e83a"
-      },
-      "robbery-safe-174": {
-        "name": "Сейф: Rockridge #2",
-        "group": "Ограбления",
-        "x": -1354,
-        "y": 814,
-        "hash": "335f91d35cda175d"
-      },
-      "robbery-safe-155": {
-        "name": "Сейф: Stockyard",
-        "group": "Ограбления",
-        "x": -362,
-        "y": 1613,
-        "hash": "228ac626e770b897"
-      },
-      "robbery-safe-164": {
-        "name": "Сейф: Vice Beach #5",
-        "group": "Ограбления",
-        "x": 1760,
-        "y": 1296,
-        "hash": "d64d27b1a48c04ab"
       },
       "robbery-safe-025": {
         "name": "Сейф - Ocean Beach Lab",
@@ -6850,89 +6789,12 @@
         "y": 598.4,
         "hash": "639fa7013ab8a909"
       },
-      "robbery-safe-190": {
-        "name": "Сейф: Ocean Beach #5",
-        "group": "Ограбления",
-        "x": 1797,
-        "y": 521,
-        "hash": "75428d1b7e783b25"
-      },
-      "robbery-safe-171": {
-        "name": "Сейф: Vice Beach #9",
-        "group": "Ограбления",
-        "x": 1622,
-        "y": 244,
-        "hash": "9e565b991e0141b9"
-      },
-      "robbery-safe-187": {
-        "name": "Сейф: Belville",
-        "group": "Ограбления",
-        "x": -1406,
-        "y": 2801,
-        "hash": "cedf43a4d03e7e56"
-      },
-      "robbery-safe-185": {
-        "name": "Сейф: Ambrosia #2",
-        "group": "Ограбления",
-        "x": -2770,
-        "y": 4383,
-        "hash": "5ae30369c38e701a"
-      },
-      "robbery-safe-181": {
-        "name": "Сейф: Salton #3",
-        "group": "Ограбления",
-        "x": -1734,
-        "y": -498,
-        "hash": "dc8c411e641c48eb"
-      },
-      "robbery-safe-152": {
-        "name": "Сейф: Tequesta",
-        "group": "Ограбления",
-        "x": -935,
-        "y": -1089,
-        "hash": "d41e123508998850"
-      },
-      "robbery-safe-146": {
-        "name": "Сейф: Downtown",
-        "group": "Ограбления",
-        "x": -593,
-        "y": -291,
-        "hash": "fc5bba0c5c61dd63"
-      },
-      "robbery-safe-147": {
-        "name": "Сейф: Downtown #2",
-        "group": "Ограбления",
-        "x": -720,
-        "y": -154,
-        "hash": "735bcd86f8492f1d"
-      },
-      "robbery-safe-192": {
-        "name": "Сейф: Downtown #4",
-        "group": "Ограбления",
-        "x": -712,
-        "y": -168,
-        "hash": "bf5e7a0b1c1c78e2"
-      },
       "robbery-safe-172": {
         "name": "Сейф: Ocean Beach #4",
         "group": "Ограбления",
         "x": 1628,
         "y": 33,
         "hash": "bcc721d6e4b682ac"
-      },
-      "robbery-safe-162": {
-        "name": "Сейф: Vice Beach #3",
-        "group": "Ограбления",
-        "x": 1401,
-        "y": 367,
-        "hash": "ce35df435546112c"
-      },
-      "robbery-safe-161": {
-        "name": "Сейф: Vice Beach #2",
-        "group": "Ограбления",
-        "x": 1777,
-        "y": 1166,
-        "hash": "2e28a0035ecc9434"
       },
       "robbery-safe-040": {
         "name": "Сейф - Exotic Animal Front",
@@ -6962,194 +6824,12 @@
         "y": 1263,
         "hash": "c218e950df31d42b"
       },
-      "robbery-safe-262": {
-        "name": "Сейф: Southside #3",
-        "group": "Ограбления",
-        "x": -1654,
-        "y": -2035,
-        "hash": "c836c5ba4e583c4c"
-      },
-      "robbery-safe-301": {
-        "name": "Сейф: Little Cuba #9",
-        "group": "Ограбления",
-        "x": -1292,
-        "y": 450,
-        "hash": "89b33a9f3a0ef813"
-      },
-      "robbery-safe-255": {
-        "name": "Сейф: Rockridge #7",
-        "group": "Ограбления",
-        "x": -1158,
-        "y": 1007,
-        "hash": "c85cb7a116dc0b1d"
-      },
-      "robbery-safe-272": {
-        "name": "Сейф: Port Gellhorn #5",
-        "group": "Ограбления",
-        "x": -6411,
-        "y": 3909,
-        "hash": "90cfdd94a1c6d207"
-      },
-      "robbery-safe-189": {
-        "name": "Сейф: Watson Bay #2",
-        "group": "Ограбления",
-        "x": -4868,
-        "y": -3417,
-        "hash": "43343fe60b97f6f7"
-      },
-      "robbery-safe-117": {
-        "name": "Охранный ящик (ювелир)",
-        "group": "Ограбления",
-        "x": -6860,
-        "y": 223,
-        "hash": "842f33cab96511ad"
-      },
-      "robbery-safe-265": {
-        "name": "Сейф: Southside #4",
-        "group": "Ограбления",
-        "x": -1769,
-        "y": -2222,
-        "hash": "c7f8bd487f7deced"
-      },
-      "robbery-safe-179": {
-        "name": "Сейф: Southside",
-        "group": "Ограбления",
-        "x": -1663,
-        "y": -2073,
-        "hash": "d138fc30926d5263"
-      },
-      "robbery-safe-151": {
-        "name": "Сейф: Peacock Bay #2",
-        "group": "Ограбления",
-        "x": -1204,
-        "y": -1708,
-        "hash": "c26c7b96350ad703"
-      },
-      "robbery-safe-149": {
-        "name": "Сейф: Downtown #3",
-        "group": "Ограбления",
-        "x": -614,
-        "y": -157,
-        "hash": "ad41d39866b7a733"
-      },
-      "robbery-safe-193": {
-        "name": "Сейф: Downtown #5",
-        "group": "Ограбления",
-        "x": -296,
-        "y": 94,
-        "hash": "c59ab3dc0cc0a6c6"
-      },
-      "robbery-safe-194": {
-        "name": "Сейф: Downtown #6",
-        "group": "Ограбления",
-        "x": -294,
-        "y": 174,
-        "hash": "dca4d5507a78a1d0"
-      },
-      "robbery-safe-180": {
-        "name": "Сейф: Little Cuba #3",
-        "group": "Ограбления",
-        "x": -1171,
-        "y": 233,
-        "hash": "6ff929c5994ee747"
-      },
-      "robbery-safe-257": {
-        "name": "Сейф: Rockridge #9",
-        "group": "Ограбления",
-        "x": -1187,
-        "y": 703,
-        "hash": "1ce19dff08ba7ecd"
-      },
-      "robbery-safe-068": {
-        "name": "Сейф",
-        "group": "Ограбления",
-        "x": -772,
-        "y": 887,
-        "hash": "256a9be29e524cc4"
-      },
-      "robbery-safe-122": {
-        "name": "Сейф (второй этаж)",
-        "group": "Ограбления",
-        "x": -664,
-        "y": 1179,
-        "hash": "580764e65969866a"
-      },
-      "robbery-safe-132": {
-        "name": "Сейф (подсобка ломбарда)",
-        "group": "Ограбления",
-        "x": -625,
-        "y": 1658,
-        "hash": "c232fac24183ebcc"
-      },
       "robbery-safe-140": {
         "name": "Сейф (Decor Plaza)",
         "group": "Ограбления",
         "x": -287,
         "y": 2211,
         "hash": "39f1f1728c442e60"
-      },
-      "robbery-safe-157": {
-        "name": "Сейф: Decor District #2",
-        "group": "Ограбления",
-        "x": -333,
-        "y": 2278,
-        "hash": "6f0fd79330b324cd"
-      },
-      "robbery-safe-156": {
-        "name": "Сейф: Decor District",
-        "group": "Ограбления",
-        "x": -318,
-        "y": 2307,
-        "hash": "f0adf22ff3ff5c5a"
-      },
-      "robbery-safe-165": {
-        "name": "Сейф: Vice Beach #6",
-        "group": "Ограбления",
-        "x": 1657,
-        "y": 1362,
-        "hash": "067173c67b7ea8a1"
-      },
-      "robbery-safe-159": {
-        "name": "Сейф: Vice Beach",
-        "group": "Ограбления",
-        "x": 1958,
-        "y": 1352,
-        "hash": "7f6aacedb02f0799"
-      },
-      "robbery-safe-163": {
-        "name": "Сейф: Vice Beach #4",
-        "group": "Ограбления",
-        "x": 1783,
-        "y": 1016,
-        "hash": "5e8547a4f3b2f5a5"
-      },
-      "robbery-safe-166": {
-        "name": "Сейф: Vice Beach #7",
-        "group": "Ограбления",
-        "x": 1770,
-        "y": 677,
-        "hash": "84db0d2bf8628598"
-      },
-      "robbery-safe-168": {
-        "name": "Сейф: Vice Beach #8",
-        "group": "Ограбления",
-        "x": 1558,
-        "y": 230,
-        "hash": "eca51406e054ba98"
-      },
-      "robbery-safe-154": {
-        "name": "Сейф: Waning Sands",
-        "group": "Ограбления",
-        "x": -126,
-        "y": 3980,
-        "hash": "ded46dc56502b7f0"
-      },
-      "robbery-safe-270": {
-        "name": "Сейф: Kelly County #6",
-        "group": "Ограбления",
-        "x": -6423,
-        "y": 3053,
-        "hash": "eff9ab1dda74e0a9"
       },
       "robbery-safe-092": {
         "name": "Сейф (заправка)",
