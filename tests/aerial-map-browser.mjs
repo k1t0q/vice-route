@@ -40,4 +40,27 @@ try {
  await phone.waitForTimeout(1200);await phone.screenshot({path:'/tmp/vr-aerial-mobile.png'});
  assert.equal(await phone.locator('[data-atlas-map-style]').getAttribute('aria-pressed'),'true');
  console.log('AERIAL_MOBILE_OK');
+ // A corrupt or unavailable HD package must not cause blank tiles or a request storm.
+ const fallback=await browser.newPage({viewport:{width:1100,height:800},serviceWorkers:'block'});
+ let hdAttempts=0,baseAttempts=0;
+ await fallback.route('**/assets/map-aerial/tiles-v2.bin',route=>{hdAttempts++;return route.fulfill({status:200,contentType:'application/octet-stream',body:'truncated HD package'})});
+ fallback.on('request',req=>{if(req.url().includes('/assets/map-aerial/tiles-v1.bin'))baseAttempts++});
+ await fallback.goto('http://127.0.0.1:8765/#atlas',{waitUntil:'domcontentloaded'});
+ await fallback.waitForFunction(()=>['webgl','leaflet'].includes(document.querySelector('.atlas-viewport')?.dataset.renderer),null,{timeout:60000});
+ await fallback.locator('[data-atlas-map-style]').click();
+ const restored=await fallback.evaluate(async()=>{
+  const cache=window.ViceMapCache,pack=await cache.preloadAerial();
+  const tiles=await Promise.all([cache.aerialTile(6,23,35),cache.aerialTile(7,46,70),cache.aerialTile(7,47,70)]);
+  const images=await Promise.all(tiles.map(tile=>createImageBitmap(tile)));
+  const sizes=images.map(img=>[img.width,img.height]);images.forEach(img=>img.close());
+  return {version:pack?.version,sizes,status:document.querySelector('[data-map-cache-status]')?.textContent};
+ });
+ assert.equal(restored.version,1,'fallback uses previous packed map');
+ assert(restored.sizes.every(([w,h])=>w>0&&h>0),'fallback tiles decode at both zoom levels');
+ assert(restored.status?.includes('базовая детализация'),'fallback status visible');
+ assert.equal(hdAttempts,1,'single failed HD request per page');
+ assert.equal(baseAttempts,1,'single fallback pack request');
+ console.log('AERIAL_FALLBACK_OK',restored);
+ await fallback.close();
+
 } finally { await browser.close(); }
