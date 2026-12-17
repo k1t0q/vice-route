@@ -5,7 +5,7 @@ const scriptURL=typeof document!=='undefined'?document.currentScript?.src:null;
 const version=()=>String(root.GUIDE?.mapMeta?.version||'day-bb19216b1685').replace(/[^a-zA-Z0-9_-]/g,'');
 const name=()=>'vice-route-map-'+version();
 const resolve=path=>new URL(path,document.baseURI).href;
-const workerURL=()=>new URL('atlas-cache-worker.js?v=20261215-touch1',scriptURL||resolve('assets/atlas-cache.js')).href;
+const workerURL=()=>new URL('atlas-cache-worker.js?v=20261217-hybrid1',scriptURL||resolve('assets/atlas-cache.js')).href;
 const nativeKey=(z,x,y)=>resolve('assets/map-prepared/'+version()+'/v1/'+z+'/'+x+'/'+y+'.png');
 const touchOnly=!!root.matchMedia?.('(pointer: coarse) and (hover: none)').matches;
 let opened,worker,started=false,workerFailed=false,writable=true,lastPause=0,status,encoding=0,registration;
@@ -85,7 +85,7 @@ function start(viewport){
   root.navigator?.storage?.persist?.().catch(()=>{});
   registerCache();
   if(typeof root.Worker!=='function')return;
-  status={percent:0};show();try{worker=new root.Worker(workerURL());worker.onmessage=e=>{if(e.data.type==='saved'){saving.delete(e.data.key);encoding=Math.max(0,encoding-1)}else if(e.data.type==='status'){status=e.data;if(status.failed)writable=false;show()}};worker.onerror=()=>{workerFailed=true;status={failed:true};show();saving.clear();encoding=0;worker.terminate()};worker.postMessage({type:'start',cache:name(),manifest:resolve('data/map-cache-manifest.json'),base:resolve('./'),mobile:touchOnly});document.addEventListener('visibilitychange',()=>worker?.postMessage({type:'visible',visible:!document.hidden}))}catch{workerFailed=true;status={failed:true};show()}
+  status={percent:0};show();try{worker=new root.Worker(workerURL());worker.onmessage=e=>{if(e.data.type==='saved'){saving.delete(e.data.key);encoding=Math.max(0,encoding-1)}else if(e.data.type==='status'){status=e.data;if(status.failed)writable=false;show()}};worker.onerror=()=>{workerFailed=true;status={failed:true};show();saving.clear();encoding=0;worker.terminate()};worker.postMessage({type:'start',cache:name(),manifest:resolve('data/map-cache-manifest.json'),base:resolve('./'),mobile:touchOnly,mediumOnly:true});document.addEventListener('visibilitychange',()=>worker?.postMessage({type:'visible',visible:!document.hidden}))}catch{workerFailed=true;status={failed:true};show()}
  });
 }
 // Keep a single HD request per page. If it fails, reuse the previous packed map
