@@ -1,0 +1,748 @@
+{
+  "checked": "2026-12-18",
+  "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/",
+  "records": [
+    {
+      "name": "Pegassi Lustrous Toros",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-01",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/01.webp",
+      "path": "assets/vehicles/steam-pixel-01.webp",
+      "ids": [
+        "catalog-standout-vehicle-140"
+      ]
+    },
+    {
+      "name": "Pegassi Valiant Tempesta",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-02",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/02.webp",
+      "path": "assets/vehicles/steam-pixel-02.webp",
+      "ids": [
+        "standout-pegassivalianttempesta-82"
+      ]
+    },
+    {
+      "name": "Truffade Andrew Node’s Thrax",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-08",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/08.webp",
+      "path": "assets/vehicles/steam-pixel-08.webp",
+      "ids": [
+        "node-thrax"
+      ]
+    },
+    {
+      "name": "Pegassi Gold Rush Tempesta",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-09",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/09.webp",
+      "path": "assets/vehicles/steam-pixel-09.webp",
+      "ids": [
+        "standout-pegassigoldrushtempesta-80",
+        "standout-pegassitempestagold-81",
+        "catalog-standout-vehicle-240"
+      ]
+    },
+    {
+      "name": "Benefactor Gilded Dubsta",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-10",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/10.webp",
+      "path": "assets/vehicles/steam-pixel-10.webp",
+      "ids": [
+        "catalog-standout-vehicle-128"
+      ]
+    },
+    {
+      "name": "Buckingham Gold Scarab Windsor",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-16",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/16.webp",
+      "path": "assets/vehicles/steam-pixel-16.webp",
+      "ids": [
+        "catalog-standout-vehicle-129"
+      ]
+    },
+    {
+      "name": "Progen Purple Drank Emerus",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-21",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/21.webp",
+      "path": "assets/vehicles/steam-pixel-21.webp",
+      "ids": [
+        "standout-progenpurpledrankemerus-84"
+      ]
+    },
+    {
+      "name": "Progen Royal Ruby Emerus",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-34",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/34.webp",
+      "path": "assets/vehicles/steam-pixel-34.webp",
+      "ids": [
+        "standout-progenroyalrubyemerus-85"
+      ]
+    },
+    {
+      "name": "Granforma Tsunami Zorrusso",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-37",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/37.webp",
+      "path": "assets/vehicles/steam-pixel-37.webp",
+      "ids": [
+        "standout-granformatsunamizorrusso-73"
+      ]
+    },
+    {
+      "name": "Piccia Big Cat Furia",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-39",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/39.webp",
+      "path": "assets/vehicles/steam-pixel-39.webp",
+      "ids": [
+        "catalog-standout-vehicle-101"
+      ]
+    },
+    {
+      "name": "Grotti Dolce Vita RSX",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-43",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/43.webp",
+      "path": "assets/vehicles/steam-pixel-43.webp",
+      "ids": [
+        "catalog-vehicle-spawn-098"
+      ]
+    },
+    {
+      "name": "Buckingham Bourbon Windsor",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-77",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/77.webp",
+      "path": "assets/vehicles/steam-pixel-77.webp",
+      "ids": [
+        "standout-buckinghambourbonwindsor-68"
+      ]
+    },
+    {
+      "name": "Pegassi Charred Toros",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-78",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/78.webp",
+      "path": "assets/vehicles/steam-pixel-78.webp",
+      "ids": [
+        "catalog-standout-vehicle-041"
+      ]
+    },
+    {
+      "name": "Pegassi Splattered Vitello",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-92",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/92.webp",
+      "path": "assets/vehicles/steam-pixel-92.webp",
+      "ids": [
+        "catalog-standout-vehicle-115"
+      ]
+    },
+    {
+      "name": "Progen Black Widow Emerus",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-06",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/06.webp",
+      "path": "assets/vehicles/steam-pixel-06.webp",
+      "ids": [
+        "scoop-black-widow"
+      ]
+    },
+    {
+      "name": "Invetero Spiderweb Coquette",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-11",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/11.webp",
+      "path": "assets/vehicles/steam-pixel-11.webp",
+      "ids": [
+        "keygarage"
+      ]
+    },
+    {
+      "name": "Imponte Bloodbath Phoenix",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-15",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/15.webp",
+      "path": "assets/vehicles/steam-pixel-15.webp",
+      "ids": [
+        "standout-impontebloodbathphoenix-74"
+      ]
+    },
+    {
+      "name": "Declasse Pink Gin Tulip",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-20",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/20.webp",
+      "path": "assets/vehicles/steam-pixel-20.webp",
+      "ids": [
+        "standout-declassepinkgintulip-71"
+      ]
+    },
+    {
+      "name": "Pfister Buttermilk Comet Retro",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-22",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/22.webp",
+      "path": "assets/vehicles/steam-pixel-22.webp",
+      "ids": [
+        "catalog-standout-vehicle-249"
+      ]
+    },
+    {
+      "name": "Declasse Applesauce Bobcat",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-23",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/23.webp",
+      "path": "assets/vehicles/steam-pixel-23.webp",
+      "ids": [
+        "applesauce-bobcat"
+      ]
+    },
+    {
+      "name": "Benefactor Red Queen Dubsta",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-25",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/25.webp",
+      "path": "assets/vehicles/steam-pixel-25.webp",
+      "ids": [
+        "red-queen-dubsta"
+      ]
+    },
+    {
+      "name": "Gallivanter Pink Sunset Baller",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-27",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/27.webp",
+      "path": "assets/vehicles/steam-pixel-27.webp",
+      "ids": [
+        "catalog-standout-vehicle-119"
+      ]
+    },
+    {
+      "name": "Annis Drifter Elegy",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-40",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/40.webp",
+      "path": "assets/vehicles/steam-pixel-40.webp",
+      "ids": [
+        "drifter-elegy"
+      ]
+    },
+    {
+      "name": "Übermacht Pop Art Cypher",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-46",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/46.webp",
+      "path": "assets/vehicles/steam-pixel-46.webp",
+      "ids": [
+        "catalog-standout-vehicle-241"
+      ]
+    },
+    {
+      "name": "Albany Cuban Hermes",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-50",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/50.webp",
+      "path": "assets/vehicles/steam-pixel-50.webp",
+      "ids": [
+        "scoop-cuban"
+      ]
+    },
+    {
+      "name": "Albany DriveShaft Devanity",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-51",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/51.webp",
+      "path": "assets/vehicles/steam-pixel-51.webp",
+      "ids": [
+        "standout-albanydriveshaftdevanity-0"
+      ]
+    },
+    {
+      "name": "Declasse Caliente Picador",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-54",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/54.webp",
+      "path": "assets/vehicles/steam-pixel-54.webp",
+      "ids": [
+        "standout-declassecalientepicador-70"
+      ]
+    },
+    {
+      "name": "Declasse Martha's Vamos",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-60",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/60.webp",
+      "path": "assets/vehicles/steam-pixel-60.webp",
+      "ids": [
+        "standout-declassemarthasvamos-49"
+      ]
+    },
+    {
+      "name": "Declasse Flower Powered Rancher",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-66",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/66.webp",
+      "path": "assets/vehicles/steam-pixel-66.webp",
+      "ids": [
+        "standout-declasseflowerpoweredrancher-48"
+      ]
+    },
+    {
+      "name": "Bravado Copperheads Gauntlet",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-70",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/70.webp",
+      "path": "assets/vehicles/steam-pixel-70.webp",
+      "ids": [
+        "standout-bravadocopperheadsgauntlet-2"
+      ]
+    },
+    {
+      "name": "Bravado Devil's Rope Gauntlet",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-71",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/71.webp",
+      "path": "assets/vehicles/steam-pixel-71.webp",
+      "ids": [
+        "standout-bravadodevilsropegauntlet-3"
+      ]
+    },
+    {
+      "name": "Classique Emancipator Stallion",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-72",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/72.webp",
+      "path": "assets/vehicles/steam-pixel-72.webp",
+      "ids": [
+        "standout-classiqueemancipatorstallion-4"
+      ]
+    },
+    {
+      "name": "Ocelot Bloodless Jugular",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-76",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/76.webp",
+      "path": "assets/vehicles/steam-pixel-76.webp",
+      "ids": [
+        "standout-ocelotbloodlessjugular-7"
+      ]
+    },
+    {
+      "name": "Canis Gunrunner Kamacho",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-79",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/79.webp",
+      "path": "assets/vehicles/steam-pixel-79.webp",
+      "ids": [
+        "standout-canisgunrunnerkamacho-69"
+      ]
+    },
+    {
+      "name": "Benefactor Nightlight Schafter",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-80",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/80.webp",
+      "path": "assets/vehicles/steam-pixel-80.webp",
+      "ids": [
+        "catalog-standout-vehicle-050"
+      ]
+    },
+    {
+      "name": "Canis Black Moth Kamacho",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-84",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/84.webp",
+      "path": "assets/vehicles/steam-pixel-84.webp",
+      "ids": [
+        "kamacho"
+      ]
+    },
+    {
+      "name": "Bravado Tropic Dawn Youga",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-86",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/86.webp",
+      "path": "assets/vehicles/steam-pixel-86.webp",
+      "ids": [
+        "standout-bravadotropicdawnyouga-26"
+      ]
+    },
+    {
+      "name": "Bravado Revenant Gauntlet",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-87",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/87.webp",
+      "path": "assets/vehicles/steam-pixel-87.webp",
+      "ids": [
+        "catalog-standout-vehicle-096"
+      ]
+    },
+    {
+      "name": "Pfister Vanessa's Growler",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-91",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/91.webp",
+      "path": "assets/vehicles/steam-pixel-91.webp",
+      "ids": [
+        "catalog-standout-vehicle-112"
+      ]
+    },
+    {
+      "name": "Invetero Vice Vinyl Coquette",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-94",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/94.webp",
+      "path": "assets/vehicles/steam-pixel-94.webp",
+      "ids": [
+        "catalog-standout-vehicle-144"
+      ]
+    },
+    {
+      "name": "Declasse Ghosts Exposed Parkland",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-04",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/04.webp",
+      "path": "assets/vehicles/steam-pixel-04.webp",
+      "ids": [
+        "standout-declasseghostsexposedparkland-37"
+      ]
+    },
+    {
+      "name": "Brute Cherry Popper Boxville",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-05",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/05.webp",
+      "path": "assets/vehicles/steam-pixel-05.webp",
+      "ids": [
+        "standout-brutecherrypopperboxville-14"
+      ]
+    },
+    {
+      "name": "Declasse Bugstars Burrito",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-12",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/12.webp",
+      "path": "assets/vehicles/steam-pixel-12.webp",
+      "ids": [
+        "standout-declassebugstarsburrito-36"
+      ]
+    },
+    {
+      "name": "Bravado Love Fist Youga",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-13",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/13.webp",
+      "path": "assets/vehicles/steam-pixel-13.webp",
+      "ids": [
+        "catalog-standout-vehicle-258"
+      ]
+    },
+    {
+      "name": "Declasse Cousin Carlo’s Akane",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-14",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/14.webp",
+      "path": "assets/vehicles/steam-pixel-14.webp",
+      "ids": [
+        "standout-declassecousincarlosakane-27"
+      ]
+    },
+    {
+      "name": "Bravado DriveShaft Gauntlet",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-18",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/18.webp",
+      "path": "assets/vehicles/steam-pixel-18.webp",
+      "ids": [
+        "catalog-standout-vehicle-156"
+      ]
+    },
+    {
+      "name": "Vapid Shrimp and Save Shifter",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-26",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/26.webp",
+      "path": "assets/vehicles/steam-pixel-26.webp",
+      "ids": [
+        "standout-vapidshrimpandsaveshifter-31"
+      ]
+    },
+    {
+      "name": "Bravado DriveShaft Banshee",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-28",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/28.webp",
+      "path": "assets/vehicles/steam-pixel-28.webp",
+      "ids": [
+        "catalog-standout-vehicle-103"
+      ]
+    },
+    {
+      "name": "Declasse Beach Candy Bobcat",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-30",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/30.webp",
+      "path": "assets/vehicles/steam-pixel-30.webp",
+      "ids": [
+        "standout-declassebeachcandybobcat-35"
+      ]
+    },
+    {
+      "name": "Declasse Red Apple Orchard Rancher",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-32",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/32.webp",
+      "path": "assets/vehicles/steam-pixel-32.webp",
+      "ids": [
+        "standout-declasseredappleorchardrancher-59"
+      ]
+    },
+    {
+      "name": "Bravado Elven Queen Youga",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-35",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/35.webp",
+      "path": "assets/vehicles/steam-pixel-35.webp",
+      "ids": [
+        "standout-bravadoelvenqueenyouga-34"
+      ]
+    },
+    {
+      "name": "Invetero Enforcer Coquette",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-36",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/36.webp",
+      "path": "assets/vehicles/steam-pixel-36.webp",
+      "ids": [
+        "standout-inveteroenforcercoquette-39"
+      ]
+    },
+    {
+      "name": "Vapid Brimstone Golfer",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-52",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/52.webp",
+      "path": "assets/vehicles/steam-pixel-52.webp",
+      "ids": [
+        "standout-vapidbrimstonegolfer-88"
+      ]
+    },
+    {
+      "name": "Bravado Alpha Bison",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-61",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/61.webp",
+      "path": "assets/vehicles/steam-pixel-61.webp",
+      "ids": [
+        "catalog-standout-vehicle-004"
+      ]
+    },
+    {
+      "name": "Vapid Finns Reclaimer",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-64",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/64.webp",
+      "path": "assets/vehicles/steam-pixel-64.webp",
+      "ids": [
+        "standout-vapidfinnsreclaimer-55"
+      ]
+    },
+    {
+      "name": "Bravado Third Eye Youga",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-65",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/65.webp",
+      "path": "assets/vehicles/steam-pixel-65.webp",
+      "ids": [
+        "standout-bravadothirdeyeyouga-32",
+        "standout-bravadothirdeyeyouga-33"
+      ]
+    },
+    {
+      "name": "Declasse Truther Burrito",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-67",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/67.webp",
+      "path": "assets/vehicles/steam-pixel-67.webp",
+      "ids": [
+        "standout-declassetrutherburrito-50"
+      ]
+    },
+    {
+      "name": "Vapid Firebug Dominator",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-73",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/73.webp",
+      "path": "assets/vehicles/steam-pixel-73.webp",
+      "ids": [
+        "catalog-standout-vehicle-029"
+      ]
+    },
+    {
+      "name": "Karin Busted Cheater Rebel",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-74",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/74.webp",
+      "path": "assets/vehicles/steam-pixel-74.webp",
+      "ids": [
+        "standout-karinbustedcheaterrebel-60"
+      ]
+    },
+    {
+      "name": "Declasse Fruit Outlet Walton",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-75",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/75.webp",
+      "path": "assets/vehicles/steam-pixel-75.webp",
+      "ids": [
+        "standout-declassefruitoutletwalton-58"
+      ]
+    },
+    {
+      "name": "Vapid Red Hot Hustler",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-82",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/82.webp",
+      "path": "assets/vehicles/steam-pixel-82.webp",
+      "ids": [
+        "standout-vapidredhothustler-41"
+      ]
+    },
+    {
+      "name": "Imponte Turbo Ruiner",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-88",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/88.webp",
+      "path": "assets/vehicles/steam-pixel-88.webp",
+      "ids": [
+        "turbo-ruiner"
+      ]
+    },
+    {
+      "name": "Maibatsu Partytime Caddy",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-89",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/89.webp",
+      "path": "assets/vehicles/steam-pixel-89.webp",
+      "ids": [
+        "catalog-standout-vehicle-104"
+      ]
+    },
+    {
+      "name": "Bravado Gator Shack Bison",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-90",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/90.webp",
+      "path": "assets/vehicles/steam-pixel-90.webp",
+      "ids": [
+        "catalog-standout-vehicle-108"
+      ]
+    },
+    {
+      "name": "BF Beer Buggy Bandito",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-93",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/93.webp",
+      "path": "assets/vehicles/steam-pixel-93.webp",
+      "ids": [
+        "catalog-standout-vehicle-126"
+      ]
+    },
+    {
+      "name": "Declasse Gravekeeper Walton",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-95",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/95.webp",
+      "path": "assets/vehicles/steam-pixel-95.webp",
+      "ids": [
+        "catalog-standout-vehicle-158"
+      ]
+    },
+    {
+      "name": "Vapid Jackals Caracara",
+      "source": "https://steam-pixel.com/gta-6/karta/samye-redkie-mashiny/#Lx-rare-100",
+      "image": "https://steam-pixel.com/wp-content/themes/astra-child/assets/gta6map/lp/rare/100.webp",
+      "path": "assets/vehicles/steam-pixel-100.webp",
+      "ids": [
+        "catalog-standout-vehicle-264"
+      ]
+    }
+  ],
+  "unmatched": [
+    [
+      "56",
+      "Pegassi Toros — Randy’s Wish List"
+    ],
+    [
+      "57",
+      "Pegassi Infernus ’96"
+    ],
+    [
+      "58",
+      "Pegassi Vitello"
+    ],
+    [
+      "59",
+      "Benefactor Schutzen"
+    ],
+    [
+      "31",
+      "Maibatsu Penumbra (Paul Walker Tribute)"
+    ],
+    [
+      "55",
+      "Vapid Dominator ’65"
+    ]
+  ],
+  "skipped": [
+    [
+      "07",
+      "Pegassi Gold Rope Infernus"
+    ],
+    [
+      "17",
+      "Progen Honeycomb Emerus"
+    ],
+    [
+      "24",
+      "Piccia Dragon Gate Furia"
+    ],
+    [
+      "47",
+      "Pegassi Mojito Tempesta"
+    ],
+    [
+      "96",
+      "Ascot Queen Bee Paragon"
+    ],
+    [
+      "97",
+      "Benefactor DWNPLY's Schutzen"
+    ],
+    [
+      "99",
+      "Pegassi Raul's Tempesta"
+    ],
+    [
+      "03",
+      "Annis Pixel Elegy"
+    ],
+    [
+      "29",
+      "Albany Cotton Candy Devanity"
+    ],
+    [
+      "38",
+      "Albany Teniente Manana"
+    ],
+    [
+      "53",
+      "Classique Rampant Stallion"
+    ],
+    [
+      "62",
+      "Canis Nancy's Crawler"
+    ],
+    [
+      "83",
+      "Vapid Cultivator Sandking"
+    ],
+    [
+      "19",
+      "Vapid Beer Monster Marshall"
+    ],
+    [
+      "33",
+      "Bravado Circles of Hell Youga"
+    ],
+    [
+      "41",
+      "JoBuilt 1776 Phantom"
+    ],
+    [
+      "42",
+      "Declasse Tap-Tap Walton"
+    ],
+    [
+      "44",
+      "Vapid Peppermint Stanier"
+    ],
+    [
+      "45",
+      "Annis Chameleon Elegy"
+    ],
+    [
+      "48",
+      "Vapid Rocket Slamvan"
+    ],
+    [
+      "49",
+      "Imponte Blazin’ Phoenix"
+    ],
+    [
+      "63",
+      "Albany Verdant Buccaneer"
+    ],
+    [
+      "68",
+      "BF Sludge Wraith Injection"
+    ],
+    [
+      "69",
+      "Vapid Smuggler Caracara"
+    ],
+    [
+      "81",
+      "Dundreary Cherry Bomb Chino"
+    ],
+    [
+      "85",
+      "BF Blood Moon Bandito"
+    ],
+    [
+      "98",
+      "Declasse Seafoam Picador"
+    ]
+  ]
+}
