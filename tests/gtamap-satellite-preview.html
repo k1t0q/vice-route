@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VICE ROUTE — тест Satellite</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#11171f;color:#eef3f8;font:15px system-ui}main{max-width:1100px;margin:auto;padding:20px}h1{font-size:20px;margin:0 0 8px}p{color:#aab8c5}#map{height:min(68vh,750px);width:100%;position:relative;background:#263a42;overflow:hidden;border:1px solid #546173;border-radius:12px}button{background:#243043;color:#fff;padding:10px 16px;border:1px solid #536478;border-radius:8px;cursor:pointer;margin:8px 6px 8px 0}a{color:#a8c9ff}#status{min-height:22px}canvas{display:block}.maplibregl-canvas{position:absolute;left:0;top:0}
+</style>
+<main><h1>VICE ROUTE / Satellite — тестовый фрагмент</h1><p>Один публичный тайл GTAMap.io. Соседние участки намеренно пустые. Не является полной картой.</p><div id="map"></div><button id="minus">−</button><button id="plus">+</button><button id="reset">Исходный масштаб</button><div id="status" role="status">Загрузка тестового фрагмента…</div><p>Источник изображения: <a href="https://gtamap.io/" rel="noopener noreferrer">GTAMap.io</a>. Игровой мир © Rockstar Games / Take-Two Interactive. <a href="https://gtamap.io/credits/">Авторство</a>.</p></main>
+<script type="module">
+import * as M from '../assets/vendor/maplibre/maplibre-gl.mjs';
+M.setWorkerUrl(new URL('../assets/vendor/maplibre/maplibre-gl-worker.mjs',location.href).href);
+const status=document.querySelector('#status'),url='https://tiles.gtamap.io/gta6/satellite-r2/9/235/147.webp';
+const center=[(-1306+16384)/32768*360-180,Math.atan(Math.sinh(Math.PI*(1-2*(16384-6925)/32768)))*180/Math.PI];
+try{
+ const res=await fetch(url,{mode:'cors',credentials:'omit'});
+ if(!res.ok)throw Error('HTTP '+res.status);
+ const blob=await res.blob(),canvas=document.createElement('canvas');canvas.width=canvas.height=1024;
+ const ctx=canvas.getContext('2d');ctx.fillStyle='#263a42';ctx.fillRect(0,0,1024,1024);
+ const blank=await new Promise(r=>canvas.toBlob(r));
+ M.addProtocol('sampleonly',async p=>({data:await createImageBitmap(p.url==='sampleonly://9/235/147'?blob:blank)}));
+ const map=new M.Map({container:'map',center,zoom:9,minZoom:9,maxZoom:11,renderWorldCopies:false,attributionControl:false,fadeDuration:0,style:{version:8,sources:{sat:{type:'raster',tiles:['sampleonly://{z}/{x}/{y}'],tileSize:512,minzoom:9,maxzoom:9}},layers:[{id:'sat',type:'raster',source:'sat'}]}});
+ map.on('error',e=>status.textContent=String(e.error||e));
+ map.once('idle',()=>status.textContent='Тестовый тайл загружен. Уровень источника 9; дальнейшее увеличение не добавляет новых деталей.');
+ document.querySelector('#plus').onclick=()=>map.zoomIn();
+ document.querySelector('#minus').onclick=()=>map.zoomOut();
+ document.querySelector('#reset').onclick=()=>map.jumpTo({center,zoom:9});
+}catch(e){status.textContent='Не удалось загрузить публичный образец: '+e.message;}
+</script></html>
