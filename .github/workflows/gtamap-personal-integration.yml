@@ -1,7 +1,7 @@
 name: Verify website Satellite opt-in
 on:
   push:
-    branches: ['fix/satellite-no-fallback-20261217']
+    branches: ['perf/satellite-ahead-cache-20261217']
     paths: ['.github/workflows/gtamap-personal-integration.yml']
   workflow_dispatch:
 permissions:
@@ -39,7 +39,7 @@ jobs:
                 if(url.startsWith('https://tiles.gtamap.io/gta6/satellite-r2/')){
                   requests.push(url);
                   if(deny){await route.fulfill({status:503,headers:{'access-control-allow-origin':'*'},body:'fixture unavailable'});return}
-                  await route.fulfill({status:200,contentType:'image/png',headers:{'access-control-allow-origin':'*','cache-control':'no-store'},body:Buffer.from(fixture,'base64')});return;
+                  await route.fulfill({status:200,contentType:'image/png',headers:{'access-control-allow-origin':'*','cache-control':'public, max-age=3600'},body:Buffer.from(fixture,'base64')});return;
                 }
                 await route.abort();
               });
@@ -60,10 +60,22 @@ jobs:
               assert.equal(await page.locator('.atlas-caption .atlas-satellite-status').count(),1);
               assert.equal(await page.evaluate(()=>localStorage.getItem('vice-route-map-style')),'aerial');
               const firstRequests=requests.length;
+              assert(requests.some(u=>u.includes('/1/')),'missing same-source overview');
+              await page.waitForFunction(async()=>{const c=await caches.open('vice-route-satellite-r2-v1');return (await c.keys()).length>0});
+              const cachedBefore=await page.evaluate(async()=>{const c=await caches.open('vice-route-satellite-r2-v1');return (await c.keys()).length});
               await button.click();
               await page.waitForTimeout(900);
               assert.equal(await button.getAttribute('aria-pressed'),'false');
               assert.equal(await count(),before);
+              await page.reload({waitUntil:'domcontentloaded'});
+              await page.waitForSelector('.atlas-viewport[data-renderer="webgl"]',{timeout:45000});
+              const beforeCachedReload=requests.length;
+              await button.click();
+              await page.waitForFunction(()=>document.querySelector('.atlas-satellite-status')?.textContent.includes('готово'),{},{timeout:20000});
+              const cachedReloadRequests=requests.length-beforeCachedReload;
+              assert(cachedReloadRequests<firstRequests,'cache did not reduce requests');
+              await button.click();
+              await page.evaluate(()=>caches.delete('vice-route-satellite-r2-v1'));
               deny=true;
               await page.reload({waitUntil:'domcontentloaded'});
               await page.waitForSelector('.atlas-viewport[data-renderer="webgl"]',{timeout:45000});
@@ -75,7 +87,7 @@ jobs:
               assert.equal(await page.locator('.atlas-satellite-status').count(),0);
               const fatal=errors.filter(e=>/gtamap-research|syncSatellitePreview|satelliteAttribution/.test(e));
               assert.equal(fatal.length,0);
-              console.log('PERSONAL_INTEGRATION_RESULT',JSON.stringify({profile:profile.name,pinCount:before,firstRequests,allRequests:requests.length,errors,renderer:'webgl',fallbackDisabled:true}));
+              console.log('PERSONAL_INTEGRATION_RESULT',JSON.stringify({profile:profile.name,pinCount:before,firstRequests,allRequests:requests.length,errors,renderer:'webgl',fallbackDisabled:true,cachedBefore,cachedReloadRequests}));
               await page.close();
             }
           }finally{await browser.close()}
