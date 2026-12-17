@@ -5,6 +5,32 @@
     {
       "kind": "map",
       "title": "Изменения карты",
+      "summary": "Новых меток: 16 · Снято с карты: 87",
+      "points": [
+        "robbery-safe-327",
+        "robbery-safe-from-liquor-store-008",
+        "robbery-safe-042",
+        "robbery-safe-313",
+        "robbery-safe-141",
+        "robbery-safe-142",
+        "robbery-safe-319",
+        "robbery-safe-329",
+        "robbery-safe-107",
+        "robbery-safe-332",
+        "robbery-safe-318",
+        "robbery-safe-317",
+        "robbery-safe-from-convenience-store-050",
+        "robbery-safe-099",
+        "robbery-safe-326",
+        "robbery-safe-075"
+      ],
+      "view": "atlas",
+      "date": "2026-12-17",
+      "id": "auto-cdfbcbff4e43dcad"
+    },
+    {
+      "kind": "map",
+      "title": "Изменения карты",
       "summary": "Уточнено: 35",
       "points": [
         "vr-watch",
@@ -4990,69 +5016,6 @@
         "y": 51.2,
         "hash": "7efe04bf73cd0c43"
       },
-      "robbery-convenience-store-002": {
-        "name": "247 - Key Lento",
-        "group": "Ограбления",
-        "x": -2000,
-        "y": -5344,
-        "hash": "34168e4e677e750f"
-      },
-      "robbery-convenience-store-003": {
-        "name": "Xero Food Mart - Southside",
-        "group": "Ограбления",
-        "x": -1667.2,
-        "y": -2192,
-        "hash": "70d34fd4878af00e"
-      },
-      "robbery-convenience-store-004": {
-        "name": "Uncle Jack’s Liquor - Port Gellhorn",
-        "group": "Ограбления",
-        "x": -6364.8,
-        "y": 3865.6,
-        "hash": "4315d911c29cf777"
-      },
-      "robbery-convenience-store-005": {
-        "name": "Vetiver Minimarket",
-        "group": "Ограбления",
-        "x": -1008,
-        "y": 1536,
-        "hash": "7ea7a02d4eced8bc"
-      },
-      "robbery-convenience-store-007": {
-        "name": "Leonida Key Lento Mini Mart",
-        "group": "Ограбления",
-        "x": -2800,
-        "y": -6294.4,
-        "hash": "f4ad53e6c4e4ef9b"
-      },
-      "robbery-convenience-store-008": {
-        "name": "Hamlet Convenience Store",
-        "group": "Ограбления",
-        "x": -2755.2,
-        "y": -3350.4,
-        "hash": "d0ad1188c23899bf"
-      },
-      "robbery-convenience-store-009": {
-        "name": "Trotman's Super Market",
-        "group": "Ограбления",
-        "x": -1120,
-        "y": 6470.4,
-        "hash": "f1c25c1837b75c16"
-      },
-      "robbery-convenience-store-010": {
-        "name": "247 - Waning Sands",
-        "group": "Ограбления",
-        "x": -297.6,
-        "y": 4236.8,
-        "hash": "188a321237a99971"
-      },
-      "robbery-convenience-store-011": {
-        "name": "RON Stop'N'Snack - Bayside",
-        "group": "Ограбления",
-        "x": -67.2,
-        "y": 1936,
-        "hash": "539abdfd265aaf6e"
-      },
       "robbery-bank-006": {
         "name": "Fleeca - Key Lento",
         "group": "Ограбления",
@@ -5192,97 +5155,6 @@
         "x": 1776,
         "y": 1145.6,
         "hash": "fa9de7777ab3ff9f"
-      },
-      "robbery-liquor-store-001": {
-        "name": "One Stop Liquor - Key Lento",
-        "group": "Ограбления",
-        "x": -3091.2,
-        "y": -6521.6,
-        "hash": "3b9b16da2c74d1b3"
-      },
-      "robbery-liquor-store-002": {
-        "name": "Three Sheets Liquor",
-        "group": "Ограбления",
-        "x": -2476.8,
-        "y": -5974.4,
-        "hash": "97c1bf683d108d24"
-      },
-      "robbery-liquor-store-003": {
-        "name": "Discount Liquors",
-        "group": "Ограбления",
-        "x": -1980.8,
-        "y": -2160,
-        "hash": "2e78dce29ca877d8"
-      },
-      "robbery-liquor-store-004": {
-        "name": "Uncle Jack’s Liquor - Tequesta",
-        "group": "Ограбления",
-        "x": -812.8,
-        "y": -969.6,
-        "hash": "396f48225932a917"
-      },
-      "robbery-liquor-store-005": {
-        "name": "Liquor Store",
-        "group": "Ограбления",
-        "x": -1296,
-        "y": -396.8,
-        "hash": "69f445fde76ae386"
-      },
-      "robbery-liquor-store-006": {
-        "name": "Palmis Liquor",
-        "group": "Ограбления",
-        "x": -1065.6,
-        "y": 1270.4,
-        "hash": "d21258d5ac27b134"
-      },
-      "robbery-liquor-store-007": {
-        "name": "Dutch Courage",
-        "group": "Ограбления",
-        "x": -646.4,
-        "y": 1216,
-        "hash": "51626f0a14b3bfcd"
-      },
-      "robbery-liquor-store-008": {
-        "name": "Uncle Jack’s Liquor - Bayside",
-        "group": "Ограбления",
-        "x": -390.4,
-        "y": 1257.6,
-        "hash": "f9208cde914271f0"
-      },
-      "robbery-liquor-store-009": {
-        "name": "Zak’s Liquor",
-        "group": "Ограбления",
-        "x": -748.8,
-        "y": 1788.8,
-        "hash": "8dccc3bba1083cb8"
-      },
-      "robbery-liquor-store-010": {
-        "name": "One Stop Liquor - Ocean Beach",
-        "group": "Ограбления",
-        "x": 1788.8,
-        "y": 1395.2,
-        "hash": "041ac1c674548819"
-      },
-      "robbery-liquor-store-011": {
-        "name": "Corked Wine Bank",
-        "group": "Ограбления",
-        "x": 1744,
-        "y": 1014.4,
-        "hash": "1f56a1235b6d04a0"
-      },
-      "robbery-liquor-store-012": {
-        "name": "Ocean Beach Liquor",
-        "group": "Ограбления",
-        "x": 1696,
-        "y": 390.4,
-        "hash": "a33aee0349e82b83"
-      },
-      "robbery-liquor-store-013": {
-        "name": "Ambrosia Liquors",
-        "group": "Ограбления",
-        "x": -3219.2,
-        "y": 4259.2,
-        "hash": "762fc1ec1033dcc0"
       },
       "robbery-payday-loan-001": {
         "name": "Quick Buck - Hamlet",
@@ -5577,461 +5449,6 @@
         "x": -2790.4,
         "y": 4572.8,
         "hash": "17ec3f2256bddead"
-      },
-      "robbery-convenience-store-012": {
-        "name": "RON Stop'N'Snack - Southside",
-        "group": "Ограбления",
-        "x": -1702.4,
-        "y": -1772.8,
-        "hash": "825f504ca8a141de"
-      },
-      "robbery-convenience-store-013": {
-        "name": "Wells Rosa",
-        "group": "Ограбления",
-        "x": -1264,
-        "y": -1766.4,
-        "hash": "bfc6039db574a9d1"
-      },
-      "robbery-convenience-store-014": {
-        "name": "Xero Food Mart - Grassrivers",
-        "group": "Ограбления",
-        "x": -4096,
-        "y": -2371.2,
-        "hash": "626654dd660bd0c4"
-      },
-      "robbery-convenience-store-015": {
-        "name": "Leonida Truck Stop",
-        "group": "Ограбления",
-        "x": -3273.6,
-        "y": -2956.8,
-        "hash": "b8557adf14a66ae4"
-      },
-      "robbery-convenience-store-016": {
-        "name": "LTD Food Mart - Hamlet",
-        "group": "Ограбления",
-        "x": -2579.2,
-        "y": -3049.6,
-        "hash": "613822ba44abb02f"
-      },
-      "robbery-convenience-store-017": {
-        "name": "Jim's Mini Mart",
-        "group": "Ограбления",
-        "x": -5139.2,
-        "y": -3184,
-        "hash": "984bd4f0a2168480"
-      },
-      "robbery-convenience-store-018": {
-        "name": "247 - Hamlet",
-        "group": "Ограбления",
-        "x": -2227.2,
-        "y": -3184,
-        "hash": "ae350162488a3df4"
-      },
-      "robbery-convenience-store-019": {
-        "name": "Ramon's Groceries",
-        "group": "Ограбления",
-        "x": -2579.2,
-        "y": -3292.8,
-        "hash": "36fdbb35d106bfd2"
-      },
-      "robbery-convenience-store-020": {
-        "name": "Globe Oil Food Center - Hamlet",
-        "group": "Ограбления",
-        "x": -2812.8,
-        "y": -3424,
-        "hash": "e4a642134e37d0c9"
-      },
-      "robbery-convenience-store-021": {
-        "name": "Poppers Convenience Store",
-        "group": "Ограбления",
-        "x": -4928,
-        "y": -3424,
-        "hash": "4b04a0b837b2d0b2"
-      },
-      "robbery-convenience-store-022": {
-        "name": "Randy's Big Gas Mart",
-        "group": "Ограбления",
-        "x": -4841.6,
-        "y": -3382.4,
-        "hash": "30ad210faf6f0441"
-      },
-      "robbery-convenience-store-023": {
-        "name": "Xero Food Mart - Southwind",
-        "group": "Ограбления",
-        "x": -6384,
-        "y": -6409.6,
-        "hash": "401d3135088aa5a3"
-      },
-      "robbery-convenience-store-024": {
-        "name": "247 - Bayside",
-        "group": "Ограбления",
-        "x": -422.4,
-        "y": 1632,
-        "hash": "03d318d43c9ba443"
-      },
-      "robbery-convenience-store-025": {
-        "name": "RON Stop'N'Snack - Balsero",
-        "group": "Ограбления",
-        "x": -2064,
-        "y": 1145.6,
-        "hash": "d74a3ebc26329f9b"
-      },
-      "robbery-convenience-store-026": {
-        "name": "Xero Food Mart - South Kelly County",
-        "group": "Ограбления",
-        "x": -5312,
-        "y": 1100.8,
-        "hash": "f7708f33983b10d9"
-      },
-      "robbery-convenience-store-027": {
-        "name": "RON Stop'N'Snack - Balsero",
-        "group": "Ограбления",
-        "x": -2752,
-        "y": 921.6,
-        "hash": "ec1b49c16543910b"
-      },
-      "robbery-convenience-store-028": {
-        "name": "Xero Food Mart - Buckskin Swamp 1",
-        "group": "Ограбления",
-        "x": -3625.6,
-        "y": 736,
-        "hash": "b6df1ff1d7bab6bf"
-      },
-      "robbery-convenience-store-029": {
-        "name": "LTD Food Mart - Capri",
-        "group": "Ограбления",
-        "x": -6851.2,
-        "y": 544,
-        "hash": "8c47d1181387082e"
-      },
-      "robbery-convenience-store-030": {
-        "name": "Delgado & Sons",
-        "group": "Ограбления",
-        "x": -1830.4,
-        "y": 377.6,
-        "hash": "a6877e2d7b96ea34"
-      },
-      "robbery-convenience-store-031": {
-        "name": "247 - West Vice-Dale County",
-        "group": "Ограбления",
-        "x": -4483.2,
-        "y": 230.4,
-        "hash": "a536d4ad3a3d8c86"
-      },
-      "robbery-convenience-store-032": {
-        "name": "247 - Downtown",
-        "group": "Ограбления",
-        "x": -899.2,
-        "y": 102.4,
-        "hash": "327ed23ed95cf71c"
-      },
-      "robbery-convenience-store-033": {
-        "name": "RON Stop'N'Snack - Little Cuba",
-        "group": "Ограбления",
-        "x": -1049.6,
-        "y": 211.2,
-        "hash": "24bace3c6d6ad0bc"
-      },
-      "robbery-convenience-store-034": {
-        "name": "RON Stop'N'Snack - Salton",
-        "group": "Ограбления",
-        "x": -1974.4,
-        "y": 176,
-        "hash": "b885afac6e769473"
-      },
-      "robbery-convenience-store-035": {
-        "name": "Xero Food Mart - Salton",
-        "group": "Ограбления",
-        "x": -1561.6,
-        "y": -86.4,
-        "hash": "d177c2bdd5bb76b8"
-      },
-      "robbery-convenience-store-036": {
-        "name": "Xero Food Mart - Capri",
-        "group": "Ограбления",
-        "x": -6534.4,
-        "y": -188.8,
-        "hash": "c575039e3b50d8a5"
-      },
-      "robbery-convenience-store-037": {
-        "name": "Quick Picks Mini Mart",
-        "group": "Ограбления",
-        "x": -790.4,
-        "y": -268.8,
-        "hash": "1f62eeea57c74f36"
-      },
-      "robbery-convenience-store-039": {
-        "name": "Xero Food Mart - Grassrivers",
-        "group": "Ограбления",
-        "x": -6233.6,
-        "y": -780.8,
-        "hash": "4a124b02c851d6e6"
-      },
-      "robbery-convenience-store-040": {
-        "name": "Xero Food Mart - Tequesta",
-        "group": "Ограбления",
-        "x": -1100.8,
-        "y": -889.6,
-        "hash": "fa1a8abf6d8b52e6"
-      },
-      "robbery-convenience-store-041": {
-        "name": "Xero Food Mart - La Perle",
-        "group": "Ограбления",
-        "x": -620.8,
-        "y": 1916.8,
-        "hash": "8d938ccca488989b"
-      },
-      "robbery-convenience-store-042": {
-        "name": "RON Stop'N'Snack - Washington Beach",
-        "group": "Ограбления",
-        "x": 1654.4,
-        "y": 1734.4,
-        "hash": "f0365d89a34092dd"
-      },
-      "robbery-convenience-store-043": {
-        "name": "A&L Surf Mart",
-        "group": "Ограбления",
-        "x": 1948.8,
-        "y": 1312,
-        "hash": "8475ae70f1919af9"
-      },
-      "robbery-convenience-store-044": {
-        "name": "Hugo's Quick-Mart",
-        "group": "Ограбления",
-        "x": -876.8,
-        "y": 892.8,
-        "hash": "b1aa93cf86ba0c90"
-      },
-      "robbery-convenience-store-045": {
-        "name": "XYZ Market",
-        "group": "Ограбления",
-        "x": -777.6,
-        "y": 992,
-        "hash": "bf6e1e951d2f24b6"
-      },
-      "robbery-convenience-store-046": {
-        "name": "Xero Food Mart - Rockridge",
-        "group": "Ограбления",
-        "x": -1286.4,
-        "y": 1001.6,
-        "hash": "ffacefbae0d54b56"
-      },
-      "robbery-convenience-store-047": {
-        "name": "Rico's Convenience Store",
-        "group": "Ограбления",
-        "x": -1280,
-        "y": 809.6,
-        "hash": "8f424f15c0fb78ab"
-      },
-      "robbery-convenience-store-048": {
-        "name": "Emilio's Auto Center Food Store",
-        "group": "Ограбления",
-        "x": -1088,
-        "y": 732.8,
-        "hash": "50d4429b0eb499c6"
-      },
-      "robbery-convenience-store-049": {
-        "name": "Globe Oil Food Center - Crosstown",
-        "group": "Ограбления",
-        "x": -761.6,
-        "y": 659.2,
-        "hash": "610b9e60fa5411bf"
-      },
-      "robbery-convenience-store-050": {
-        "name": "247 - Ocean Beach",
-        "group": "Ограбления",
-        "x": 1817.6,
-        "y": 313.6,
-        "hash": "8366c83151934a3c"
-      },
-      "robbery-convenience-store-051": {
-        "name": "LTD Food Mart - Ocean Beach",
-        "group": "Ограбления",
-        "x": 1622.4,
-        "y": 121.6,
-        "hash": "2ff9126fbe8c0c7e"
-      },
-      "robbery-convenience-store-052": {
-        "name": "¡Superprecios! Market",
-        "group": "Ограбления",
-        "x": 1801.6,
-        "y": 44.8,
-        "hash": "1665782cea321be4"
-      },
-      "robbery-convenience-store-053": {
-        "name": "Xero Food Mart - Waning Sands",
-        "group": "Ограбления",
-        "x": 169.6,
-        "y": 4035.2,
-        "hash": "85067e871088295d"
-      },
-      "robbery-convenience-store-054": {
-        "name": "Alpha Convenience Store - Belville",
-        "group": "Ограбления",
-        "x": -787.2,
-        "y": 2937.6,
-        "hash": "b19491e86cf2034f"
-      },
-      "robbery-convenience-store-055": {
-        "name": "247 - Washington Beach",
-        "group": "Ограбления",
-        "x": 947.2,
-        "y": 2908.8,
-        "hash": "ce94c9a8be720aa1"
-      },
-      "robbery-convenience-store-056": {
-        "name": "247 - Belville",
-        "group": "Ограбления",
-        "x": -1792,
-        "y": 2704,
-        "hash": "2641a493c4d9082e"
-      },
-      "robbery-convenience-store-057": {
-        "name": "Xero Food Mart - Belville",
-        "group": "Ограбления",
-        "x": -1417.6,
-        "y": 2518.4,
-        "hash": "5c0fda6f3c646c09"
-      },
-      "robbery-convenience-store-058": {
-        "name": "247 - Millport",
-        "group": "Ограбления",
-        "x": -1420.8,
-        "y": 6364.8,
-        "hash": "9ffe0fb8892f4cfa"
-      },
-      "robbery-convenience-store-059": {
-        "name": "Xero Food Mart - Millport",
-        "group": "Ограбления",
-        "x": -1270.4,
-        "y": 6352,
-        "hash": "121b166eff114428"
-      },
-      "robbery-convenience-store-060": {
-        "name": "Cane Grocery",
-        "group": "Ограбления",
-        "x": -2793.6,
-        "y": 4374.4,
-        "hash": "b51ead37515ca91b"
-      },
-      "robbery-convenience-store-061": {
-        "name": "Xero Food Mart - Ambrosia",
-        "group": "Ограбления",
-        "x": -2656,
-        "y": 4156.8,
-        "hash": "eeb27fbf3168b4c5"
-      },
-      "robbery-convenience-store-062": {
-        "name": "247 - Emerald Springs",
-        "group": "Ограбления",
-        "x": -3369.6,
-        "y": 2816,
-        "hash": "43c03efb2af97e16"
-      },
-      "robbery-convenience-store-063": {
-        "name": "Bunch Farms Country Store",
-        "group": "Ограбления",
-        "x": -4000,
-        "y": 5718.4,
-        "hash": "bb1abefba7432f4d"
-      },
-      "robbery-convenience-store-064": {
-        "name": "Alpha Convenience Store - Gellhorn",
-        "group": "Ограбления",
-        "x": -5280,
-        "y": 3580.8,
-        "hash": "1881fc9b0984a27d"
-      },
-      "robbery-convenience-store-065": {
-        "name": "Sarena's Bargain Store",
-        "group": "Ограбления",
-        "x": -6540.8,
-        "y": 3606.4,
-        "hash": "b7c0349f871a51c7"
-      },
-      "robbery-convenience-store-066": {
-        "name": "247 - Port Gellhorn",
-        "group": "Ограбления",
-        "x": -6358.4,
-        "y": 3532.8,
-        "hash": "9ed409fa9a5601a6"
-      },
-      "robbery-convenience-store-067": {
-        "name": "Dale's Shopwell",
-        "group": "Ограбления",
-        "x": -6326.4,
-        "y": 3302.4,
-        "hash": "d92a5151bc7e0299"
-      },
-      "robbery-convenience-store-068": {
-        "name": "Tucker's Citrus Farms",
-        "group": "Ограбления",
-        "x": -3753.6,
-        "y": 2947.2,
-        "hash": "27c55aba0e5e216a"
-      },
-      "robbery-convenience-store-069": {
-        "name": "Eager Beaver Express",
-        "group": "Ограбления",
-        "x": -6332.8,
-        "y": 2748.8,
-        "hash": "48df498e3c2e176b"
-      },
-      "robbery-convenience-store-070": {
-        "name": "Redshaw's General Store",
-        "group": "Ограбления",
-        "x": -3155.2,
-        "y": 6976,
-        "hash": "ae1afbcf6dad86be"
-      },
-      "robbery-convenience-store-071": {
-        "name": "Huck's Pump N Go",
-        "group": "Ограбления",
-        "x": -5756.8,
-        "y": 6620.8,
-        "hash": "995c951e8acd97f3"
-      },
-      "robbery-convenience-store-072": {
-        "name": "247 - West Kalaga",
-        "group": "Ограбления",
-        "x": -4038.4,
-        "y": 7180.8,
-        "hash": "db2e138e76086460"
-      },
-      "robbery-convenience-store-073": {
-        "name": "Emerald Springs Country Store",
-        "group": "Ограбления",
-        "x": -3993.6,
-        "y": 2124.8,
-        "hash": "49315697dad29d26"
-      },
-      "robbery-convenience-store-074": {
-        "name": "Blessed Food Market",
-        "group": "Ограбления",
-        "x": -1088,
-        "y": 1200,
-        "hash": "c82b506489a08908"
-      },
-      "robbery-convenience-store-075": {
-        "name": "Xero Food Mart - Crosstown",
-        "group": "Ограбления",
-        "x": -700.8,
-        "y": 1152,
-        "hash": "0108ce1ba9622260"
-      },
-      "robbery-convenience-store-076": {
-        "name": "Xero Food Mart - Buckskin Swamp 2",
-        "group": "Ограбления",
-        "x": -3558.4,
-        "y": 832,
-        "hash": "0901b65035b35784"
-      },
-      "robbery-convenience-store-077": {
-        "name": "The Lock Box Gift Shoppe",
-        "group": "Ограбления",
-        "x": -6820,
-        "y": 248,
-        "hash": "1b9efcad46c539b5"
       },
       "robbery-safe-002": {
         "name": "Сейф в автофургоне - Weed Grow",
@@ -7943,6 +7360,118 @@
         "x": -3561,
         "y": 844,
         "hash": "733464d9090eb811"
+      },
+      "robbery-safe-327": {
+        "name": "Ящик с наличными (Uncle Jack's Liquor)",
+        "group": "Ограбления",
+        "x": -6364.8,
+        "y": 3865.6,
+        "hash": "aff8ed62ce7a3ed0"
+      },
+      "robbery-safe-from-liquor-store-008": {
+        "name": "Сейф: Uncle Jack’s Liquor - Bayside",
+        "group": "Ограбления",
+        "x": -390.4,
+        "y": 1257.6,
+        "hash": "7c5ff82b6c775cb6"
+      },
+      "robbery-safe-042": {
+        "name": "Сейф - Ocean Beach Liquor Store",
+        "group": "Ограбления",
+        "x": 1696,
+        "y": 390.4,
+        "hash": "bc55ca4abff9ea85"
+      },
+      "robbery-safe-313": {
+        "name": "Сейф (Ambrosia Liquors)",
+        "group": "Ограбления",
+        "x": -3219.2,
+        "y": 4259.2,
+        "hash": "43eecb2ffca7eedf"
+      },
+      "robbery-safe-141": {
+        "name": "Сейф (Ramon's Groceries)",
+        "group": "Ограбления",
+        "x": -2579.2,
+        "y": -3292.8,
+        "hash": "1893fbbaa61fe1a1"
+      },
+      "robbery-safe-142": {
+        "name": "Сейф (Globe Oil Food Center, Hamlet)",
+        "group": "Ограбления",
+        "x": -2812.8,
+        "y": -3424,
+        "hash": "23bf26f652a8e392"
+      },
+      "robbery-safe-319": {
+        "name": "Сейф: Xero Food Mart (South Kelly County)",
+        "group": "Ограбления",
+        "x": -5312,
+        "y": 1100.8,
+        "hash": "1c3db2056a507d24"
+      },
+      "robbery-safe-329": {
+        "name": "Ящик с наличными (RON Stop'N'Snack - Balsero)",
+        "group": "Ограбления",
+        "x": -2752,
+        "y": 921.6,
+        "hash": "54e95b03c44b8a17"
+      },
+      "robbery-safe-107": {
+        "name": "Сейф (офис LTD)",
+        "group": "Ограбления",
+        "x": -6851.2,
+        "y": 544,
+        "hash": "2d01bbfa2be6fdea"
+      },
+      "robbery-safe-332": {
+        "name": "Сейф (задний офис Delgado & Sons)",
+        "group": "Ограбления",
+        "x": -1830.4,
+        "y": 377.6,
+        "hash": "3b0312015e62a378"
+      },
+      "robbery-safe-318": {
+        "name": "Сейф (Xero Food Mart, Capri)",
+        "group": "Ограбления",
+        "x": -6534.4,
+        "y": -188.8,
+        "hash": "29ef7b4da45e6527"
+      },
+      "robbery-safe-317": {
+        "name": "Сейф (Xero Food Mart - Tequesta)",
+        "group": "Ограбления",
+        "x": -1100.8,
+        "y": -889.6,
+        "hash": "bba77c5dcbad3695"
+      },
+      "robbery-safe-from-convenience-store-050": {
+        "name": "Сейф: 247 - Ocean Beach",
+        "group": "Ограбления",
+        "x": 1817.6,
+        "y": 313.6,
+        "hash": "3feac841bcae0097"
+      },
+      "robbery-safe-099": {
+        "name": "Сейф: Депозитная ячейка (прилавок Tucker)",
+        "group": "Ограбления",
+        "x": -3753.6,
+        "y": 2947.2,
+        "hash": "df57b38d6edaf49e"
+      },
+      "robbery-safe-326": {
+        "name": "Сейф (Eager Beaver, Port Gellhorn)",
+        "group": "Ограбления",
+        "x": -6332.8,
+        "y": 2748.8,
+        "hash": "0b7d1bf446e7c94d"
+      },
+      "robbery-safe-075": {
+        "name": "Сейф - Huck's Pump N Go",
+        "group": "Ограбления",
+        "x": -5756.8,
+        "y": 6620.8,
+        "hash": "a41123059d54c6a8"
       }
     },
     "secrets": {
