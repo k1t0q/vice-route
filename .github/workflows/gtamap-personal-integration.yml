@@ -1,7 +1,7 @@
 name: Verify website Satellite opt-in
 on:
   push:
-    branches: ['fix/satellite-remember-and-credit-20261217', 'fix/hybrid-map-cache-20261217', 'fix/satellite-credit-compact-20261217', 'fix/satellite-progress-20261217', 'fix/mobile-satellite-default-20261217', 'fix/satellite-visible-first-20261217']
+    branches: ['fix/satellite-remember-and-credit-20261217', 'fix/hybrid-map-cache-20261217', 'fix/satellite-credit-compact-20261217', 'fix/satellite-progress-20261217', 'fix/mobile-satellite-default-20261217', 'fix/satellite-visible-first-20261217', 'fix/satellite-separate-status-pills-20261217']
     paths: ['.github/workflows/gtamap-personal-integration.yml','assets/atlas-webgl.js','index.html']
   workflow_dispatch:
 permissions:
@@ -62,6 +62,7 @@ jobs:
               assert.equal(await count(),before,'pin elements changed');
               assert.equal(await page.locator('.atlas-satellite-status').innerText(),'Satellite · 100%');
               assert.equal(await page.locator('.atlas-caption .atlas-satellite-status').count(),1);
+              const pills=await page.locator('.atlas-caption').evaluate(el=>({background:getComputedStyle(el).backgroundColor,children:[...el.querySelectorAll(':scope > strong,:scope > .atlas-satellite-status')].map(e=>({background:getComputedStyle(e).backgroundColor,height:e.getBoundingClientRect().height,rect:e.getBoundingClientRect().toJSON()}))}));assert.equal(pills.background,'rgba(0, 0, 0, 0)');assert.equal(pills.children.length,2);assert(pills.children.every(p=>p.background!=='rgba(0, 0, 0, 0)'&&p.height>=32));assert(pills.children[0].rect.right<=pills.children[1].rect.left||pills.children[0].rect.bottom<=pills.children[1].rect.top,'status and count must be separated');
               assert.equal(await page.evaluate(()=>localStorage.getItem('vice-route-map-style')),'aerial');
               assert.equal(await page.locator('.atlas-satellite-credit').count(),1);
               assert.equal(await page.locator('.atlas-satellite-credit').getAttribute('open'),null);
