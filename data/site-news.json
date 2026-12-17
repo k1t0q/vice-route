@@ -1,7 +1,52 @@
 {
   "schema": 1,
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "entries": [
+    {
+      "kind": "map",
+      "title": "Изменения карты",
+      "summary": "Уточнено: 35",
+      "points": [
+        "catalog-standout-vehicle-004",
+        "catalog-standout-vehicle-025",
+        "catalog-standout-vehicle-029",
+        "catalog-standout-vehicle-041",
+        "catalog-standout-vehicle-050",
+        "catalog-standout-vehicle-096",
+        "catalog-standout-vehicle-101",
+        "catalog-standout-vehicle-104",
+        "catalog-standout-vehicle-108",
+        "catalog-standout-vehicle-112",
+        "catalog-standout-vehicle-115",
+        "catalog-standout-vehicle-119",
+        "catalog-standout-vehicle-126",
+        "catalog-standout-vehicle-128",
+        "catalog-standout-vehicle-129",
+        "catalog-standout-vehicle-140",
+        "catalog-standout-vehicle-156",
+        "catalog-standout-vehicle-158",
+        "catalog-standout-vehicle-181",
+        "catalog-standout-vehicle-188",
+        "catalog-standout-vehicle-196",
+        "catalog-standout-vehicle-198",
+        "catalog-standout-vehicle-210",
+        "catalog-standout-vehicle-214",
+        "catalog-standout-vehicle-225",
+        "catalog-standout-vehicle-228",
+        "catalog-standout-vehicle-231",
+        "catalog-standout-vehicle-235",
+        "catalog-standout-vehicle-241",
+        "catalog-standout-vehicle-249",
+        "catalog-standout-vehicle-258",
+        "catalog-standout-vehicle-264",
+        "catalog-standout-vehicle-271",
+        "catalog-standout-vehicle-282",
+        "catalog-standout-vehicle-287"
+      ],
+      "view": "atlas",
+      "date": "2026-12-17",
+      "id": "auto-2348d1c53f4adc30"
+    },
     {
       "kind": "map",
       "title": "Изменения карты",
@@ -2231,21 +2276,21 @@
         "group": "Машины",
         "x": -2503,
         "y": 7931,
-        "hash": "9f067bf9f4ffb725"
+        "hash": "9772a6b4afe217c2"
       },
       "catalog-standout-vehicle-025": {
         "name": "Vapid Smuggler Caracara",
         "group": "Машины",
         "x": -6559,
         "y": 4287,
-        "hash": "95b2b4652d33321b"
+        "hash": "153f940c0133284f"
       },
       "catalog-standout-vehicle-029": {
         "name": "Vapid Firebug Dominator",
         "group": "Машины",
         "x": -6842.2,
         "y": 3972.5,
-        "hash": "5f4bd19c2917db82"
+        "hash": "5f4c4be40d98f57d"
       },
       "catalog-standout-vehicle-031": {
         "name": "Nagasaki Hung Carbon RS",
@@ -2259,14 +2304,14 @@
         "group": "Машины",
         "x": -759,
         "y": 1709,
-        "hash": "e288b87801ba1b53"
+        "hash": "ec738e78b1133267"
       },
       "catalog-standout-vehicle-050": {
         "name": "Benefactor Nightlight Schafter",
         "group": "Машины",
         "x": -1120,
         "y": 415,
-        "hash": "d9dc0c29dc28b484"
+        "hash": "53dd0699b8037c3e"
       },
       "catalog-standout-vehicle-088": {
         "name": "Declasse Twinstripe Vigero",
@@ -2329,7 +2374,7 @@
         "group": "Машины",
         "x": -3783,
         "y": 4263,
-        "hash": "f322ebea0f6a1348"
+        "hash": "95f44520bdfdf08a"
       },
       "catalog-standout-vehicle-100": {
         "name": "Western Peacock Sovereign",
@@ -2343,7 +2388,7 @@
         "group": "Машины",
         "x": 900,
         "y": 642,
-        "hash": "b242a14187fae529"
+        "hash": "f454c5ae1abf2de5"
       },
       "catalog-standout-vehicle-103": {
         "name": "Bravado DriveShaft Banshee",
@@ -2357,7 +2402,7 @@
         "group": "Машины",
         "x": -6558,
         "y": 3600,
-        "hash": "f1e54de7858e3cbd"
+        "hash": "3493dfc3e4da2a75"
       },
       "catalog-weapon-spawn-033": {
         "name": "Buntosaurus Bat",
@@ -2413,7 +2458,7 @@
         "group": "Машины",
         "x": -5580,
         "y": -1418,
-        "hash": "f782269800644d03"
+        "hash": "914a7d5886fde0fa"
       },
       "catalog-standout-vehicle-111": {
         "name": "Lapwing Blazing Mallard",
@@ -2427,7 +2472,7 @@
         "group": "Машины",
         "x": -980.5,
         "y": 1375.6,
-        "hash": "10c219b91743ae63"
+        "hash": "6efeff93d777b3fb"
       },
       "catalog-weapon-spawn-048": {
         "name": "VF5C «Драчун»",
@@ -2455,7 +2500,7 @@
         "group": "Машины",
         "x": -7191,
         "y": 596,
-        "hash": "c62d57e2fcd4f04f"
+        "hash": "7e8438c52c7cc601"
       },
       "catalog-standout-vehicle-117": {
         "name": "Declasse Mud Crasher Rancher",
@@ -2490,28 +2535,28 @@
         "group": "Машины",
         "x": -1188,
         "y": 2632,
-        "hash": "a2601e9f831719f8"
+        "hash": "5ea365d78f855b01"
       },
       "catalog-standout-vehicle-126": {
         "name": "BF Beer Buggy Bandito",
         "group": "Машины",
         "x": -7605,
         "y": 3436,
-        "hash": "963d565fff2fbdcb"
+        "hash": "9ec962759bd5d226"
       },
       "catalog-standout-vehicle-128": {
         "name": "Benefactor Gilded Dubsta",
         "group": "Машины",
         "x": 598,
         "y": 467,
-        "hash": "cc650fe542c77b37"
+        "hash": "8d8ca6b4fc347d08"
       },
       "catalog-standout-vehicle-129": {
         "name": "Buckingham Gold Scarab Windsor",
         "group": "Машины",
         "x": 713.7,
         "y": 3692.9,
-        "hash": "a796b1a6244a225b"
+        "hash": "a917e7f4188387d2"
       },
       "catalog-standout-vehicle-132": {
         "name": "Dinka She's All That Blista",
@@ -2560,7 +2605,7 @@
         "group": "Машины",
         "x": 886,
         "y": 1283,
-        "hash": "b221799d8c2ff0e8"
+        "hash": "08bdf1db0786d7cf"
       },
       "catalog-weapon-spawn-062": {
         "name": "Kolt & Associates Vatra",
@@ -2980,7 +3025,7 @@
         "group": "Машины",
         "x": -5385.9,
         "y": 6977,
-        "hash": "3f6335a6b24e2f63"
+        "hash": "30cd4c363460a42d"
       },
       "catalog-standout-vehicle-157": {
         "name": "Western Emerald Zombie Bobber",
@@ -2994,7 +3039,7 @@
         "group": "Машины",
         "x": -5573.9,
         "y": 6757,
-        "hash": "f7a4e976118f8647"
+        "hash": "a226ac2ae0c6a7b9"
       },
       "catalog-standout-vehicle-159": {
         "name": "LCC Hellraiser Avarus",
@@ -3155,7 +3200,7 @@
         "group": "Машины",
         "x": -435.9,
         "y": 4223,
-        "hash": "31dca9061a5049d2"
+        "hash": "f0e57e0900aa9fc6"
       },
       "catalog-standout-vehicle-182": {
         "name": "Declasse Trippin' Picador",
@@ -3197,7 +3242,7 @@
         "group": "Машины",
         "x": -2475,
         "y": 3924,
-        "hash": "1d3466298b51df31"
+        "hash": "cc88494e1e1e3389"
       },
       "catalog-standout-vehicle-189": {
         "name": "Maibatsu Donk Caddy",
@@ -3253,7 +3298,7 @@
         "group": "Машины",
         "x": 777.1,
         "y": 3553,
-        "hash": "08b3b00b8d014967"
+        "hash": "4f362f88d2b712d6"
       },
       "catalog-standout-vehicle-197": {
         "name": "Buckingham Cellerica Shamal",
@@ -3267,7 +3312,7 @@
         "group": "Машины",
         "x": 815.1,
         "y": 3507.6,
-        "hash": "73b19440f09e3e16"
+        "hash": "107780cfe7ca8cf4"
       },
       "catalog-standout-vehicle-199": {
         "name": "Lapwing Silver Bullet Mallard",
@@ -3344,7 +3389,7 @@
         "group": "Машины",
         "x": -462,
         "y": 1741,
-        "hash": "38702588c3f68549"
+        "hash": "680aa5fe4dfc1288"
       },
       "catalog-standout-vehicle-211": {
         "name": "Western Blood Fever Sovereign",
@@ -3365,7 +3410,7 @@
         "group": "Машины",
         "x": -957.9,
         "y": 1583,
-        "hash": "4879508f99ca4a7b"
+        "hash": "3e49a98a94390956"
       },
       "catalog-standout-vehicle-215": {
         "name": "Piccia Dragon Gate Furia",
@@ -3442,7 +3487,7 @@
         "group": "Машины",
         "x": -1077.9,
         "y": 1248,
-        "hash": "a3105b047b797b47"
+        "hash": "d2e193279796cde9"
       },
       "catalog-standout-vehicle-226": {
         "name": "Maibatsu Nugget Boomazoom",
@@ -3463,7 +3508,7 @@
         "group": "Машины",
         "x": 1786.1,
         "y": 1223,
-        "hash": "c412917ab6121bd8"
+        "hash": "2d8e667b720d1f76"
       },
       "catalog-standout-vehicle-229": {
         "name": "Pfister Pink Licorice Astron",
@@ -3484,7 +3529,7 @@
         "group": "Машины",
         "x": 1490,
         "y": 1147,
-        "hash": "5a87f3c89275b821"
+        "hash": "fdd68cd1c6f89a3b"
       },
       "catalog-standout-vehicle-232": {
         "name": "Übermacht Bareback Cypher",
@@ -3512,7 +3557,7 @@
         "group": "Машины",
         "x": -794.9,
         "y": 871,
-        "hash": "276991b98ea0c39e"
+        "hash": "c3fbb85c9f644122"
       },
       "catalog-standout-vehicle-236": {
         "name": "Pegassi Lipgloss Vitello",
@@ -3554,7 +3599,7 @@
         "group": "Машины",
         "x": -300.9,
         "y": 718,
-        "hash": "2c8c46680c53ac07"
+        "hash": "f098ffac47f51d2f"
       },
       "catalog-standout-vehicle-242": {
         "name": "Principe Burnished Alvino",
@@ -3603,7 +3648,7 @@
         "group": "Машины",
         "x": -7436.9,
         "y": 366,
-        "hash": "938772082a7c249d"
+        "hash": "c6f8a0b6b6fde5c4"
       },
       "catalog-standout-vehicle-250": {
         "name": "Benefactor Fatstaks Dubsta",
@@ -3666,7 +3711,7 @@
         "group": "Машины",
         "x": -2476.9,
         "y": -100,
-        "hash": "b850ce32089f25fc"
+        "hash": "ec5ff85d5593282c"
       },
       "catalog-standout-vehicle-259": {
         "name": "Sirius Axanthic Transgressor",
@@ -3708,7 +3753,7 @@
         "group": "Машины",
         "x": -6425.9,
         "y": -200,
-        "hash": "d86e51937a1efc60"
+        "hash": "5bf658274dd71ff7"
       },
       "catalog-standout-vehicle-265": {
         "name": "Buckingham Dragonfly Volatus",
@@ -3757,7 +3802,7 @@
         "group": "Машины",
         "x": -358.9,
         "y": -1212,
-        "hash": "6dc9fff1e68e8901"
+        "hash": "fbf8e07fda827e88"
       },
       "catalog-standout-vehicle-272": {
         "name": "Pfister Gentrifier Comet",
@@ -3834,7 +3879,7 @@
         "group": "Машины",
         "x": -4580.3,
         "y": -3225.2,
-        "hash": "2c77a7077f767e4b"
+        "hash": "06f7a45cf766ee93"
       },
       "catalog-standout-vehicle-283": {
         "name": "Vapid Venomous Marshall",
@@ -3862,7 +3907,7 @@
         "group": "Машины",
         "x": -3080,
         "y": -6636,
-        "hash": "c6d337339347a08b"
+        "hash": "07a9af6d8f0f29b4"
       },
       "catalog-unique-weapon-042": {
         "name": "Donnie's Knife",
