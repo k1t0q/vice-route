@@ -28,6 +28,8 @@ jobs:
             for(const profile of [{name:'desktop',width:1200,height:800,dpr:1},{name:'mobile',width:390,height:844,dpr:3}]){
               const page=await browser.newPage({viewport:{width:profile.width,height:profile.height},deviceScaleFactor:profile.dpr,serviceWorkers:'block'});
               const errors=[],requests=[];
+              const fixture=await page.evaluate(()=>{const c=document.createElement('canvas');c.width=c.height=1024;const ctx=c.getContext('2d');ctx.fillStyle='#386f82';ctx.fillRect(0,0,1024,1024);return c.toDataURL('image/png').split(',')[1]});
+              page.on('console',m=>{if(m.type()==='error')console.log('BROWSER_ERROR',m.text().slice(0,500))});
               page.on('pageerror',e=>errors.push(String(e)));
               await page.addInitScript(()=>{localStorage.setItem('vice-route-map-style','normal')});
               // All external requests are intercepted; no third-party satellite traffic.
@@ -37,8 +39,7 @@ jobs:
                 if(url.startsWith('https://tiles.gtamap.io/gta6/satellite-r2/')){
                   requests.push(url);
                   if(deny){await route.fulfill({status:503,headers:{'access-control-allow-origin':'*'},body:'fixture unavailable'});return}
-                  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024"><rect width="1024" height="1024" fill="#386f82"/></svg>';
-                  await route.fulfill({status:200,contentType:'image/svg+xml',headers:{'access-control-allow-origin':'*','cache-control':'no-store'},body:svg});return;
+                  await route.fulfill({status:200,contentType:'image/png',headers:{'access-control-allow-origin':'*','cache-control':'no-store'},body:Buffer.from(fixture,'base64')});return;
                 }
                 await route.abort();
               });
@@ -51,7 +52,7 @@ jobs:
               assert.equal(requests.length,0);
               await button.click();
               await page.waitForFunction(()=>document.querySelector('[data-atlas-map-style]')?.getAttribute('aria-pressed')==='true');
-              await page.waitForFunction(()=>document.querySelector('.atlas-satellite-status')?.textContent.includes('готово'),{},{timeout:20000});
+              try{await page.waitForFunction(()=>document.querySelector('.atlas-satellite-status')?.textContent.includes('готово'),{},{timeout:20000})}catch(e){console.log('READY_TIMEOUT_DIAGNOSTIC',JSON.stringify({requests,errors,status:await page.locator('.atlas-satellite-status').allTextContents()}));throw e}
               console.log('SATELLITE_DIAGNOSTIC',JSON.stringify({profile:profile.name,requests,errors,url:page.url(),renderer:await page.locator('.atlas-viewport').getAttribute('data-renderer'),attribution:await page.locator('.maplibregl-ctrl-attrib').count()}));
               assert(requests.length>0,'preview did not request satellite tiles');
               assert.equal(await count(),before,'pin elements changed');
