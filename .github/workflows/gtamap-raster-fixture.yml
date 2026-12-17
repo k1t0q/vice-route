@@ -65,6 +65,42 @@ jobs:
               const native=result.find(x=>x.tileSize===512);
               assert(native.loaded&&native.centerError<1&&native.errors.length===0);
               assert(native.requests.some(u=>u.includes('://9/166/209')),'expected central level-9 tile');
+              if(profile.name==='desktop'){
+                const sample=await page.evaluate(async()=>{
+                  // One publicly observed tile only; no bulk loading or proxy.
+                  const url='https://tiles.gtamap.io/gta6/satellite-r2/9/235/147.webp';
+                  let blob, corsError=null;
+                  try{
+                    const res=await fetch(url,{mode:'cors',credentials:'omit'});
+                    if(!res.ok)return {httpStatus:res.status};
+                    blob=await res.blob();
+                  }catch(e){return {corsError:String(e)}}
+                  const bitmap=await createImageBitmap(blob);
+                  const size={width:bitmap.width,height:bitmap.height,bytes:blob.size,type:blob.type};
+                  bitmap.close();
+                  const M=await import('/assets/vendor/maplibre/maplibre-gl.mjs');
+                  const requests=[],errors=[];
+                  let realTileLoaded=false;
+                  const canvas=document.createElement('canvas');canvas.width=canvas.height=1024;
+                  const context=canvas.getContext('2d');context.fillStyle='#263a42';context.fillRect(0,0,1024,1024);
+                  const blank=await new Promise(r=>canvas.toBlob(r));
+                  M.addProtocol('sampleonly',async p=>{
+                    requests.push(p.url);
+                    const real=p.url==='sampleonly://9/235/147';
+                    if(real)realTileLoaded=true;
+                    return {data:await createImageBitmap(real?blob:blank)};
+                  });
+                  const center=[(-1306+16384)/32768*360-180,Math.atan(Math.sinh(Math.PI*(1-2*(16384-6925)/32768)))*180/Math.PI];
+                  const map=new M.Map({container:'map',center,zoom:9,renderWorldCopies:false,attributionControl:false,fadeDuration:0,style:{version:8,sources:{sat:{type:'raster',tiles:['sampleonly://{z}/{x}/{y}'],tileSize:512,minzoom:0,maxzoom:9}},layers:[{id:'sat',type:'raster',source:'sat'}]}});
+                  map.on('error',e=>errors.push(String(e.error||e)));
+                  await new Promise((resolve,reject)=>{const t=setTimeout(()=>reject(Error('sample idle timeout')),12000);map.once('idle',()=>{clearTimeout(t);resolve()})});
+                  const p=map.project(center);const pos={x:p.x,y:p.y};
+                  const result={size,realTileLoaded,sourceLoaded:map.isSourceLoaded('sat'),requests,errors,pos};
+                  map.remove();M.removeProtocol('sampleonly');return result;
+                });
+                console.log('REAL_TILE_SAMPLE',JSON.stringify(sample));
+                if(sample.size)assert(sample.realTileLoaded&&sample.sourceLoaded&&sample.errors.length===0);
+              }
               await page.close();
             }
           }finally{await browser.close();server.close()}
