@@ -1,0 +1,52 @@
+name: Inspect public GTAMap Satellite preview
+on:
+  push:
+    branches: ['research/gtamap-satellite-20261217']
+    paths: ['.github/workflows/gtamap-satellite-preview.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Inspect a single publicly visible map viewport
+        run: |
+          node --input-type=module <<'JS'
+          import { chromium } from 'playwright';
+          const browser=await chromium.launch({args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+          try {
+            const page=await browser.newPage({viewport:{width:1100,height:750}});
+            const seen=new Set();
+            page.on('response',async r=>{
+              const u=new URL(r.url());
+              if(!/(?:^|\.)gtamap\.io$/.test(u.hostname))return;
+              const type=r.headers()['content-type']||'';
+              if(!/image\/|protobuf|octet-stream/.test(type)&&!/tile|style|satellite|pmtiles/i.test(u.pathname))return;
+              const safe=u.origin+u.pathname;
+              if(seen.has(safe)||seen.size>=45)return;
+              seen.add(safe);
+              console.log('PUBLIC_RESOURCE',r.status(),type,safe);
+            });
+            const response=await page.goto('https://gtamap.io/?x=-5714&y=3003&z=8.73&style=satellite',{waitUntil:'domcontentloaded',timeout:45000});
+            console.log('PAGE_STATUS',response?.status(),page.url());
+            if(!response?.ok())throw Error('Public page unavailable; no bypass attempted');
+            await page.waitForTimeout(10000);
+            console.log('STYLE_LABELS',await page.locator('select').allTextContents());
+            console.log('CANVAS_COUNT',await page.locator('canvas').count());
+            console.log('PUBLIC_RESOURCES',seen.size);
+            await page.screenshot({path:'/tmp/gtamap-preview.png'});
+          } finally {await browser.close()}
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gtamap-public-viewport
+          path: /tmp/gtamap-preview.png
+          if-no-files-found: ignore
