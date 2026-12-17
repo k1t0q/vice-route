@@ -1,0 +1,30 @@
+{
+  "source": "https://leonidapedia.wiki/downloads/maps",
+  "image": "https://leonidapedia.wiki/media/map-aerial/poster/leonida-aerial-1.5m.jpg",
+  "calibration": [
+    [
+      0.7500740962216168,
+      0.00025359270363897924,
+      95.6663834673206
+    ],
+    [
+      -0.00025359270363897924,
+      0.7500740962216168,
+      143.9197147203186
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "inliers": 118,
+  "median_error_1536px": 0.3559183776,
+  "max_error_1536px": 2.9121210575,
+  "ocean": [
+    12,
+    34,
+    47
+  ],
+  "max_native_zoom": 6
+}
