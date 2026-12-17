@@ -17,10 +17,10 @@ try {
  await page.waitForFunction(()=>localStorage.getItem('vice-route-map-style')==='aerial');
  await page.waitForFunction(async()=>!!(await window.ViceMapCache.preloadAerial()),null,{timeout:60000});
  await page.waitForTimeout(1200);
- assert(requests.some(u=>u.includes('tiles-v1.bin')),'full packed map requested');
+ assert(requests.some(u=>u.includes('tiles-v2.bin')),'full packed map requested');
  assert(requests.some(u=>u.includes('overview-full-v1.webp')),'continuous overview requested');
  assert.equal(failed.length,0,failed.join('\n'));
- assert.equal(requests.filter(u=>/\/map-aerial\/[0-6]-\d+-\d+\.webp$/.test(u)).length,0,'no separate tile network downloads with packed cache');
+ assert.equal(requests.filter(u=>/\/map-aerial\/[0-7]-\d+-\d+\.webp$/.test(u)).length,0,'no separate tile network downloads with packed cache');
  await page.screenshot({path:'/tmp/vr-aerial-desktop.png'});
  const after=await read();
  assert.equal(after.progress,before.progress);
