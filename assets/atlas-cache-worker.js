@@ -17,5 +17,5 @@ self.onmessage=async e=>{
  if(msg.type==='visible'){visible=msg.visible;return}
  if(msg.type==='tile'){queue.push(msg);if(store)encode();return}
  if(msg.type!=='start'||store)return;
- try{mobile=!!msg.mobile;base=msg.base;store=await caches.open(msg.cache);encode();manifest=await (await fetch(msg.manifest,{cache:'no-cache'})).json();const keys=new Set((await store.keys()).map(r=>r.url));total=manifest.reduce((n,f)=>n+f.bytes,0);for(const item of manifest){const key=new URL(item.path,base).href;if(keys.has(key)){completed.add(key);done+=item.bytes}}status(true);await preload()}catch{failed=true;status(true)}
+ try{mobile=!!msg.mobile;base=msg.base;store=await caches.open(msg.cache);encode();manifest=await (await fetch(msg.manifest,{cache:'no-cache'})).json();if(msg.mediumOnly)manifest=manifest.filter(item=>item.path.startsWith('assets/map/'));const keys=new Set((await store.keys()).map(r=>r.url));total=manifest.reduce((n,f)=>n+f.bytes,0);for(const item of manifest){const key=new URL(item.path,base).href;if(keys.has(key)){completed.add(key);done+=item.bytes}}status(true);await preload()}catch{failed=true;status(true)}
 };

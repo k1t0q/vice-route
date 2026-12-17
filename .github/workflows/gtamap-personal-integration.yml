@@ -1,8 +1,8 @@
 name: Verify website Satellite opt-in
 on:
   push:
-    branches: ['fix/satellite-remember-and-credit-20261217']
-    paths: ['.github/workflows/gtamap-personal-integration.yml']
+    branches: ['fix/satellite-remember-and-credit-20261217', 'fix/hybrid-map-cache-20261217']
+    paths: ['.github/workflows/gtamap-personal-integration.yml','assets/atlas-webgl.js','index.html']
   workflow_dispatch:
 permissions:
   contents: read
@@ -65,6 +65,10 @@ jobs:
               assert.equal(await page.locator('.atlas-satellite-credit a').innerText(),'GTAMap.io Satellite');
               await page.locator('.atlas-satellite-credit summary').click();
               assert.equal(await page.evaluate(()=>localStorage.getItem('vice-route-satellite-preview')),'1');
+              assert(requests.some(u=>u.includes('/4/')),'missing medium fallback source');
+              await page.waitForFunction(async()=>{const c=await caches.open('vice-route-satellite-r2-medium-z4-v1');return (await c.keys()).length>0});
+              const mediumBefore=await page.evaluate(async()=>{const c=await caches.open('vice-route-satellite-r2-medium-z4-v1');return (await c.keys()).length});
+              assert(mediumBefore>0,'medium tiles must use independent persistent cache');
               const firstRequests=requests.length;
               assert(requests.some(u=>u.includes('/1/')),'missing same-source overview');
               await page.waitForFunction(async()=>{const c=await caches.open('vice-route-satellite-r2-v1');return (await c.keys()).length>0});
@@ -81,7 +85,7 @@ jobs:
               const cachedReloadRequests=requests.length-beforeCachedReload;
               assert(cachedReloadRequests<firstRequests,'cache did not reduce requests');
               await button.click();
-              await page.evaluate(()=>caches.delete('vice-route-satellite-r2-v1'));
+              await page.evaluate(()=>Promise.all([caches.delete('vice-route-satellite-r2-v1'),caches.delete('vice-route-satellite-r2-medium-z4-v1')]));
               deny=true;
               await page.reload({waitUntil:'domcontentloaded'});
               await page.waitForSelector('.atlas-viewport[data-renderer="webgl"]',{timeout:45000});
