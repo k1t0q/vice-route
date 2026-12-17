@@ -1,0 +1,38 @@
+name: Build local aerial map layer
+on:
+  push:
+    branches: ['experiment/aerial-map-20261217']
+    paths: ['.github/workflows/build-aerial-map.yml', 'tests/aerial-map-browser.mjs']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check existing aerial assets
+        run: test -f assets/map-aerial/overview.webp && test -f assets/map-aerial/6-32-32.webp
+      - name: Verify packaged aerial map
+        run: |
+          test -s assets/map-aerial/tiles-v1.bin
+          test -s assets/map-aerial/tiles-v1.json
+          test -s assets/map-aerial/overview-full-v1.webp
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/validate.mjs
+      - run: node tests/progress-compat.mjs
+        if: always()
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 &
+          node tests/aerial-map-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aerial-browser-previews
+          path: /tmp/vr-aerial-*.png

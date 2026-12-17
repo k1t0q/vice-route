@@ -52,7 +52,7 @@ self.addEventListener('fetch',event=>{
  const path=url.pathname.slice(root.length);
  if(event.request.headers?.has('range'))return;
  if(photoPath.test(path)){event.respondWith(photoResponse(event));return}
- if(!/^assets\/(map|map-hd)\/[^/]+\.webp$/.test(path))return;
+ if(!/^assets\/(map|map-hd|map-aerial)\/[^/]+\.webp$/.test(path))return;
  event.respondWith((async()=>{let cache;try{cache=await caches.open(name);const saved=await cache.match(event.request);if(saved)return saved}catch{}
   const response=await fetch(event.request);if(response.ok&&cache)event.waitUntil(cache.put(event.request,response.clone()).catch(()=>{}));return response;
  })());

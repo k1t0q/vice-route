@@ -1,0 +1,24 @@
+name: Calibrate aerial map preview
+on:
+  push:
+    branches: ['experiment/aerial-map-20261217']
+    paths: ['scripts/calibrate-aerial-map.py','.github/workflows/aerial-map-preview.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  calibrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow opencv-python-headless numpy
+      - name: Fetch map source images
+        run: |
+          curl -fL --retry 3 'https://leonidapedia.wiki/media/downloads/maps/leonida-pause-map-14336x16384-22fd22b068.png' -o /tmp/vr-pause.png
+          curl -fL --retry 3 'https://leonidapedia.wiki/media/map-aerial/poster/leonida-aerial-3m.jpg' -o /tmp/vr-aerial.jpg
+      - run: python3 scripts/calibrate-aerial-map.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aerial-alignment-preview
+          path: /tmp/vr-*alignment*.jpg
