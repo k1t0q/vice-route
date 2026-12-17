@@ -73,7 +73,7 @@ function create(opts){
  function chosen(){const p=pins.find(p=>p.key===selected);return {type:'FeatureCollection',features:p?[{type:'Feature',properties:{key:p.key,icon:iconKey(p)},geometry:{type:'Point',coordinates:toLngLat(displayPoint(p))}}]:[]}}
  // Explicit opt-in online satellite view on the existing site; default remains unchanged.
   let satelliteAttribution=null,satelliteStatus=null,satelliteTimer=0,satelliteGeneration=0;
- const satellitePending=new Set(),satelliteErrors=new Set();
+ const satellitePending=new Set(),satelliteErrors=new Set();let satelliteDone=0,satelliteReady=false;const satellitePercent=()=>Math.min(99,Math.floor(100*satelliteDone/Math.max(1,satelliteDone+satellitePending.size+satelliteErrors.size)));
  // Store only cacheable tiles actually viewed or immediately adjacent to the viewport.
  const satelliteCacheName='vice-route-satellite-r2-v1',satelliteLimit=mobile?192:384;
  const mediumName='vice-route-satellite-r2-medium-z4-v1',mediumZoom=4,mediumSide=2**mediumZoom,mediumCount=mediumSide**2,mediumLimit=64*1024*1024;
@@ -85,7 +85,7 @@ function create(opts){
  const mediumCache=()=>mediumStore||(mediumStore=(async()=>{try{const store=await root.caches?.open(mediumName);if(!store)return null;for(const key of await store.keys()){const r=await store.match(key);mediumBytes+=Number(r?.headers.get('x-vr-bytes'))||0}return store}catch{return null}})());
  const fresh=saved=>saved&&Number(saved.headers.get('x-vr-expires'))>Date.now();
  function mediumAllowed(){return satellitePreview&&aerial&&!!map&&!dead&&!moving&&!document.hidden&&!root.navigator?.connection?.saveData&&!/^(?:slow-)?2g$|^3g$/.test(root.navigator?.connection?.effectiveType||'')&&root.navigator?.onLine!==false}
- function mediumLabel(done){if(done===null){mediumStatus?.remove();mediumStatus=null;return}const host=el.closest?.('.atlas-shell')?.querySelector('.atlas-caption');if(!host)return;if(!mediumStatus){mediumStatus=document.createElement('small');mediumStatus.className='atlas-cache-status';mediumStatus.setAttribute('role','status');host.append(mediumStatus)}mediumStatus.textContent='Средний масштаб · '+Math.floor(100*done/mediumCount)+'%'}
+ function mediumLabel(done){if(done===null){mediumStatus?.remove();mediumStatus=null;return}const host=el.closest?.('.atlas-shell')?.querySelector('.atlas-caption');if(!host)return;if(!mediumStatus){mediumStatus=document.createElement('small');mediumStatus.className='atlas-cache-status';mediumStatus.setAttribute('role','status');host.append(mediumStatus)}mediumStatus.textContent='Кеш · '+Math.floor(100*done/mediumCount)+'%'}
  function cancelMedium(){clearTimeout(mediumTimer);mediumTimer=0;mediumAbort?.abort();mediumLabel(null)}
  function scheduleMedium(){if(!mediumAllowed()||mediumComplete||mediumJob||mediumTimer||Date.now()<mediumRetryAt)return;mediumTimer=setTimeout(()=>{mediumTimer=0;if(!mediumAllowed()||satellitePending.size){scheduleMedium();return}const controller=new AbortController();mediumAbort=controller;mediumJob=(async()=>{const store=await mediumCache();if(!store){mediumRetryAt=Date.now()+60000;return}const saved=new Set();for(const key of await store.keys()){if(fresh(await store.match(key)))saved.add(key.url)}let done=saved.size;const c=snapshot(),span=4096/mediumSide,paths=[];for(let x=0;x<mediumSide;x++)for(let y=0;y<mediumSide;y++)paths.push({path:mediumZoom+'/'+x+'/'+y,d:Math.hypot(x+.5-c.x/span,y+.5-c.y/span)});paths.sort((a,b)=>a.d-b.d);for(const {path} of paths){if(controller.signal.aborted||!mediumAllowed()||satellitePending.size)return;const url=satelliteUrl(path);if(saved.has(url))continue;mediumLabel(done);await satelliteBlob(path,controller.signal,true);if(controller.signal.aborted)return;if(!fresh(await store.match(url))){mediumRetryAt=Date.now()+60000;return}done++;await new Promise(r=>setTimeout(r,mobile?400:250))}mediumComplete=true})().catch(()=>{if(!controller.signal.aborted)mediumRetryAt=Date.now()+30000}).finally(()=>{mediumJob=null;mediumAbort=null;mediumLabel(null);if(!mediumComplete&&mediumAllowed()&&Date.now()>=mediumRetryAt)scheduleMedium()})},1200)}
  async function satelliteBlob(path,signal,lowPriority=false){
@@ -94,9 +94,8 @@ function create(opts){
   if(store){
    try{const saved=await store.match(url);if(fresh(saved))return await saved.blob();if(saved&&!mid)await store.delete(url)}catch{}
   }
-  const response=await fetch(url,{signal,credentials:'omit',priority:lowPriority?'low':'auto'});
-  if(!response.ok){const error=Error('Satellite HTTP '+response.status);error.noRetry=response.status<500;throw error}
-  const blob=await response.blob(),control=response.headers.get('cache-control')||'',age=Number(response.headers.get('age')||0),maxAge=Number((control.match(/(?:^|,)\s*max-age=(\d+)/i)||[])[1]||0);
+  const controller=new AbortController(),cancel=()=>controller.abort(),timeout=setTimeout(cancel,20000);signal.addEventListener('abort',cancel,{once:true});if(signal.aborted)cancel();let response,blob;try{response=await fetch(url,{signal:controller.signal,credentials:'omit',priority:lowPriority?'low':'auto'});if(!response.ok){const error=Error('Satellite HTTP '+response.status);error.noRetry=response.status<500;throw error}blob=await response.blob()}finally{clearTimeout(timeout);signal.removeEventListener('abort',cancel)}
+  const control=response.headers.get('cache-control')||'',age=Number(response.headers.get('age')||0),maxAge=Number((control.match(/(?:^|,)\s*max-age=(\d+)/i)||[])[1]||0);
   // Respect origin caching instructions; no-store, private/no-cache or absent lifetime are not persisted.
   if(store&&blob.size>0&&blob.size<2*1024*1024&&maxAge>age&&!/(?:no-store|no-cache|private)/i.test(control)&&!signal.aborted){
    const expires=Date.now()+Math.min(maxAge-age,86400*7)*1000;
@@ -131,21 +130,21 @@ function create(opts){
  }
  function settleSatellite(){
   if(!aerial||!map?.getSource('gtamap-research'))return;
-  if(satellitePending.size){reportSatellite('Satellite · загрузка…');return}
+  if(satellitePending.size){reportSatellite('Satellite · '+satellitePercent()+'%');return}
   if(satelliteErrors.size){reportSatellite('Satellite · часть тайлов недоступна');return}
-  if(map.isSourceLoaded('gtamap-research')){reportSatellite('Satellite · готово');scheduleMedium()}
+  if(map.isSourceLoaded('gtamap-research')){satelliteReady=true;reportSatellite('Satellite · 100%');scheduleMedium()}else reportSatellite('Satellite · '+satellitePercent()+'%')
  }
  function satelliteLoading(e){
   if(e.sourceId!=='gtamap-research'||!aerial)return;
-  reportSatellite('Satellite · загрузка…');
+  if(satelliteReady&&!satellitePending.size){satelliteDone=0;satelliteReady=false}reportSatellite('Satellite · '+satellitePercent()+'%');
  }
  function mediumVisibility(){if(document.hidden)cancelMedium();else scheduleMedium()}
- function satelliteMove(){cancelSatelliteWarm();cancelMedium();if(aerial&&map?.getSource('gtamap-research')){satelliteErrors.clear();settleSatellite()}}
+ function satelliteMove(){cancelSatelliteWarm();cancelMedium();if(aerial&&map?.getSource('gtamap-research')){satelliteErrors.clear();satelliteDone=0;satelliteReady=false;settleSatellite()}}
  function syncSatellitePreview(){
   if(!satellitePreview||!map)return;
   if(aerial){
    if(!map.getSource('gtamap-research')){
-    satelliteGeneration++;satellitePending.clear();satelliteErrors.clear();satelliteLastCamera=snapshot();reportSatellite('Satellite · загрузка…');
+    satelliteGeneration++;satellitePending.clear();satelliteErrors.clear();satelliteDone=0;satelliteReady=false;satelliteLastCamera=snapshot();reportSatellite('Satellite · 0%');
     map.on('sourcedataloading',satelliteLoading);map.on('sourcedata',settleSatellite);map.on('idle',settleSatellite);map.on('movestart',satelliteMove);document.addEventListener('visibilitychange',mediumVisibility);root.addEventListener('online',mediumVisibility);
     map.addSource('gtamap-overview',{type:'raster',tiles:[protocol+'://satellite/{z}/{x}/{y}'],tileSize:512,minzoom:1,maxzoom:1});
     map.addLayer({id:'gtamap-overview',type:'raster',source:'gtamap-overview',paint:{'raster-fade-duration':0}},'secret-route-outline');
@@ -190,13 +189,13 @@ function create(opts){
   if(params.url.includes('://satellite/')){
    const generation=satelliteGeneration,path=params.url.split('://satellite/')[1],request={path};
    if(!satellitePreview||!/^\d+\/\d+\/\d+$/.test(path))throw Error('Invalid satellite request');
-   satellitePending.add(request);reportSatellite('Satellite · загрузка…');
+   if(satelliteReady&&!satellitePending.size){satelliteDone=0;satelliteReady=false}satellitePending.add(request);settleSatellite();
    try{
     for(let attempt=0;;attempt++){
      try{
       const data=await createImageBitmap(await satelliteBlob(path,abort.signal));
       if(abort.signal.aborted){data.close();throw new DOMException('Aborted','AbortError')}
-      if(generation===satelliteGeneration)satelliteErrors.delete(path);
+      if(generation===satelliteGeneration){satelliteErrors.delete(path);satelliteDone++}
       return {data};
      }catch(error){
       if(abort.signal.aborted||generation!==satelliteGeneration||error.noRetry||attempt>=1)throw error;
