@@ -53,9 +53,13 @@ function iconImage(p,found=false,number=0,partial=false,stealth=false){
 function create(opts){
  const satelliteHost=['localhost','127.0.0.1','[::1]'].includes(root.location?.hostname)||root.location?.origin==='https://k1t0q.github.io'&&root.location.pathname.startsWith('/vice-route/');
  const satelliteParam=new URLSearchParams(root.location?.search||'').get('gtamap-preview');
- let satelliteRemembered=false;
- if(satelliteHost)try{if(satelliteParam==='1')root.localStorage.setItem('vice-route-satellite-preview','1');else if(satelliteParam==='0')root.localStorage.removeItem('vice-route-satellite-preview');satelliteRemembered=root.localStorage.getItem('vice-route-satellite-preview')==='1'}catch{}
- const satellitePreview=satelliteHost&&(satelliteParam==='1'||(satelliteParam!=='0'&&satelliteRemembered));
+ // iOS home-screen web apps may have a separate storage partition from Safari.
+ // Default to the new color layer there, without changing progress or map style.
+ const standalone=!!(root.navigator?.standalone||root.matchMedia?.('(display-mode: standalone)').matches);
+ let satelliteRemembered=null;
+ if(satelliteHost)try{if(satelliteParam==='1'||satelliteParam==='0')root.localStorage.setItem('vice-route-satellite-preview',satelliteParam);satelliteRemembered=root.localStorage.getItem('vice-route-satellite-preview')}catch{}
+ const satellitePreview=satelliteHost&&(satelliteParam==='1'||(satelliteParam!=='0'&&(satelliteRemembered==='1'||(standalone&&satelliteRemembered!=='0'))));
+ if(satellitePreview&&standalone&&satelliteRemembered===null)try{root.localStorage.setItem('vice-route-satellite-preview','1')}catch{}
  root.ViceMapCache?.start(opts.viewport);if(!satellitePreview&&opts.mapStyle==='aerial')root.ViceMapCache?.preloadAerial?.();
  if(!gpuAvailable()){opts.viewport.dataset.renderer='leaflet';const result=legacy(opts);requestAnimationFrame(()=>root.dispatchEvent(new Event('vr-atlas-ready')));return result}
  const el=opts.viewport,mobile=mobileMap();const linearProbe=new URLSearchParams(root.location?.search||'').get('maplinear')!=='0';const fastProfile=mobile&&new URLSearchParams(root.location?.search||'').get('mapfast')!=='0';const renderRatio=Math.min(root.devicePixelRatio||1,fastProfile?1.5:2);let pins=opts.pins;let moving=false,hoverTimer=null,hoverPoint=null;let width=el.clientWidth,height=el.clientHeight;let selected=opts.selected,camera=constrainCamera(opts.camera||homeCamera(width,height),width,height),map,ready=false,dead=false,fallback,resize,tiles,protocol,M,stage,focusMarker,recovering=false,dark=!!opts.dark,aerial=opts.mapStyle==='aerial';
