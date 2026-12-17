@@ -42,3 +42,9 @@ for x in hair+tat:
     n=loose(x['en'])
     cand=sorted(((difflib.SequenceMatcher(None,n,loose(y[1])).ratio(),y) for y in table),key=lambda z:z[0],reverse=True)[:5]
     print('VRCAND '+json.dumps({'id':x['id'],'en':x['en'],'current':x['name'],'candidates':[{'score':round(score,3),'key':y[0],'en':y[1],'ru':y[2],'variants':y[3]} for score,y in cand if score>=0.58]},ensure_ascii=False,separators=(',',':')))
+
+with open('/tmp/vr-en.tsv',encoding='utf-8',newline='') as e, open('/tmp/vr-ru.tsv',encoding='utf-8',newline='') as r:
+    for a,b in zip(csv.DictReader(e,delimiter='\t'),csv.DictReader(r,delimiter='\t'),strict=True):
+        t=re.sub(r'~[^~]+~','',a['text']).casefold()
+        if a['category']=='ui' and len(t)<150 and ('preppy' in t or ('flamingo' in t and ('fly' in t or '6' in t)) or 'mother' in t and 'nature' in t):
+            print('VRLAST '+json.dumps({'key':a['id'],'en':a['text'],'ru':b['text'],'label':a['label'],'variants':b['variants']},ensure_ascii=False,separators=(',',':')))
