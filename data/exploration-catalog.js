@@ -30,5 +30,16 @@ if(surgical&&hospital){
  hospital.photos=[hospitalPhoto,...(hospital.photos||[])];
  surgical.photos=[...(surgical.photos||[]),hospitalPhoto];
 }
+// The bunny pajamas are one outfit reward from the same encounter.
+const bunnyShirt=ids.get('exp-bunny-pajama-shirt'),bunnyShorts=ids.get('exp-bunny-pajama-shorts');
+if(bunnyShirt&&bunnyShorts){
+ bunnyShirt.name='Пижама с кроликом';
+ bunnyShirt.nameEn='Bunny Pajamas (Cream Bunny Print)';
+ bunnyShirt.catalogNames=[...(bunnyShirt.catalogNames||[]),'Пижамная футболка с кроликом','Пижамные шорты с кроликом','Pajama T-Shirt (Cream Bunny Print)','Pajama Shorts (Cream Bunny Print)'];
+ bunnyShirt.where='Бункер Фредди у озера Леонида.';
+ bunnyShirt.photos=[...(bunnyShirt.photos||[]),...(bunnyShorts.photos||[])].filter((p,i,a)=>a.findIndex(q=>q.url===p.url)===i);
+ bunnyShorts.catalogDuplicateOf=bunnyShirt.id;bunnyShorts.catalogActive=false;
+ d.sharedItems[bunnyShorts.id]=bunnyShirt.id;d.aliases[bunnyShorts.id]=bunnyShirt.id;
+}
 for(const [from,to] of Object.entries(d.aliases||{})){w.VICE_CATALOG.aliases[from]=to;w.VICE_CATALOG.duplicates[from]=to}const s=g.secrets.find(s=>s.id==="secret-scared-shit-coveralls");if(s)s.movedToAppearance=true;for(const group of ["Сканы WAiNK","Журналы, книги и комиксы","Коллекционные карточки","Уникальная одежда"])if(!w.VICE_CATALOG.groups.includes(group))w.VICE_CATALOG.groups.push(group);
 })(window);
