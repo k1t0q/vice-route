@@ -2165,7 +2165,7 @@ function vrRestoreAtlasOrigin(origin){
 }
 function closeAtlasSearch(){atlasSearchEngaged=false;atlasSearchIndex=-1;$('#atlas-search-results').hidden=true;$('#search').setAttribute('aria-expanded','false');$('#search').removeAttribute('aria-activedescendant')}
 function startAtlasSearch(){if(view!=='atlas')return;atlasSearchReturn=null;atlasSearchEngaged=true;const card=$('.atlas-card-host');if(atlasSelection||(card&&!card.hidden&&card.open))atlasDismissCard();else atlasSearchResults()}
-function vrSearchText(value){return C.normalize(String(value??'')).replace(/[^\p{L}\p{N}]+/gu,' ').trim()}
+function vrSearchText(value){return String(value??'').toLocaleLowerCase('ru').replace(/ё/g,'е').replace(/[^\p{L}\p{N}]+/gu,' ').trim()}
 function vrSearchMatches(fields,value){const q=vrSearchText(value);if(!q)return true;const hay=vrSearchText(JSON.stringify(fields));return q.split(' ').every(word=>hay.includes(word))}
 function vrSearchParent(id){return id?G.secrets.find(s=>s.id===id):null}
 function atlasSearchResults(){
