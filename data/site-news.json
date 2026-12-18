@@ -5,6 +5,17 @@
     {
       "kind": "map",
       "title": "Изменения карты",
+      "summary": "Уточнено: 1 · Снято с карты: 1",
+      "points": [
+        "secret-half-respirator-point"
+      ],
+      "view": "atlas",
+      "date": "2026-12-18",
+      "id": "auto-011bef4b59563de5"
+    },
+    {
+      "kind": "map",
+      "title": "Изменения карты",
       "summary": "Снято с карты: 19",
       "points": [],
       "view": "atlas",
@@ -5848,11 +5859,11 @@
         "hash": "fca9f95b9ae5e383"
       },
       "secret-half-respirator-point": {
-        "name": "Верстак за разноцветным домом",
-        "group": "Секреты и бонусы",
+        "name": "Маска-респиратор",
+        "group": "Уникальная одежда",
         "x": -7196,
         "y": 621,
-        "hash": "4acfe9ecb5d01d81"
+        "hash": "a3ef4dd96ec8bfc7"
       },
       "robbery-bank-001": {
         "name": "Fleeca - Washington Beach",
@@ -12454,13 +12465,6 @@
         "x": -325,
         "y": 1677,
         "hash": "55d68c23fcb852fe"
-      },
-      "exp-openmap-clothing-pickups-006": {
-        "name": "Полумаска-респиратор",
-        "group": "Уникальная одежда",
-        "x": -7197,
-        "y": 620,
-        "hash": "3e66944adb3b6009"
       },
       "exp-openmap-clothing-pickups-009": {
         "name": "Голубая хирургическая маска",
