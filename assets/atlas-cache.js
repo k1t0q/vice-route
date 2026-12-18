@@ -39,7 +39,7 @@ function preloadPhotos(data){
   await sleep(2200);
   const base=new URL('./',document.baseURI),urls=new Set(),seen=new WeakSet();
   function add(value){try{const u=new URL(value,base);if(u.origin===base.origin&&u.pathname.startsWith(base.pathname)&&photoPath.test(u.pathname.slice(base.pathname.length)))urls.add(u.href)}catch{}}
-  function visit(value){if(typeof value==='string'){if(value.startsWith('assets/'))add(value);return}if(!value||typeof value!=='object'||seen.has(value))return;seen.add(value);for(const v of Object.values(value))visit(v)}
+  function visit(value){if(typeof value==='string'){if(value.startsWith('assets/'))add(value);return}if(!value||typeof value!=='object'||seen.has(value)||value.exploration)return;seen.add(value);for(const v of Object.values(value))visit(v)}
   visit(root.VICE_PHOTOS);visit(data);
   const store=await root.caches.open('vice-route-photos-v1'),saved=new Set((await store.keys()).map(r=>r.url)),pending=[...urls].filter(u=>!saved.has(u));let cursor=0;
   async function lane(){while(cursor<pending.length){while(document.hidden||Date.now()<photoPauseUntil||root.navigator.connection?.saveData||[...document.images].some(img=>!img.complete&&img.loading==='eager'&&img.getBoundingClientRect().bottom>0&&img.getBoundingClientRect().top<root.innerHeight))await sleep(800);const url=pending[cursor++];try{const response=await fetch(url,{cache:'force-cache',priority:'low'});if(response.ok&&/^image\//i.test(response.headers.get('content-type')||'')){const headers=new Headers(response.headers);headers.set('x-vice-cached-at',String(Date.now()));headers.delete('content-encoding');headers.delete('content-length');await store.put(url,new Response(response.body,{headers}))}}catch{}await sleep(160)}}

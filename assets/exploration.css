@@ -1,0 +1,20 @@
+/* Catalogue additions share the existing compact card and appearance components. */
+.vr-exploration-controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.vr-exploration-controls select,.vr-unique-search input{min-height:40px;padding:8px 12px;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:8px;font:inherit;max-width:100%}
+.vr-exploration-controls select{flex:1;min-width:145px}.vr-exploration-controls .pill{display:flex;align-items:center;gap:6px;min-height:40px}
+.vr-exploration-controls .pill svg{width:18px;height:18px}
+.vr-exploration-tabs{display:flex;gap:16px;flex-wrap:wrap}.vr-exploration-progress{display:flex;align-items:center;gap:14px;margin:14px 0;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.vr-exploration-progress progress{width:min(360px,70%);height:5px}
+.vr-exploration-tile .vr-start-thumb>img{display:block;width:100%;height:100%;object-fit:cover}.vr-exploration-tile .vr-start-meta:empty{display:none}
+.vr-exploration-category-icon{display:inline-flex}.vr-exploration-category-icon svg{width:25px;height:25px}.vr-exploration-more{display:block;margin:18px auto;min-width:160px}
+.vr-exploration-detail .photo-gallery{margin:10px 0}.vr-exploration-detail .item-photo{margin:0}.vr-exploration-detail .bottom{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:12px}
+.vr-exploration-detail .find-check{flex:1;justify-content:center;min-height:44px}.vr-exploration-detail .map-locate-button{width:100%;min-height:40px;margin-top:10px}
+.vr-exploration-detail .steps{padding-left:22px}.vr-exploration-detail .steps li{margin:8px 0}.vr-unique-workspace{grid-template-columns:minmax(0,1fr)!important}.vr-unique-workspace .appearance-catalog{width:100%!important;grid-column:1/-1!important}
+.vr-unique-search input{width:100%}.vr-exploration-grid{content-visibility:auto;contain-intrinsic-size:auto 600px}
+@media(max-width:760px){.vr-exploration-tabs{column-gap:14px;row-gap:2px}.vr-exploration-controls{gap:6px}.vr-exploration-controls select{min-width:120px;font-size:13px}.vr-exploration-grid{grid-template-columns:minmax(0,1fr)!important;gap:8px}.vr-exploration-tile h3{font-size:13px!important}.vr-exploration-tile .vr-start-copy{padding-right:0!important}.vr-unique-workspace .appearance-catalog-controls{padding:10px!important}}
+.vr-exploration-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.vr-exploration-tabs>.pill{min-height:42px;margin:0;line-height:1.3}
+@media(max-width:760px){.vr-exploration-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.vr-exploration-tabs>.pill{height:48px;min-height:48px;padding:6px 10px;font-size:12px}}
+.vr-exploration-dialog .vr-exploration-detail{padding:0!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+.vr-exploration-detail .map-locate-button>svg{width:20px;height:20px;flex-shrink:0;vertical-align:middle;color:var(--control-accent,#b9a2eb)}
+.vr-exploration-detail .map-locate-button{display:flex;align-items:center;justify-content:center;gap:7px}
+.vr-exploration-detail .bottom>.find-check{display:flex;width:100%;margin:0;box-sizing:border-box}
