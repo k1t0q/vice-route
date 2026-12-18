@@ -410,8 +410,14 @@ for(const [id,p] of Object.entries(context.window.VICE_MISSION_MEDIA||{})){
 
 // Weapon shops retain the existing per-item identifiers and group only map pins.
 const shopWeapons=G.finds.filter(f=>f.catalogActive&&f.catalogGroup==='Оружие в магазинах');
-assert.equal(shopWeapons.length,18);assert.equal(new Set(shopWeapons.map(f=>f.weaponShop)).size,16);
-assert.equal(G.finds.filter(f=>f.catalogActive&&f.catalogGroup==='Оружие в мире').length,112);
+assert.equal(shopWeapons.length,28);assert.equal(new Set(shopWeapons.map(f=>f.weaponShop)).size,24);
+assert.equal(G.finds.filter(f=>f.catalogActive&&f.catalogGroup==='Оружие в мире').length,102);
+for(const id of ['049','050','053','056','060','063','064','066','067','068']){
+ const f=shopWeapons.find(x=>x.id==='catalog-unique-weapon-'+id);assert(f&&f.weaponShopName,'missing shop classification '+id);
+}
+for(const f of G.finds.filter(f=>f.catalogActive&&f.catalogGroup==='Оружие в мире')){
+ assert(!/прода[её]тся только|прода[её]тся в|sold only at|sold at/i.test([f.where,f.descriptionEN].join(' ')),'sale classified as world: '+f.id);
+}
 assert.equal(shopWeapons.filter(f=>f.weaponShop==='phils').length,2);
 assert.equal(shopWeapons.filter(f=>f.weaponShop==='black-eagle').length,2);
 assert(shopWeapons.every(f=>f.catalogMap&&f.weaponShopName));
