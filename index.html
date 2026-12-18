@@ -2269,6 +2269,13 @@ function atlasShowGroup(keys){const cardHost=$('.atlas-card-host');if(cardHost){
   f.photoStatus='ready';
  }
 }
+function vrAtlasWhereRepeated(s,f){
+ if(!f.where||s.id==='secret-bunker')return false;
+ const mapped=vrInstructionRoutes[s.id]?.[f.id];
+ const steps=(G.secretRoutes[s.id]||[]).length===1?s.steps:mapped?[s.steps[mapped-1]]:s.id==='secret-portal'&&s.steps.length===G.secretRoutes[s.id]?.length?[s.steps[(G.secretRoutes[s.id]||[]).indexOf(f.id)]]:[];
+ const normalize=t=>vrPlayerText(t).replace(/\\s+/g,' ').trim();
+ return steps.some(t=>t&&normalize(t)===normalize(f.where));
+}
 function vrAtlasStageGuide(s,f,index){
  const mapped=vrInstructionRoutes[s.id]?.[f.id],bunker=s.id==='secret-bunker';
  // Read the walkthrough separately from the catalogue: catalogue item updates may replace where/note.
@@ -2302,7 +2309,7 @@ function vrBunkerHangarLoot(id,index){
 function vrAtlasChainCard(id,current){
  const s=G.secrets.find(x=>x.id===id);if(!s)return findCard(mediaOwner('find',current));
  const route=G.secretRoutes[id]||[],index=route.indexOf(current),f=mediaOwner('find',current),next=route[index+1],multi=route.length>1;
- return '<article class="find vr-atlas-chain"><h3>'+esc(s.title)+'</h3>'+(multi?'<p class="small mint">Точка '+(index+1)+' / '+route.length+'</p>':'')+(multi?'<p class="vr-route-active-name">'+esc(f.nameRu||f.name)+'</p>':'')+(id==='secret-tags'?thraxQuestProgress():'')+(f.photos?.length?photoGallery(f):secretCoverHtml(s))+'<p class="mint">'+esc(vrPlayerText(s.reward))+'</p>'+(id==='secret-bunker'?'':vrBunkerPrerequisites(f))+'<p class="where">'+(id==='secret-bunker'?esc(index===2?'Первый президентский бункер, остров Акулий Зуб.':index>=3?'Второй президентский бункер, лес западнее Big Pine.':f.where||''):vrAccessText(f.where||''))+'</p>'+vrAtlasStageGuide(s,f,index)+vrBunkerHangarLoot(id,index)+(s.warning?'<p class="map-caution">'+vrAccessText(s.warning)+'</p>':'')+secretRouteHtml(id,current)+(!next?'<label class="check"><input type="checkbox" data-mission="'+esc(id)+'" '+(state.missions[id]?'checked':'')+'>Выполнено</label>':'')+'<div class="vr-atlas-card-actions">'+(next?'<button class="open" data-map="find:'+esc(next)+'">Следующая точка</button>':'')+'</div></article>';
+ return '<article class="find vr-atlas-chain"><h3>'+esc(s.title)+'</h3>'+(multi?'<p class="small mint">Точка '+(index+1)+' / '+route.length+'</p>':'')+(multi?'<p class="vr-route-active-name">'+esc(f.nameRu||f.name)+'</p>':'')+(id==='secret-tags'?thraxQuestProgress():'')+(f.photos?.length?photoGallery(f):secretCoverHtml(s))+'<p class="mint">'+esc(vrPlayerText(s.reward))+'</p>'+(id==='secret-bunker'?'':vrBunkerPrerequisites(f))+(vrAtlasWhereRepeated(s,f)?'':'<p class="where">'+(id==='secret-bunker'?esc(index===2?'Первый президентский бункер, остров Акулий Зуб.':index>=3?'Второй президентский бункер, лес западнее Big Pine.':f.where||''):vrAccessText(f.where||''))+'</p>')+vrAtlasStageGuide(s,f,index)+vrBunkerHangarLoot(id,index)+(s.warning?'<p class="map-caution">'+vrAccessText(s.warning)+'</p>':'')+secretRouteHtml(id,current)+(!next?'<label class="check"><input type="checkbox" data-mission="'+esc(id)+'" '+(state.missions[id]?'checked':'')+'>Выполнено</label>':'')+'<div class="vr-atlas-card-actions">'+(next?'<button class="open" data-map="find:'+esc(next)+'">Следующая точка</button>':'')+'</div></article>';
 }
 function vrCommunityMapChecklist(o,group){
  const ids=[...new Set([...(group?.ids||[o.id]),...(o.communityGuide?.related||[])])];
