@@ -289,3 +289,9 @@ body .atlas-pin.hideout.is-found{background:#748a88}body .atlas-pin.hideout.is-p
 
 /* Keep photo cards clean; retain source metadata and image accessibility. */
 body .item-photo figcaption,body .stat-photo figcaption,body .mission-media-preview figcaption,body .tracker-photo-credit,body .atlas-card-host .vr-sheet-lead-photo figcaption,body .atlas-card-host .vr-desktop-lead-photo figcaption{display:none!important}
+
+/* Desktop map cards align with the map's right edge. Tools stay accessible beside a full card. */
+@media (min-width:761px){
+ html body.atlas-view.collection-app #content .atlas-shell .atlas-card-host:not([hidden]):not(:modal){right:8px!important}
+ html body.atlas-view.collection-app #content .atlas-shell .atlas-card-host:not([hidden]):not(:modal):not(.vr-route-mini) ~ .atlas-toolbox{right:min(406px,calc(100% - 60px))!important}
+}
