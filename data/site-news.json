@@ -5,6 +5,15 @@
     {
       "kind": "map",
       "title": "Изменения карты",
+      "summary": "Снято с карты: 19",
+      "points": [],
+      "view": "atlas",
+      "date": "2026-12-18",
+      "id": "auto-d63081d30b3594bf"
+    },
+    {
+      "kind": "map",
+      "title": "Изменения карты",
       "summary": "Новых меток: 15 · Уточнено: 15",
       "points": [
         "thrax-tag-7",
@@ -11277,13 +11286,6 @@
         "y": 6881.23,
         "hash": "2a2553d4264683fd"
       },
-      "exp-waink-locations-ca2f459579ba": {
-        "name": "WAiNK — IAA's Friends of Freedom",
-        "group": "Сканы WAiNK",
-        "x": -365.83,
-        "y": -78.98,
-        "hash": "3c50c113da1a695f"
-      },
       "exp-waink-locations-9f74d4eeff3d": {
         "name": "WAiNK — Thicc Herbie",
         "group": "Сканы WAiNK",
@@ -11297,13 +11299,6 @@
         "x": -308.42,
         "y": -293.69,
         "hash": "6ff5ec4578293a50"
-      },
-      "exp-waink-locations-1d6299480c6c": {
-        "name": "WAiNK — Башня Badger R&D",
-        "group": "Сканы WAiNK",
-        "x": -2633.61,
-        "y": -6017.54,
-        "hash": "232224f1c8bda647"
       },
       "exp-waink-locations-1f79025dea5e": {
         "name": "WAiNK — Sahara Arena",
@@ -11360,13 +11355,6 @@
         "x": -7508.79,
         "y": 3279.83,
         "hash": "e3022e4d51c46deb"
-      },
-      "exp-waink-locations-8d756cedb7ca": {
-        "name": "WAiNK — Old Goliath",
-        "group": "Сканы WAiNK",
-        "x": -3365.8,
-        "y": 4277.06,
-        "hash": "4039b9576a4daeff"
       },
       "exp-waink-locations-70c8ac60a923": {
         "name": "WAiNK — Неопознанное здание",
@@ -11760,13 +11748,6 @@
         "y": 6918.32,
         "hash": "48021785dec50749"
       },
-      "exp-waink-curiosities-4f2740246c74": {
-        "name": "WAiNK — Динозавровый гольф",
-        "group": "Сканы WAiNK",
-        "x": -4520.48,
-        "y": 3824.7,
-        "hash": "4f8203419e7df8f5"
-      },
       "exp-waink-curiosities-17b79c1e23f8": {
         "name": "WAiNK — Заброшенный дом",
         "group": "Сканы WAiNK",
@@ -11850,111 +11831,6 @@
         "x": -5418.19,
         "y": 7888.34,
         "hash": "6953374bf7efaebc"
-      },
-      "exp-waink-no-flusher-7": {
-        "name": "WAiNK — Shore Dr",
-        "group": "Сканы WAiNK",
-        "x": 1898.96,
-        "y": -260.71,
-        "hash": "91b44b4f2c5a12a9"
-      },
-      "exp-waink-no-flusher-10": {
-        "name": "WAiNK — Corner by the Bike Racks",
-        "group": "Сканы WAiNK",
-        "x": 1906.28,
-        "y": 137.06,
-        "hash": "d7e56aeb58d7b2b5"
-      },
-      "exp-waink-no-flusher-9": {
-        "name": "WAiNK — Koko Blvd",
-        "group": "Сканы WAiNK",
-        "x": 1516.17,
-        "y": 147.16,
-        "hash": "b41cdedbdcc628f9"
-      },
-      "exp-waink-no-flusher-15": {
-        "name": "WAiNK — Huevo St",
-        "group": "Сканы WAiNK",
-        "x": 1647.73,
-        "y": 501.42,
-        "hash": "ab3fc3fe48744fd5"
-      },
-      "exp-waink-no-flusher-4": {
-        "name": "WAiNK — East of The Banana Hole",
-        "group": "Сканы WAiNK",
-        "x": 1944.92,
-        "y": 477.75,
-        "hash": "930f4159363ae2a4"
-      },
-      "exp-waink-no-flusher-11": {
-        "name": "WAiNK — Grape St",
-        "group": "Сканы WAiNK",
-        "x": 1746.56,
-        "y": 653.5,
-        "hash": "e4f4858350256f5c"
-      },
-      "exp-waink-no-flusher-3": {
-        "name": "WAiNK — Portside Ln",
-        "group": "Сканы WAiNK",
-        "x": 1296.25,
-        "y": 648.29,
-        "hash": "7d5e7266bc1e6f52"
-      },
-      "exp-waink-no-flusher-2": {
-        "name": "WAiNK — Corner by the Utility Boxes",
-        "group": "Сканы WAiNK",
-        "x": 1333.51,
-        "y": 1279.22,
-        "hash": "7005da34bf231c66"
-      },
-      "exp-waink-no-flusher-12": {
-        "name": "WAiNK — Cabega St",
-        "group": "Сканы WAiNK",
-        "x": 1609.82,
-        "y": 1217.96,
-        "hash": "6669ce52b692f97d"
-      },
-      "exp-waink-no-flusher-5": {
-        "name": "WAiNK — D St",
-        "group": "Сканы WAiNK",
-        "x": 1845.76,
-        "y": 1132.69,
-        "hash": "f9e884c495174dc7"
-      },
-      "exp-waink-no-flusher-13": {
-        "name": "WAiNK — By the Bollard",
-        "group": "Сканы WAiNK",
-        "x": 2021.16,
-        "y": 1445.19,
-        "hash": "1548d49916aa1c11"
-      },
-      "exp-waink-no-flusher-8": {
-        "name": "WAiNK — Oleander Blvd",
-        "group": "Сканы WAiNK",
-        "x": 1616.1,
-        "y": 1791.46,
-        "hash": "2d7497c5a1c310f6"
-      },
-      "exp-waink-no-flusher-1": {
-        "name": "WAiNK — By the Coach Bay",
-        "group": "Сканы WAiNK",
-        "x": 2007.95,
-        "y": 1853.74,
-        "hash": "1a9e0990b23ee24f"
-      },
-      "exp-waink-no-flusher-14": {
-        "name": "WAiNK — Between the Lawns",
-        "group": "Сканы WAiNK",
-        "x": 1665.88,
-        "y": 2276.92,
-        "hash": "d7ac1625c4323606"
-      },
-      "exp-waink-no-flusher-6": {
-        "name": "WAiNK — Mariposa Ave",
-        "group": "Сканы WAiNK",
-        "x": 1320.68,
-        "y": 2565.78,
-        "hash": "2538bf21d1b9fd55"
       },
       "exp-waink-billboards-55daec211da5": {
         "name": "WAiNK — Mariana County Billboard",
