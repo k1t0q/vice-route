@@ -3,12 +3,12 @@
   "scope": "All active catalogue entries, including linked secret route points; previous audit records retained. Coordinates from saved map snapshots and current published listings, not in-game visits.",
   "method": "Coordinates compared to current public map records. Shared GTADB provenance is not independent confirmation. No in-game testing claimed.; 34 existing community coordinates imported as provisional, not independently verified. Prior source matches retained.; 335 robbery candidates matched against the licensed Open GTA 6 Map coordinate records after conversion; 333 active points after suppressing two existing nearby safe locations (CI runtime count). Source agreement is not an in-game confirmation.; 18 Dec: remaining bank, jewelry, pawn, payday, standalone safe and hideout coordinates screened for overlap. Only named, matching-code or screenshot-corroborated associations were merged; two distinct Exotic Animals Front rewards stay separately checkable. Proximity alone is not evidence that adjacent safes are identical.; 18 Dec: 22 bank markers anchored to associated interior-safe coordinates (21 existing audited source pins; Key Lento safe-049 from GTA HELP's published Open GTA 6 Map coordinates). Original business coordinates preserved for reference. Prepared exploration release audit appended: shared database agreement is not independent in-game verification. Earlier unaudited robbery snapshot entries recorded without changing them.",
   "summary": {
-    "source-match": 1511,
+    "source-match": 1526,
     "no-coordinate": 14,
     "place-only": 37,
     "duplicate": 56,
-    "active": 1580,
-    "mapped": 1566,
+    "active": 1595,
+    "mapped": 1581,
     "missingPhotos": [
       "strawberry",
       "mural1",
@@ -51,21 +51,6 @@
       "secret-flush-waffles",
       "bunker-jose-memorial",
       "bunker-jose-apartment",
-      "thrax-tag-7",
-      "thrax-tag-10",
-      "thrax-tag-9",
-      "thrax-tag-4",
-      "thrax-tag-15",
-      "thrax-tag-3",
-      "thrax-tag-11",
-      "thrax-tag-5",
-      "thrax-tag-12",
-      "thrax-tag-2",
-      "thrax-tag-13",
-      "thrax-tag-8",
-      "thrax-tag-1",
-      "thrax-tag-14",
-      "thrax-tag-6",
       "thrax-nf-hq",
       "secret-panther-race-grayson",
       "robbery-safe-226",
@@ -211,6 +196,11 @@
       "url": "https://github.com/fbritoferreira/gta6",
       "retrieved": "2026-12-17",
       "description": "Already-present robbery source records, recorded here without claiming a fresh in-game verification."
+    },
+    "thrax-route": {
+      "url": "https://gta6.dexo.gg/collectibles/waink-curiosity",
+      "retrieved": "2026-12-18",
+      "license": "Community map; location reference"
     }
   },
   "rows": [
@@ -11233,287 +11223,302 @@
     },
     {
       "id": "thrax-tag-7",
-      "group": "Сканы WAiNK",
+      "group": "Секреты и бонусы",
       "status": "source-match",
       "evidence": [
         {
-          "source": "exploration-release",
-          "url": "https://www.powerpyx.com/gta-6-all-no-flusher-tag-utility-markings-locations/",
-          "x": 1898.96,
-          "y": -260.71,
-          "qualification": "Source map position transferred through image registration; source class measured-source-map. Not personally measured in game."
+          "source": "thrax-route",
+          "id": "thrax-tag-7",
+          "name": "Positano Towers",
+          "x": 1895,
+          "y": -261,
+          "qualification": "Published route position; not personally verified in game."
         }
       ],
       "hasPhoto": true,
       "map": {
-        "x": 1898.96,
-        "y": -260.71
+        "x": 1895,
+        "y": -261
       }
     },
     {
       "id": "thrax-tag-10",
-      "group": "Сканы WAiNK",
+      "group": "Секреты и бонусы",
       "status": "source-match",
       "evidence": [
         {
-          "source": "exploration-release",
-          "url": "https://www.powerpyx.com/gta-6-all-no-flusher-tag-utility-markings-locations/",
-          "x": 1906.28,
-          "y": 137.06,
-          "qualification": "Source map position transferred through image registration; source class measured-source-map. Not personally measured in game."
+          "source": "thrax-route",
+          "id": "thrax-tag-10",
+          "name": "Hathaway Apartments",
+          "x": 1892,
+          "y": 145,
+          "qualification": "Published route position; not personally verified in game."
         }
       ],
       "hasPhoto": true,
       "map": {
-        "x": 1906.28,
-        "y": 137.06
+        "x": 1892,
+        "y": 145
       }
     },
     {
       "id": "thrax-tag-9",
-      "group": "Сканы WAiNK",
+      "group": "Секреты и бонусы",
       "status": "source-match",
       "evidence": [
         {
-          "source": "exploration-release",
-          "url": "https://www.powerpyx.com/gta-6-all-no-flusher-tag-utility-markings-locations/",
-          "x": 1516.17,
-          "y": 147.16,
-          "qualification": "Source map position transferred through image registration; source class measured-source-map. Not personally measured in game."
+          "source": "thrax-route",
+          "id": "thrax-tag-9",
+          "name": "Luxx Artemis Heights",
+          "x": 1510,
+          "y": 149,
+          "qualification": "Published route position; not personally verified in game."
         }
       ],
       "hasPhoto": true,
       "map": {
-        "x": 1516.17,
-        "y": 147.16
+        "x": 1510,
+        "y": 149
       }
     },
     {
       "id": "thrax-tag-4",
-      "group": "Сканы WAiNK",
+      "group": "Секреты и бонусы",
       "status": "source-match",
       "evidence": [
         {
-          "source": "exploration-release",
-          "url": "https://www.powerpyx.com/gta-6-all-no-flusher-tag-utility-markings-locations/",
-          "x": 1944.92,
-          "y": 477.75,
-          "qualification": "Source map position transferred through image registration; source class measured-source-map. Not personally measured in game."
+          "source": "thrax-route",
+          "id": "thrax-tag-4",
+          "name": "The Banana Hole",
+          "x": 1948,
+          "y": 474,
+          "qualification": "Published route position; not personally verified in game."
         }
       ],
       "hasPhoto": true,
       "map": {
-        "x": 1944.92,
-        "y": 477.75
+        "x": 1948,
+        "y": 474
       }
     },
     {
       "id": "thrax-tag-15",
-      "group": "Сканы WAiNK",
+      "group": "Секреты и бонусы",
       "status": "source-match",
       "evidence": [
         {
-          "source": "exploration-release",
-          "url": "https://www.powerpyx.com/gta-6-all-no-flusher-tag-utility-markings-locations/",
-          "x": 1647.73,
-          "y": 501.42,
-          "qualification": "Source map position transferred through image registration; source class measured-source-map. Not personally measured in game."
+          "source": "thrax-route",
+          "id": "thrax-tag-15",
+          "name": "Bean Machine",
+          "x": 1636,
+          "y": 496,
+          "qualification": "Published route position; not personally verified in game."
         }
       ],
       "hasPhoto": true,
       "map": {
-        "x": 1647.73,
-        "y": 501.42
+        "x": 1636,
+        "y": 496
       }
     },
     {
       "id": "thrax-tag-3",
-      "group": "Сканы WAiNK",
+      "group": "Секреты и бонусы",
       "status": "source-match",
       "evidence": [
         {
-          "source": "exploration-release",
-          "url": "https://www.powerpyx.com/gta-6-all-no-flusher-tag-utility-markings-locations/",
-          "x": 1296.25,
-          "y": 648.29,
-          "qualification": "Source map position transferred through image registration; source class measured-source-map. Not personally measured in game."
+          "source": "thrax-route",
+          "id": "thrax-tag-3",
+          "name": "Portside Lane",
+          "x": 1302,
+          "y": 648,
+          "qualification": "Published route position; not personally verified in game."
         }
       ],
       "hasPhoto": true,
       "map": {
-        "x": 1296.25,
-        "y": 648.29
+        "x": 1302,
+        "y": 648
       }
     },
     {
       "id": "thrax-tag-11",
-      "group": "Сканы WAiNK",
+      "group": "Секреты и бонусы",
       "status": "source-match",
       "evidence": [
         {
-          "source": "exploration-release",
-          "url": "https://www.powerpyx.com/gta-6-all-no-flusher-tag-utility-markings-locations/",
-          "x": 1746.56,
-          "y": 653.5,
-          "qualification": "Source map position transferred through image registration; source class measured-source-map. Not personally measured in game."
+          "source": "thrax-route",
+          "id": "thrax-tag-11",
+          "name": "Jollies",
+          "x": 1763,
+          "y": 670,
+          "qualification": "Published route position; not personally verified in game."
         }
       ],
       "hasPhoto": true,
       "map": {
-        "x": 1746.56,
-        "y": 653.5
+        "x": 1763,
+        "y": 670
       }
     },
     {
       "id": "thrax-tag-5",
-      "group": "Сканы WAiNK",
+      "group": "Секреты и бонусы",
       "status": "source-match",
       "evidence": [
         {
-          "source": "exploration-release",
-          "url": "https://www.powerpyx.com/gta-6-all-no-flusher-tag-utility-markings-locations/",
-          "x": 1845.76,
-          "y": 1132.69,
-          "qualification": "Source map position transferred through image registration; source class measured-source-map. Not personally measured in game."
+          "source": "thrax-route",
+          "id": "thrax-tag-5",
+          "name": "Fuji Kitchen",
+          "x": 1841,
+          "y": 1132,
+          "qualification": "Published route position; not personally verified in game."
         }
       ],
       "hasPhoto": true,
       "map": {
-        "x": 1845.76,
-        "y": 1132.69
+        "x": 1841,
+        "y": 1132
       }
     },
     {
       "id": "thrax-tag-12",
-      "group": "Сканы WAiNK",
+      "group": "Секреты и бонусы",
       "status": "source-match",
       "evidence": [
         {
-          "source": "exploration-release",
-          "url": "https://www.powerpyx.com/gta-6-all-no-flusher-tag-utility-markings-locations/",
-          "x": 1609.82,
-          "y": 1217.96,
-          "qualification": "Source map position transferred through image registration; source class measured-source-map. Not personally measured in game."
+          "source": "thrax-route",
+          "id": "thrax-tag-12",
+          "name": "Tootsie Katz",
+          "x": 1602,
+          "y": 1234,
+          "qualification": "Published route position; not personally verified in game."
         }
       ],
       "hasPhoto": true,
       "map": {
-        "x": 1609.82,
-        "y": 1217.96
+        "x": 1602,
+        "y": 1234
       }
     },
     {
       "id": "thrax-tag-2",
-      "group": "Сканы WAiNK",
+      "group": "Секреты и бонусы",
       "status": "source-match",
       "evidence": [
         {
-          "source": "exploration-release",
-          "url": "https://www.powerpyx.com/gta-6-all-no-flusher-tag-utility-markings-locations/",
-          "x": 1333.51,
-          "y": 1279.22,
-          "qualification": "Source map position transferred through image registration; source class measured-source-map. Not personally measured in game."
+          "source": "thrax-route",
+          "id": "thrax-tag-2",
+          "name": "Maritime Court",
+          "x": 1333,
+          "y": 1278,
+          "qualification": "Published route position; not personally verified in game."
         }
       ],
       "hasPhoto": true,
       "map": {
-        "x": 1333.51,
-        "y": 1279.22
+        "x": 1333,
+        "y": 1278
       }
     },
     {
       "id": "thrax-tag-13",
-      "group": "Сканы WAiNK",
+      "group": "Секреты и бонусы",
       "status": "source-match",
       "evidence": [
         {
-          "source": "exploration-release",
-          "url": "https://www.powerpyx.com/gta-6-all-no-flusher-tag-utility-markings-locations/",
-          "x": 2021.16,
-          "y": 1445.19,
-          "qualification": "Source map position transferred through image registration; source class measured-source-map. Not personally measured in game."
+          "source": "thrax-route",
+          "id": "thrax-tag-13",
+          "name": "Sea Scoop Cafe",
+          "x": 2022,
+          "y": 1443,
+          "qualification": "Published route position; not personally verified in game."
         }
       ],
       "hasPhoto": true,
       "map": {
-        "x": 2021.16,
-        "y": 1445.19
+        "x": 2022,
+        "y": 1443
       }
     },
     {
       "id": "thrax-tag-8",
-      "group": "Сканы WAiNK",
+      "group": "Секреты и бонусы",
       "status": "source-match",
       "evidence": [
         {
-          "source": "exploration-release",
-          "url": "https://www.powerpyx.com/gta-6-all-no-flusher-tag-utility-markings-locations/",
-          "x": 1616.1,
-          "y": 1791.46,
-          "qualification": "Source map position transferred through image registration; source class measured-source-map. Not personally measured in game."
+          "source": "thrax-route",
+          "id": "thrax-tag-8",
+          "name": "Hotel Sapphire",
+          "x": 1627,
+          "y": 1788,
+          "qualification": "Published route position; not personally verified in game."
         }
       ],
       "hasPhoto": true,
       "map": {
-        "x": 1616.1,
-        "y": 1791.46
+        "x": 1627,
+        "y": 1788
       }
     },
     {
       "id": "thrax-tag-1",
-      "group": "Сканы WAiNK",
+      "group": "Секреты и бонусы",
       "status": "source-match",
       "evidence": [
         {
-          "source": "exploration-release",
-          "url": "https://www.powerpyx.com/gta-6-all-no-flusher-tag-utility-markings-locations/",
-          "x": 2007.95,
-          "y": 1853.74,
-          "qualification": "Source map position transferred through image registration; source class measured-source-map. Not personally measured in game."
+          "source": "thrax-route",
+          "id": "thrax-tag-1",
+          "name": "High Tide Hotel",
+          "x": 2020,
+          "y": 1850,
+          "qualification": "Published route position; not personally verified in game."
         }
       ],
       "hasPhoto": true,
       "map": {
-        "x": 2007.95,
-        "y": 1853.74
+        "x": 2020,
+        "y": 1850
       }
     },
     {
       "id": "thrax-tag-14",
-      "group": "Сканы WAiNK",
+      "group": "Секреты и бонусы",
       "status": "source-match",
       "evidence": [
         {
-          "source": "exploration-release",
-          "url": "https://www.powerpyx.com/gta-6-all-no-flusher-tag-utility-markings-locations/",
-          "x": 1665.88,
-          "y": 2276.92,
-          "qualification": "Source map position transferred through image registration; source class measured-source-map. Not personally measured in game."
+          "source": "thrax-route",
+          "id": "thrax-tag-14",
+          "name": "Wash Haus",
+          "x": 1670,
+          "y": 2279,
+          "qualification": "Published route position; not personally verified in game."
         }
       ],
       "hasPhoto": true,
       "map": {
-        "x": 1665.88,
-        "y": 2276.92
+        "x": 1670,
+        "y": 2279
       }
     },
     {
       "id": "thrax-tag-6",
-      "group": "Сканы WAiNK",
+      "group": "Секреты и бонусы",
       "status": "source-match",
       "evidence": [
         {
-          "source": "exploration-release",
-          "url": "https://www.powerpyx.com/gta-6-all-no-flusher-tag-utility-markings-locations/",
-          "x": 1320.68,
-          "y": 2565.78,
-          "qualification": "Source map position transferred through image registration; source class measured-source-map. Not personally measured in game."
+          "source": "thrax-route",
+          "id": "thrax-tag-6",
+          "name": "Mariposa Avenue",
+          "x": 1316,
+          "y": 2562,
+          "qualification": "Published route position; not personally verified in game."
         }
       ],
       "hasPhoto": true,
       "map": {
-        "x": 1320.68,
-        "y": 2565.78
+        "x": 1316,
+        "y": 2562
       }
     },
     {
@@ -32604,6 +32609,291 @@
         }
       ],
       "hasPhoto": true
+    },
+    {
+      "id": "exp-waink-no-flusher-1",
+      "group": "Сканы WAiNK",
+      "status": "source-match",
+      "evidence": [
+        {
+          "source": "exploration-release",
+          "url": "https://www.powerpyx.com/gta-6-all-no-flusher-tag-utility-markings-locations/",
+          "x": 2007.95,
+          "y": 1853.74,
+          "qualification": "Source map position transferred through image registration; source class measured-source-map. Not personally measured in game."
+        }
+      ],
+      "hasPhoto": true,
+      "map": {
+        "x": 2007.95,
+        "y": 1853.74
+      }
+    },
+    {
+      "id": "exp-waink-no-flusher-2",
+      "group": "Сканы WAiNK",
+      "status": "source-match",
+      "evidence": [
+        {
+          "source": "exploration-release",
+          "url": "https://www.powerpyx.com/gta-6-all-no-flusher-tag-utility-markings-locations/",
+          "x": 1333.51,
+          "y": 1279.22,
+          "qualification": "Source map position transferred through image registration; source class measured-source-map. Not personally measured in game."
+        }
+      ],
+      "hasPhoto": true,
+      "map": {
+        "x": 1333.51,
+        "y": 1279.22
+      }
+    },
+    {
+      "id": "exp-waink-no-flusher-3",
+      "group": "Сканы WAiNK",
+      "status": "source-match",
+      "evidence": [
+        {
+          "source": "exploration-release",
+          "url": "https://www.powerpyx.com/gta-6-all-no-flusher-tag-utility-markings-locations/",
+          "x": 1296.25,
+          "y": 648.29,
+          "qualification": "Source map position transferred through image registration; source class measured-source-map. Not personally measured in game."
+        }
+      ],
+      "hasPhoto": true,
+      "map": {
+        "x": 1296.25,
+        "y": 648.29
+      }
+    },
+    {
+      "id": "exp-waink-no-flusher-4",
+      "group": "Сканы WAiNK",
+      "status": "source-match",
+      "evidence": [
+        {
+          "source": "exploration-release",
+          "url": "https://www.powerpyx.com/gta-6-all-no-flusher-tag-utility-markings-locations/",
+          "x": 1944.92,
+          "y": 477.75,
+          "qualification": "Source map position transferred through image registration; source class measured-source-map. Not personally measured in game."
+        }
+      ],
+      "hasPhoto": true,
+      "map": {
+        "x": 1944.92,
+        "y": 477.75
+      }
+    },
+    {
+      "id": "exp-waink-no-flusher-5",
+      "group": "Сканы WAiNK",
+      "status": "source-match",
+      "evidence": [
+        {
+          "source": "exploration-release",
+          "url": "https://www.powerpyx.com/gta-6-all-no-flusher-tag-utility-markings-locations/",
+          "x": 1845.76,
+          "y": 1132.69,
+          "qualification": "Source map position transferred through image registration; source class measured-source-map. Not personally measured in game."
+        }
+      ],
+      "hasPhoto": true,
+      "map": {
+        "x": 1845.76,
+        "y": 1132.69
+      }
+    },
+    {
+      "id": "exp-waink-no-flusher-6",
+      "group": "Сканы WAiNK",
+      "status": "source-match",
+      "evidence": [
+        {
+          "source": "exploration-release",
+          "url": "https://www.powerpyx.com/gta-6-all-no-flusher-tag-utility-markings-locations/",
+          "x": 1320.68,
+          "y": 2565.78,
+          "qualification": "Source map position transferred through image registration; source class measured-source-map. Not personally measured in game."
+        }
+      ],
+      "hasPhoto": true,
+      "map": {
+        "x": 1320.68,
+        "y": 2565.78
+      }
+    },
+    {
+      "id": "exp-waink-no-flusher-7",
+      "group": "Сканы WAiNK",
+      "status": "source-match",
+      "evidence": [
+        {
+          "source": "exploration-release",
+          "url": "https://www.powerpyx.com/gta-6-all-no-flusher-tag-utility-markings-locations/",
+          "x": 1898.96,
+          "y": -260.71,
+          "qualification": "Source map position transferred through image registration; source class measured-source-map. Not personally measured in game."
+        }
+      ],
+      "hasPhoto": true,
+      "map": {
+        "x": 1898.96,
+        "y": -260.71
+      }
+    },
+    {
+      "id": "exp-waink-no-flusher-8",
+      "group": "Сканы WAiNK",
+      "status": "source-match",
+      "evidence": [
+        {
+          "source": "exploration-release",
+          "url": "https://www.powerpyx.com/gta-6-all-no-flusher-tag-utility-markings-locations/",
+          "x": 1616.1,
+          "y": 1791.46,
+          "qualification": "Source map position transferred through image registration; source class measured-source-map. Not personally measured in game."
+        }
+      ],
+      "hasPhoto": true,
+      "map": {
+        "x": 1616.1,
+        "y": 1791.46
+      }
+    },
+    {
+      "id": "exp-waink-no-flusher-9",
+      "group": "Сканы WAiNK",
+      "status": "source-match",
+      "evidence": [
+        {
+          "source": "exploration-release",
+          "url": "https://www.powerpyx.com/gta-6-all-no-flusher-tag-utility-markings-locations/",
+          "x": 1516.17,
+          "y": 147.16,
+          "qualification": "Source map position transferred through image registration; source class measured-source-map. Not personally measured in game."
+        }
+      ],
+      "hasPhoto": true,
+      "map": {
+        "x": 1516.17,
+        "y": 147.16
+      }
+    },
+    {
+      "id": "exp-waink-no-flusher-10",
+      "group": "Сканы WAiNK",
+      "status": "source-match",
+      "evidence": [
+        {
+          "source": "exploration-release",
+          "url": "https://www.powerpyx.com/gta-6-all-no-flusher-tag-utility-markings-locations/",
+          "x": 1906.28,
+          "y": 137.06,
+          "qualification": "Source map position transferred through image registration; source class measured-source-map. Not personally measured in game."
+        }
+      ],
+      "hasPhoto": true,
+      "map": {
+        "x": 1906.28,
+        "y": 137.06
+      }
+    },
+    {
+      "id": "exp-waink-no-flusher-11",
+      "group": "Сканы WAiNK",
+      "status": "source-match",
+      "evidence": [
+        {
+          "source": "exploration-release",
+          "url": "https://www.powerpyx.com/gta-6-all-no-flusher-tag-utility-markings-locations/",
+          "x": 1746.56,
+          "y": 653.5,
+          "qualification": "Source map position transferred through image registration; source class measured-source-map. Not personally measured in game."
+        }
+      ],
+      "hasPhoto": true,
+      "map": {
+        "x": 1746.56,
+        "y": 653.5
+      }
+    },
+    {
+      "id": "exp-waink-no-flusher-12",
+      "group": "Сканы WAiNK",
+      "status": "source-match",
+      "evidence": [
+        {
+          "source": "exploration-release",
+          "url": "https://www.powerpyx.com/gta-6-all-no-flusher-tag-utility-markings-locations/",
+          "x": 1609.82,
+          "y": 1217.96,
+          "qualification": "Source map position transferred through image registration; source class measured-source-map. Not personally measured in game."
+        }
+      ],
+      "hasPhoto": true,
+      "map": {
+        "x": 1609.82,
+        "y": 1217.96
+      }
+    },
+    {
+      "id": "exp-waink-no-flusher-13",
+      "group": "Сканы WAiNK",
+      "status": "source-match",
+      "evidence": [
+        {
+          "source": "exploration-release",
+          "url": "https://www.powerpyx.com/gta-6-all-no-flusher-tag-utility-markings-locations/",
+          "x": 2021.16,
+          "y": 1445.19,
+          "qualification": "Source map position transferred through image registration; source class measured-source-map. Not personally measured in game."
+        }
+      ],
+      "hasPhoto": true,
+      "map": {
+        "x": 2021.16,
+        "y": 1445.19
+      }
+    },
+    {
+      "id": "exp-waink-no-flusher-14",
+      "group": "Сканы WAiNK",
+      "status": "source-match",
+      "evidence": [
+        {
+          "source": "exploration-release",
+          "url": "https://www.powerpyx.com/gta-6-all-no-flusher-tag-utility-markings-locations/",
+          "x": 1665.88,
+          "y": 2276.92,
+          "qualification": "Source map position transferred through image registration; source class measured-source-map. Not personally measured in game."
+        }
+      ],
+      "hasPhoto": true,
+      "map": {
+        "x": 1665.88,
+        "y": 2276.92
+      }
+    },
+    {
+      "id": "exp-waink-no-flusher-15",
+      "group": "Сканы WAiNK",
+      "status": "source-match",
+      "evidence": [
+        {
+          "source": "exploration-release",
+          "url": "https://www.powerpyx.com/gta-6-all-no-flusher-tag-utility-markings-locations/",
+          "x": 1647.73,
+          "y": 501.42,
+          "qualification": "Source map position transferred through image registration; source class measured-source-map. Not personally measured in game."
+        }
+      ],
+      "hasPhoto": true,
+      "map": {
+        "x": 1647.73,
+        "y": 501.42
+      }
     }
   ],
   "externalPhotos": {
