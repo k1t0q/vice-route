@@ -6615,8 +6615,22 @@ html body.atlas-view #content .atlas-card-host .vr-photo-nav{display:none!import
 body.atlas-view .atlas-pin > .atlas-pin-icon{transform:scale(.82);transform-origin:center}
 body.atlas-view .atlas-pin.is-selected > .atlas-pin-icon{transform:scale(.90)}
 </style><style id="vr-group-solo">
-body.atlas-view #filters .atlas-filter-group-head>.atlas-only-button{flex:0 0 26px!important;width:26px!important;height:28px!important;min-height:0!important;padding:3px!important;display:grid!important;place-items:center!important;order:1}
-body.atlas-view #filters .atlas-filter-group-head>.atlas-only-button svg{width:18px!important;height:18px!important;transform:none!important}
-body.atlas-view #filters .atlas-filter-group-head>input{order:2}
-body.atlas-view #filters .atlas-filter-group-head>.atlas-only-button.is-solo{color:var(--control-accent,#b9a2eb)!important}
+html body.atlas-view #filters .atlas-filter-group-head{
+ display:grid!important;grid-template-columns:minmax(0,1fr) var(--vr-filter-solo,26px) var(--vr-group-check,20px)!important;
+ align-items:center!important;gap:6px!important;
+}
+html body.atlas-view #filters .atlas-filter-group-head>[data-atlas-group-toggle]{
+ grid-column:1!important;grid-row:1!important;order:0!important;min-width:0!important;
+}
+html body.atlas-view #filters .atlas-filter-group-head>.atlas-only-button{
+ grid-column:2!important;grid-row:1!important;order:0!important;position:static!important;
+ display:grid!important;place-items:center!important;box-sizing:border-box!important;
+ width:100%!important;height:32px!important;min-height:0!important;padding:3px!important;
+ border:0!important;background:transparent!important;color:var(--muted,#aaa5b7)!important;
+}
+html body.atlas-view #filters .atlas-filter-group-head>.atlas-only-button svg{
+ display:block!important;width:20px!important;height:20px!important;transform:none!important;stroke:currentColor!important;
+}
+html body.atlas-view #filters .atlas-filter-group-head>.atlas-only-button:is(:hover,.is-solo,:focus-visible){color:var(--control-accent,#b9a2eb)!important}
+html body.atlas-view #filters .atlas-filter-group-head>input[type=checkbox]{grid-column:3!important;grid-row:1!important;order:0!important}
 </style></body></html>
