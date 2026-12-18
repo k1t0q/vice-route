@@ -4834,14 +4834,14 @@
       },
       "catalog-unique-weapon-049": {
         "name": "DSG «Карманный разрушитель»",
-        "group": "Оружие в мире",
+        "group": "Оружие в магазинах",
         "x": -2331,
         "y": 1247,
         "hash": "a0243c77dfa512a1"
       },
       "catalog-unique-weapon-050": {
         "name": "Nightmare KZ-59",
-        "group": "Оружие в мире",
+        "group": "Оружие в магазинах",
         "x": -5978,
         "y": 4551,
         "hash": "ead222ee3dbb0bbc"
@@ -4862,7 +4862,7 @@
       },
       "catalog-unique-weapon-053": {
         "name": "Fincredible Laird 350",
-        "group": "Оружие в мире",
+        "group": "Оружие в магазинах",
         "x": -4847.3,
         "y": -3372.6,
         "hash": "4ddc7cc10d51ea8c"
@@ -4883,7 +4883,7 @@
       },
       "catalog-unique-weapon-056": {
         "name": "Bruiser Super400",
-        "group": "Оружие в мире",
+        "group": "Оружие в магазинах",
         "x": -1262,
         "y": 647,
         "hash": "25f116664f0697e2"
@@ -4911,7 +4911,7 @@
       },
       "catalog-unique-weapon-060": {
         "name": "Neon Sunset Type 9",
-        "group": "Оружие в мире",
+        "group": "Оружие в магазинах",
         "x": -1367,
         "y": -594,
         "hash": "09b38fe9497e3190"
@@ -4932,14 +4932,14 @@
       },
       "catalog-unique-weapon-063": {
         "name": "Iron & Oak WCR-1",
-        "group": "Оружие в мире",
+        "group": "Оружие в магазинах",
         "x": -270,
         "y": 1846,
         "hash": "2560baf938729a1d"
       },
       "catalog-unique-weapon-064": {
         "name": "DRX «Альфа-ренегат»",
-        "group": "Оружие в мире",
+        "group": "Оружие в магазинах",
         "x": -667,
         "y": 217,
         "hash": "252087e796d46a77"
@@ -4953,21 +4953,21 @@
       },
       "catalog-unique-weapon-066": {
         "name": "ES9 «Песчаная буря»",
-        "group": "Оружие в мире",
+        "group": "Оружие в магазинах",
         "x": -2335,
         "y": -3401,
         "hash": "dcb6f254bbf470da"
       },
       "catalog-unique-weapon-067": {
         "name": "1922 «Серебро»",
-        "group": "Оружие в мире",
+        "group": "Оружие в магазинах",
         "x": -2349,
         "y": -3391,
         "hash": "25aee738398dee6e"
       },
       "catalog-unique-weapon-068": {
         "name": "DW-9 «Вспышка»",
-        "group": "Оружие в мире",
+        "group": "Оружие в магазинах",
         "x": -244,
         "y": 1846,
         "hash": "cf2ee150face3990"
