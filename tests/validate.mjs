@@ -178,6 +178,13 @@ assert.equal(linkedRobberySafes['robbery-safe-117'],'robbery-smash-n-grab-003');
 assert.equal(linkedRobberySafes['robbery-safe-170'],'robbery-bank-002');
 assert.equal(linkedRobberySafes['robbery-safe-172'],'robbery-bank-023');
 assert(robberyPoints.filter(f=>f.robberyKind==='bank').every(f=>f.robberySafes.length>0),'Each bank has its associated safes');
+for(const bank of robberyPoints.filter(f=>f.robberyKind==='bank')){
+ const anchor=bank.robberySafes.find(s=>s.id===bank.robberyBankAnchor)?.sourceMap;
+ assert(anchor&&bank.robberyBankMapOriginal,bank.id+': interior-safe anchor missing');
+ assert.equal(bank.catalogMap.x,anchor.x);assert.equal(bank.catalogMap.y,anchor.y);
+ assert.equal(bank.catalogMap.id,bank.robberyBankMapOriginal.id,'bank map ID changed');
+ assert(Math.hypot(anchor.x-bank.robberyBankMapOriginal.x,anchor.y-bank.robberyBankMapOriginal.y)<40,'bank anchor too far');
+}
 for(const [from,to] of Object.entries({"robbery-safe-from-liquor-store-008":"robbery-safe-053","robbery-safe-from-convenience-store-050":"robbery-safe-169","robbery-safe-051":"vr-watch","robbery-safe-045":"watch-ashore-navy","robbery-safe-102":"breakfast-watch","robbery-safe-305":"blackeagle"}))assert.equal(context.window.VICE_CATALOG.aliases[from],to);
 const hideoutSafeOwners=context.window.VICE_HIDEOUT_SAFE_OWNERS;
 assert.equal(hideoutSafeOwners['robbery-safe-016'],'gas');
