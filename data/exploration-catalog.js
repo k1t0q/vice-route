@@ -14,5 +14,21 @@ if(f.id==='exp-openmap-clothing-pickups-006'){
   g.finds.push(f);ids.set(f.id,f);continue;
  }
 }
-const old=ids.get(f.id);if(old&&old.secretParent==='secret-tags'&&/^thrax-tag-\d+$/.test(f.id)&&f.explorationCategory==='waink'){const previous=f.id;f.id='exp-waink-no-flusher-'+previous.split('-').pop();old.catalogGroup='Секреты и бонусы';old.catalogActive=true;if(f.photos?.length){old.photos=f.photos;old.photoStatus='ready'}g.finds.push(f);ids.set(f.id,f);continue}if(old)Object.assign(old,f);else{g.finds.push(f);ids.set(f.id,f)}}for(const [from,to] of Object.entries(d.aliases||{})){w.VICE_CATALOG.aliases[from]=to;w.VICE_CATALOG.duplicates[from]=to}const s=g.secrets.find(s=>s.id==="secret-scared-shit-coveralls");if(s)s.movedToAppearance=true;for(const group of ["Сканы WAiNK","Журналы, книги и комиксы","Коллекционные карточки","Уникальная одежда"])if(!w.VICE_CATALOG.groups.includes(group))w.VICE_CATALOG.groups.push(group);
+const old=ids.get(f.id);if(old&&old.secretParent==='secret-tags'&&/^thrax-tag-\d+$/.test(f.id)&&f.explorationCategory==='waink'){const previous=f.id;f.id='exp-waink-no-flusher-'+previous.split('-').pop();old.catalogGroup='Секреты и бонусы';old.catalogActive=true;if(f.photos?.length){old.photos=f.photos;old.photoStatus='ready'}g.finds.push(f);ids.set(f.id,f);continue}if(old)Object.assign(old,f);else{g.finds.push(f);ids.set(f.id,f)}}// One wardrobe item, available at two pickup locations.
+const surgical=ids.get('exp-openmap-clothing-pickups-009'), hospital=ids.get('exp-openmap-clothing-pickups-060');
+if(surgical&&hospital){
+ const locationIds=[surgical.id,hospital.id];
+ surgical.maskLocationIds=locationIds;hospital.maskLocationIds=locationIds;
+ surgical.name='Светло-голубая хирургическая маска';hospital.name=surgical.name;
+ surgical.nameEn='Surgical Mask (Light Blue)';hospital.nameEn='Surgeon Mask';
+ surgical.catalogNames=[...(surgical.catalogNames||[]),'Surgeon Mask','Хирургическая маска'];
+ hospital.catalogNames=[...(hospital.catalogNames||[]),'Surgical Mask (Light Blue)','Хирургическая маска'];
+ hospital.explorationHeroes=[...surgical.explorationHeroes];
+ hospital.catalogDuplicateOf=surgical.id;
+ d.sharedItems[hospital.id]=surgical.id;d.aliases[hospital.id]=surgical.id;
+ const hospitalPhoto={url:'https://vice-central.com/wp-content/uploads/2026/12/gta-vi-masques-pharmacie.jpg',source:'https://vice-central.com/gta-vi-masques-cagoule-ou-acheter/',caption:'Маска на тележке в аптеке больницы',alt:'Маска на тележке в аптеке больницы'};
+ hospital.photos=[hospitalPhoto,...(hospital.photos||[])];
+ surgical.photos=[...(surgical.photos||[]),hospitalPhoto];
+}
+for(const [from,to] of Object.entries(d.aliases||{})){w.VICE_CATALOG.aliases[from]=to;w.VICE_CATALOG.duplicates[from]=to}const s=g.secrets.find(s=>s.id==="secret-scared-shit-coveralls");if(s)s.movedToAppearance=true;for(const group of ["Сканы WAiNK","Журналы, книги и комиксы","Коллекционные карточки","Уникальная одежда"])if(!w.VICE_CATALOG.groups.includes(group))w.VICE_CATALOG.groups.push(group);
 })(window);
