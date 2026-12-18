@@ -8,11 +8,11 @@ const context=vm.createContext({window:{},matchMedia:()=>({matches:false})});
 for(const script of scripts){if(script.includes('window.VRBootCoverUrl=')&&script.includes('document.head.append(preload)'))continue;vm.runInContext(script,context);if(context.window.GuideCore)break;}
 const G=context.window.GUIDE,C=context.window.GuideCore;
 const brandNav=html.match(/<nav id="main-nav"[\s\S]*?<\/nav>/)[0];
-assert.equal((brandNav.match(/class="nav-icon vr-nav-brand-icon"/g)||[]).length,7);
-for(const view of ['home','atlas','missions','tattoos','secrets','achievements','news'])assert(brandNav.includes('data-view="'+view+'"><svg class="nav-icon vr-nav-brand-icon" viewBox="0 0 24 24"'));
+assert.equal((brandNav.match(/class="nav-icon vr-nav-brand-icon"/g)||[]).length,8);
+for(const view of ['home','atlas','missions','collections','tattoos','secrets','achievements','news'])assert(brandNav.includes('data-view="'+view+'"><svg class="nav-icon vr-nav-brand-icon" viewBox="0 0 24 24"'));
 assert(html.includes('id="vr-brand-navigation-icons"'));
 assert(html.includes('M3.9 18.4 17.1 5.2'));
-console.log('Passed: seven custom navigation SVGs and pawn price tag.');
+console.log('Passed: eight custom navigation SVGs and pawn price tag.');
 // Legacy map images are now loaded on demand in the browser; load fixtures here.
 for(const [prefix,count] of [['modalMapTiles',6],['mapThumbTiles',2]])for(let i=1;i<=count;i++)vm.runInContext(readFileSync(new URL('../data/'+prefix+'-'+i+'.js',import.meta.url),'utf8'),context);
 const owners=['finds','gangs','missions','secretIndex'].flatMap(k=>G[k]);
@@ -280,7 +280,7 @@ for(const [id,p] of Object.entries(placesContext.window.VICE_PLACE_MEDIA)){
 console.log('Passed: 10 additional local gameplay photographs with source captions.');
 
 const catalog=context.window.VICE_CATALOG;
-assert.equal(catalog.groups.length,12);for(const group of ['Мотоциклы и велосипеды','Воздушный транспорт','Водный транспорт','Секреты и бонусы','Ограбления'])assert(catalog.groups.includes(group),group);
+assert.equal(catalog.groups.length,16);for(const group of ['Сканы WAiNK','Журналы, книги и комиксы','Коллекционные карточки','Уникальная одежда','Мотоциклы и велосипеды','Воздушный транспорт','Водный транспорт','Секреты и бонусы','Ограбления'])assert(catalog.groups.includes(group),group);
 assert.equal(new Set(catalog.rows.map(r=>r.id)).size,catalog.rows.length,'duplicate collection IDs');
 assert(catalog.rows.length>=500,'expanded collection missing');
 assert(catalog.rows.every(r=>catalog.groups.includes(r.catalogGroup)),'unrequested category returned');
