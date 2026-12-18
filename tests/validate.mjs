@@ -175,6 +175,19 @@ for(const [from,to] of Object.entries(linkedRobberySafes)){
  const save=C.cleanState({items:{[from]:'done'},missions:{}},G);C.syncCatalogMarks(save);assert.equal(save.items[to],'done');
 }
 assert.equal(linkedRobberySafes['robbery-safe-117'],'robbery-smash-n-grab-003');
+const hideoutSafeOwners=context.window.VICE_HIDEOUT_SAFE_OWNERS;
+assert.equal(hideoutSafeOwners['robbery-safe-016'],'gas');
+assert.equal(Object.keys(hideoutSafeOwners).length,4);
+for(const [id,owner] of Object.entries(hideoutSafeOwners)){
+ const f=G.finds.find(f=>f.id===id),g=G.gangs.find(g=>g.id===owner),slot=g.loot.findIndex(x=>/сейф/i.test(x));
+ assert(f&&!f.catalogActive&&f.hideoutSafeOwner===owner&&slot>=0);
+ const key='loot:'+owner+':'+slot;assert.equal(context.window.VICE_HIDEOUT_LINKS[key],id);
+ assert(!robberyPoints.some(f=>f.id===id));
+ assert((f.photos||[]).every(p=>g.photos.some(q=>q.url===p.url)));
+ const save=C.cleanState({items:{[id]:'done'},missions:{}},G);assert.equal(save.items[id],'done');
+ const prior=C.cleanState({items:{},missions:{[key]:true}},G);assert.equal(prior.missions[key],true);
+}
+
 assert(robberyDataById('smash-n-grab-003').robberySafes.some(s=>s.codes.includes('1237')));
 assert(!robberyDataById('safe-117'));
 assert(robberyDataById('safe-135'),'unrelated nearby studio safe remains separate');
