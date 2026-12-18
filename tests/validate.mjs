@@ -280,7 +280,7 @@ for(const [id,p] of Object.entries(placesContext.window.VICE_PLACE_MEDIA)){
 console.log('Passed: 10 additional local gameplay photographs with source captions.');
 
 const catalog=context.window.VICE_CATALOG;
-assert.equal(catalog.groups.length,13);for(const group of ['Мотоциклы','Воздушный транспорт','Водный транспорт','Велосипеды','Секреты и бонусы','Ограбления'])assert(catalog.groups.includes(group),group);
+assert.equal(catalog.groups.length,12);for(const group of ['Мотоциклы и велосипеды','Воздушный транспорт','Водный транспорт','Секреты и бонусы','Ограбления'])assert(catalog.groups.includes(group),group);
 assert.equal(new Set(catalog.rows.map(r=>r.id)).size,catalog.rows.length,'duplicate collection IDs');
 assert(catalog.rows.length>=500,'expanded collection missing');
 assert(catalog.rows.every(r=>catalog.groups.includes(r.catalogGroup)),'unrequested category returned');
