@@ -2165,8 +2165,36 @@ function vrRestoreAtlasOrigin(origin){
 }
 function closeAtlasSearch(){atlasSearchEngaged=false;atlasSearchIndex=-1;$('#atlas-search-results').hidden=true;$('#search').setAttribute('aria-expanded','false');$('#search').removeAttribute('aria-activedescendant')}
 function startAtlasSearch(){if(view!=='atlas')return;atlasSearchReturn=null;atlasSearchEngaged=true;const card=$('.atlas-card-host');if(atlasSelection||(card&&!card.hidden&&card.open))atlasDismissCard();else atlasSearchResults()}
-function atlasSearchResults(){const host=$('#atlas-search-results'),input=$('#search'),show=view==='atlas'&&atlasSearchEngaged&&!!query.trim();host.hidden=!show;input.setAttribute('aria-expanded',String(show));input.removeAttribute('aria-activedescendant');atlasSearchIndex=-1;if(!show){host.innerHTML='';return}const q=C.normalize(query.trim());const rows=[...catalogRows().map(o=>({o,kind:'find',cat:o.catalogGroup})),...G.gangs.concat(G.hideoutExtras||[]).map(o=>({o,kind:'gang',cat:'Притоны'})),...(G.secretIndex||[]).map(o=>({o,kind:'secret',cat:'Пасхалки'}))].filter(({o,kind})=>!atlasMarkDone(o,kind)&&C.normalize([o.name,o.nameRu,o.nameEn,o.title,o.catalogOriginal,o.id,...(o.nameAliases||[])].filter(Boolean).join(' ')).includes(q)).sort((a,b)=>Number(!C.normalize(a.o.nameRu||a.o.name||a.o.title).startsWith(q))-Number(!C.normalize(b.o.nameRu||b.o.name||b.o.title).startsWith(q)));host.innerHTML=`<div class="atlas-search-heading ${rows.length?'':'is-empty'}"><span role="status">${rows.length?'Непроверенных мест: '+rows.length:'Непроверенных мест не найдено'}${rows.length>30?' · уточни запрос':''}</span>${rows.length?'<button type="button" class="vr-search-dismiss" data-atlas-search-dismiss aria-label="Закрыть поиск">Закрыть</button>':''}</div><div role="listbox">${rows.slice(0,30).map(({o,kind,cat},i)=>`<button id="atlas-search-option-${i}" role="option" aria-selected="false" data-atlas-search="${kind}:${esc(o.id)}" class="${atlasMarkDone(o,kind)?'vr-search-done':''}"><strong>${atlasMarkDone(o,kind)?'✓ ':''}${esc(o.nameRu||o.name||o.title)}</strong><small>${o.nameEn?esc(o.nameEn)+' / ':''}${esc(o.region||'Леонида')} · ${esc(cat)}</small></button>`).join('')}</div>`}
-function chooseAtlasSearch(key){atlasSearchReturn={query,scroll:$('#atlas-search-results').scrollTop};closeAtlasSearch();$('#search').blur();atlasOpen(key,true,true)}
+function vrSearchText(value){return C.normalize(String(value??'')).replace(/[^\p{L}\p{N}]+/gu,' ').trim()}
+function vrSearchMatches(fields,value){const q=vrSearchText(value);if(!q)return true;const hay=vrSearchText(JSON.stringify(fields));return q.split(' ').every(word=>hay.includes(word))}
+function vrSearchParent(id){return id?G.secrets.find(s=>s.id===id):null}
+function atlasSearchResults(){
+ const host=$('#atlas-search-results'),input=$('#search'),show=view==='atlas'&&atlasSearchEngaged&&!!query.trim();host.hidden=!show;input.setAttribute('aria-expanded',String(show));input.removeAttribute('aria-activedescendant');atlasSearchIndex=-1;if(!show){host.innerHTML='';return}
+ const q=vrSearchText(query);
+ const rows=[
+  ...catalogRows().map(o=>({o,kind:'find',cat:o.catalogGroup,parent:vrSearchParent(o.secretParent)})),
+  ...G.gangs.concat(G.hideoutExtras||[]).map(o=>({o,kind:'gang',cat:'Притоны'})),
+  ...statMap.map(o=>({o,kind:'stat',cat:statCategory(o),parent:vrSearchParent(o.secretId)})),
+  ...(G.secretIndex||[]).map(o=>({o,kind:'secret',cat:'Пасхалки',parent:vrSearchParent(communityMoved[o.id])})),
+  ...G.secrets.map(o=>({o,kind:'secret-chain',cat:statSecretIds.has(o.id)?'Характеристики':'Секреты и бонусы'}))
+ ].filter(({o,parent})=>vrSearchMatches([o.name,o.nameRu,o.nameEn,o.en,o.title,o.id,o.catalogOriginal,o.nameAliases,o.catalogNames,o.region,parent?.title],query));
+ const title=r=>r.o.nameRu||r.o.name||r.o.title||r.o.id;
+ const rank=r=>vrSearchText(title(r))===q?0:vrSearchText(title(r)).startsWith(q)?1:vrSearchText(title(r)).includes(q)?2:3;
+ rows.sort((a,b)=>rank(a)-rank(b)||Number(b.kind==='secret-chain')-Number(a.kind==='secret-chain'));
+ const done=r=>r.kind==='secret-chain'?!!state.missions[r.o.id]:atlasMarkDone(r.o,r.kind);
+ host.innerHTML='<div class="atlas-search-heading '+(rows.length?'':'is-empty')+'"><span role="status">'+(rows.length?'Результатов: '+rows.length:'Ничего не найдено')+(rows.length>30?' · уточни запрос':'')+'</span>'+(rows.length?'<button type="button" class="vr-search-dismiss" data-atlas-search-dismiss aria-label="Закрыть поиск">Закрыть</button>':'')+'</div><div role="listbox">'+rows.slice(0,30).map((r,i)=>'<button id="atlas-search-option-'+i+'" role="option" aria-selected="false" data-atlas-search="'+esc(r.kind+':'+r.o.id)+'" class="'+(done(r)?'vr-search-done':'')+'"><strong>'+(done(r)?'✓ ':'')+esc(title(r))+'</strong><small>'+esc(r.o.region||'Леонида')+' · '+esc(r.cat)+'</small></button>').join('')+'</div>';
+}
+function chooseAtlasSearch(key){
+ atlasSearchReturn={query,scroll:$('#atlas-search-results').scrollTop};closeAtlasSearch();$('#search').blur();
+ const [kind,id]=key.split(':');
+ if(kind==='secret-chain'){
+  const s=vrSearchParent(id);if(!s)return;
+  const point=statMainBySecret.get(id),target=point?'stat:'+point.id:vrSecretStartTarget(s);
+  if(target){atlasOpen(target,true,true);return}
+  vrGoSecretCard(id);return;
+ }
+ atlasOpen(key,true,true);
+}
 function dismissAtlasSearchPanel(){atlasSearchReturn=null;closeAtlasSearch();document.body.classList.remove('vr-atlas-search-open');$('#search').blur();query='';$('#search').value='';document.querySelector('[data-vr-mobile-search]')?.setAttribute('aria-pressed','false');render()}
 function renderCatalog(){const rows=atlasRows().filter(r=>r.cat!=='Тату-салоны'),all=catalogRows().filter(f=>f.catalogGroup!=='Тату-салоны'),found=all.filter(f=>state.items[f.id]==='done').length;return `<div class="catalog-overview"><strong>${found} / ${all.length} мест отмечено</strong><p>Машины, особое оружие, часы и транспорт из SCOOP. У обычных машин стоянки могут меняться между посещениями.</p><button class="open" data-view="atlas">Открыть карту</button></div><div class="find-grid">${rows.map(r=>findCard(r.o)).join('')||empty()}</div>`}
 function renderCatalogProgress(){return `<div class="catalog-overview"><h3>Твоя коллекция</h3>${window.VICE_CATALOG.groups.filter(g=>g!=='Притоны').map(group=>{const rows=catalogRows().filter(f=>f.catalogGroup===group),done=rows.filter(f=>state.items[f.id]==='done').length;return `<p><strong>${esc(group)}</strong> · ${done} / ${rows.length}</p><progress value="${done}" max="${rows.length||1}"></progress>`}).join('')}</div><h3>Уже найдено</h3><div class="find-grid">${catalogRows().filter(f=>state.items[f.id]==='done').map(findCard).join('')||'<p class="muted">Отмечай находки в карточках на карте.</p>'}</div>`}
