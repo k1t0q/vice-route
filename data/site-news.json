@@ -5,6 +5,38 @@
     {
       "kind": "map",
       "title": "Изменения карты",
+      "summary": "Уточнено: 22",
+      "points": [
+        "robbery-bank-001",
+        "robbery-bank-002",
+        "robbery-bank-006",
+        "robbery-bank-007",
+        "robbery-bank-008",
+        "robbery-bank-009",
+        "robbery-bank-010",
+        "robbery-bank-011",
+        "robbery-bank-012",
+        "robbery-bank-013",
+        "robbery-bank-014",
+        "robbery-bank-015",
+        "robbery-bank-016",
+        "robbery-bank-017",
+        "robbery-bank-018",
+        "robbery-bank-019",
+        "robbery-bank-020",
+        "robbery-bank-021",
+        "robbery-bank-022",
+        "robbery-bank-023",
+        "robbery-bank-024",
+        "robbery-bank-025"
+      ],
+      "view": "atlas",
+      "date": "2026-12-18",
+      "id": "auto-0878f08ca2443376"
+    },
+    {
+      "kind": "map",
+      "title": "Изменения карты",
       "summary": "Уточнено: 4 · Снято с карты: 9",
       "points": [
         "vr-watch",
@@ -5046,156 +5078,156 @@
       "robbery-bank-001": {
         "name": "Fleeca - Washington Beach",
         "group": "Ограбления",
-        "x": 1510.4,
-        "y": 1814.4,
-        "hash": "829df357c15089f6"
+        "x": 1506,
+        "y": 1834,
+        "hash": "f6b93ddcf7fdf55b"
       },
       "robbery-bank-002": {
         "name": "Fleeca - Ocean Beach",
         "group": "Ограбления",
-        "x": 1696,
-        "y": 51.2,
-        "hash": "7efe04bf73cd0c43"
+        "x": 1710,
+        "y": 55,
+        "hash": "8014d907298340e0"
       },
       "robbery-bank-006": {
         "name": "Fleeca - Key Lento",
         "group": "Ограбления",
-        "x": -2684.8,
-        "y": -6153.6,
-        "hash": "c248f557f57594e6"
+        "x": -2707.2,
+        "y": -6144,
+        "hash": "381c29fc6220afed"
       },
       "robbery-bank-007": {
         "name": "Shorefront - Watson Bay",
         "group": "Ограбления",
-        "x": -5059.2,
-        "y": -3273.6,
-        "hash": "fd56173197023845"
+        "x": -5063,
+        "y": -3284,
+        "hash": "fadc213c69fad0e2"
       },
       "robbery-bank-008": {
         "name": "Gibson Brothers Bank",
         "group": "Ограбления",
-        "x": -6934.4,
-        "y": 272,
-        "hash": "2d62ec4bec2dbab3"
+        "x": -6940,
+        "y": 287,
+        "hash": "ad29f403fdaa0942"
       },
       "robbery-bank-009": {
         "name": "Lombank - Peacock Bay",
         "group": "Ограбления",
-        "x": -1312,
-        "y": -1801.6,
-        "hash": "f14f6914f629b522"
+        "x": -1329,
+        "y": -1788,
+        "hash": "c172c82717a85270"
       },
       "robbery-bank-010": {
         "name": "Fleeca - Peacock Bay",
         "group": "Ограбления",
-        "x": -1260.8,
-        "y": -1699.2,
-        "hash": "f72174399c55cd21"
+        "x": -1264,
+        "y": -1689,
+        "hash": "0d2f8b660f40f534"
       },
       "robbery-bank-011": {
         "name": "Shorefront - Downtown",
         "group": "Ограбления",
-        "x": -755.2,
-        "y": -227.2,
-        "hash": "ddea3080d3f79026"
+        "x": -774,
+        "y": -228,
+        "hash": "43620ca80578da1c"
       },
       "robbery-bank-012": {
         "name": "Shorefront - Rockridge",
         "group": "Ограбления",
-        "x": -1350.4,
-        "y": 803.2,
-        "hash": "f43d77e333f59239"
+        "x": -1354,
+        "y": 814,
+        "hash": "82aa46a0820e9db2"
       },
       "robbery-bank-013": {
         "name": "Lombank - Bayside",
         "group": "Ограбления",
-        "x": -345.6,
-        "y": 1616,
-        "hash": "c29e34fb59d4aaf7"
+        "x": -362,
+        "y": 1613,
+        "hash": "0d8726575b49ca9d"
       },
       "robbery-bank-014": {
         "name": "Lombank - Ocean Beach",
         "group": "Ограбления",
         "x": 1760,
-        "y": 1318.4,
-        "hash": "c4a3dcfd26c512be"
+        "y": 1296,
+        "hash": "3aafb89f09822215"
       },
       "robbery-bank-015": {
         "name": "Fleeca - Ocean Beach",
         "group": "Ограбления",
-        "x": 1808,
-        "y": 508.8,
-        "hash": "85c52f39a7fc7ed0"
+        "x": 1797,
+        "y": 521,
+        "hash": "7c4c4e786e21d060"
       },
       "robbery-bank-016": {
         "name": "Shorefront - Ocean Beach",
         "group": "Ограбления",
-        "x": 1625.6,
-        "y": 233.6,
-        "hash": "7bd1da5dc9f4c2a1"
+        "x": 1622,
+        "y": 244,
+        "hash": "9f20ead090da7b09"
       },
       "robbery-bank-017": {
         "name": "Druthers State Bank",
         "group": "Ограбления",
-        "x": -1388.8,
-        "y": 2806.4,
-        "hash": "674091219daec708"
+        "x": -1406,
+        "y": 2801,
+        "hash": "6584720a25d1362b"
       },
       "robbery-bank-018": {
         "name": "Shorefront - Ambrosia",
         "group": "Ограбления",
-        "x": -2758.4,
-        "y": 4377.6,
-        "hash": "ef52a95858e740dd"
+        "x": -2770,
+        "y": 4383,
+        "hash": "dcdf7ca34992fb51"
       },
       "robbery-bank-019": {
         "name": "Fleeca - VCIA",
         "group": "Ограбления",
-        "x": -1721.6,
-        "y": -489.6,
-        "hash": "7960617ff755e194"
+        "x": -1734,
+        "y": -498,
+        "hash": "e7f65c9b9452f269"
       },
       "robbery-bank-020": {
         "name": "Fleeca - Tequesta",
         "group": "Ограбления",
-        "x": -937.6,
-        "y": -1100.8,
-        "hash": "fee8f38652649417"
+        "x": -935,
+        "y": -1089,
+        "hash": "8915b2177de5367d"
       },
       "robbery-bank-021": {
         "name": "Lombank - Downtown",
         "group": "Ограбления",
-        "x": -579.2,
-        "y": -313.6,
-        "hash": "0a48f700c8c8ce79"
+        "x": -593,
+        "y": -291,
+        "hash": "675af74dfcaf8478"
       },
       "robbery-bank-022": {
         "name": "Fleeca - Downtown",
         "group": "Ограбления",
-        "x": -716.8,
-        "y": -176,
-        "hash": "a4f8dfed7b630326"
+        "x": -720,
+        "y": -154,
+        "hash": "81b4654926164e78"
       },
       "robbery-bank-023": {
         "name": "Lombank - Ocean Beach",
         "group": "Ограбления",
-        "x": 1660.8,
-        "y": 32,
-        "hash": "39b6dce7a2db6350"
+        "x": 1628,
+        "y": 33,
+        "hash": "da80c207048816b6"
       },
       "robbery-bank-024": {
         "name": "Lombank - Ocean Beach",
         "group": "Ограбления",
-        "x": 1417.6,
-        "y": 355.2,
-        "hash": "f9f103ca8fd15da6"
+        "x": 1401,
+        "y": 367,
+        "hash": "ae8486c2c4e8bfd1"
       },
       "robbery-bank-025": {
         "name": "Shorefront - Ocean Beach",
         "group": "Ограбления",
-        "x": 1776,
-        "y": 1145.6,
-        "hash": "fa9de7777ab3ff9f"
+        "x": 1777,
+        "y": 1166,
+        "hash": "62cbc6307d6857dd"
       },
       "robbery-payday-loan-001": {
         "name": "Quick Buck - Hamlet",
