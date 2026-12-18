@@ -5,6 +5,20 @@
     {
       "kind": "map",
       "title": "Изменения карты",
+      "summary": "Уточнено: 4 · Снято с карты: 9",
+      "points": [
+        "vr-watch",
+        "breakfast-watch",
+        "robbery-safe-053",
+        "robbery-safe-169"
+      ],
+      "view": "atlas",
+      "date": "2026-12-18",
+      "id": "auto-1ce678a27b20a4ce"
+    },
+    {
+      "kind": "map",
+      "title": "Изменения карты",
       "summary": "Снято с карты: 1",
       "points": [],
       "view": "atlas",
@@ -1002,7 +1016,7 @@
         "group": "Часы",
         "x": -1942.2,
         "y": -5440.6,
-        "hash": "ab3c23ac72271c57"
+        "hash": "293c0110d62404b2"
       },
       "elite": {
         "name": "Crowex Octane «Элита» (Золотистый и черный)",
@@ -1184,7 +1198,7 @@
         "group": "Часы",
         "x": -652,
         "y": 653,
-        "hash": "24da922d27c3912c"
+        "hash": "f75494cfe993998a"
       },
       "ratface-watch": {
         "name": "Crowex Submerge «Крысоморд» (Сталь и черный)",
@@ -5498,13 +5512,6 @@
         "y": -5388.8,
         "hash": "d9a58e0e6f949d60"
       },
-      "robbery-safe-045": {
-        "name": "Сейф - затонувший корабль у Belpoint",
-        "group": "Ограбления",
-        "x": -8361.6,
-        "y": -310.4,
-        "hash": "d3efded038de387b"
-      },
       "robbery-safe-046": {
         "name": "Сейф - каноэ и каяки",
         "group": "Ограбления",
@@ -5532,13 +5539,6 @@
         "x": -980,
         "y": 1381,
         "hash": "55a510471252b69e"
-      },
-      "robbery-safe-051": {
-        "name": "Сейф - дом VR-геймера",
-        "group": "Ограбления",
-        "x": -1934,
-        "y": -5440,
-        "hash": "90b894ae683a0ded"
       },
       "robbery-safe-052": {
         "name": "Сейф - Wash House",
@@ -5812,13 +5812,6 @@
         "x": -2379,
         "y": -5869,
         "hash": "9aad33866b50e6ac"
-      },
-      "robbery-safe-102": {
-        "name": "Сейф - Haunted House",
-        "group": "Ограбления",
-        "x": -651,
-        "y": 672,
-        "hash": "5f9845872819de9e"
       },
       "robbery-safe-103": {
         "name": "Сейф: Lummox County",
@@ -6744,13 +6737,6 @@
         "y": 2405.7,
         "hash": "07b22fec1fe19c01"
       },
-      "robbery-safe-170": {
-        "name": "Сейф: Ocean Beach #3",
-        "group": "Ограбления",
-        "x": 1710,
-        "y": 55,
-        "hash": "169f885f79681e09"
-      },
       "robbery-safe-312": {
         "name": "Сейф (комната охраны)",
         "group": "Ограбления",
@@ -6793,33 +6779,12 @@
         "y": -1688,
         "hash": "7e5d770e2226511f"
       },
-      "robbery-safe-172": {
-        "name": "Сейф: Ocean Beach #4",
-        "group": "Ограбления",
-        "x": 1628,
-        "y": 33,
-        "hash": "bcc721d6e4b682ac"
-      },
-      "robbery-safe-040": {
-        "name": "Сейф - Exotic Animal Front",
-        "group": "Ограбления",
-        "x": -2460.8,
-        "y": -5987.2,
-        "hash": "6f0c56490cde62e0"
-      },
-      "robbery-safe-061": {
-        "name": "Прикрытие с экзотическими животными: тайная заначка",
-        "group": "Ограбления",
-        "x": -2461,
-        "y": -5982,
-        "hash": "90efe878a1b3b85e"
-      },
       "robbery-safe-053": {
-        "name": "Сейф - Stormy",
+        "name": "Сейф: Uncle Jack’s Liquor — Bayside",
         "group": "Ограбления",
         "x": -400,
         "y": 1263,
-        "hash": "c218e950df31d42b"
+        "hash": "c53ac5a0794f9996"
       },
       "robbery-safe-140": {
         "name": "Сейф (Decor Plaza)",
@@ -6941,11 +6906,11 @@
         "hash": "1bd456a43cfc2a4d"
       },
       "robbery-safe-169": {
-        "name": "Сейф: Ocean Beach #2",
+        "name": "Сейф: 247 — Ocean Beach",
         "group": "Ограбления",
         "x": 1792,
         "y": 314,
-        "hash": "5b0721ca2ed950c0"
+        "hash": "891e671c6f2497ba"
       },
       "robbery-safe-167": {
         "name": "Сейф: Ocean Beach",
@@ -7031,13 +6996,6 @@
         "y": 3865.6,
         "hash": "aff8ed62ce7a3ed0"
       },
-      "robbery-safe-from-liquor-store-008": {
-        "name": "Сейф: Uncle Jack’s Liquor - Bayside",
-        "group": "Ограбления",
-        "x": -390.4,
-        "y": 1257.6,
-        "hash": "7c5ff82b6c775cb6"
-      },
       "robbery-safe-042": {
         "name": "Сейф - Ocean Beach Liquor Store",
         "group": "Ограбления",
@@ -7107,13 +7065,6 @@
         "x": -1100.8,
         "y": -889.6,
         "hash": "bba77c5dcbad3695"
-      },
-      "robbery-safe-from-convenience-store-050": {
-        "name": "Сейф: 247 - Ocean Beach",
-        "group": "Ограбления",
-        "x": 1817.6,
-        "y": 313.6,
-        "hash": "3feac841bcae0097"
       },
       "robbery-safe-099": {
         "name": "Сейф: Депозитная ячейка (прилавок Tucker)",
