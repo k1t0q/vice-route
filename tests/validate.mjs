@@ -146,7 +146,10 @@ vm.runInContext("query='';atlasSalonSelection={};category=[]",atlasScope);
 console.log('Passed: 34 watch variants, local model photos, shared progress, brand filters and bilingual search.');
 
 
-const robberyPoints=G.finds.filter(f=>f.robberyKind&&f.catalogActive),robberyKinds={bank:22,jewelry:20,pawn:15,payday:7};
+const robberyPoints=G.finds.filter(f=>f.robberyKind&&f.catalogActive),robberyKinds={bank:22,jewelry:35,payday:7};
+assert(!('pawn' in context.window.VICE_ROBBERY_TYPES),'pawn shops merged into jewelry filter');
+assert(!G.finds.some(f=>f.robberyKind==='pawn'),'no separate pawn-shop records');
+for(const id of ["robbery-smash-n-grab-002","robbery-smash-n-grab-004","robbery-smash-n-grab-005","robbery-smash-n-grab-006","robbery-smash-n-grab-009","robbery-smash-n-grab-014","robbery-smash-n-grab-017","robbery-smash-n-grab-018","robbery-smash-n-grab-019","robbery-smash-n-grab-020","robbery-smash-n-grab-021","robbery-smash-n-grab-027","robbery-smash-n-grab-033","robbery-smash-n-grab-034","robbery-smash-n-grab-035"]) assert(robberyPoints.some(f=>f.id===id&&f.robberyKind==='jewelry'&&f.robberyType==='Ювелирные'),'merged legacy pawn location '+id);
 assert(!('store' in context.window.VICE_ROBBERY_TYPES),'removed store filter');
 assert(!G.finds.some(f=>f.robberyKind==='store'||/^robbery-(?:convenience|liquor)-store-\d+$/.test(f.id)),'removed store records');
 assert.equal(G.retiredFindIds.length,87);
