@@ -167,7 +167,7 @@ console.log('Passed: robbery catalogue, coordinates, type filters, story codes, 
 
 const robberyDataById=id=>robberyPoints.find(f=>f.sourceId===id);
 const linkedRobberySafes=context.window.VICE_ROBBERY_SAFE_LINKS;
-assert.equal(Object.keys(linkedRobberySafes).length,47);
+assert.equal(Object.keys(linkedRobberySafes).length,49);
 for(const [from,to] of Object.entries(linkedRobberySafes)){
  const old=G.finds.find(f=>f.id===from),parent=G.finds.find(f=>f.id===to);
  assert(old&&!old.catalogActive&&parent?.catalogActive&&parent.robberyKind!=='safe');
@@ -175,9 +175,13 @@ for(const [from,to] of Object.entries(linkedRobberySafes)){
  const save=C.cleanState({items:{[from]:'done'},missions:{}},G);C.syncCatalogMarks(save);assert.equal(save.items[to],'done');
 }
 assert.equal(linkedRobberySafes['robbery-safe-117'],'robbery-smash-n-grab-003');
+assert.equal(linkedRobberySafes['robbery-safe-170'],'robbery-bank-002');
+assert.equal(linkedRobberySafes['robbery-safe-172'],'robbery-bank-023');
+assert(robberyPoints.filter(f=>f.robberyKind==='bank').every(f=>f.robberySafes.length>0),'Each bank has its associated safes');
+for(const [from,to] of Object.entries({"robbery-safe-from-liquor-store-008":"robbery-safe-053","robbery-safe-from-convenience-store-050":"robbery-safe-169","robbery-safe-051":"vr-watch","robbery-safe-045":"watch-ashore-navy","robbery-safe-102":"breakfast-watch","robbery-safe-305":"blackeagle"}))assert.equal(context.window.VICE_CATALOG.aliases[from],to);
 const hideoutSafeOwners=context.window.VICE_HIDEOUT_SAFE_OWNERS;
 assert.equal(hideoutSafeOwners['robbery-safe-016'],'gas');
-assert.equal(Object.keys(hideoutSafeOwners).length,4);
+assert.equal(Object.keys(hideoutSafeOwners).length,5);
 for(const [id,owner] of Object.entries(hideoutSafeOwners)){
  const f=G.finds.find(f=>f.id===id),g=G.gangs.find(g=>g.id===owner),slot=g.loot.findIndex(x=>/сейф/i.test(x));
  assert(f&&!f.catalogActive&&f.hideoutSafeOwner===owner&&slot>=0);
@@ -188,6 +192,13 @@ for(const [id,owner] of Object.entries(hideoutSafeOwners)){
  const prior=C.cleanState({items:{},missions:{[key]:true}},G);assert.equal(prior.missions[key],true);
 }
 
+const animalGang=G.gangs.find(g=>g.id==='animals'),animalStash=G.finds.find(f=>f.id==='robbery-safe-061');
+assert(!animalStash.catalogActive&&animalGang.loot.length===2);
+assert.equal(context.window.VICE_HIDEOUT_LINKS['loot:animals:0'],'robbery-safe-040');
+assert.equal(context.window.VICE_HIDEOUT_LINKS['loot:animals:1'],'robbery-safe-061');
+assert(animalStash.photos.every(p=>animalGang.photos.some(q=>q.url===p.url)));
+const animalState=C.cleanState({items:{'robbery-safe-061':'done'},missions:{}},G);C.syncCatalogMarks(animalState);
+assert.equal(animalState.items['robbery-safe-061'],'done');assert.notEqual(animalState.items['robbery-safe-040'],'done');
 assert(robberyDataById('smash-n-grab-003').robberySafes.some(s=>s.codes.includes('1237')));
 assert(!robberyDataById('safe-117'));
 assert(robberyDataById('safe-135'),'unrelated nearby studio safe remains separate');
@@ -205,6 +216,8 @@ const fastCashCard=robberyRender(robberyDataById('smash-n-grab-014'));
 assert(fastCashCard.includes('3476')&&!/Добыча|Два сейфа|vr-robbery-loot|Сейф 1|Сейф 2|>Кодовый<|>Без кода</.test(fastCashCard));
 const uncodedBusiness=robberyPoints.find(f=>f.robberyKind!=='safe'&&!f.robberyJob&&!f.robberyStoryCode&&!f.robberyFixedCode&&!f.robberyReportedCodes?.length&&!f.robberySafes.some(s=>s.codes.length));
 assert(uncodedBusiness&&!/vr-robbery-loot|Код сейфа|Сообщавшийся код|Код ищи на месте|Код не нужен/.test(robberyRender(uncodedBusiness)));
+assert(robberyRender(robberyDataById('bank-002')).includes('4519')&&robberyRender(robberyDataById('bank-023')).includes('6749'),'bank safe codes must appear in card');
+for(const id of ['safe-150','safe-236','safe-278'])assert(robberyDataById(id),'do not merge unresolved neighbouring safe '+id);
 const noCodeCard=robberyRender(robberyDataById('safe-103'));
 assert(!/Сейфы<\/h4>|Без кода|Код не нужен|Код на месте|Код сейфа/.test(noCodeCard));
 const codedCard=robberyRender(robberyDataById('safe-140'));
