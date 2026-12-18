@@ -5,6 +5,15 @@
     {
       "kind": "map",
       "title": "Изменения карты",
+      "summary": "Снято с карты: 1",
+      "points": [],
+      "view": "atlas",
+      "date": "2026-12-18",
+      "id": "auto-de2c021912fad947"
+    },
+    {
+      "kind": "map",
+      "title": "Изменения карты",
       "summary": "Снято с карты: 4",
       "points": [],
       "view": "atlas",
@@ -6622,13 +6631,6 @@
         "x": -4746,
         "y": 2469,
         "hash": "fbaa4251a5bc583b"
-      },
-      "robbery-safe-305": {
-        "name": "Сейф: Leonard County #2",
-        "group": "Ограбления",
-        "x": -2610,
-        "y": 1391,
-        "hash": "7428d09ce45f657e"
       },
       "robbery-safe-306": {
         "name": "Сейф: Leonard County #3",
