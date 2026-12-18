@@ -5,6 +5,18 @@
     {
       "kind": "map",
       "title": "Изменения карты",
+      "summary": "Уточнено: 2",
+      "points": [
+        "exp-openmap-clothing-pickups-009",
+        "exp-openmap-clothing-pickups-060"
+      ],
+      "view": "atlas",
+      "date": "2026-12-18",
+      "id": "auto-4fad1eadd025e62b"
+    },
+    {
+      "kind": "map",
+      "title": "Изменения карты",
       "summary": "Уточнено: 1 · Снято с карты: 1",
       "points": [
         "secret-half-respirator-point"
@@ -12467,11 +12479,11 @@
         "hash": "55d68c23fcb852fe"
       },
       "exp-openmap-clothing-pickups-009": {
-        "name": "Голубая хирургическая маска",
+        "name": "Светло-голубая хирургическая маска",
         "group": "Уникальная одежда",
         "x": -6671,
         "y": 606,
-        "hash": "0204e0306fd178d6"
+        "hash": "4b1980008766df2b"
       },
       "exp-openmap-clothing-pickups-013": {
         "name": "Кепка Dino Golf",
@@ -12586,11 +12598,11 @@
         "hash": "7f3827e827a8fb80"
       },
       "exp-openmap-clothing-pickups-060": {
-        "name": "Хирургическая маска",
+        "name": "Светло-голубая хирургическая маска",
         "group": "Уникальная одежда",
         "x": -1070,
         "y": 961,
-        "hash": "049815527b34a24a"
+        "hash": "4c8008d6e7b8742d"
       },
       "exp-openmap-clothing-pickups-067": {
         "name": "Жёлтые очки (яхта)",
