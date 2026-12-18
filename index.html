@@ -1748,7 +1748,10 @@ function robberyBusinessSafeHtml(f){
   if(x.codes.length)codes.push({label:x.codes.length===1?'Сообщавшийся код':'Сообщавшиеся коды',value:x.codes.join(' / ')});
  }
  codes.push(...loose.map(x=>({label:x.label==='Варианты кода'?'Сообщавшиеся коды':x.label,value:x.value})));
- return vrAccessCodes([...new Map(codes.map(x=>[x.label+'|'+x.value,x])).values()]);
+ const names=(f.robberySafes||[]).map(x=>x.name).filter(Boolean);
+ const count=items.length||names.length;
+ const list=count?'<div class="vr-robbery-safes"><strong>Сейфы · '+count+'</strong>'+Array.from({length:count},(_,i)=>'<div class="small muted">'+esc(names[i]||'Сейф '+(i+1))+'</div>').join('')+'</div>':'';
+ return list+vrAccessCodes([...new Map(codes.map(x=>[x.label+'|'+x.value,x])).values()]);
 }
 function robberyMapCard(f){
  const done=state.items[f.id]==='done',business=f.robberyKind!=='safe',codeRows=[],hints=[];
