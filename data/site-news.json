@@ -1374,7 +1374,7 @@
       },
       "kd-bike": {
         "name": "KD’s SFB 1000",
-        "group": "Мотоциклы",
+        "group": "Мотоциклы и велосипеды",
         "x": -1120,
         "y": 1208,
         "hash": "7ed6a386b39b06a8"
@@ -1458,7 +1458,7 @@
       },
       "standout-lccmonarchavarus-5": {
         "name": "LCC Monarch Avarus",
-        "group": "Мотоциклы",
+        "group": "Мотоциклы и велосипеды",
         "x": -2024,
         "y": 3931,
         "hash": "6111e6a64ba3e1e8"
@@ -1493,7 +1493,7 @@
       },
       "standout-westernsearingzombiebobber-11": {
         "name": "Western Searing Zombie Bobber",
-        "group": "Мотоциклы",
+        "group": "Мотоциклы и велосипеды",
         "x": -1175,
         "y": 3741.4,
         "hash": "a4201de4c044416e"
@@ -1556,7 +1556,7 @@
       },
       "standout-westernmagmacliffhanger-21": {
         "name": "Western Magma Cliffhanger",
-        "group": "Мотоциклы",
+        "group": "Мотоциклы и велосипеды",
         "x": -5002.5,
         "y": -2923.6,
         "hash": "762f3c5831678125"
@@ -1612,7 +1612,7 @@
       },
       "standout-nagasakirudolphtao-29": {
         "name": "Nagasaki Rudolph Tao",
-        "group": "Мотоциклы",
+        "group": "Мотоциклы и велосипеды",
         "x": -2756,
         "y": -6151.8,
         "hash": "8d73dbd4990fb754"
@@ -1731,14 +1731,14 @@
       },
       "standout-delperromidsummererode-51": {
         "name": "Del Perro Midsummer Erode",
-        "group": "Велосипеды",
+        "group": "Мотоциклы и велосипеды",
         "x": -4127.2,
         "y": 8146.1,
         "hash": "13e9c9461b69eb49"
       },
       "standout-delperroscorcher-52": {
         "name": "Del Perro Candyman Scorcher",
-        "group": "Велосипеды",
+        "group": "Мотоциклы и велосипеды",
         "x": -6537,
         "y": 3595,
         "hash": "bb66f9c7770fc2be"
@@ -1752,7 +1752,7 @@
       },
       "standout-maibatsumywaysmanchez-54": {
         "name": "Maibatsu MyWays Manchez",
-        "group": "Мотоциклы",
+        "group": "Мотоциклы и велосипеды",
         "x": -4449.4,
         "y": 7422.8,
         "hash": "77c7cd45b9097acd"
@@ -1801,7 +1801,7 @@
       },
       "standout-walterghostcruiser-64": {
         "name": "Walter Ghost Cruiser",
-        "group": "Велосипеды",
+        "group": "Мотоциклы и велосипеды",
         "x": -6299,
         "y": 3108.2,
         "hash": "86f6e219c1576bb5"
@@ -1864,7 +1864,7 @@
       },
       "standout-lccmidnightsunavarus-75": {
         "name": "LCC Midnight Sun Avarus",
-        "group": "Мотоциклы",
+        "group": "Мотоциклы и велосипеды",
         "x": -2815.5,
         "y": -3333.3,
         "hash": "8f01e8237269b155"
@@ -1878,7 +1878,7 @@
       },
       "standout-maibatsutropicalmanchez-78": {
         "name": "Maibatsu Tropical Manchez",
-        "group": "Мотоциклы",
+        "group": "Мотоциклы и велосипеды",
         "x": -1696,
         "y": -1832,
         "hash": "8f257bf6a135cbf3"
@@ -1927,7 +1927,7 @@
       },
       "standout-tuffimmortalbmx-87": {
         "name": "Tuff Immortal BMX",
-        "group": "Велосипеды",
+        "group": "Мотоциклы и велосипеды",
         "x": -2589,
         "y": -3118.1,
         "hash": "e9a66a073ad03837"
@@ -2438,7 +2438,7 @@
       },
       "catalog-standout-vehicle-031": {
         "name": "Nagasaki Hung Carbon RS",
-        "group": "Мотоциклы",
+        "group": "Мотоциклы и велосипеды",
         "x": -1858,
         "y": 3788,
         "hash": "050d34a1290d339c"
@@ -2501,7 +2501,7 @@
       },
       "catalog-standout-vehicle-094": {
         "name": "Maibatsu Pharaoh Sanchez",
-        "group": "Мотоциклы",
+        "group": "Мотоциклы и велосипеды",
         "x": -7626,
         "y": 3025,
         "hash": "ddaba2d1e44138f0"
@@ -2522,7 +2522,7 @@
       },
       "catalog-standout-vehicle-100": {
         "name": "Western Peacock Sovereign",
-        "group": "Мотоциклы",
+        "group": "Мотоциклы и велосипеды",
         "x": -6233.3,
         "y": -794.2,
         "hash": "17d6713c4ff1d2e0"
@@ -2578,7 +2578,7 @@
       },
       "catalog-standout-vehicle-106": {
         "name": "Principe Emilio's Lectro",
-        "group": "Мотоциклы",
+        "group": "Мотоциклы и велосипеды",
         "x": -1105,
         "y": 719,
         "hash": "c95270f76f62f7f0"
@@ -2725,7 +2725,7 @@
       },
       "catalog-standout-vehicle-136": {
         "name": "Maibatsu Pacific Manchez",
-        "group": "Мотоциклы",
+        "group": "Мотоциклы и велосипеды",
         "x": -5336,
         "y": 1068,
         "hash": "babd48fb313e102c"
@@ -3159,7 +3159,7 @@
       },
       "catalog-standout-vehicle-155": {
         "name": "Western Dirt Rocket Zombie Bobber",
-        "group": "Мотоциклы",
+        "group": "Мотоциклы и велосипеды",
         "x": -3816.9,
         "y": 7063,
         "hash": "f683107133043ac9"
@@ -3173,7 +3173,7 @@
       },
       "catalog-standout-vehicle-157": {
         "name": "Western Emerald Zombie Bobber",
-        "group": "Мотоциклы",
+        "group": "Мотоциклы и велосипеды",
         "x": -5658.9,
         "y": 6760,
         "hash": "bc9d41d35047f3e2"
@@ -3187,7 +3187,7 @@
       },
       "catalog-standout-vehicle-159": {
         "name": "LCC Hellraiser Avarus",
-        "group": "Мотоциклы",
+        "group": "Мотоциклы и велосипеды",
         "x": -1111.9,
         "y": 6484.9,
         "hash": "c0be2c00e060884d"
@@ -3250,7 +3250,7 @@
       },
       "catalog-standout-vehicle-168": {
         "name": "Maibatsu Jackals Sanchez",
-        "group": "Мотоциклы",
+        "group": "Мотоциклы и велосипеды",
         "x": -412.9,
         "y": 5017,
         "hash": "c0fed9d631d50a45"
@@ -3299,7 +3299,7 @@
       },
       "catalog-standout-vehicle-175": {
         "name": "Maibatsu Berserker Sanchez",
-        "group": "Мотоциклы",
+        "group": "Мотоциклы и велосипеды",
         "x": -809.9,
         "y": 4409,
         "hash": "8805ff30f8528b5f"
@@ -3334,7 +3334,7 @@
       },
       "catalog-standout-vehicle-180": {
         "name": "LCC Final Chapter Avarus",
-        "group": "Мотоциклы",
+        "group": "Мотоциклы и велосипеды",
         "x": -2675.9,
         "y": 4304,
         "hash": "8ce25d6f1cd27e86"
@@ -3397,7 +3397,7 @@
       },
       "catalog-standout-vehicle-190": {
         "name": "Del Perro Glacier Erode",
-        "group": "Велосипеды",
+        "group": "Мотоциклы и велосипеды",
         "x": -6382.9,
         "y": 3887,
         "hash": "2093dd2921cf5dac"
@@ -3432,7 +3432,7 @@
       },
       "catalog-standout-vehicle-195": {
         "name": "Maibatsu Memorial Sanchez",
-        "group": "Мотоциклы",
+        "group": "Мотоциклы и велосипеды",
         "x": -74.3,
         "y": 3599.8,
         "hash": "3ffed4dae71a1957"
@@ -3516,14 +3516,14 @@
       },
       "catalog-standout-vehicle-208": {
         "name": "Dinka Crushed Velvet Double-T",
-        "group": "Мотоциклы",
+        "group": "Мотоциклы и велосипеды",
         "x": -382.9,
         "y": 1885,
         "hash": "12a3920dbf586350"
       },
       "catalog-standout-vehicle-209": {
         "name": "Western Oxygen Zombie Bobber",
-        "group": "Мотоциклы",
+        "group": "Мотоциклы и велосипеды",
         "x": 1588.1,
         "y": 1879,
         "hash": "b42b47a941542631"
@@ -3537,7 +3537,7 @@
       },
       "catalog-standout-vehicle-211": {
         "name": "Western Blood Fever Sovereign",
-        "group": "Мотоциклы",
+        "group": "Мотоциклы и велосипеды",
         "x": -803.9,
         "y": 1721,
         "hash": "711877e10b4d6f1e"
@@ -3572,7 +3572,7 @@
       },
       "catalog-standout-vehicle-217": {
         "name": "Western Malibu Zombie Bobber",
-        "group": "Мотоциклы",
+        "group": "Мотоциклы и велосипеды",
         "x": 1837.1,
         "y": 1569,
         "hash": "daa7cc51832b4aba"
@@ -3712,7 +3712,7 @@
       },
       "catalog-standout-vehicle-237": {
         "name": "Western DriveShaft Sovereign",
-        "group": "Мотоциклы",
+        "group": "Мотоциклы и велосипеды",
         "x": -6769.9,
         "y": 841,
         "hash": "8bb26a74c157721f"
@@ -3747,7 +3747,7 @@
       },
       "catalog-standout-vehicle-242": {
         "name": "Principe Burnished Alvino",
-        "group": "Мотоциклы",
+        "group": "Мотоциклы и велосипеды",
         "x": 841.1,
         "y": 464,
         "hash": "dc711a92baa77f3b"
@@ -3761,7 +3761,7 @@
       },
       "catalog-standout-vehicle-244": {
         "name": "Tuff Millionaire BMX",
-        "group": "Велосипеды",
+        "group": "Мотоциклы и велосипеды",
         "x": -1295.7,
         "y": 450.6,
         "hash": "d098e4b9f732dd57"
@@ -3803,7 +3803,7 @@
       },
       "catalog-standout-vehicle-251": {
         "name": "Western Cultist Nightblade",
-        "group": "Мотоциклы",
+        "group": "Мотоциклы и велосипеды",
         "x": -2013.9,
         "y": 317,
         "hash": "1377b965c60c74c1"
@@ -3929,7 +3929,7 @@
       },
       "catalog-standout-vehicle-269": {
         "name": "Übermacht Booty FCR 1000",
-        "group": "Мотоциклы",
+        "group": "Мотоциклы и велосипеды",
         "x": -1856.9,
         "y": -1012,
         "hash": "97dd262cdb950c3f"
@@ -3964,7 +3964,7 @@
       },
       "catalog-standout-vehicle-274": {
         "name": "Principe Thicc Esskey",
-        "group": "Мотоциклы",
+        "group": "Мотоциклы и велосипеды",
         "x": -1713.8,
         "y": -1764.3,
         "hash": "c5a276ac0e6c5083"
@@ -4349,7 +4349,7 @@
       },
       "catalog-vehicle-spawn-168": {
         "name": "Maibatsu Sunset Sanchez",
-        "group": "Мотоциклы",
+        "group": "Мотоциклы и велосипеды",
         "x": -5230,
         "y": 7135,
         "hash": "0d04fdb87d845e88"
