@@ -5,6 +5,46 @@
     {
       "kind": "map",
       "title": "Изменения карты",
+      "summary": "Новых меток: 15 · Уточнено: 15",
+      "points": [
+        "thrax-tag-7",
+        "thrax-tag-10",
+        "thrax-tag-9",
+        "thrax-tag-4",
+        "thrax-tag-15",
+        "thrax-tag-3",
+        "thrax-tag-11",
+        "thrax-tag-5",
+        "thrax-tag-12",
+        "thrax-tag-2",
+        "thrax-tag-13",
+        "thrax-tag-8",
+        "thrax-tag-1",
+        "thrax-tag-14",
+        "thrax-tag-6",
+        "exp-waink-no-flusher-7",
+        "exp-waink-no-flusher-10",
+        "exp-waink-no-flusher-9",
+        "exp-waink-no-flusher-15",
+        "exp-waink-no-flusher-4",
+        "exp-waink-no-flusher-11",
+        "exp-waink-no-flusher-3",
+        "exp-waink-no-flusher-2",
+        "exp-waink-no-flusher-12",
+        "exp-waink-no-flusher-5",
+        "exp-waink-no-flusher-13",
+        "exp-waink-no-flusher-8",
+        "exp-waink-no-flusher-1",
+        "exp-waink-no-flusher-14",
+        "exp-waink-no-flusher-6"
+      ],
+      "view": "atlas",
+      "date": "2026-12-18",
+      "id": "auto-ea04c3c6c76950eb"
+    },
+    {
+      "kind": "map",
+      "title": "Изменения карты",
       "summary": "Новых меток: 697 · Уточнено: 16",
       "points": [
         "donnie-glasses",
@@ -5491,109 +5531,109 @@
         "hash": "4d0bb77772c53806"
       },
       "thrax-tag-7": {
-        "name": "WAiNK — Shore Dr",
-        "group": "Сканы WAiNK",
-        "x": 1898.96,
-        "y": -260.71,
-        "hash": "91b44b4f2c5a12a9"
+        "name": "Метка №1 — Positano Towers",
+        "group": "Секреты и бонусы",
+        "x": 1895,
+        "y": -261,
+        "hash": "bb01d1833d7196de"
       },
       "thrax-tag-10": {
-        "name": "WAiNK — Corner by the Bike Racks",
-        "group": "Сканы WAiNK",
-        "x": 1906.28,
-        "y": 137.06,
-        "hash": "d7e56aeb58d7b2b5"
+        "name": "Метка №2 — Hathaway Apartments",
+        "group": "Секреты и бонусы",
+        "x": 1892,
+        "y": 145,
+        "hash": "890ae30150618160"
       },
       "thrax-tag-9": {
-        "name": "WAiNK — Koko Blvd",
-        "group": "Сканы WAiNK",
-        "x": 1516.17,
-        "y": 147.16,
-        "hash": "b41cdedbdcc628f9"
+        "name": "Метка №3 — Luxx Artemis Heights",
+        "group": "Секреты и бонусы",
+        "x": 1510,
+        "y": 149,
+        "hash": "0fec4d730c1b320a"
       },
       "thrax-tag-4": {
-        "name": "WAiNK — East of The Banana Hole",
-        "group": "Сканы WAiNK",
-        "x": 1944.92,
-        "y": 477.75,
-        "hash": "930f4159363ae2a4"
+        "name": "Метка №4 — The Banana Hole",
+        "group": "Секреты и бонусы",
+        "x": 1948,
+        "y": 474,
+        "hash": "b355025e60885e21"
       },
       "thrax-tag-15": {
-        "name": "WAiNK — Huevo St",
-        "group": "Сканы WAiNK",
-        "x": 1647.73,
-        "y": 501.42,
-        "hash": "ab3fc3fe48744fd5"
+        "name": "Метка №5 — Bean Machine",
+        "group": "Секреты и бонусы",
+        "x": 1636,
+        "y": 496,
+        "hash": "83c13be7f628fa56"
       },
       "thrax-tag-3": {
-        "name": "WAiNK — Portside Ln",
-        "group": "Сканы WAiNK",
-        "x": 1296.25,
-        "y": 648.29,
-        "hash": "7d5e7266bc1e6f52"
+        "name": "Метка №6 — Portside Lane",
+        "group": "Секреты и бонусы",
+        "x": 1302,
+        "y": 648,
+        "hash": "5e4b25803e38c27b"
       },
       "thrax-tag-11": {
-        "name": "WAiNK — Grape St",
-        "group": "Сканы WAiNK",
-        "x": 1746.56,
-        "y": 653.5,
-        "hash": "e4f4858350256f5c"
+        "name": "Метка №7 — Jollies",
+        "group": "Секреты и бонусы",
+        "x": 1763,
+        "y": 670,
+        "hash": "233af6316c0bef2c"
       },
       "thrax-tag-5": {
-        "name": "WAiNK — D St",
-        "group": "Сканы WAiNK",
-        "x": 1845.76,
-        "y": 1132.69,
-        "hash": "f9e884c495174dc7"
+        "name": "Метка №8 — Fuji Kitchen",
+        "group": "Секреты и бонусы",
+        "x": 1841,
+        "y": 1132,
+        "hash": "12e782c6eb2ee688"
       },
       "thrax-tag-12": {
-        "name": "WAiNK — Cabega St",
-        "group": "Сканы WAiNK",
-        "x": 1609.82,
-        "y": 1217.96,
-        "hash": "6669ce52b692f97d"
+        "name": "Метка №9 — Tootsie Katz",
+        "group": "Секреты и бонусы",
+        "x": 1602,
+        "y": 1234,
+        "hash": "cef70611f7d3abb9"
       },
       "thrax-tag-2": {
-        "name": "WAiNK — Corner by the Utility Boxes",
-        "group": "Сканы WAiNK",
-        "x": 1333.51,
-        "y": 1279.22,
-        "hash": "7005da34bf231c66"
+        "name": "Метка №10 — Maritime Court",
+        "group": "Секреты и бонусы",
+        "x": 1333,
+        "y": 1278,
+        "hash": "ca79455a0c5a3f86"
       },
       "thrax-tag-13": {
-        "name": "WAiNK — By the Bollard",
-        "group": "Сканы WAiNK",
-        "x": 2021.16,
-        "y": 1445.19,
-        "hash": "1548d49916aa1c11"
+        "name": "Метка №11 — Sea Scoop Cafe",
+        "group": "Секреты и бонусы",
+        "x": 2022,
+        "y": 1443,
+        "hash": "1e878383d8ac6b1f"
       },
       "thrax-tag-8": {
-        "name": "WAiNK — Oleander Blvd",
-        "group": "Сканы WAiNK",
-        "x": 1616.1,
-        "y": 1791.46,
-        "hash": "2d7497c5a1c310f6"
+        "name": "Метка №12 — Hotel Sapphire",
+        "group": "Секреты и бонусы",
+        "x": 1627,
+        "y": 1788,
+        "hash": "f81e3e919718c826"
       },
       "thrax-tag-1": {
-        "name": "WAiNK — By the Coach Bay",
-        "group": "Сканы WAiNK",
-        "x": 2007.95,
-        "y": 1853.74,
-        "hash": "1a9e0990b23ee24f"
+        "name": "Метка №13 — High Tide Hotel",
+        "group": "Секреты и бонусы",
+        "x": 2020,
+        "y": 1850,
+        "hash": "7c0143c9a948ca4d"
       },
       "thrax-tag-14": {
-        "name": "WAiNK — Between the Lawns",
-        "group": "Сканы WAiNK",
-        "x": 1665.88,
-        "y": 2276.92,
-        "hash": "d7ac1625c4323606"
+        "name": "Метка №14 — Wash Haus",
+        "group": "Секреты и бонусы",
+        "x": 1670,
+        "y": 2279,
+        "hash": "ff343659c1debb7a"
       },
       "thrax-tag-6": {
-        "name": "WAiNK — Mariposa Ave",
-        "group": "Сканы WAiNK",
-        "x": 1320.68,
-        "y": 2565.78,
-        "hash": "2538bf21d1b9fd55"
+        "name": "Метка №15 — Mariposa Avenue",
+        "group": "Секреты и бонусы",
+        "x": 1316,
+        "y": 2562,
+        "hash": "2543e5f96317414f"
       },
       "thrax-nf-hq": {
         "name": "Штаб Несмывателей (NF HQ)",
@@ -11810,6 +11850,111 @@
         "x": -5418.19,
         "y": 7888.34,
         "hash": "6953374bf7efaebc"
+      },
+      "exp-waink-no-flusher-7": {
+        "name": "WAiNK — Shore Dr",
+        "group": "Сканы WAiNK",
+        "x": 1898.96,
+        "y": -260.71,
+        "hash": "91b44b4f2c5a12a9"
+      },
+      "exp-waink-no-flusher-10": {
+        "name": "WAiNK — Corner by the Bike Racks",
+        "group": "Сканы WAiNK",
+        "x": 1906.28,
+        "y": 137.06,
+        "hash": "d7e56aeb58d7b2b5"
+      },
+      "exp-waink-no-flusher-9": {
+        "name": "WAiNK — Koko Blvd",
+        "group": "Сканы WAiNK",
+        "x": 1516.17,
+        "y": 147.16,
+        "hash": "b41cdedbdcc628f9"
+      },
+      "exp-waink-no-flusher-15": {
+        "name": "WAiNK — Huevo St",
+        "group": "Сканы WAiNK",
+        "x": 1647.73,
+        "y": 501.42,
+        "hash": "ab3fc3fe48744fd5"
+      },
+      "exp-waink-no-flusher-4": {
+        "name": "WAiNK — East of The Banana Hole",
+        "group": "Сканы WAiNK",
+        "x": 1944.92,
+        "y": 477.75,
+        "hash": "930f4159363ae2a4"
+      },
+      "exp-waink-no-flusher-11": {
+        "name": "WAiNK — Grape St",
+        "group": "Сканы WAiNK",
+        "x": 1746.56,
+        "y": 653.5,
+        "hash": "e4f4858350256f5c"
+      },
+      "exp-waink-no-flusher-3": {
+        "name": "WAiNK — Portside Ln",
+        "group": "Сканы WAiNK",
+        "x": 1296.25,
+        "y": 648.29,
+        "hash": "7d5e7266bc1e6f52"
+      },
+      "exp-waink-no-flusher-2": {
+        "name": "WAiNK — Corner by the Utility Boxes",
+        "group": "Сканы WAiNK",
+        "x": 1333.51,
+        "y": 1279.22,
+        "hash": "7005da34bf231c66"
+      },
+      "exp-waink-no-flusher-12": {
+        "name": "WAiNK — Cabega St",
+        "group": "Сканы WAiNK",
+        "x": 1609.82,
+        "y": 1217.96,
+        "hash": "6669ce52b692f97d"
+      },
+      "exp-waink-no-flusher-5": {
+        "name": "WAiNK — D St",
+        "group": "Сканы WAiNK",
+        "x": 1845.76,
+        "y": 1132.69,
+        "hash": "f9e884c495174dc7"
+      },
+      "exp-waink-no-flusher-13": {
+        "name": "WAiNK — By the Bollard",
+        "group": "Сканы WAiNK",
+        "x": 2021.16,
+        "y": 1445.19,
+        "hash": "1548d49916aa1c11"
+      },
+      "exp-waink-no-flusher-8": {
+        "name": "WAiNK — Oleander Blvd",
+        "group": "Сканы WAiNK",
+        "x": 1616.1,
+        "y": 1791.46,
+        "hash": "2d7497c5a1c310f6"
+      },
+      "exp-waink-no-flusher-1": {
+        "name": "WAiNK — By the Coach Bay",
+        "group": "Сканы WAiNK",
+        "x": 2007.95,
+        "y": 1853.74,
+        "hash": "1a9e0990b23ee24f"
+      },
+      "exp-waink-no-flusher-14": {
+        "name": "WAiNK — Between the Lawns",
+        "group": "Сканы WAiNK",
+        "x": 1665.88,
+        "y": 2276.92,
+        "hash": "d7ac1625c4323606"
+      },
+      "exp-waink-no-flusher-6": {
+        "name": "WAiNK — Mariposa Ave",
+        "group": "Сканы WAiNK",
+        "x": 1320.68,
+        "y": 2565.78,
+        "hash": "2538bf21d1b9fd55"
       },
       "exp-waink-billboards-55daec211da5": {
         "name": "WAiNK — Mariana County Billboard",
