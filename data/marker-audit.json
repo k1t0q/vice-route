@@ -4,10 +4,10 @@
   "method": "Coordinates compared to current public map records. Shared GTADB provenance is not independent confirmation. No in-game testing claimed.; 34 existing community coordinates imported as provisional, not independently verified. Prior source matches retained.; 335 robbery candidates matched against the licensed Open GTA 6 Map coordinate records after conversion; 333 active points after suppressing two existing nearby safe locations (CI runtime count). Source agreement is not an in-game confirmation.; 18 Dec: remaining bank, jewelry, pawn, payday, standalone safe and hideout coordinates screened for overlap. Only named, matching-code or screenshot-corroborated associations were merged; two distinct Exotic Animals Front rewards stay separately checkable. Proximity alone is not evidence that adjacent safes are identical.; 18 Dec: 22 bank markers anchored to associated interior-safe coordinates (21 existing audited source pins; Key Lento safe-049 from GTA HELP's published Open GTA 6 Map coordinates). Original business coordinates preserved for reference. Prepared exploration release audit appended: shared database agreement is not independent in-game verification. Earlier unaudited robbery snapshot entries recorded without changing them.",
   "summary": {
     "source-match": 1511,
-    "no-coordinate": 12,
+    "no-coordinate": 14,
     "place-only": 37,
     "duplicate": 56,
-    "active": 1578,
+    "active": 1580,
     "mapped": 1566,
     "missingPhotos": [
       "strawberry",
@@ -32576,6 +32576,34 @@
         "x": -4777,
         "y": 4441
       }
+    },
+    {
+      "id": "catalog-unique-weapon-098",
+      "group": "Оружие в мире",
+      "status": "no-coordinate",
+      "evidence": [
+        {
+          "source": "gtabase",
+          "id": "unique-weapon-098",
+          "name": "Raul's CQB 556",
+          "category": "unique-weapon"
+        }
+      ],
+      "hasPhoto": true
+    },
+    {
+      "id": "catalog-unique-weapon-099",
+      "group": "Оружие в мире",
+      "status": "no-coordinate",
+      "evidence": [
+        {
+          "source": "gtabase",
+          "id": "unique-weapon-099",
+          "name": "Raul's Heist 556",
+          "category": "unique-weapon"
+        }
+      ],
+      "hasPhoto": true
     }
   ],
   "externalPhotos": {
@@ -34547,6 +34575,22 @@
         "source": "https://gta6neonmap.com/en/places/easter-egg/",
         "caption": "Награда за прохождение портала",
         "qualification": "Pre-existing published photograph; local binary not asserted."
+      }
+    ],
+    "catalog-unique-weapon-098": [
+      {
+        "url": "https://www.gtabase.com/images/gta-6/maps/submissions/gta-6-rauls-cqb-556-unique-weapon-fb7cbea9-320.webp",
+        "source": "https://www.gtabase.com/gta-6/map/?marker=unique-weapon-098",
+        "caption": "Игровое фото из каталога GTABase",
+        "qualification": "Published GTABase thumbnail; local copy pending."
+      }
+    ],
+    "catalog-unique-weapon-099": [
+      {
+        "url": "https://www.gtabase.com/images/gta-6/maps/submissions/gta-6-rauls-heist-556-unique-weapon-c56a0c1f-320.webp",
+        "source": "https://www.gtabase.com/gta-6/map/?marker=unique-weapon-099",
+        "caption": "Игровое фото из каталога GTABase",
+        "qualification": "Published GTABase thumbnail; local copy pending."
       }
     ]
   },
