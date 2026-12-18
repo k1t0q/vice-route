@@ -2180,12 +2180,13 @@ function atlasSearchResults(){
   ...statMap.map(o=>({o,kind:'stat',cat:statCategory(o),parent:vrSearchParent(o.secretId)})),
   ...(G.secretIndex||[]).map(o=>({o,kind:'secret',cat:'Пасхалки',parent:vrSearchParent(communityMoved[o.id])})),
   ...G.secrets.map(o=>({o,kind:'secret-chain',cat:statSecretIds.has(o.id)?'Характеристики':'Секреты и бонусы'}))
- ].filter(({o,parent})=>vrSearchMatches([o.name,o.nameRu,o.nameEn,o.en,o.title,o.id,o.catalogOriginal,o.nameAliases,o.catalogNames,o.region,parent?.title],query));
+ ].filter(({o,parent})=>vrSearchMatches([o.name,o.nameRu,o.nameEn,o.en,o.title,o.id,o.catalogOriginal,o.nameAliases,o.catalogNames,o.region,o.area,o.group,parent?.title],query));
+ const done=r=>r.kind==='secret-chain'?(r.o.id==='secret-stat-meditation'?meditationProgress().done===meditationProgress().total:!!state.missions[r.o.id]):atlasMarkDone(r.o,r.kind);
+ if(findOnly!=='Все')for(let i=rows.length-1;i>=0;i--)if(done(rows[i])!==(findOnly==='Найдено'))rows.splice(i,1);
  const title=r=>r.o.nameRu||r.o.name||r.o.title||r.o.id;
  const rank=r=>vrSearchText(title(r))===q?0:vrSearchText(title(r)).startsWith(q)?1:vrSearchText(title(r)).includes(q)?2:3;
  rows.sort((a,b)=>rank(a)-rank(b)||Number(b.kind==='secret-chain')-Number(a.kind==='secret-chain'));
- const done=r=>r.kind==='secret-chain'?!!state.missions[r.o.id]:atlasMarkDone(r.o,r.kind);
- host.innerHTML='<div class="atlas-search-heading '+(rows.length?'':'is-empty')+'"><span role="status">'+(rows.length?'Результатов: '+rows.length:'Ничего не найдено')+(rows.length>30?' · уточни запрос':'')+'</span>'+(rows.length?'<button type="button" class="vr-search-dismiss" data-atlas-search-dismiss aria-label="Закрыть поиск">Закрыть</button>':'')+'</div><div role="listbox">'+rows.slice(0,30).map((r,i)=>'<button id="atlas-search-option-'+i+'" role="option" aria-selected="false" data-atlas-search="'+esc(r.kind+':'+r.o.id)+'" class="'+(done(r)?'vr-search-done':'')+'"><strong>'+(done(r)?'✓ ':'')+esc(title(r))+'</strong><small>'+esc(r.o.region||'Леонида')+' · '+esc(r.cat)+'</small></button>').join('')+'</div>';
+ host.innerHTML='<div class="atlas-search-heading '+(rows.length?'':'is-empty')+'"><span role="status">'+(rows.length?'Результатов: '+rows.length:'Ничего не найдено')+(rows.length>30?' · уточни запрос':'')+'</span>'+(rows.length?'<button type="button" class="vr-search-dismiss" data-atlas-search-dismiss aria-label="Закрыть поиск">Закрыть</button>':'')+'</div><div role="listbox">'+rows.slice(0,30).map((r,i)=>'<button id="atlas-search-option-'+i+'" role="option" aria-selected="false" data-atlas-search="'+esc(r.kind+':'+r.o.id)+'" class="'+(done(r)?'vr-search-done':'')+'"><strong>'+(done(r)?'✓ ':'')+esc(title(r))+'</strong><small>'+esc(r.o.region||'Леонида')+' · '+esc(r.cat)+(done(r)?' · Найдено':' · Не найдено')+'</small></button>').join('')+'</div>';
 }
 function chooseAtlasSearch(key){
  atlasSearchReturn={query,scroll:$('#atlas-search-results').scrollTop};closeAtlasSearch();$('#search').blur();
@@ -6674,4 +6675,10 @@ html body.atlas-view #filters .atlas-filter-group-head>input[type=checkbox]{grid
 html body.atlas-view #filters .atlas-filter-group-head>[data-atlas-group-toggle]>svg{
  position:relative!important;left:2px!important;
 }
-</style></body></html>
+</style><style id="vr-found-map-icons">
+/* Preserve the same category artwork for found and unfound map markers. */
+body.atlas-view .atlas-pin.is-found:has(.vr-game-icon){opacity:1!important;background:transparent!important}
+body.atlas-view .atlas-pin.is-found .atlas-pin-icon{filter:none!important;opacity:1!important}
+body.atlas-view .atlas-search-results .vr-search-done{opacity:1!important}
+</style>
+</body></html>
