@@ -5,6 +5,17 @@
     {
       "kind": "map",
       "title": "Изменения карты",
+      "summary": "Уточнено: 1 · Снято с карты: 1",
+      "points": [
+        "exp-bunny-pajama-shirt"
+      ],
+      "view": "atlas",
+      "date": "2026-12-18",
+      "id": "auto-1fa3d1e1608db504"
+    },
+    {
+      "kind": "map",
+      "title": "Изменения карты",
       "summary": "Уточнено: 2",
       "points": [
         "exp-openmap-clothing-pickups-009",
@@ -12689,18 +12700,11 @@
         "hash": "967912dd9ed6a209"
       },
       "exp-bunny-pajama-shirt": {
-        "name": "Пижамная футболка с кроликом",
+        "name": "Пижама с кроликом",
         "group": "Уникальная одежда",
         "x": -2527,
         "y": 5451,
-        "hash": "e78ff99b20f0e50c"
-      },
-      "exp-bunny-pajama-shorts": {
-        "name": "Пижамные шорты с кроликом",
-        "group": "Уникальная одежда",
-        "x": -2527,
-        "y": 5451,
-        "hash": "77672ccc448aafe9"
+        "hash": "9ded620caa707217"
       },
       "exp-j-cap": {
         "name": "Кепка J — Vibrant Magenta",
