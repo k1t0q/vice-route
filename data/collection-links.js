@@ -122,15 +122,3 @@ const VR_COLLECTION_RELATED=[
  for(const x of VR_COLLECTION_RELATED)add(x.owner,x.id,x.type,x.index);
  w.VICE_COLLECTION_LINKS=links;w.VICE_COLLECTION_OWNERS=owners;
 })(window);
-function vrCollectionRelated(kind,id){
- const rows=window.VICE_COLLECTION_LINKS?.[kind+':'+id]||[];
- if(!rows.length)return '';
- const groups=[['loot','Добыча'],['near','Рядом с меткой'],['scan','Связанные сканы WAiNK']];
- return groups.map(([type,title])=>{const list=rows.filter(x=>x.type===type);if(!list.length)return '';
- const done=list.filter(x=>state.items[x.id]==='done').length;
- return '<section class="vr-loot-section"><div class="vr-loot-heading"><h4>'+title+'</h4><span class="vr-loot-count">'+done+' / '+list.length+'</span></div><div class="loot-list vr-loot-list">'+list.map(x=>{const f=G.finds.find(f=>f.id===x.id);if(!f)return '';const checked=state.items[x.id]==='done';const icon=type==='scan'?'box':f.catalogGroup==='Часы'?'watch':'box';return '<div class="hideout-loot-row vr-loot-row has-loot-action'+(checked?' is-collected':'')+'"><span class="vr-loot-icon">'+vrLootGlyph(icon)+'</span><span class="vr-loot-name">'+esc(f.name)+'</span>'+(type==='scan'?'':'<button type="button" class="open map-locate-button vr-loot-open hideout-loot-link" '+(x.index>=0?'data-exploration-location="'+esc(f.id)+':'+x.index+'"':'data-find="'+esc(f.id)+'"')+' title="Открыть описание" aria-label="'+esc('Открыть: '+f.name)+'">'+vrLootGlyph('pin')+'</button>')+'<label class="check vr-loot-check"><input type="checkbox" data-item="'+esc(f.id)+'" aria-label="'+esc(f.name)+'" '+(checked?'checked':'')+'><span class="vr-loot-check-mark" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 10 3 3 7-7"/></svg></span></label></div>'}).join('')+'</div></section>';
- }).join('');
-}
-function vrCollectionBacklinks(id){
- return (window.VICE_COLLECTION_OWNERS?.[id]||[]).map(key=>{const [kind,ownerId]=key.split(':'),o=kind==='gang'?G.gangs.find(x=>x.id===ownerId):G.finds.find(x=>x.id===ownerId);return o?'<button class="open hideout-backlink" data-map="'+esc(key)+'">'+vrLootGlyph('pin')+' '+esc(o.nameRu||o.name)+'</button>':''}).join('');
-}
