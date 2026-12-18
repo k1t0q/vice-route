@@ -1,7 +1,16 @@
 {
   "schema": 1,
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "entries": [
+    {
+      "kind": "map",
+      "title": "Изменения карты",
+      "summary": "Снято с карты: 4",
+      "points": [],
+      "view": "atlas",
+      "date": "2026-12-18",
+      "id": "auto-36c2eafed739f9d0"
+    },
     {
       "kind": "map",
       "title": "Изменения карты",
@@ -6782,13 +6791,6 @@
         "y": -1688,
         "hash": "7e5d770e2226511f"
       },
-      "robbery-safe-025": {
-        "name": "Сейф - Ocean Beach Lab",
-        "group": "Ограбления",
-        "x": 1814.4,
-        "y": 598.4,
-        "hash": "639fa7013ab8a909"
-      },
       "robbery-safe-172": {
         "name": "Сейф: Ocean Beach #4",
         "group": "Ограбления",
@@ -6809,13 +6811,6 @@
         "x": -2461,
         "y": -5982,
         "hash": "90efe878a1b3b85e"
-      },
-      "robbery-safe-019": {
-        "name": "Сейф - Cigar Import Front",
-        "group": "Ограбления",
-        "x": -1075.2,
-        "y": 1260.8,
-        "hash": "9464b9ec2728f936"
       },
       "robbery-safe-053": {
         "name": "Сейф - Stormy",
@@ -6998,20 +6993,6 @@
         "x": -2654,
         "y": 4160,
         "hash": "65b0badcbf9a42ed"
-      },
-      "robbery-safe-016": {
-        "name": "Сейф",
-        "group": "Ограбления",
-        "x": -3379.2,
-        "y": 2816,
-        "hash": "62be0b47ec5e81e7"
-      },
-      "robbery-safe-014": {
-        "name": "Запертый сейф - Backroom Weed Front",
-        "group": "Ограбления",
-        "x": -6339.2,
-        "y": 3280,
-        "hash": "082d5952417da8c6"
       },
       "robbery-safe-207": {
         "name": "Сейф: Mount Kalaga",
