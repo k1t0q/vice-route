@@ -279,8 +279,15 @@ for(const [id,p] of Object.entries(placesContext.window.VICE_PLACE_MEDIA)){
 }
 console.log('Passed: 10 additional local gameplay photographs with source captions.');
 
+const raceRows=G.finds.filter(f=>f.raceTracker);
+assert.equal(raceRows.filter(f=>f.raceTracker.type==='race').reduce((n,f)=>n+f.raceTracker.events.length,0),40);
+assert.equal(raceRows.filter(f=>f.raceTracker.type==='challenge').length,13);
+for(const f of raceRows){assert(Number.isFinite(f.catalogMap.x)&&Number.isFinite(f.catalogMap.y),f.id);assert.equal(new Set(f.raceTracker.events.map(e=>e.id)).size,f.raceTracker.events.length,f.id);}
+const raceProgress=C.cleanState({items:{},missions:{'extra-race-place:race-gellhorn:1:2':true}},G);
+assert.equal(raceProgress.missions['extra-race-place:race-gellhorn:1:2'],true);
+console.log('Passed: 40 races, 13 challenges, coordinates and placement persistence.');
 const catalog=context.window.VICE_CATALOG;
-assert.equal(catalog.groups.length,16);for(const group of ['Сканы WAiNK','Журналы, книги и комиксы','Коллекционные карточки','Уникальная одежда','Мотоциклы и велосипеды','Воздушный транспорт','Водный транспорт','Секреты и бонусы','Ограбления'])assert(catalog.groups.includes(group),group);
+assert.equal(catalog.groups.length,18);for(const group of ['Гонки','Гоночные испытания','Сканы WAiNK','Журналы, книги и комиксы','Коллекционные карточки','Уникальная одежда','Мотоциклы и велосипеды','Воздушный транспорт','Водный транспорт','Секреты и бонусы','Ограбления'])assert(catalog.groups.includes(group),group);
 assert.equal(new Set(catalog.rows.map(r=>r.id)).size,catalog.rows.length,'duplicate collection IDs');
 assert(catalog.rows.length>=500,'expanded collection missing');
 assert(catalog.rows.every(r=>catalog.groups.includes(r.catalogGroup)),'unrequested category returned');
