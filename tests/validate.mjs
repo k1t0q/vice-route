@@ -303,7 +303,7 @@ console.log('Passed: eleven focused categories, complete imported point set, req
 
 // Duplicate cards retain IDs and reversible completion across old and canonical saves.
 for(const [from,to] of Object.entries(catalog.duplicates)){
- assert(!G.finds.find(f=>f.id===from).catalogActive);assert(G.finds.find(f=>f.id===to).catalogActive);
+ const old=G.finds.find(f=>f.id===from);assert(!old.catalogActive||(from==='exp-openmap-clothing-pickups-060'&&old.maskLocationIds?.includes(to)),from+': duplicate must be hidden unless it is a separate pickup location');assert(G.finds.find(f=>f.id===to).catalogActive,to);
  for(const id of [from,to]){
   const state=C.cleanState({items:{[id]:'done'},missions:{}},G);C.syncCatalogMarks(state);assert.equal(state.items[to],'done');
   const previous=C.changeMarks(state,[['items',to,'todo']]);C.syncCatalogMarks(state);assert.equal(state.items[from],'todo');assert.equal(state.items[to],'todo');
