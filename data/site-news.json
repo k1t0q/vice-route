@@ -1,7 +1,46 @@
 {
   "schema": 1,
-  "updated": "2026-12-18",
+  "updated": "2026-12-21",
   "entries": [
+    {
+      "kind": "map",
+      "title": "Изменения карты",
+      "summary": "Новых меток: 29",
+      "points": [
+        "race-salton",
+        "race-la-perle",
+        "race-gloriana",
+        "race-ocean-beach",
+        "race-animal-56d52242",
+        "race-animal-577fe3fb",
+        "race-animal-11fc713b",
+        "race-animal-ad7530ff",
+        "race-animal-689dbb7d",
+        "race-animal-f8913dbf",
+        "race-animal-3bc8a979",
+        "race-animal-de445960",
+        "race-gellhorn",
+        "race-boone",
+        "race-ambrosia",
+        "race-mud",
+        "challenge-f5393361",
+        "challenge-a3db23cf",
+        "challenge-d79354a9",
+        "challenge-54bb7c38",
+        "challenge-ace5eabe",
+        "challenge-dc034533",
+        "challenge-44aac482",
+        "challenge-c17458d4",
+        "challenge-e7210d7b",
+        "challenge-5618e9a5",
+        "challenge-813342bc",
+        "challenge-d91b2811",
+        "challenge-9f12b97b"
+      ],
+      "view": "atlas",
+      "date": "2026-12-21",
+      "id": "auto-c230e7ed0166dca1"
+    },
     {
       "kind": "map",
       "title": "Изменения карты",
@@ -12761,6 +12800,209 @@
         "x": -4777,
         "y": 4441,
         "hash": "fad438e4ad792447"
+      },
+      "race-salton": {
+        "name": "Hit ’n’ Run VC · Salton",
+        "group": "Гонки",
+        "x": -2018,
+        "y": 284,
+        "hash": "0a4f444132d90fdd"
+      },
+      "race-la-perle": {
+        "name": "Hit ’n’ Run VC · La Perle",
+        "group": "Гонки",
+        "x": -1246,
+        "y": 374,
+        "hash": "1f42db795dfff47b"
+      },
+      "race-gloriana": {
+        "name": "Hit ’n’ Run VC · Gloriana Key",
+        "group": "Гонки",
+        "x": 640,
+        "y": -1915,
+        "hash": "7ad8814940f63ee5"
+      },
+      "race-ocean-beach": {
+        "name": "Hit ’n’ Run VC · Ocean Beach",
+        "group": "Гонки",
+        "x": 1698,
+        "y": 367,
+        "hash": "eca3076a499e6614"
+      },
+      "race-animal-56d52242": {
+        "name": "Animal Crackers · Red Canyon Run",
+        "group": "Гонки",
+        "x": -6049,
+        "y": 4658,
+        "hash": "d08cd15f90eef6b0"
+      },
+      "race-animal-577fe3fb": {
+        "name": "Animal Crackers · Farm Tour",
+        "group": "Гонки",
+        "x": -3899,
+        "y": 2832,
+        "hash": "d87f3e0cc6dee6b0"
+      },
+      "race-animal-11fc713b": {
+        "name": "Animal Crackers · Strip Mine",
+        "group": "Гонки",
+        "x": -2845,
+        "y": 7422,
+        "hash": "2a4248a9eeacb3bf"
+      },
+      "race-animal-ad7530ff": {
+        "name": "Animal Crackers · Mountainside",
+        "group": "Гонки",
+        "x": -3137,
+        "y": 6954,
+        "hash": "675a27bbf0d06cee"
+      },
+      "race-animal-689dbb7d": {
+        "name": "Animal Crackers · Golf Tour",
+        "group": "Гонки",
+        "x": -6145,
+        "y": 4509,
+        "hash": "74b3578016557a96"
+      },
+      "race-animal-f8913dbf": {
+        "name": "Animal Crackers · Log Jam",
+        "group": "Гонки",
+        "x": -1310,
+        "y": 7022,
+        "hash": "08de01b5f3ebf213"
+      },
+      "race-animal-3bc8a979": {
+        "name": "Animal Crackers · Wetlands Circuit",
+        "group": "Гонки",
+        "x": -5472,
+        "y": -1565,
+        "hash": "d1e40d6af8d2ab2c"
+      },
+      "race-animal-de445960": {
+        "name": "Animal Crackers · Landfill",
+        "group": "Гонки",
+        "x": -2427,
+        "y": 1794,
+        "hash": "8acc5066bcb8353b"
+      },
+      "race-gellhorn": {
+        "name": "Gellhorn International Raceway",
+        "group": "Гонки",
+        "x": -6952,
+        "y": 2090,
+        "hash": "7a8d1320ec65c75d"
+      },
+      "race-boone": {
+        "name": "Boone Speedway",
+        "group": "Гонки",
+        "x": -3118,
+        "y": -3378,
+        "hash": "fc74d47e132c429b"
+      },
+      "race-ambrosia": {
+        "name": "Ambrosia Raceway",
+        "group": "Гонки",
+        "x": -2945,
+        "y": 4722,
+        "hash": "0a04337b163e1ef7"
+      },
+      "race-mud": {
+        "name": "Thrillbilly Mud Club",
+        "group": "Гонки",
+        "x": -3932,
+        "y": 5036,
+        "hash": "a44c57450c773401"
+      },
+      "challenge-f5393361": {
+        "name": "Ambrosia Raceway - Raceway Trial",
+        "group": "Гоночные испытания",
+        "x": -2971,
+        "y": 4669,
+        "hash": "4728fb6966dbb689"
+      },
+      "challenge-a3db23cf": {
+        "name": "Thrillbilly Mud Club - Dirt Track Trial",
+        "group": "Гоночные испытания",
+        "x": -4242,
+        "y": 4356,
+        "hash": "0f2818fc7e7680af"
+      },
+      "challenge-d79354a9": {
+        "name": "Gellhorn Raceway - Raceway Trial",
+        "group": "Гоночные испытания",
+        "x": -6725,
+        "y": 2209,
+        "hash": "5411fa01f7303ad9"
+      },
+      "challenge-54bb7c38": {
+        "name": "Hamlet - BMX Stunt Run",
+        "group": "Гоночные испытания",
+        "x": -2581,
+        "y": -3098,
+        "hash": "b5e1d53e93c5fc03"
+      },
+      "challenge-ace5eabe": {
+        "name": "Boone Speedway - Speedway Trial",
+        "group": "Гоночные испытания",
+        "x": -3086,
+        "y": -3365,
+        "hash": "7ee45f5c5bab280b"
+      },
+      "challenge-dc034533": {
+        "name": "Thrillbilly Mud Club - Oval Trial",
+        "group": "Гоночные испытания",
+        "x": -3884,
+        "y": 5007,
+        "hash": "09240cf7ada0fb28"
+      },
+      "challenge-44aac482": {
+        "name": "Thrillbilly Mud Club - Drag Trial",
+        "group": "Гоночные испытания",
+        "x": -3704,
+        "y": 4998,
+        "hash": "112b178b634dda39"
+      },
+      "challenge-c17458d4": {
+        "name": "Thrillbilly Mud Club - Swamp Run Trial",
+        "group": "Гоночные испытания",
+        "x": -3725,
+        "y": 4967,
+        "hash": "37473a00cdf5f47c"
+      },
+      "challenge-e7210d7b": {
+        "name": "Thrillbilly Mud Club - Air Time Stunt Run",
+        "group": "Гоночные испытания",
+        "x": -4006,
+        "y": 4906,
+        "hash": "cedd589e5480a022"
+      },
+      "challenge-5618e9a5": {
+        "name": "Thrillbilly Mud Club - Hill Climb Trial",
+        "group": "Гоночные испытания",
+        "x": -3752,
+        "y": 4873,
+        "hash": "4480d434fda96d3c"
+      },
+      "challenge-813342bc": {
+        "name": "Waning Sands - Motocross Stunt Run",
+        "group": "Гоночные испытания",
+        "x": -435,
+        "y": 5037,
+        "hash": "bed2e36b662fbb79"
+      },
+      "challenge-d91b2811": {
+        "name": "Mount Kalaga - Cycling Trial",
+        "group": "Гоночные испытания",
+        "x": -3292,
+        "y": 6427,
+        "hash": "60b6cea6ead7fbb5"
+      },
+      "challenge-9f12b97b": {
+        "name": "Gellhorn Raceway - Dragway Trial",
+        "group": "Гоночные испытания",
+        "x": -6698,
+        "y": 2773,
+        "hash": "4deb411e542762b3"
       }
     },
     "secrets": {
