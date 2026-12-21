@@ -448,7 +448,7 @@ for(const f of G.finds.filter(f=>f.raceTracker)){
 }
 assert.equal(G.finds.filter(f=>f.raceTracker?.type==='challenge'&&raceGuide[f.id][0].red).length,7);
 assert(!html.includes('jason-lucia-robbery'),'cropped loading artwork must remain excluded');
-assert(html.includes('data-vr-race-expand')&&html.includes('vr-race-row'),'race list and compact controls');
+assert(html.includes("'Часы','Гонки','Гоночные испытания']")&&html.includes('data-atlas-salon-expand')&&html.includes('vr-race-row'),'standard expandable race filters and compact controls');
 const raceWebgl=readFileSync(new URL('../assets/atlas-webgl.js',import.meta.url),'utf8');
 assert.equal((raceWebgl.match(/'hideout','race','race-challenge','car'/g)||[]).length,2,'race icon registration and type lookup');
 console.log('Passed: race guide, unlock targets, compact controls and WebGL race icons.');
