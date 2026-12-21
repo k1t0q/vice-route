@@ -440,6 +440,16 @@ assert.equal(farmState.missions[farmKey],false);
 C.revertMarks(farmState,farmUndo);
 assert.equal(C.cleanState(JSON.parse(JSON.stringify(farmState)),G).missions[farmKey],true);
 console.log('Passed: extra hideout save/import and undo regression');
+const futureSave=C.cleanState({items:{'future-catalog-item':'done'},missions:{'future-mission':true},counters:{'future-collection':4}},G);
+assert.equal(futureSave.items['future-catalog-item'],'done');
+assert.equal(futureSave.missions['future-mission'],true);
+assert.equal(futureSave.counters['future-collection'],4);
+const verdant=G.finds.find(f=>f.nameEn==='Verdant Shades');
+assert(verdant,'Verdant Shades missing');
+assert.equal(C.cleanState(JSON.parse(JSON.stringify({items:{[verdant.id]:'done'},missions:{}})),G).items[verdant.id],'done');
+assert(html.includes('vice-route-recovery-v1'),'local recovery backup required');
+console.log('Passed: unknown progress and Verdant Shades survive catalog migration');
+
 
 const raceGuide=context.window.VR_RACE_GUIDE;
 for(const f of G.finds.filter(f=>f.raceTracker)){
