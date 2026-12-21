@@ -5,6 +5,17 @@
     {
       "kind": "map",
       "title": "Изменения карты",
+      "summary": "Уточнено: 1",
+      "points": [
+        "race-salton"
+      ],
+      "view": "atlas",
+      "date": "2026-12-21",
+      "id": "auto-d1d331bfa67df873"
+    },
+    {
+      "kind": "map",
+      "title": "Изменения карты",
       "summary": "Новых меток: 29",
       "points": [
         "race-salton",
@@ -12804,9 +12815,9 @@
       "race-salton": {
         "name": "Hit ’n’ Run VC · Salton",
         "group": "Гонки",
-        "x": -2018,
-        "y": 284,
-        "hash": "0a4f444132d90fdd"
+        "x": -1327,
+        "y": -426,
+        "hash": "be6ab96abe996cff"
       },
       "race-la-perle": {
         "name": "Hit ’n’ Run VC · La Perle",
