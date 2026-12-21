@@ -1766,7 +1766,7 @@ function robberyMapCard(f){
  return '<article class="find vr-robbery-card"><div class="card-badges"><span class="badge">Ограбления</span><span class="badge">'+esc(f.robberyType)+'</span></div><h3>'+esc(f.name)+'</h3>'+(f.photos?.length?photoGallery(f):'')+'<div class="small mint">'+esc(f.region)+'</div>'+safeBlock+(facts.length?'<p class="small muted vr-robbery-facts">'+esc(facts.join(' · '))+'</p>':'')+vrCollectionRelated('find',f.id)+mapAction(f,'find')+'<div class="bottom"><label class="check find-check"><input type="checkbox" data-item="'+esc(f.id)+'" '+(done?'checked':'')+'><span>'+(done?'Найдено · вернуть':'Нашёл')+'</span></label></div></article>';
 }
 function vrCollectionRelated(kind,id){
- const rows=window.VICE_COLLECTION_LINKS?.[kind+':'+id]||[];
+ const rows=(typeof window!=='undefined'?window.VICE_COLLECTION_LINKS?.[kind+':'+id]:null)||[];
  if(!rows.length)return '';
  const groups=[['loot','Добыча'],['near','Рядом с меткой']];
  return groups.map(([type,title])=>{const list=rows.filter(x=>x.type===type);if(!list.length)return '';
