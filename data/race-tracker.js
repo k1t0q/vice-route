@@ -6,7 +6,7 @@ window.VR_RACE_DATA=[{"id":"race-salton","name":"Hit ’n’ Run VC · Salton","
   if(!c.groups.includes(group))c.groups.push(group);
   for(const r of window.VR_RACE_DATA.filter(r=>r.type===type)){
    if(G.finds.some(f=>f.id===r.id))continue;
-   G.finds.push({id:r.id,name:r.name,cat:group,catalogGroup:group,catalogActive:true,status:'guide',region:r.region,where:r.region,note:type==='race'?'Метка обозначает площадку. Результаты отдельных заездов записываются в карточке.':'Испытание на время или очки. Запиши лучшую медаль.',catalogMap:{x:r.x,y:r.y,precision:type==='race'&&r.events.length>1?'venue':'location',source:r.source},photos:[],raceTracker:{type,events:r.events,source:r.source}});
+   G.finds.push({id:r.id,name:r.name,cat:group,catalogGroup:group,catalogActive:true,status:'guide',mapNote:type==='race'&&r.events.length>1?'Ориентир площадки серии. Отдельные заезды начинаются в разных местах площадки.':'',region:r.region,where:r.region,note:type==='race'?'Метка обозначает площадку. Результаты отдельных заездов записываются в карточке.':'Испытание на время или очки. Запиши лучшую медаль.',catalogMap:{x:r.x,y:r.y,precision:type==='race'&&r.events.length>1?'venue':'location',source:r.source},photos:[],raceTracker:{type,events:r.events,source:r.source}});
   }
  }
 })(window.GUIDE,window.VICE_CATALOG);
