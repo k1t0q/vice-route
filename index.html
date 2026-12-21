@@ -7050,12 +7050,13 @@ html body.atlas-view #content .atlas-shell .vr-gang-overview-top .vr-gang-header
   width:var(--vr-group-card-width)!important;max-height:calc(100% - 16px)!important;
   margin:0!important;transform:none!important;align-self:start!important;
  }
- html body.atlas-view #content .atlas-shell:has(>.vr-gang-overview, >.atlas-card-host:not([hidden]):has(.vr-race-card))>.atlas-toolbox{
-  position:absolute!important;inset:var(--atlas-overlay-top,8px) auto auto calc(100% - var(--vr-group-card-width) - 62px)!important;
+ html body.atlas-view #content .atlas-shell:has(>.vr-gang-overview, >.atlas-card-host:not([hidden]) .vr-race-card)>.atlas-toolbox{
+  position:absolute!important;top:var(--atlas-overlay-top,8px)!important;right:calc(var(--vr-group-card-width) + 20px)!important;left:auto!important;bottom:auto!important;
   width:42px!important;overflow:visible!important;z-index:40!important;display:block!important;visibility:visible!important;
  }
- html body.atlas-view #content .atlas-shell:has(>.vr-gang-overview, >.atlas-card-host:not([hidden]):has(.vr-race-card))>.atlas-toolbox .atlas-controls{
+ html body.atlas-view #content .atlas-shell:has(>.vr-gang-overview, >.atlas-card-host:not([hidden]) .vr-race-card)>.atlas-toolbox .atlas-controls{
   position:absolute!important;top:calc(100% + 8px)!important;right:0!important;left:auto!important;z-index:41!important;
  }
 }
+html body.atlas-view #content .atlas-shell .vr-gang-overview .vr-gang-overview-body{padding-top:6px!important}
 </style></body></html>
