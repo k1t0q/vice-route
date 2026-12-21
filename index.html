@@ -1827,8 +1827,26 @@ function vrRaceInfoHtml(f,e){const v=vrRaceInfo(f,e);return '<div class="vr-race
 function vrRaceCard(f){
  const t=f.raceTracker,challenge=t.type==='challenge',events=t.events,recorded=events.filter(e=>vrRacePlace(f,e)>0).length,wins=events.filter(e=>vrRacePlace(f,e)===1).length,podium=events.filter(e=>{const n=vrRacePlace(f,e);return n>0&&n<=3}).length;
  const options=challenge?['Золото','Серебро','Бронза']:['1 место','2 место','3 место'];
- return `<article class="find vr-race-card ${recorded===events.length?'done':''}"><div class="card-badges"><span class="badge">${esc(f.catalogGroup)}</span></div><h3>${esc(f.name)}</h3><div class="small mint">${esc(f.region)}</div><p class="small muted">${recorded} / ${events.length} записано · ${challenge?wins+' золото':podium+' в тройке · '+wins+' побед'}</p><div class="vr-race-events">${events.map(e=>{const n=vrRacePlace(f,e);return `<div class="vr-race-event"><label class="vr-race-row"><span>${esc(challenge?'Медаль':e.name)}</span><select data-vr-race-place="${esc(f.id)}" data-event="${esc(e.id)}" aria-label="${esc(e.name)}"><option value="">Место</option>${options.map((label,i)=>`<option value="${i+1}" ${n===i+1?'selected':''}>${esc(label)}</option>`).join('')}</select></label>${vrRaceInfoHtml(f,e)}</div>`}).join('')}</div>${!challenge&&events.length>1?'<p class="small muted">Метка показывает площадку серии.</p>':''}<div class="links"><a href="${esc(t.source)}" target="_blank" rel="noopener noreferrer">Источник метки</a></div>${mapAction(f,'find')}</article>`;
+ return `<article class="find vr-race-card ${recorded===events.length?'done':''}"><div class="card-badges"><span class="badge">${esc(f.catalogGroup)}</span></div><h3>${esc(f.name)}</h3><div class="small mint">${esc(f.region)}</div><p class="small muted">${recorded} / ${events.length} записано · ${challenge?wins+' золото':podium+' в тройке · '+wins+' побед'}</p><div class="vr-race-events">${events.map(e=>{const n=vrRacePlace(f,e);return `<div class="vr-race-event"><div class="vr-race-row"><span>${esc(challenge?'Медаль':e.name)}</span><button type="button" class="vr-race-place-toggle" data-vr-place-toggle aria-expanded="false" aria-label="Выбрать место: ${esc(e.name)}"><span>${esc(n?options[n-1]:'Место')}</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><select hidden data-vr-race-place="${esc(f.id)}" data-event="${esc(e.id)}" aria-label="${esc(e.name)}"><option value="">Место</option>${options.map((label,i)=>`<option value="${i+1}" ${n===i+1?'selected':''}>${esc(label)}</option>`).join('')}</select></div><div class="vr-race-place-options" hidden role="group" aria-label="Место"><button type="button" data-vr-place-value="" aria-pressed="${!n}">Место</button>${options.map((label,i)=>`<button type="button" data-vr-place-value="${i+1}" aria-pressed="${n===i+1}">${esc(label)}</button>`).join('')}</div>${vrRaceInfoHtml(f,e)}</div>`}).join('')}</div>${!challenge&&events.length>1?'<p class="small muted">Метка показывает площадку серии.</p>':''}<div class="links"><a href="${esc(t.source)}" target="_blank" rel="noopener noreferrer">Источник метки</a></div>${mapAction(f,'find')}</article>`;
 }
+if(typeof document!=='undefined')document.addEventListener('click',e=>{
+ const toggle=e.target.closest('[data-vr-place-toggle]'),choice=e.target.closest('[data-vr-place-value]');
+ if(toggle){
+  const panel=toggle.closest('.vr-race-event').querySelector('.vr-race-place-options');
+  panel.hidden=!panel.hidden;toggle.setAttribute('aria-expanded',String(!panel.hidden));return;
+ }
+ if(choice){
+  const event=choice.closest('.vr-race-event'),select=event.querySelector('[data-vr-race-place]');
+  select.value=choice.dataset.vrPlaceValue;select.dispatchEvent(new Event('change',{bubbles:true}));
+ }
+});
+if(typeof document!=='undefined')document.addEventListener('keydown',e=>{
+ if(e.key!=='Escape')return;
+ const event=e.target.closest('.vr-race-event'),panel=event?.querySelector('.vr-race-place-options');
+ if(!panel||panel.hidden)return;
+ e.preventDefault();e.stopPropagation();panel.hidden=true;
+ const toggle=event.querySelector('[data-vr-place-toggle]');toggle.setAttribute('aria-expanded','false');toggle.focus();
+});
 if(typeof document!=='undefined')document.addEventListener('change',e=>{
  const el=e.target;if(!el.matches('[data-vr-race-place]'))return;
  const f=G.finds.find(x=>x.id===el.dataset.vrRacePlace&&x.raceTracker),event=f?.raceTracker.events.find(x=>x.id===el.dataset.event);if(!event)return;
@@ -7226,4 +7244,13 @@ html body.atlas-view #content .atlas-shell>.vr-gang-overview>.vr-gang-overview-b
  }
  html body.atlas-view #content .atlas-shell>.vr-gang-overview .vr-map-card-meta{margin:2px 0 6px!important}
 }
+</style><style id="vr-race-inline-places">
+.vr-race-card .vr-race-row{grid-template-columns:minmax(0,1fr) max-content;align-items:center}
+.vr-race-place-toggle{display:flex;align-items:center;justify-content:space-between;gap:6px;box-sizing:border-box;width:88px;height:26px;min-height:26px!important;padding:3px 6px;border:1px solid var(--line,#393540);border-radius:7px;background:var(--panel,#19181f);color:var(--text,#eeeaf5);font:500 12px/1.2 system-ui,sans-serif;cursor:pointer}
+.vr-race-place-toggle svg{width:14px;height:14px;flex:none;color:#b9a2eb}
+.vr-race-place-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
+.vr-race-place-options:not([hidden]){display:grid;gap:3px;box-sizing:border-box;width:100%;margin:7px 0;padding:5px;border:1px solid var(--line,#393540);border-radius:8px;background:var(--panel,#19181f)}
+.vr-race-place-options[hidden],.vr-race-card [data-vr-race-place][hidden]{display:none!important}
+.vr-race-place-options button{min-height:28px!important;padding:4px 8px;text-align:left;border:0;border-radius:5px;background:transparent;color:var(--text,#eeeaf5);font-size:12px;cursor:pointer}
+.vr-race-place-options button[aria-pressed=true]{background:#30283f;color:#d4c3ff}
 </style></body></html>
