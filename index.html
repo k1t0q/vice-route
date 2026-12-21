@@ -2532,7 +2532,7 @@ function vrGangOverviewRows(){
 function vrGangFavoriteKeys(){return vrGangOverviewRows().map(({o})=>'gang:'+o.id)}
 function vrGangHeaderTools(){
  const keys=vrGangFavoriteKeys(),active=keys.length>0&&keys.every(k=>state.queue.includes(k));
- return '<div class="vr-gang-header-tools"><button type="button" class="vr-gang-header-action" data-vr-gang-favorite aria-pressed="'+active+'" aria-label="'+(active?'Убрать все притоны из избранного':'Добавить все притоны в избранное')+'" title="'+(active?'Убрать все притоны из избранного':'Добавить все притоны в избранное')+'">'+vrBookmarkIcon+'</button><button type="button" class="vr-gang-header-action" data-vr-gang-share aria-label="Поделиться бандой" title="Поделиться"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4M7 10H5v11h14V10h-2"/></svg></button></div>';
+ return '<div class="vr-sheet-tools vr-gang-header-tools"><button type="button" class="vr-gang-header-action" data-vr-gang-favorite aria-pressed="'+active+'" aria-label="'+(active?'Убрать все притоны из избранного':'Добавить все притоны в избранное')+'" title="'+(active?'Убрать все притоны из избранного':'Добавить все притоны в избранное')+'">'+vrBookmarkIcon+'</button><button type="button" class="vr-gang-header-action" data-vr-gang-share aria-label="Поделиться бандой" title="Поделиться"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4M7 10H5v11h14V10h-2"/></svg></button></div>';
 }
 async function vrShareGang(){
  if(!vrGangOverview)return;
@@ -2552,7 +2552,7 @@ function vrGangBanner(){
  const group=atlasGangOptions().find(g=>g.id===vrGangOverview),rows=vrGangOverviewRows();
  if(!group||!rows.length)return '';
  const list=rows.map(({o})=>`<button type="button" class="vr-gang-location" data-vr-gang-location="${esc(o.id)}"><span><strong>${esc(o.nameRu||o.name)}</strong><small>${esc(o.area||'')}</small></span><span class="vr-gang-location-status">${state.missions['personal:stealth:'+o.id]?'Бесшумно':hideoutDone(o)?'Выполнено':'Не пройдено'}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>`).join('');
- return '<section class="vr-gang-overview" aria-label="Притоны банды"><header class="vr-gang-overview-top"><button type="button" class="vr-gang-sheet-handle" data-vr-gang-expand aria-label="Развернуть или свернуть карточку" aria-expanded="false"></button>'+vrGangHeaderTools()+'<strong>Место на карте</strong><button type="button" class="vr-gang-header-close" data-vr-gang-close aria-label="Закрыть карточку банды" title="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><div class="vr-gang-overview-body"><div class="vr-map-card-meta vr-gang-overview-category"><span class="vr-map-card-icon">'+atlasIcon(vrGangIcon(vrGangOverview))+'</span><span class="vr-map-card-category">Банды</span></div><h3>'+esc(group.name)+'</h3><p class="vr-gang-overview-summary">Бесшумно '+group.done+' / '+group.total+' · Притонов '+rows.length+'</p><div class="vr-gang-location-list">'+list+'</div></div></section>';
+ return '<section class="vr-gang-overview" aria-label="Притоны банды"><header class="atlas-card-top vr-gang-overview-top"><button type="button" class="vr-gang-sheet-handle" data-vr-gang-expand aria-label="Развернуть или свернуть карточку" aria-expanded="false"></button>'+vrGangHeaderTools()+'<strong>Место на карте</strong><button type="button" class="atlas-close-button vr-gang-header-close" data-vr-gang-close aria-label="Закрыть карточку банды" title="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><div class="vr-gang-overview-body"><div class="vr-map-card-meta vr-gang-overview-category"><span class="vr-map-card-icon">'+atlasIcon(vrGangIcon(vrGangOverview))+'</span><span class="vr-map-card-category">Банды</span></div><h3>'+esc(group.name)+'</h3><p class="vr-gang-overview-summary">Бесшумно '+group.done+' / '+group.total+' · Притонов '+rows.length+'</p><div class="vr-gang-location-list">'+list+'</div></div></section>';
 }
 function vrSyncGangOverview(){
  const shell=$('.atlas-shell');if(!shell)return;
@@ -7153,65 +7153,78 @@ html body.atlas-view #content .atlas-shell>.vr-gang-overview>.vr-gang-overview-b
  }
 }
 </style><style id="vr-gang-standard-toolbar">
-/* The group card follows the map-place toolbar and content spacing. */
-html body.atlas-view #content .atlas-shell>.vr-gang-overview>.vr-gang-overview-top{
- display:flex!important;align-items:center!important;justify-content:flex-start!important;
- box-sizing:border-box!important;flex:0 0 48px!important;height:48px!important;min-height:48px!important;
- padding:7px 9px!important;gap:8px!important;margin:0!important;
- border:0!important;border-radius:0!important;box-shadow:none!important;background:var(--panel,#151419)!important;
+/* The group card uses the same toolbar dimensions and content insets as map-place cards. */
+html body.atlas-view #content .atlas-shell>.vr-gang-overview{
+ box-sizing:border-box!important;display:flex!important;flex-direction:column!important;
+}
+html body.atlas-view #content .atlas-shell>.vr-gang-overview>.atlas-card-top{
+ box-sizing:border-box!important;display:flex!important;align-items:center!important;
+ justify-content:space-between!important;gap:8px!important;flex:0 0 50px!important;
+ height:50px!important;min-height:50px!important;margin:0!important;padding:8px 11px!important;
+ border:0!important;box-shadow:none!important;border-radius:0!important;background:var(--panel,#151419)!important;
 }
 html body.atlas-view #content .atlas-shell>.vr-gang-overview .vr-gang-header-tools{
  display:flex!important;align-items:center!important;gap:7px!important;flex:none!important;margin:0!important;
 }
-html body.atlas-view #content .atlas-shell>.vr-gang-overview .vr-gang-overview-top button:not(.vr-gang-sheet-handle){
+html body.atlas-view #content .atlas-shell>.vr-gang-overview .atlas-card-top button:not(.vr-gang-sheet-handle){
  box-sizing:border-box!important;display:grid!important;place-items:center!important;
- flex:0 0 34px!important;width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;
- margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;
- background:var(--control-bg,var(--panel))!important;color:var(--text,#eeeaf5)!important;
+ flex:0 0 34px!important;width:34px!important;height:34px!important;
+ min-width:34px!important;min-height:34px!important;padding:0!important;margin:0!important;
+ border:0!important;border-radius:50%!important;background:var(--control-bg,var(--panel))!important;
 }
-html body.atlas-view #content .atlas-shell>.vr-gang-overview .vr-gang-overview-top button svg{
+html body.atlas-view #content .atlas-shell>.vr-gang-overview .atlas-card-top button svg{
  display:block!important;width:19px!important;height:19px!important;
 }
-html body.atlas-view #content .atlas-shell>.vr-gang-overview .vr-gang-overview-top .vr-gang-header-close{
+html body.atlas-view #content .atlas-shell>.vr-gang-overview .atlas-card-top>strong{
+ display:block!important;flex:1!important;font-size:12px!important;font-weight:650!important;
+}
+html body.atlas-view #content .atlas-shell>.vr-gang-overview .atlas-card-top>.vr-gang-header-close{
  margin-left:auto!important;
 }
 html body.atlas-view #content .atlas-shell>.vr-gang-overview>.vr-gang-overview-body{
- box-sizing:border-box!important;padding:6px 12px 12px!important;margin:0!important;
+ box-sizing:border-box!important;min-height:0!important;overflow:auto!important;margin:0!important;
+ padding:2px 12px 12px!important;
 }
-html body.atlas-view #content .atlas-shell>.vr-gang-overview>.vr-gang-overview-body>.vr-map-card-meta{
- margin:0 0 6px!important;padding:0!important;
+html body.atlas-view #content .atlas-shell>.vr-gang-overview .vr-map-card-meta{
+ display:flex!important;align-items:center!important;gap:6px!important;
+ margin:0 0 6px!important;padding:0!important;color:var(--text)!important;
+ font-size:12px!important;font-weight:600!important;line-height:1.35!important;
+}
+html body.atlas-view #content .atlas-shell>.vr-gang-overview .vr-map-card-icon{
+ display:grid!important;place-items:center!important;flex:none!important;width:23px!important;height:23px!important;
+}
+html body.atlas-view #content .atlas-shell>.vr-gang-overview .vr-map-card-icon svg{
+ display:block!important;width:23px!important;height:23px!important;
 }
 html body.atlas-view #content .atlas-shell>.vr-gang-overview>.vr-gang-overview-body>h3{
- margin:4px 0 3px!important;
+ margin:4px 0 3px!important;font-size:22px!important;font-weight:800!important;
+ letter-spacing:-.025em!important;line-height:1.18!important;
 }
 @media(min-width:761px){
- html body.atlas-view #content .atlas-shell>.vr-gang-overview .vr-gang-overview-top button:not(.vr-gang-sheet-handle){
+ html body.atlas-view #content .atlas-shell>.vr-gang-overview .atlas-card-top button:not(.vr-gang-sheet-handle){
   background:transparent!important;
  }
 }
 @media(max-width:760px){
- html body.atlas-view #content .atlas-shell>.vr-gang-overview>.vr-gang-overview-top{
+ html body.atlas-view #content .atlas-shell>.vr-gang-overview>.atlas-card-top{
   display:block!important;position:relative!important;flex:0 0 56px!important;
   height:56px!important;min-height:56px!important;padding:0!important;background:transparent!important;
  }
  html body.atlas-view #content .atlas-shell>.vr-gang-overview .vr-gang-header-tools{
   position:absolute!important;left:14px!important;top:14px!important;
  }
- html body.atlas-view #content .atlas-shell>.vr-gang-overview .vr-gang-overview-top .vr-gang-header-close{
+ html body.atlas-view #content .atlas-shell>.vr-gang-overview .atlas-card-top>strong{display:none!important}
+ html body.atlas-view #content .atlas-shell>.vr-gang-overview .atlas-card-top>.vr-gang-header-close{
   position:absolute!important;right:14px!important;top:14px!important;
  }
- html body.atlas-view #content .atlas-shell>.vr-gang-overview .vr-gang-overview-top>strong{display:none!important}
- html body.atlas-view #content .atlas-shell>.vr-gang-overview .vr-gang-overview-top .vr-gang-sheet-handle{
-  display:grid!important;place-items:center!important;position:absolute!important;
-  left:50%!important;top:0!important;transform:translateX(-50%)!important;
-  width:96px!important;height:23px!important;min-height:23px!important;min-width:96px!important;
+ html body.atlas-view #content .atlas-shell>.vr-gang-overview .atlas-card-top>.vr-gang-sheet-handle{
+  display:grid!important;place-items:center!important;position:absolute!important;left:50%!important;top:0!important;
+  transform:translateX(-50%)!important;width:96px!important;height:23px!important;min-height:23px!important;
   padding:0!important;border:0!important;background:transparent!important;
  }
  html body.atlas-view #content .atlas-shell>.vr-gang-overview>.vr-gang-overview-body{
   padding:0 16px 10px!important;
  }
- html body.atlas-view #content .atlas-shell>.vr-gang-overview>.vr-gang-overview-body>.vr-map-card-meta{
-  margin:2px 0 6px!important;
- }
+ html body.atlas-view #content .atlas-shell>.vr-gang-overview .vr-map-card-meta{margin:2px 0 6px!important}
 }
 </style></body></html>
