@@ -7152,4 +7152,66 @@ html body.atlas-view #content .atlas-shell>.vr-gang-overview>.vr-gang-overview-b
   margin-top:0!important;
  }
 }
+</style><style id="vr-gang-standard-toolbar">
+/* The group card follows the map-place toolbar and content spacing. */
+html body.atlas-view #content .atlas-shell>.vr-gang-overview>.vr-gang-overview-top{
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;
+ box-sizing:border-box!important;flex:0 0 48px!important;height:48px!important;min-height:48px!important;
+ padding:7px 9px!important;gap:8px!important;margin:0!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;background:var(--panel,#151419)!important;
+}
+html body.atlas-view #content .atlas-shell>.vr-gang-overview .vr-gang-header-tools{
+ display:flex!important;align-items:center!important;gap:7px!important;flex:none!important;margin:0!important;
+}
+html body.atlas-view #content .atlas-shell>.vr-gang-overview .vr-gang-overview-top button:not(.vr-gang-sheet-handle){
+ box-sizing:border-box!important;display:grid!important;place-items:center!important;
+ flex:0 0 34px!important;width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;
+ margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;
+ background:var(--control-bg,var(--panel))!important;color:var(--text,#eeeaf5)!important;
+}
+html body.atlas-view #content .atlas-shell>.vr-gang-overview .vr-gang-overview-top button svg{
+ display:block!important;width:19px!important;height:19px!important;
+}
+html body.atlas-view #content .atlas-shell>.vr-gang-overview .vr-gang-overview-top .vr-gang-header-close{
+ margin-left:auto!important;
+}
+html body.atlas-view #content .atlas-shell>.vr-gang-overview>.vr-gang-overview-body{
+ box-sizing:border-box!important;padding:6px 12px 12px!important;margin:0!important;
+}
+html body.atlas-view #content .atlas-shell>.vr-gang-overview>.vr-gang-overview-body>.vr-map-card-meta{
+ margin:0 0 6px!important;padding:0!important;
+}
+html body.atlas-view #content .atlas-shell>.vr-gang-overview>.vr-gang-overview-body>h3{
+ margin:4px 0 3px!important;
+}
+@media(min-width:761px){
+ html body.atlas-view #content .atlas-shell>.vr-gang-overview .vr-gang-overview-top button:not(.vr-gang-sheet-handle){
+  background:transparent!important;
+ }
+}
+@media(max-width:760px){
+ html body.atlas-view #content .atlas-shell>.vr-gang-overview>.vr-gang-overview-top{
+  display:block!important;position:relative!important;flex:0 0 56px!important;
+  height:56px!important;min-height:56px!important;padding:0!important;background:transparent!important;
+ }
+ html body.atlas-view #content .atlas-shell>.vr-gang-overview .vr-gang-header-tools{
+  position:absolute!important;left:14px!important;top:14px!important;
+ }
+ html body.atlas-view #content .atlas-shell>.vr-gang-overview .vr-gang-overview-top .vr-gang-header-close{
+  position:absolute!important;right:14px!important;top:14px!important;
+ }
+ html body.atlas-view #content .atlas-shell>.vr-gang-overview .vr-gang-overview-top>strong{display:none!important}
+ html body.atlas-view #content .atlas-shell>.vr-gang-overview .vr-gang-overview-top .vr-gang-sheet-handle{
+  display:grid!important;place-items:center!important;position:absolute!important;
+  left:50%!important;top:0!important;transform:translateX(-50%)!important;
+  width:96px!important;height:23px!important;min-height:23px!important;min-width:96px!important;
+  padding:0!important;border:0!important;background:transparent!important;
+ }
+ html body.atlas-view #content .atlas-shell>.vr-gang-overview>.vr-gang-overview-body{
+  padding:0 16px 10px!important;
+ }
+ html body.atlas-view #content .atlas-shell>.vr-gang-overview>.vr-gang-overview-body>.vr-map-card-meta{
+  margin:2px 0 6px!important;
+ }
+}
 </style></body></html>
