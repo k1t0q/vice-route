@@ -25,6 +25,7 @@ if(surgical&&hospital){
  hospital.catalogNames=[...(hospital.catalogNames||[]),'Surgical Mask (Light Blue)','Хирургическая маска'];
  hospital.explorationHeroes=[...surgical.explorationHeroes];
  hospital.catalogDuplicateOf=surgical.id;
+ hospital.catalogActive=false;
  d.sharedItems[hospital.id]=surgical.id;d.aliases[hospital.id]=surgical.id;
  const hospitalPhoto={url:'https://vice-central.com/wp-content/uploads/2026/12/gta-vi-masques-pharmacie.jpg',source:'https://vice-central.com/gta-vi-masques-cagoule-ou-acheter/',caption:'Маска на тележке в аптеке больницы',alt:'Маска на тележке в аптеке больницы'};
  hospital.photos=[hospitalPhoto,...(hospital.photos||[])];
