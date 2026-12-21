@@ -7091,4 +7091,19 @@ html body.atlas-view #content .atlas-shell .vr-gang-overview .vr-gang-overview-b
  .vr-gang-sheet-handle:after{content:"";width:38px;height:4px;border-radius:99px;background:#b7b7c1}
  body.atlas-view #content .atlas-shell .vr-gang-overview .vr-gang-overview-body{padding:0 14px 14px!important;overflow:auto!important}
 }
+
+/* Match the race sheet toolbar. The group header has no divider. */
+html body.atlas-view #content .atlas-shell>.vr-gang-overview>.vr-gang-overview-top{
+ border:0!important;border-bottom:0!important;box-shadow:none!important;
+}
+html body.atlas-view #content .atlas-shell>.vr-gang-overview>.vr-gang-overview-body{
+ padding-top:6px!important;
+}
+@media(max-width:760px){
+ html body.atlas-view #content .atlas-shell>.vr-gang-overview>.vr-gang-overview-top{
+  height:54px!important;min-height:54px!important;padding:10px 14px!important;
+  border:0!important;border-bottom:0!important;box-shadow:none!important;background:transparent!important;
+ }
+ html body.atlas-view #content .atlas-shell>.vr-gang-overview>.vr-gang-overview-body{padding-top:0!important}
+}
 </style></body></html>
