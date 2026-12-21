@@ -440,3 +440,15 @@ assert.equal(farmState.missions[farmKey],false);
 C.revertMarks(farmState,farmUndo);
 assert.equal(C.cleanState(JSON.parse(JSON.stringify(farmState)),G).missions[farmKey],true);
 console.log('Passed: extra hideout save/import and undo regression');
+
+const raceGuide=context.window.VR_RACE_GUIDE;
+for(const f of G.finds.filter(f=>f.raceTracker)){
+ const info=raceGuide[f.id];assert.equal(info.length,f.raceTracker.events.length,f.id);
+ for(const v of info)assert(f.raceTracker.type==='race'?v.rating&&v.surface&&v.cars:v.target&&v.cars,f.id);
+}
+assert.equal(G.finds.filter(f=>f.raceTracker?.type==='challenge'&&raceGuide[f.id][0].red).length,7);
+assert(!html.includes('jason-lucia-robbery'),'cropped loading artwork must remain excluded');
+assert(html.includes('data-vr-race-list')&&html.includes('vr-race-row'),'race list and compact controls');
+const raceWebgl=readFileSync(new URL('../assets/atlas-webgl.js',import.meta.url),'utf8');
+assert.equal((raceWebgl.match(/'hideout','race','race-challenge','car'/g)||[]).length,2,'race icon registration and type lookup');
+console.log('Passed: race guide, unlock targets, compact controls and WebGL race icons.');
