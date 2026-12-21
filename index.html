@@ -2338,7 +2338,7 @@ function atlasRefresh(){const rows=atlasRows(),template=document.createElement('
 function atlasInit(){if(view!=='atlas'||atlasController)return;window.ViceMapCache?.preloadPhotos(G);const el=$('.atlas-viewport');vrAtlasPinSignature=vrPinSignature(atlasPinData(el));atlasController=ViceAtlas.create({viewport:el,plane:$('.atlas-plane'),camera:atlasCamera,dark:atlasDark,mapStyle:atlasMapStyle,selected:atlasSelection?.key,tileVersion:G.mapMeta.version,icon:atlasIcon,hdTile:key=>window.VICE_ATLAS_DATA?.hdTiles?.includes(key)?'assets/map-hd/'+key.replaceAll('/','-')+'.webp':null,tile:key=>window.VICE_ATLAS_DATA?.tiles.includes(key)?'assets/map/'+key.replaceAll('/','-')+'.webp':null,pins:atlasPinData(el),onCamera:vrRememberAtlasCamera,onOpen:key=>atlasOpen(key),onCluster:keys=>atlasShowGroup(keys),onBlank:vrGangBlankClick});atlasHudSync();atlasShowCard()}
 function atlasUpdate(){atlasController?.refresh()}
 function atlasScale(factor){atlasController?.zoom(factor)}
-function atlasFocus(o){const m=o.catalogMap||o.map||o.onlineMap;if(!m||!Number.isFinite(m.x)||!Number.isFinite(m.y))return;const scale=Math.max(atlasController?.camera()?.scale||atlasCamera?.scale||1,4),v=$('.atlas-viewport'),card=$('.atlas-card-host'),mobile=matchMedia('(max-width:760px)').matches;const offset=!mobile&&card&&!card.hidden&&v?(o.raceTracker?(Math.max(0,v.getBoundingClientRect().right-card.getBoundingClientRect().left)+12)/2:Math.min(card.getBoundingClientRect().width/2+12,(v?.clientWidth||0)/3)):0;const x=(m.x+16384)/8+offset/scale,y=(16384-m.y)/8;atlasController?.fly({x,y,scale},true)}
+function atlasFocus(o){const m=o.catalogMap||o.map||o.onlineMap;if(!m||!Number.isFinite(m.x)||!Number.isFinite(m.y))return;const scale=Math.max(atlasController?.camera()?.scale||atlasCamera?.scale||1,4),v=$('.atlas-viewport'),card=$('.atlas-card-host'),mobile=matchMedia('(max-width:760px)').matches;const offset=!mobile&&card&&!card.hidden&&v?(Math.min(card.getBoundingClientRect().width/2+12,(v?.clientWidth||0)/3)):0;const x=(m.x+16384)/8+offset/scale,y=(16384-m.y)/8;atlasController?.fly({x,y,scale},true)}
 function vrAtlasFoundButtons(host){for(const label of host.querySelectorAll('label.check:has(input[type="checkbox"])')){if(label.closest('.secret-route-row,.stat-meditation-actions,.loot-list,.hideout-loot-row')||label.classList.contains('vr-atlas-found'))continue;const input=label.querySelector('input[type="checkbox"]');if(!input||!['item','mission','stage','gangAll'].some(k=>input.dataset[k]))continue;const checked=input.checked;label.classList.add('vr-atlas-found');const caption=document.createElement('span');caption.className='vr-atlas-found-text';caption.textContent=checked?'Найдено · отменить':'Нашёл';input.setAttribute('aria-label',caption.textContent);label.replaceChildren(input,caption);const parent=label.parentElement;if(parent.matches('.bottom,.card-actions,.randy-actions,.secret-index-actions')){parent.classList.add('vr-atlas-found-row');parent.append(label)}else{const row=document.createElement('div');row.className='vr-atlas-found-row';label.before(row);row.append(label)}}}
 function vrAlignAtlasActions(host){
  const actionSelector='button.open[data-stat-open],button.open[data-open],button.open[data-community-group],button.open[data-community-chain],button.open[data-atlas-route-start],button.open[data-vr-route-start],button.open[data-map],label.vr-atlas-found';
@@ -7046,17 +7046,16 @@ html body.atlas-view #content .atlas-shell .vr-gang-overview-top .vr-gang-header
  html body.atlas-view #content .atlas-shell{
   --vr-group-card-width:min(390px,calc(100% - 120px));
  }
- html body.atlas-view #content .atlas-shell>.vr-gang-overview,
- html body.atlas-view #content .atlas-shell>.atlas-card-host:not([hidden]):not(:modal):has(.vr-race-card){
+ html body.atlas-view #content .atlas-shell>.vr-gang-overview{
   position:absolute!important;inset:var(--atlas-overlay-top,8px) 12px auto auto!important;
   width:var(--vr-group-card-width)!important;max-height:calc(100% - 16px)!important;
   margin:0!important;transform:none!important;align-self:start!important;
  }
- html body.atlas-view #content .atlas-shell:has(>.vr-gang-overview, >.atlas-card-host:not([hidden]) .vr-race-card)>.atlas-toolbox{
+ html body.atlas-view #content .atlas-shell:has(>.vr-gang-overview)>.atlas-toolbox{
   position:absolute!important;top:var(--atlas-overlay-top,8px)!important;right:calc(var(--vr-group-card-width) + 20px)!important;left:auto!important;bottom:auto!important;
   width:42px!important;overflow:visible!important;z-index:40!important;display:block!important;visibility:visible!important;
  }
- html body.atlas-view #content .atlas-shell:has(>.vr-gang-overview, >.atlas-card-host:not([hidden]) .vr-race-card)>.atlas-toolbox .atlas-controls{
+ html body.atlas-view #content .atlas-shell:has(>.vr-gang-overview)>.atlas-toolbox .atlas-controls{
   position:absolute!important;top:calc(100% + 8px)!important;right:0!important;left:auto!important;z-index:41!important;
  }
 }
