@@ -1620,6 +1620,7 @@ const statCategory=o=>o.medHeroes?'Медитации':'Характеристи
 const labels={guide:'По руководству',community:'Сообщения игроков',disputed:'Спорно',incomplete:'Данные неполные'};
 let cloudSync=null;let state,storageOK=true;try{const raw=JSON.parse(localStorage.getItem('vice-route-v1'));state=C.cleanState(raw||{items:{rum:'done',scooter:'done'},missions:{}},G)}catch{state=C.cleanState({items:{},missions:{}},G)}
 C.syncCatalogMarks(state);
+for(const f of G.finds.filter(f=>f.raceTracker?.type==='race')){if(!f.raceTracker.events.every(e=>vrRacePlace(f,e)>0)&&state.items[f.id]==='done')delete state.items[f.id]}
 let view='atlas',chapter=0,category='Все',query='',type='Сюжет',only='Непройденные',findOnly='Не найдено',spoilers=false;
 function vrPref(key,fallback){try{return JSON.parse(localStorage.getItem('vr-ui-v2:'+key))??fallback}catch{return fallback}}
 function vrSetPref(key,value){try{localStorage.setItem('vr-ui-v2:'+key,JSON.stringify(value))}catch{}}
@@ -1796,12 +1797,12 @@ function vrCollectionBacklinks(id){
  return (window.VICE_COLLECTION_OWNERS?.[id]||[]).map(key=>{const [kind,ownerId]=key.split(':'),o=kind==='gang'?G.gangs.find(x=>x.id===ownerId):G.finds.find(x=>x.id===ownerId);return o?'<button class="open hideout-backlink" data-map="'+esc(key)+'">'+vrLootGlyph('pin')+' '+esc(o.nameRu||o.name)+'</button>':''}).join('');
 }
 
-function vrRacePlace(f,event){const key='extra-race-place:'+f.id+':'+event.id+':';for(let n=1;n<=(f.raceTracker.type==='race'?16:3);n++)if(state.missions[key+n])return n;return 0}
+function vrRacePlace(f,event){const key='extra-race-place:'+f.id+':'+event.id+':';for(let n=1;n<=3;n++)if(state.missions[key+n])return n;return 0}
 function vrRaceInfo(f,e){return window.VR_RACE_GUIDE?.[f.id]?.[f.raceTracker.events.findIndex(x=>x.id===e.id)]||{}}
 function vrRaceInfoHtml(f,e){const v=vrRaceInfo(f,e);return '<div class="vr-race-info">'+(v.rating?'<strong>'+esc(v.rating)+'</strong> · '+esc(v.surface):v.target?'<strong>Золото · '+esc(v.target)+'</strong>':'')+'<span>'+esc(v.cars||'')+'</span>'+(v.red?'<span class="vr-race-red">Красные фары · требуется золото</span>':'')+'</div>'}
 function vrRaceCard(f){
  const t=f.raceTracker,challenge=t.type==='challenge',events=t.events,recorded=events.filter(e=>vrRacePlace(f,e)>0).length,wins=events.filter(e=>vrRacePlace(f,e)===1).length,podium=events.filter(e=>{const n=vrRacePlace(f,e);return n>0&&n<=3}).length;
- const options=challenge?['Золото','Серебро','Бронза']:Array.from({length:16},(_,i)=>(i+1)+' место');
+ const options=challenge?['Золото','Серебро','Бронза']:['1 место','2 место','3 место'];
  return `<article class="find vr-race-card ${recorded===events.length?'done':''}"><div class="card-badges"><span class="badge">${esc(f.catalogGroup)}</span></div><h3>${esc(f.name)}</h3><div class="small mint">${esc(f.region)}</div><p class="small muted">${recorded} / ${events.length} записано · ${challenge?wins+' золото':podium+' в тройке · '+wins+' побед'}</p><div class="vr-race-events">${events.map(e=>{const n=vrRacePlace(f,e);return `<div class="vr-race-event"><label class="vr-race-row"><span>${esc(challenge?'Медаль':e.name)}</span><select data-vr-race-place="${esc(f.id)}" data-event="${esc(e.id)}" aria-label="${esc(e.name)}"><option value="">Не записано</option>${options.map((label,i)=>`<option value="${i+1}" ${n===i+1?'selected':''}>${esc(label)}</option>`).join('')}</select></label>${vrRaceInfoHtml(f,e)}</div>`}).join('')}</div>${!challenge&&events.length>1?'<p class="small muted">Метка показывает площадку серии.</p>':''}<div class="links"><a href="${esc(t.source)}" target="_blank" rel="noopener noreferrer">Источник метки</a></div>${mapAction(f,'find')}</article>`;
 }
 const vrRaceExpanded=new Set();
@@ -1816,7 +1817,7 @@ if(typeof document!=='undefined')document.addEventListener('click',e=>{
 if(typeof document!=='undefined')document.addEventListener('change',e=>{
  const el=e.target;if(!el.matches('[data-vr-race-place]'))return;
  const f=G.finds.find(x=>x.id===el.dataset.vrRacePlace&&x.raceTracker),event=f?.raceTracker.events.find(x=>x.id===el.dataset.event);if(!event)return;
- const key='extra-race-place:'+f.id+':'+event.id+':',old=vrRacePlace(f,event),chosen=Number(el.value)||0,max=f.raceTracker.type==='race'?16:3;if(chosen<0||chosen>max||!Number.isInteger(chosen))return;
+ const key='extra-race-place:'+f.id+':'+event.id+':',old=vrRacePlace(f,event),chosen=Number(el.value)||0,max=f.raceTracker.type==='race'?16:3;if(chosen<0||chosen>3||!Number.isInteger(chosen))return;
  const best=chosen&&old?Math.min(chosen,old):chosen;
  for(let n=1;n<=max;n++)delete state.missions[key+n];if(best)state.missions[key+best]=true;el.value=best?String(best):'';
  if(f.raceTracker.events.every(ev=>vrRacePlace(f,ev)>0))state.items[f.id]='done';else delete state.items[f.id];
@@ -2214,7 +2215,7 @@ function hideoutStatusHtml(g){return hideoutDone(g)?'<div class="vr-hideout-stat
 function hideoutFlameSvg(){return '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2c1 5-3 6-1 10 2-1 3-3 3-5 4 3 6 6 6 9a9 9 0 0 1-18 0c0-5 4-8 7-11-1 4 0 5 1 5 1-2 2-4 2-8Z"/><path fill="#fff0aa" d="M12 14c3 3 4 4 4 6a4 4 0 0 1-8 0c0-2 2-4 4-6Z"/></svg>'}
 let hideoutGroup='Все',hideoutLootFilter='Все';
 function hideoutRows(selected){if(selected&&!selected.has('Притоны'))return [];return [...G.gangs,...(G.hideoutExtras||[])].filter(g=>g.map&&(!atlasSalonSelection['Притоны']||atlasSalonSelection['Притоны'].includes(atlasGangKey(g)))&&(hideoutGroup==='Все'||g.group===hideoutGroup)&&(hideoutLootFilter==='Все'||hideoutLootFilter==='Ultimate Edition'&&g.edition==='ultimate'||hideoutLootFilter==='Сейфы'&&g.loot.some(l=>/сейф/i.test(l))||g.loot.some((_,i)=>G.finds.find(f=>f.id===window.VICE_HIDEOUT_LINKS[lootKey(g,i)])?.catalogGroup=== (hideoutLootFilter==='Оружие'?'Оружие в мире':hideoutLootFilter)))&&(findOnly==='Все'||hideoutDone(g)===(findOnly==='Найдено'))&&[g.name,g.nameRu,g.group,g.area,...(g.nameAliases||[]),...g.loot].join(' ').toLowerCase().includes(query.trim().toLowerCase())).map(o=>({o,kind:'gang',cat:'Притоны'}))}
-function atlasMarkDone(o,kind){if(o.exploration&&o.progressMission)return !!state.missions[o.progressMission];if(kind==='stat')return o.medHeroes?o.medHeroes.every(hero=>meditationDone(o,hero)):!!state.missions[o.secretId];if(o.wymanStage)return wymanStage(o.wymanStage);if(o.randyMissionId)return !!state.missions[o.randyMissionId];if(o.randyStage)return !!state.missions['stage:side189:'+o.randyStage];return kind==='gang'?hideoutDone(o):kind==='secret'?!!state.missions['secret-'+o.id]:!browseSalon(o)&&state.items[o.id]==='done'}
+function atlasMarkDone(o,kind){if(o.raceTracker)return o.raceTracker.events.every(e=>vrRacePlace(o,e)>0);if(o.exploration&&o.progressMission)return !!state.missions[o.progressMission];if(kind==='stat')return o.medHeroes?o.medHeroes.every(hero=>meditationDone(o,hero)):!!state.missions[o.secretId];if(o.wymanStage)return wymanStage(o.wymanStage);if(o.randyMissionId)return !!state.missions[o.randyMissionId];if(o.randyStage)return !!state.missions['stage:side189:'+o.randyStage];return kind==='gang'?hideoutDone(o):kind==='secret'?!!state.missions['secret-'+o.id]:!browseSalon(o)&&state.items[o.id]==='done'}
 function atlasRowsBase(){
  const searchText=v=>String(v??'').toLocaleLowerCase('ru').replace(/ё/g,'е').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
  const searchMatches=(fields,value)=>{const q=searchText(value);if(!q)return true;const hay=searchText(JSON.stringify(fields));return q.split(' ').every(word=>hay.includes(word))};
