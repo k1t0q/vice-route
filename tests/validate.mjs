@@ -452,3 +452,6 @@ assert(html.includes('data-vr-race-expand')&&html.includes('vr-race-row'),'race 
 const raceWebgl=readFileSync(new URL('../assets/atlas-webgl.js',import.meta.url),'utf8');
 assert.equal((raceWebgl.match(/'hideout','race','race-challenge','car'/g)||[]).length,2,'race icon registration and type lookup');
 console.log('Passed: race guide, unlock targets, compact controls and WebGL race icons.');
+
+assert(!html.includes('Как исправить результат'),'race correction hint must stay removed');
+assert(html.includes("['1 место','2 место','3 место']"),'race placement options must be podium only');
