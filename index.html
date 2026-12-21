@@ -2552,7 +2552,7 @@ function vrGangBanner(){
  const group=atlasGangOptions().find(g=>g.id===vrGangOverview),rows=vrGangOverviewRows();
  if(!group||!rows.length)return '';
  const list=rows.map(({o})=>`<button type="button" class="vr-gang-location" data-vr-gang-location="${esc(o.id)}"><span><strong>${esc(o.nameRu||o.name)}</strong><small>${esc(o.area||'')}</small></span><span class="vr-gang-location-status">${state.missions['personal:stealth:'+o.id]?'Бесшумно':hideoutDone(o)?'Выполнено':'Не пройдено'}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>`).join('');
- return '<section class="vr-gang-overview" aria-label="Притоны банды"><header class="vr-gang-overview-top"><button type="button" class="vr-gang-sheet-handle" data-vr-gang-expand aria-label="Развернуть или свернуть карточку" aria-expanded="false"></button>'+vrGangHeaderTools()+'<strong>Место на карте</strong><button type="button" class="vr-gang-header-close" data-vr-gang-close aria-label="Закрыть карточку банды" title="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><div class="vr-gang-overview-body"><div class="vr-gang-overview-category"><span class="vr-gang-overview-icon">'+atlasIcon(vrGangIcon(vrGangOverview))+'</span>Банды</div><h3>'+esc(group.name)+'</h3><p class="vr-gang-overview-summary">Бесшумно '+group.done+' / '+group.total+' · Притонов '+rows.length+'</p><div class="vr-gang-location-list">'+list+'</div></div></section>';
+ return '<section class="vr-gang-overview" aria-label="Притоны банды"><header class="vr-gang-overview-top"><button type="button" class="vr-gang-sheet-handle" data-vr-gang-expand aria-label="Развернуть или свернуть карточку" aria-expanded="false"></button>'+vrGangHeaderTools()+'<strong>Место на карте</strong><button type="button" class="vr-gang-header-close" data-vr-gang-close aria-label="Закрыть карточку банды" title="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><div class="vr-gang-overview-body"><div class="vr-map-card-meta vr-gang-overview-category"><span class="vr-map-card-icon">'+atlasIcon(vrGangIcon(vrGangOverview))+'</span><span class="vr-map-card-category">Банды</span></div><h3>'+esc(group.name)+'</h3><p class="vr-gang-overview-summary">Бесшумно '+group.done+' / '+group.total+' · Притонов '+rows.length+'</p><div class="vr-gang-location-list">'+list+'</div></div></section>';
 }
 function vrSyncGangOverview(){
  const shell=$('.atlas-shell');if(!shell)return;
@@ -7114,6 +7114,27 @@ html body.atlas-view #content .atlas-shell>.vr-gang-overview>.vr-gang-overview-b
  }
  html body.atlas-view #content .atlas-shell .atlas-card-host:not(.vr-sheet-hero):not(:has(.item-photo,.photo-gallery,.vr-sheet-lead-photo,.vr-desktop-lead-photo)) article hr{
   display:none!important;
+ }
+}
+</style><style id="vr-gang-race-spacing">
+html body.atlas-view #content .atlas-shell>.vr-gang-overview>.vr-gang-overview-body>.vr-map-card-meta{
+ display:flex!important;align-items:center!important;gap:6px!important;
+ margin:2px 0 6px!important;padding:0!important;color:var(--text)!important;
+ font-size:12px!important;font-weight:600!important;line-height:1.35!important;
+}
+html body.atlas-view #content .atlas-shell>.vr-gang-overview .vr-map-card-icon{
+ display:grid!important;place-items:center!important;flex:none!important;width:23px!important;height:23px!important;
+}
+html body.atlas-view #content .atlas-shell>.vr-gang-overview .vr-map-card-icon svg{display:block!important;width:23px!important;height:23px!important}
+html body.atlas-view #content .atlas-shell>.vr-gang-overview>.vr-gang-overview-body>h3{
+ margin:4px 0 3px!important;font-size:22px!important;font-weight:800!important;letter-spacing:-.025em!important;line-height:1.18!important;
+}
+@media(max-width:760px){
+ html body.atlas-view #content .atlas-shell>.vr-gang-overview>.vr-gang-overview-top{
+  height:56px!important;min-height:56px!important;flex:0 0 56px!important;border:0!important;
+ }
+ html body.atlas-view #content .atlas-shell>.vr-gang-overview>.vr-gang-overview-body{
+  padding:0 16px 10px!important;margin:0!important;
  }
 }
 </style></body></html>
