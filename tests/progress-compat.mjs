@@ -46,7 +46,7 @@ assert.equal(JSON.stringify(C.progress(restoredStealth,G)),baseProgress,'Persona
 const key='personal:stealth:'+hideouts[0].id,undo=C.changeMarks(restoredStealth,[['missions',key,false]]);
 assert.equal(C.cleanState(restoredStealth,G).missions[key],false);
 C.revertMarks(restoredStealth,undo);assert.equal(restoredStealth.missions[key],true);
-assert.equal(C.cleanState({items:{},missions:{'personal:stealth:invalid-id':true}},G).missions['personal:stealth:invalid-id'],undefined);
+const unknownStealth=C.cleanState({items:{},missions:{'personal:stealth:invalid-id':true}},G);assert.equal(unknownStealth.missions['personal:stealth:invalid-id'],true,'Unknown legacy marks are retained');assert.equal(JSON.stringify(C.progress(unknownStealth,G)),baseProgress,'Unknown marks must not count towards progress');
 console.log('Passed: independent stealth marks, persistence and undo for '+hideouts.length+' hideouts');
 
 const hideoutFns=['hideoutLootComplete','hideoutDone'].map(name=>{const line=html.split('\n').find(l=>l.startsWith('function '+name+'('));assert(line,'Missing '+name);return line}).join('\n');
