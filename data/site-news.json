@@ -5,6 +5,17 @@
     {
       "kind": "map",
       "title": "Изменения карты",
+      "summary": "Новых меток: 1",
+      "points": [
+        "exp-thrillbilly-mx-gear"
+      ],
+      "view": "atlas",
+      "date": "2026-12-22",
+      "id": "auto-c66c3de9d0500efc"
+    },
+    {
+      "kind": "map",
+      "title": "Изменения карты",
       "summary": "Уточнено: 1",
       "points": [
         "washington-ufo-start"
@@ -12908,6 +12919,13 @@
         "x": -4777,
         "y": 4441,
         "hash": "fad438e4ad792447"
+      },
+      "exp-thrillbilly-mx-gear": {
+        "name": "Байкерский зелёный костюм — Thrillbilly MX Gear",
+        "group": "Уникальная одежда",
+        "x": -4777,
+        "y": 4441,
+        "hash": "928b0c444afe87fa"
       },
       "race-salton": {
         "name": "Hit ’n’ Run VC · Salton",
