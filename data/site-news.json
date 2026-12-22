@@ -1,7 +1,15 @@
 {
   "schema": 1,
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "entries": [
+    {
+      "kind": "secret",
+      "title": "Секреты и инструкции",
+      "summary": "Добавлено: НЛО над парковкой",
+      "view": "secrets",
+      "date": "2026-12-22",
+      "id": "auto-9c9c958b6c9ecd12"
+    },
     {
       "kind": "map",
       "title": "Изменения карты",
@@ -13053,6 +13061,10 @@
       }
     },
     "secrets": {
+      "secret-washington-ufo": {
+        "name": "НЛО над парковкой",
+        "hash": "4ba27cf2d2f638f4"
+      },
       "secret-scared-shit-coveralls": {
         "name": "Красный костюм — Scared Shit Coveralls",
         "hash": "d9f0d0fe78fef68e"
