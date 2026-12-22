@@ -60,3 +60,17 @@ assert.equal(hideoutContext.hideoutLootComplete(gang),true);assert.equal(hideout
 marks.missions[challenge]=true;assert.equal(hideoutContext.hideoutDone(gang),true);
 marks.missions[challenge]=false;assert.equal(hideoutContext.hideoutDone(gang),false);assert.equal(hideoutContext.hideoutLootComplete(gang),true);
 console.log('Passed: hideouts require both loot and stealth completion');
+
+// The parking event and its three existing weapons share one route and saved marks.
+const parkingRoute=['washington-ufo-start','catalog-unique-weapon-014','catalog-unique-weapon-015','catalog-unique-weapon-016'];
+assert.deepEqual(Array.from(G.secretRoutes['secret-washington-ufo']),parkingRoute);
+for(const id of parkingRoute){
+ const f=G.finds.find(f=>f.id===id);
+ assert(f&&f.secretParent==='secret-washington-ufo','Missing parking route member: '+id);
+ assert(Number.isFinite((f.catalogMap||f.map).x),'Missing existing route position: '+id);
+}
+const parkingSave=C.cleanState({items:Object.fromEntries(parkingRoute.slice(1).map(id=>[id,'done'])),missions:{'secret-washington-ufo-start':true}},G);
+for(const id of parkingRoute)assert.equal(parkingSave.items[id],'done','Parking route mark lost: '+id);
+assert.equal(parkingSave.missions['secret-washington-ufo-start'],true);
+assert(G.finds.filter(f=>parkingRoute.includes(f.id)&&f.catalogGroup==='Оружие в мире').length===3,'Weapon categories changed');
+console.log('Passed: parking UFO route reuses three weapons and preserves event/weapon marks');
