@@ -1,3 +1,4 @@
+import './gang-map-info.mjs';
 import {readFileSync} from 'node:fs';
 import {strict as assert} from 'node:assert';
 import vm from 'node:vm';
