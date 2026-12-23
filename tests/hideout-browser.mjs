@@ -33,9 +33,11 @@ try {
     await card.waitFor();
     assert.equal(await card.locator('[data-gang-all], [data-mission^="extra-"]').count(), 0);
     const pin = page.locator('[data-atlas-pin="gang:kingpin"]');
-    const pinStyle = async () => (await pin.getAttribute('class')).split(/\s+/).filter(c => c !== 'is-selected').sort().join(' ');
+    const pinStyle = async () => (await pin.getAttribute('class')).split(/\s+/).filter(c => !['is-selected', 'is-stealth'].includes(c)).sort().join(' ');
     const originalClass = await pinStyle();
     await card.locator('.vr-hideout-stealth').click();
+    await page.waitForFunction(() => document.querySelector('[data-atlas-pin="gang:kingpin"]').classList.contains('is-stealth'));
+    assert.equal(await pin.locator('.vr-stealth-pin-flame').count(), 1);
     const loot = card.locator('.vr-loot-check');
     const total = await loot.count();
     assert(total > 0);
@@ -45,7 +47,14 @@ try {
       return save?.missions['personal:stealth:kingpin'] && save?.items.gutterball === 'done';
     });
     assert.equal(await pinStyle(), originalClass, 'Completed hideout changed its pin');
-    assert(!(await pin.getAttribute('class')).match(/is-found|is-partial|is-stealth/));
+    assert.match(await pin.getAttribute('class'), /\bis-stealth\b/);
+    assert.equal(await pin.locator('.vr-stealth-pin-flame').count(), 1);
+    assert(!(await pin.getAttribute('class')).match(/is-found|is-partial/));
+    await card.locator('.vr-hideout-stealth').click();
+    await page.waitForFunction(() => !document.querySelector('[data-atlas-pin="gang:kingpin"]').classList.contains('is-stealth'));
+    assert.equal(await pin.locator('.vr-stealth-pin-flame').count(), 0);
+    await card.locator('.vr-hideout-stealth').click();
+    await page.waitForFunction(() => document.querySelector('[data-atlas-pin="gang:kingpin"]').classList.contains('is-stealth'));
 
     await page.reload();
     await page.locator('#vr-startup').waitFor({ state: 'hidden', timeout: 30000 });
@@ -56,7 +65,9 @@ try {
       await button.click();
       await page.waitForFunction(n => document.querySelectorAll('[data-atlas-pin^="gang:"]').length === n, expected);
       assert(await pin.count(), 'Completed hideout missing with filter ' + status);
-      assert(!(await pin.getAttribute('class')).match(/is-found|is-partial|is-stealth/));
+      assert.match(await pin.getAttribute('class'), /\bis-stealth\b/);
+      assert.equal(await pin.locator('.vr-stealth-pin-flame').count(), 1);
+      assert(!(await pin.getAttribute('class')).match(/is-found|is-partial/));
     }
     assert.equal(await pins.count(), expected);
     assert.deepEqual(errors, []);

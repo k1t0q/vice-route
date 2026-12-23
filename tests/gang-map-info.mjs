@@ -44,6 +44,10 @@ const pin = g => scope.renderAtlas([{ o: g, kind: 'gang', cat: 'Притоны' 
 const originalPins = new Map(hideouts.map(g => [g.id, pin(g)]));
 for (const g of hideouts) {
   state.missions['personal:stealth:' + g.id] = true;
+  assert.match(pin(g), /class="vr-stealth-pin-flame"/, 'Stealth must be visible before collecting loot: ' + g.id);
+  delete state.missions['personal:stealth:' + g.id];
+}
+for (const g of hideouts) {
   if (g.extra) state.missions['extra-' + g.id] = true;
   g.loot.forEach((_, i) => {
     const key = 'loot:' + g.id + ':' + i;
@@ -52,13 +56,24 @@ for (const g of hideouts) {
     if (linked) state.items[linked] = 'done';
   });
 }
+for (const g of hideouts) {
+  assert.equal(pin(g), originalPins.get(g.id), 'Loot alone changed the pin: ' + g.id);
+  state.missions['personal:stealth:' + g.id] = true;
+}
 for (const status of ['Все', 'Не найдено', 'Найдено']) {
   scope.findOnly = status;
   assert.deepEqual(rows(), ids, 'Hideouts must stay visible with filter ' + status);
 }
 for (const g of hideouts) {
   assert.equal(scope.atlasMarkDone(g, 'gang'), false, 'Hideout must not be a found marker');
-  assert.equal(pin(g), originalPins.get(g.id), 'Hideout pin changed after completion: ' + g.id);
+  const marked = pin(g);
+  assert.match(marked, /\bis-stealth\b/, 'Missing stealth state: ' + g.id);
+  assert.match(marked, /class="vr-stealth-pin-flame"/, 'Missing flame badge: ' + g.id);
+  assert.match(marked, /Выполнено бесшумно/, 'Missing accessible status: ' + g.id);
+  assert(!/\bis-found\b|\bis-partial\b/.test(marked), 'Pin must stay in full color: ' + g.id);
+  state.missions['personal:stealth:' + g.id] = false;
+  assert.equal(pin(g), originalPins.get(g.id), 'Removing stealth must remove the badge: ' + g.id);
+  state.missions['personal:stealth:' + g.id] = true;
   const card = scope.gangCard(g);
   assert(!/data-gang-all|data-mission="extra-/.test(card), 'Global completion control: ' + g.id);
   assert(card.includes('data-hideout-stealth="' + g.id + '"'), 'Missing stealth control: ' + g.id);
