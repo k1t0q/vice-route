@@ -1,9 +1,7 @@
 /* Visit conditions: reported windows are distinct from examples and unknowns. */
 (function(root){
 'use strict';
-const unknownTime='Точный час или обязательный интервал в источнике не указан.',
- unknownHero='Ограничение по герою не указано; отдельного подтверждения для обоих нет.',
- unknownParty='Требование к напарнику не указано; запуск вдвоём не подтверждён.';
+const unknownTime='',unknownHero='',unknownParty='';
 const profiles={};
 function visit(ids,time,hero,party,prepare,retry,sources=[]){for(const id of ids.split(' '))profiles[id]={time:time||unknownTime,hero:hero||unknownHero,party:party||unknownParty,prepare,retry,sources};}
 const vc='https://gta6vc.ru/guides/',guias='https://guiasgta6.com/en/';
@@ -157,6 +155,23 @@ function tidyProfiles(){
  profiles['secret-nancy-garage'].hero='Джейсон.';
  profiles['secret-kalaga-drain'].time='Час посещения плотины не указан; осушение занимает несколько игровых дней.';
  for(const id of ['gps-78','gps-79','gps-80'])profiles[id].time='Финал ночью; точные часы не указаны. Встречи с котом проходят в разные игровые дни.';
+ // Show only actionable conditions or a documented example of who completed it.
+ const documentedHero={
+  'gps-40':'За Джейсона (описанное прохождение).',
+  'gps-78':'За Джейсона (описанное прохождение).',
+  'gps-79':'За Джейсона (описанное прохождение).',
+  'gps-80':'За Джейсона (описанное прохождение).',
+  'gps-83':'За Джейсона (описанное прохождение).',
+  'secret-portal':'За Джейсона (описанное прохождение).'
+ };
+ for(const [id,p] of Object.entries(profiles)){
+  if(documentedHero[id])p.hero=documentedHero[id];
+  if(p.time)p.time=p.time.replace(/(?:Точные часы|точные часы|Точный час|точный час|Час посещения плотины)[^.;]*не указан[ыа]?[.;]?\s*/g,'').trim();
+  if(p.time&&(/не указан|не установл|не описан/.test(p.time))&&!/\d{1,2}:\d{2}|ночью|днём|после полуночи|в разные игровые дни|несколько игровых дней/.test(p.time))p.time='';
+  if(p.hero&&/не подтвержден|не указано|не указан|не доказан/.test(p.hero))p.hero='';
+  if(p.party&&/не подтвержден|не доказан|не указано|не указан/.test(p.party))p.party='';
+ }
+ profiles['secret-kalaga-drain'].time='';
 }
 tidyProfiles();
 function tidyMain(g){

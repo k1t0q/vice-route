@@ -111,10 +111,13 @@ const guides=JSON.parse(html.split('const communityGuides=')[1].split(';\nfor(co
 const visitContext=vm.createContext({window:{GUIDE:G,VICE_EXPLORATION:{progressBindings:{}}}});
 vm.runInContext(readFileSync(new URL('../data/easter-visits.js',import.meta.url),'utf8'),visitContext);
 visitContext.window.VR_EASTER_VISITS.enrich(G,guides);
-for(const s of G.secrets)for(const key of ['time','hero','party','retry'])assert(s.visit?.[key],s.id+' missing visit '+key);
+for(const s of G.secrets)assert(s.visit?.retry,s.id+' missing visit troubleshooting');
 for(const id of ['gps-40','gps-43','gps-70','gps-71','gps-89','gps-78','gps-79','gps-80','gps-91']){
- const g=guides[id];for(const key of ['time','hero','party','retry'])assert(g.visit?.[key],id+' missing visit '+key);
+ const g=guides[id];assert(g.visit?.retry,id+' missing visit troubleshooting');
 }
+assert.equal(guides['gps-40'].visit.hero,'За Джейсона (описанное прохождение).');
+assert.equal(guides['gps-40'].visit.party,'');
+for(const v of [...G.secrets.map(s=>s.visit),...Object.values(guides).map(g=>g.visit)].filter(Boolean))for(const key of ['time','hero','party'])assert(!/вдвоём не подтвержд|отдельно не подтвержд|не указан|не указано/.test(v[key]||''),'Unhelpful uncertainty in visit '+key+': '+v[key]);
 assert.match(guides['gps-40'].visit.time,/00:00/);
 assert.match(guides['gps-40'].steps.join(' '),/крышу/);
 assert.match(guides['gps-43'].visit.time,/12:00–13:00/);
