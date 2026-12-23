@@ -3262,7 +3262,7 @@ function vrEasterLootHtml(o){
 function openEasterLoot(id){
  const f=G.finds.find(f=>f.id===id);if(!f?.mergedSecretId)return;
  const egg=G.secretIndex.find(o=>o.id===f.mergedSecretId),done=state.items[id]==='done';
- showDialog('<article class="find vr-easter-weapon-detail"><span class="badge">'+esc(f.itemType||'Уникальное оружие')+'</span><h2 id="dialog-title" class="dialog-title">'+esc(f.nameRu||f.name)+'</h2>'+photoGallery(f)+'<p>'+esc(f.itemDescription||f.note)+'</p><p><strong>Где забрать:</strong> '+esc(f.pickupLocation||'Награда связанной пасхалки.')+'</p><label class="check"><input type="checkbox" data-item="'+esc(id)+'" '+(done?'checked':'')+'>Оружие найдено</label>'+(egg?'<button type="button" class="open" data-easter-return="'+esc(egg.id)+'">К пасхалке «Лицо со шрамом»</button>':'')+'</article>',{kind:'easter-loot',id});
+ showDialog('<article class="find vr-easter-weapon-detail">'+photoGallery(f)+'<div class="vr-easter-weapon-content"><span class="badge">'+esc(f.itemType||'Уникальное оружие')+'</span><h2 id="dialog-title" class="dialog-title">'+esc(f.nameRu||f.name)+'</h2><p>'+esc(f.itemDescription||f.note)+'</p><p><strong>Где забрать:</strong> '+esc(f.pickupLocation||'Награда связанной пасхалки.')+'</p><label class="check"><input type="checkbox" data-item="'+esc(id)+'" '+(done?'checked':'')+'>Оружие найдено</label>'+(egg?'<button type="button" class="open" data-easter-return="'+esc(egg.id)+'">К пасхалке «Лицо со шрамом»</button>':'')+'</div></article>',{kind:'easter-loot',id});
 }
 document.addEventListener('click',e=>{
  const loot=e.target.closest('[data-easter-loot]');if(loot){openEasterLoot(loot.dataset.easterLoot);return}
@@ -7303,4 +7303,21 @@ body :is(#content,#modal-body,.atlas-card-host,.vr-catalog-scroll) .vr-visit-ret
 </style><style id="vr-easter-guide-alignment">
 body :is(#content,#modal-body,.atlas-card-host,.vr-catalog-scroll) .vr-guide-static>.vr-guide-heading{display:flex!important;align-items:center!important;min-height:34px!important;box-sizing:border-box!important;margin:0!important;padding:7px 0!important}
 body :is(#content,#modal-body,.atlas-card-host,.vr-catalog-scroll) .vr-guide-static>.community-guide-body>.vr-visit-info:first-child{border-top:0!important}
+</style><style id="vr-easter-weapon-card-compact">
+body :is(#content,#modal-body,.atlas-card-host,.vr-catalog-scroll) .vr-guide-static>.vr-guide-heading{position:relative;top:-3px}
+body #modal:has(.vr-easter-weapon-detail){width:min(420px,calc(100vw - 20px))!important;max-width:calc(100vw - 20px)!important;height:auto!important;min-height:0!important;max-height:calc(100dvh - 24px)!important;box-sizing:border-box!important;padding:0!important;overflow:auto!important}
+body #modal:has(.vr-easter-weapon-detail)>#modal-body{display:block!important;height:auto!important;min-height:0!important;padding:0!important;margin:0!important}
+body #modal .vr-easter-weapon-detail{padding:0!important;border:0!important;border-radius:12px!important;overflow:hidden!important;background:var(--panel,#17171d)!important;box-shadow:none!important}
+body #modal .vr-easter-weapon-detail>.photo-gallery{display:block!important;margin:0!important}
+body #modal .vr-easter-weapon-detail .item-photo{margin:0!important}
+body #modal .vr-easter-weapon-detail .photo-open{display:block!important;width:100%!important;padding:0!important;border:0!important}
+body #modal .vr-easter-weapon-detail .item-photo img{display:block!important;width:100%!important;height:205px!important;object-fit:cover!important;object-position:center!important;border-radius:0!important;background:#17171d!important}
+body #modal .vr-easter-weapon-detail .item-photo figcaption{display:none!important}
+body #modal .vr-easter-weapon-content{padding:17px 18px 20px}
+body #modal .vr-easter-weapon-content h2{font-size:21px!important;line-height:1.2!important;margin:9px 36px 12px 0!important}
+body #modal .vr-easter-weapon-content p{margin:9px 0!important;font-size:14px!important;line-height:1.5!important}
+body #modal .vr-easter-weapon-content .check{margin:14px 0 0!important}
+body #modal .vr-easter-weapon-content .open{margin:13px 0 0!important}
+body #modal:has(.vr-easter-weapon-detail)>#close{position:absolute!important;z-index:3!important;right:11px!important;top:11px!important}
+@media(max-width:480px){body #modal .vr-easter-weapon-detail .item-photo img{height:190px!important}}
 </style></body></html>
