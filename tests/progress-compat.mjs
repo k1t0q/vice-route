@@ -74,3 +74,51 @@ for(const id of parkingRoute)assert.equal(parkingSave.items[id],'done','Parking 
 assert.equal(parkingSave.missions['secret-washington-ufo-start'],true);
 assert(G.finds.filter(f=>parkingRoute.includes(f.id)&&f.catalogGroup==='Оружие в мире').length===3,'Weapon categories changed');
 console.log('Passed: parking UFO route reuses three weapons and preserves event/weapon marks');
+
+// Scarface's event and weapon now open one card and share reversible saved marks.
+const scarface=G.secretIndex.find(x=>x.id==='gps-43');
+const littleFriend=G.finds.find(x=>x.id==='catalog-unique-weapon-011');
+assert(scarface&&littleFriend,'Scarface legacy IDs must remain available');
+assert.equal(littleFriend.catalogActive,false,'Duplicate weapon pin is still active');
+assert.equal(littleFriend.mergedSecretId,scarface.id);
+assert.equal(scarface.rewardFindId,littleFriend.id);
+for(const saved of [
+ {items:{[littleFriend.id]:'done'},missions:{}},
+ {items:{},missions:{'secret-gps-43':true}}
+]){
+ const restored=C.syncCatalogMarks(C.cleanState(saved,G));
+ assert.equal(restored.items[littleFriend.id],'done');
+ assert.equal(restored.missions['secret-gps-43'],true);
+ const previous=C.changeMarks(restored,[['missions','secret-gps-43',false]]);
+ assert.equal(restored.items[littleFriend.id],'todo');
+ assert.equal(restored.missions['secret-gps-43'],false);
+ const reloaded=C.syncCatalogMarks(C.cleanState(JSON.parse(JSON.stringify(restored)),G));
+ assert.equal(reloaded.items[littleFriend.id],'todo','Reload resurrected the removed mark');
+ assert.equal(reloaded.missions['secret-gps-43'],false);
+ C.revertMarks(restored,previous);
+ assert.equal(restored.items[littleFriend.id],'done');
+ assert.equal(restored.missions['secret-gps-43'],true);
+ const changed=C.changeMarks(restored,[['items',littleFriend.id,'todo']]);
+ assert.equal(restored.missions['secret-gps-43'],false);
+ C.revertMarks(restored,changed);
+ assert.equal(restored.missions['secret-gps-43'],true);
+}
+assert(scarface.photos.some(p=>p.url==='assets/catalog/unique-weapon-011.webp'),'Weapon photo missing from the merged card');
+console.log('Passed: Scarface single card preserves event/weapon marks, reload and undo');
+
+// Check card text through the same enrichment entry point used at startup.
+const guides=JSON.parse(html.split('const communityGuides=')[1].split(';\nfor(const o of GUIDE.secretIndex')[0]);
+const visitContext=vm.createContext({window:{GUIDE:G,VICE_EXPLORATION:{progressBindings:{}}}});
+vm.runInContext(readFileSync(new URL('../data/easter-visits.js',import.meta.url),'utf8'),visitContext);
+visitContext.window.VR_EASTER_VISITS.enrich(G,guides);
+for(const s of G.secrets)for(const key of ['time','hero','party','prepare','retry'])assert(s.visit?.[key],s.id+' missing visit '+key);
+for(const id of ['gps-40','gps-43','gps-70','gps-71','gps-89','gps-78','gps-79','gps-80','gps-91']){
+ const g=guides[id];for(const key of ['time','hero','party','prepare','retry'])assert(g.visit?.[key],id+' missing visit '+key);
+}
+assert.match(guides['gps-40'].visit.time,/00:00/);
+assert.match(guides['gps-40'].steps.join(' '),/крышу/);
+assert.match(guides['gps-43'].visit.time,/12:00–13:00/);
+assert.match(guides['gps-43'].steps.join(' '),/другой лестнице/);
+assert.match(G.secrets.find(s=>s.id==='secret-old-goliath').visit.party,/Оба героя/);
+assert.match(G.secrets.find(s=>s.id==='secret-la-llorona').visit.party,/Позже.*вдвоём/);
+console.log('Passed: '+G.secrets.length+' secret visit profiles, clown timing and character/partner distinctions');
