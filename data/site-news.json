@@ -1,7 +1,24 @@
 {
   "schema": 1,
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "entries": [
+    {
+      "kind": "secret",
+      "title": "Секреты и инструкции",
+      "summary": "Уточнено: Последний смыв",
+      "view": "secrets",
+      "date": "2026-12-23",
+      "id": "auto-2dd524940932f477"
+    },
+    {
+      "kind": "map",
+      "title": "Изменения карты",
+      "summary": "Снято с карты: 1",
+      "points": [],
+      "view": "atlas",
+      "date": "2026-12-23",
+      "id": "auto-770ee09ab949b778"
+    },
     {
       "kind": "map",
       "title": "Изменения карты",
@@ -3889,13 +3906,6 @@
         "x": -3889,
         "y": 8388,
         "hash": "f7a8bea098e8e556"
-      },
-      "catalog-unique-weapon-011": {
-        "name": "Little Friend W-10",
-        "group": "Оружие в мире",
-        "x": 1915,
-        "y": 417,
-        "hash": "17c600257fa3a0aa"
       },
       "catalog-unique-weapon-013": {
         "name": "Twin's Laird 350",
@@ -13154,7 +13164,7 @@
       },
       "secret-flush": {
         "name": "Последний смыв",
-        "hash": "7cd4f01306bb9b83"
+        "hash": "143e4f39bd4cae50"
       },
       "secret-1010": {
         "name": "Пять работ 1010 и секретный Cheetah",
