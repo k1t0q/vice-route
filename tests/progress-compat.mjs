@@ -111,9 +111,9 @@ const guides=JSON.parse(html.split('const communityGuides=')[1].split(';\nfor(co
 const visitContext=vm.createContext({window:{GUIDE:G,VICE_EXPLORATION:{progressBindings:{}}}});
 vm.runInContext(readFileSync(new URL('../data/easter-visits.js',import.meta.url),'utf8'),visitContext);
 visitContext.window.VR_EASTER_VISITS.enrich(G,guides);
-for(const s of G.secrets)for(const key of ['time','hero','party','prepare','retry'])assert(s.visit?.[key],s.id+' missing visit '+key);
+for(const s of G.secrets)for(const key of ['time','hero','party','retry'])assert(s.visit?.[key],s.id+' missing visit '+key);
 for(const id of ['gps-40','gps-43','gps-70','gps-71','gps-89','gps-78','gps-79','gps-80','gps-91']){
- const g=guides[id];for(const key of ['time','hero','party','prepare','retry'])assert(g.visit?.[key],id+' missing visit '+key);
+ const g=guides[id];for(const key of ['time','hero','party','retry'])assert(g.visit?.[key],id+' missing visit '+key);
 }
 assert.match(guides['gps-40'].visit.time,/00:00/);
 assert.match(guides['gps-40'].steps.join(' '),/крышу/);
@@ -122,3 +122,21 @@ assert.match(guides['gps-43'].steps.join(' '),/другой лестнице/);
 assert.match(G.secrets.find(s=>s.id==='secret-old-goliath').visit.party,/Оба героя/);
 assert.match(G.secrets.find(s=>s.id==='secret-la-llorona').visit.party,/Позже.*вдвоём/);
 console.log('Passed: '+G.secrets.length+' secret visit profiles, clown timing and character/partner distinctions');
+
+// Location is a location; starting conditions occur once, above the steps.
+for(const o of G.secretIndex){const guide=guides[o.id];if(!guide?.location)continue;assert(!/\b\d{1,2}:\d{2}\b|полуноч|полудн|одному|вдвоём|глав[аеыу]\s*\d/i.test(guide.location),o.id+' has conditions in its location');}
+for(const s of G.secrets)if(s.visit)for(const step of s.steps)assert(!/\b\d{1,2}:\d{2}\b/.test(step),s.id+' repeats a clock time in its steps');
+assert(!/12:00|13:00/.test(guides['gps-43'].steps.join(' ')));
+assert.equal(G.secrets.find(s=>s.id==='secret-kalaga-drain').steps[2].startsWith('Поспи до утра пять раз.'),true,'The wait after changing the water level must remain in sequence');
+const lootVm=vm.createContext({G,state:{items:{}},esc:s=>String(s??''),vrLootGlyph:()=>'<svg></svg>'});
+const lootStart=html.indexOf('function vrEasterLootHtml('),lootEnd=html.indexOf('\nfunction openEasterLoot(',lootStart);
+assert(lootStart>=0&&lootEnd>lootStart);vm.runInContext(html.slice(lootStart,lootEnd),lootVm);
+let loot=lootVm.vrEasterLootHtml(scarface);
+assert(loot.includes('aria-label="Добыча"'));
+assert(loot.includes('data-easter-loot="'+littleFriend.id+'"'));
+assert(loot.includes('data-item="'+littleFriend.id+'"'));
+assert(loot.includes('0 / 1'));
+lootVm.state.items[littleFriend.id]='done';loot=lootVm.vrEasterLootHtml(scarface);assert(loot.includes('1 / 1'));assert(loot.includes('checked'));
+assert(html.includes("'easter-loot':openEasterLoot"),'Weapon detail must survive mark refresh');
+assert(!html.includes('Источники условий'),'Condition source disclosure returned');
+console.log('Passed: conditions stay out of locations/steps; weapon loot opens details and shares progress');

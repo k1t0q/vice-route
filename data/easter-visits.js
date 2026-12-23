@@ -72,6 +72,131 @@ const patches={
  'gps-91':{steps:['Приплыви с южного причала и побегай по Hyde Island до сцены похищения. После пробуждения дождись открытия контейнера.','Возьми пистолет в освещённой зоне. Дробовик и патроны ищи на контейнерах к северо-западу; ещё припасы — на ящиках южнее.','Во время охоты не пытайся уплыть: ошейник остаётся активным. Используй укрытия и концентрацию.','После победы забери Island Poacher FF-50 с тела охотника. Дойди до лодочного сарая и открой сумку в лодке, чтобы вернуть снаряжение и получить деньги.'],source:guias+'easter-eggs/gta-6-hyde-island-kidnapping-hunter/'},
  'gps-23':{steps:['На дороге южнее Hamlet ищи Skunk Ape у туши оленя. При приближении он убежит в болото.','Следуй к чучелу с зелёным туманом. Останься рядом с ним до потери сознания и окончания сценки.','Полная линия охоты Кирка проходится отдельно: Search for the Skunk Ape → Search for Tree Effigies → Help Kirk Find Mr. Mangrove.'],source:guias+'guides/gta-6-bigfoot-sasquatch-easter-egg/'}
 };
+const locations={
+ 'gps-40':'Haymarket, западная сторона Ocean Beach, напротив Starfish Island.',
+ 'gps-41':'Trinity Apartments, Washington Island; наружная лестница на крышу.',
+ 'gps-42':'Причал к западу от Trinity Apartments.',
+ 'gps-43':'Sunlite Motel на Shore Drive, Ocean Beach; лестница у красного навеса Bobby Hurricane’s.',
+ 'gps-44':'Яхта Маттиа, кормовая часть палубы.',
+ 'gps-47':'Красно-белая радиомачта Bluegrass к северу от Hamlet.',
+ 'gps-48':'Особняк в Vice City по метке.',
+ 'gps-49':'Marbelle Hotel, NW 8th Street, рядом с Nine1Nine; вход сзади.',
+ 'gps-23':'Дорога и болото к югу от Hamlet.',
+ 'gps-54':'Cicada Avenue возле Bluegrass, у автобусной остановки.',
+ 'gps-59':'Гараж пляжного дома на Surfside Drive, юго-запад Key Lento.',
+ 'gps-60':'Парусная лодка во дворе дома Джейсона в Key Lento.',
+ 'gps-64':'Southpoint Airfield к югу от Hamlet.',
+ 'gps-65':'Крабовая исследовательская станция Gullet Marsh, Pelican Valley.',
+ 'gps-66':'Второй президентский бункер в лесу западнее Big Pine.',
+ 'gps-69':'Контейнер на стройке возле Lake Tallaloko.',
+ 'gps-70':'Маяк St. Lucia на Little Hardin Island.',
+ 'gps-71':'Разрушенный дом на островке к северо-западу от маяка St. Lucia.',
+ 'gps-89':'Затонувшее судно восточнее маяка St. Lucia; обзор корабля — с вершины маяка.',
+ 'gps-72':'Канал у очистных сооружений к северу от Millport.',
+ 'gps-74':'Дворовая распродажа у синего дома с американским флагом на юге Port Gellhorn.',
+ 'gps-78':'Улицы Grayson; офис Benson Real Estate севернее Pay ’n’ Spray.',
+ 'gps-79':'Лесное кладбище питомцев возле Grayson, у SR-73.',
+ 'gps-80':'Benson Real Estate в Grayson; журнал под столом.',
+ 'gps-82':'Берег Belpoint к северу от маяка.',
+ 'gps-83':'Заброшенный склад на севере Capri, западнее Top Fun Drones.',
+ 'gps-25':'Морское дно к юго-востоку от Gloriana Key.',
+ 'gps-87':'Дорога к западу от Starlet Motel, Kelly County.',
+ 'gps-24':'McKittrick Farm, Frogswater.',
+ 'gps-88':'Островок западнее Watson Bay, к северу от Riquezas Keys.',
+ 'gps-91':'Hyde Island, Lummox County; причал отправления — южнее острова на Moreau River.',
+ 'gps-92':'Руины Lawton Co. Paper Mill в Moreau, севернее Mount Kalaga.',
+ 'gps-94':'Peregrine Bay по метке.',
+ 'gps-97':'Мини-гольф Wild West возле Waning Sands.',
+ 'gps-98':'Президентский бункер на Sharktooth Island.',
+ 'gps-100':'Дом с белой оградой и двумя пальмами в Belville, Leonard County.'
+};
+// Prerequisites belong above the route; durations after an action stay in that action.
+const access={
+ 'gps-41':'После пролога.','gps-44':'Только описанная сцена задания Day Release; повтор в свободной игре не подтверждён.',
+ 'gps-74':'С главы 2.','gps-60':'С главы 1.','gps-24':'Работы Кайла с главы 2; финал линии — глава 3.',
+ 'gps-91':'Любая глава; предшествующая миссия не требуется.',
+ 'secret-scared-shit-coveralls':'После сюжетного посещения склада в главе 3.',
+ 'secret-berry':'Работы Кайла: опрыскивание полей, затем доставка химикатов; с главы 2.',
+ 'secret-hell':'С главы 2.','secret-ufo':'С главы 2; сон и лаборатория следуют за первой встречей.',
+ 'secret-1010':'Прочитай пост Snapmatic в начале главы 3 до съёмки граффити.',
+ 'secret-bunker':'С главы 3. Сначала разговор с Хосе, затем улики в квартире.',
+ 'secret-tags':'С главы 3; 10 разных коммунальных меток из 15 и переписка в чате.',
+ 'secret-old-goliath':'С главы 2 после Coffee Break.','secret-nancy-garage':'С главы 3.'
+};
+const preparation={
+ 'gps-40':'','gps-43':'','gps-41':'','gps-42':'','gps-44':'','gps-47':'','gps-48':'','gps-49':'Фонарик.',
+ 'gps-23':'','gps-54':'','gps-59':'','gps-60':'','gps-72':'Бинокль.','gps-74':'$35.',
+ 'gps-78':'WAiNK для журнала и кладбища.','gps-79':'WAiNK для журнала и кладбища.','gps-80':'WAiNK для журнала и кладбища.',
+ 'gps-82':'','gps-88':'Лодка.','gps-92':'','gps-97':'','gps-100':'',
+ 'secret-washington-ufo':'','secret-scared-shit-coveralls':'Ручное сохранение до напитка.',
+ 'secret-berry':'','secret-hell':'Оставь въезд в гараж свободным для фургона.',
+ 'secret-ufo':'Запиши свой код во время сна.','secret-flush':'WAiNK. Ручное сохранение перед очистными.',
+ 'secret-1010':'Игровая камера.','secret-growler':'','secret-bunker':'Лодка и фонарик.',
+ 'secret-tags':'WAiNK; $70 000, если собираешься зарегистрировать Thrax.',
+ 'secret-portal':'Быстрая машина или вертолёт.','secret-gliding-man':'',
+ 'secret-la-llorona':'Своя обычная машина, которую не жалко: в финале она сгорит.',
+ 'secret-dino-golf':'','secret-old-goliath':'Любой нож в инвентаре.',
+ 'secret-fountain-youth':'','secret-panther-race':'','secret-kalaga-drain':'',
+ 'secret-nancy-garage':'','secret-belpoint-mystery':'Лодка, фонарик и сохранение до разговора с Максом.',
+ 'secret-half-respirator':''
+};
+function tidyProfiles(){
+ for(const [id,p] of Object.entries(profiles)){
+  if(access[id])p.requirements=access[id];
+  if(Object.hasOwn(preparation,id))p.prepare=preparation[id];
+ }
+ profiles['gps-74'].time=unknownTime;
+ profiles['gps-60'].time=unknownTime;
+ profiles['gps-24'].time=unknownTime;
+ profiles['gps-44'].time='Время задаёт миссия; отдельный час приезда не указан.';
+ profiles['gps-91'].hero='Джейсон или Люсия.';
+ profiles['secret-hell'].time='Ночью; точные часы не указаны.';
+ profiles['secret-bunker'].hero='Джейсон или Люсия.';
+ profiles['secret-1010'].time=unknownTime;
+ profiles['secret-nancy-garage'].time=unknownTime;
+ profiles['secret-nancy-garage'].hero='Джейсон.';
+ profiles['secret-kalaga-drain'].time='Час посещения плотины не указан; осушение занимает несколько игровых дней.';
+ for(const id of ['gps-78','gps-79','gps-80'])profiles[id].time='Финал ночью; точные часы не указаны. Встречи с котом проходят в разные игровые дни.';
+}
+tidyProfiles();
+function tidyMain(g){
+ const edits={
+  'secret-washington-ufo':[[0,'Приезжай ночью, лучше после 22:00. По гайдам стоит приехать одному. ','']],
+  'secret-scared-shit-coveralls':[[0,'С главы 3 приезжай','Приезжай'],[0,' Выбранный герой должен быть один, без напарника.',''],[1,'Сделай ручное сохранение. ','']],
+  'secret-berry':[[0,'В главе 2 найти','Найди'],[1,' Начать тем героем, которому нужен бонус.','']],
+  'secret-hell':[[0,'С главы 2 приехать одному ночью к','Подойди к']],
+  'secret-ufo':[[0,'С главы 2 одному после полуночи: мигающая машина западнее Starlet Motel. Если пуста обочина — другая ночь.','На обочине к западу от Starlet Motel найди машину с мигающими фарами.'],[1,'тем же героем ','']],
+  'secret-flush':[[1,'; ресторан доступен днём и ночью',''],[2,'Сделать сохранение, предупреждать','Предупреждать']],
+  'secret-1010':[[0,'В начале главы 3 прочитать соответствующий пост Snapmatic — до начала фотосессии.','Открой и прочитай пост Snapmatic, чтобы запустить коллекцию 1010.']],
+  'secret-bunker':[[0,'С главы 3, за Джейсона или Люсию. Днём отправляйся','Отправляйся']],
+  'secret-tags':[[0,'С главы 3 отсканируй','Отсканируй']],
+  'secret-portal':[[0,'Играть Джейсоном. ','']],
+  'secret-gliding-man':[[3,' после наступления темноты',''],[3,'Поднимись к радио и проверь его около 03:00; некоторые игроки слышат шум уже с 22:00.','Поднимись к радио и проверь, слышен ли сигнал.']],
+  'secret-la-llorona':[[0,'На своей обычной машине, без напарника и розыска, медленно проедь','Медленно проедь'],[0,' с 01:00 до 04:00',''],[0,' Если не получилось, повтори другой ночью.','']],
+  'secret-old-goliath':[[0,'С главы 2 после Coffee Break приди','Подойди'],[0,' вместе с обоими героями',''],[1,'Возьми нож, осмотри','Осмотри']],
+  'secret-nancy-garage':[[0,'С главы 3 приезжай','Приезжай'],[0,' за Джейсона','']],
+  'secret-belpoint-mystery':[[0,'Перед разговором сделай ручное сохранение: Макс, по опубликованным прохождениям, говорит только один раз. ','']],
+  'secret-half-respirator':[[0,'За Люсию найди','Найди']]
+ };
+ for(const s of g.secrets||[])for(const [i,from,to] of edits[s.id]||[])if(s.steps[i])s.steps[i]=s.steps[i].replace(from,to);
+ const portal=g.secrets.find(s=>s.id==='secret-portal');if(portal)portal.steps=portal.steps.map(text=>text.replace('приезжай с 19:00 до 06:00','приезжай в финальное окно из блока «Время»'));
+ const parking=g.finds.find(f=>f.id==='washington-ufo-start');if(parking)parking.note='';
+ const gun=g.finds.find(f=>f.id==='catalog-unique-weapon-011');if(gun){gun.itemType='Уникальный пистолет-пулемёт';gun.itemDescription='Вариант Wortham W-10 с установленным глушителем. Оружие лежит на полу номера и подбирается вручную после уличной сцены.';gun.pickupLocation='На полу сразу за порогом номера Sunlite Motel.';}
+}
+function tidyCommunity(g,guides){
+ for(const o of g.secretIndex||[]){
+  const guide=guides[o.id]||o.communityGuide;if(!guide)continue;
+  guide.location=locations[o.id]||o.where||o.region||o.note||'';
+  if(o.id==='gps-43')guide.steps[0]=guide.steps[0].replace(/^В 12:00–13:00 поднимись/,'Поднимись');
+  if(['gps-70','gps-71','gps-89'].includes(o.id)){
+   guide.steps[0]='Подойди к маяку St. Lucia на Little Hardin Island и дождись сцены с двумя призраками.';
+   guide.steps[4]='Найди Cursed Knife под водой. Вернись на вершину маяка в финальное окно из блока «Время» и осмотри море в бинокль.';
+  }
+  if(['gps-78','gps-79','gps-80'].includes(o.id))guide.steps=guide.steps.map(s=>s.replace(/^Ночью последуй/,'Последуй'));
+  if(o.id==='gps-41')guide.steps[0]='Осмотри угловую квартиру; входная дверь заперта.';
+ }
+}
+
 function apply(g){
  const egg=g.secretIndex.find(x=>x.id==='gps-43'),gun=g.finds.find(x=>x.id==='catalog-unique-weapon-011');
  if(egg&&gun){
@@ -89,5 +214,6 @@ function enrich(g,guides){
  for(const [id,p] of Object.entries(patches))if(guides[id])Object.assign(guides[id],p);
  for(const o of g.secretIndex||[]){const guide=guides[o.id]||o.communityGuide;if(!guide)continue;o.communityGuide=guide;guide.visit=profiles[o.id]||{time:unknownTime,hero:unknownHero,party:unknownParty,prepare:guide.conditions,retry:'Сверь место и последовательность действий ниже. Дополнительные условия появления пока не подтверждены.',sources:[]};}
 }
-root.VR_EASTER_VISITS={profiles,apply,enrich};apply(root.GUIDE);
+const originalApply=apply,originalEnrich=enrich;
+root.VR_EASTER_VISITS={profiles,apply(g){originalApply(g);tidyMain(g);},enrich(g,guides){originalEnrich(g,guides);tidyCommunity(g,guides);}};root.VR_EASTER_VISITS.apply(root.GUIDE);
 })(window);
