@@ -5,6 +5,25 @@
     {
       "kind": "secret",
       "title": "Секреты и инструкции",
+      "summary": "Уточнено: НЛО над парковкой · Уточнено: Красный костюм — Scared Shit Coveralls · Уточнено: Клубника Кайла · Уточнено: Круги ада · Уточнено: НЛО: встреча → сон → лаборатория · Уточнено: Последний смыв · Уточнено: Пять работ 1010 и секретный Cheetah · Уточнено: Президентские бункеры и танк · Уточнено: Несмыватели — Andrew Node’s Thrax · Уточнено: Портал в Vice City 2002 · Уточнено: Скользящий человек — Gliding Man · Уточнено: La Llorona — проклятый автомобиль · Уточнено: Old Goliath — инициалы J+L · Уточнено: Прослушка Нэнси — гараж 6156 · Уточнено: Тайна острова Belpoint · Уточнено: Half Respirator — Black Paint Stained",
+      "view": "secrets",
+      "date": "2026-12-23",
+      "id": "auto-450dd6e7bd63f27f"
+    },
+    {
+      "kind": "map",
+      "title": "Изменения карты",
+      "summary": "Уточнено: 1",
+      "points": [
+        "washington-ufo-start"
+      ],
+      "view": "atlas",
+      "date": "2026-12-23",
+      "id": "auto-660bc379ec3665cd"
+    },
+    {
+      "kind": "secret",
+      "title": "Секреты и инструкции",
       "summary": "Уточнено: Последний смыв",
       "view": "secrets",
       "date": "2026-12-23",
@@ -6054,7 +6073,7 @@
         "group": "Секреты и бонусы",
         "x": 1364,
         "y": 2499,
-        "hash": "b8f4302ae70bc23f"
+        "hash": "ce78a8f41fa18b80"
       },
       "robbery-bank-001": {
         "name": "Fleeca - Washington Beach",
@@ -13144,31 +13163,31 @@
     "secrets": {
       "secret-washington-ufo": {
         "name": "НЛО над парковкой",
-        "hash": "04fd64dae9a467cf"
+        "hash": "bcae20a63c7ef114"
       },
       "secret-scared-shit-coveralls": {
         "name": "Красный костюм — Scared Shit Coveralls",
-        "hash": "d9f0d0fe78fef68e"
+        "hash": "8b07f57976c6142a"
       },
       "secret-berry": {
         "name": "Клубника Кайла",
-        "hash": "f45c0815d6a8f4e9"
+        "hash": "817c13053c30bc67"
       },
       "secret-hell": {
         "name": "Круги ада",
-        "hash": "d3fd9d1c569976d7"
+        "hash": "3ee3556bd8484f47"
       },
       "secret-ufo": {
         "name": "НЛО: встреча → сон → лаборатория",
-        "hash": "e49389f3dcb606bf"
+        "hash": "beb1e866f79b828c"
       },
       "secret-flush": {
         "name": "Последний смыв",
-        "hash": "143e4f39bd4cae50"
+        "hash": "c3792bbc05fdb2cc"
       },
       "secret-1010": {
         "name": "Пять работ 1010 и секретный Cheetah",
-        "hash": "c9f85ed4e5f36c75"
+        "hash": "fe334ea9550836b8"
       },
       "secret-growler": {
         "name": "Ноутбук Буби и розовый Growler",
@@ -13176,7 +13195,7 @@
       },
       "secret-bunker": {
         "name": "Президентские бункеры и танк",
-        "hash": "5d64ebc7ba690667"
+        "hash": "0ed9a8be53727c39"
       },
       "secret-crab": {
         "name": "Крабовая станция: три замка",
@@ -13184,19 +13203,19 @@
       },
       "secret-tags": {
         "name": "Несмыватели — Andrew Node’s Thrax",
-        "hash": "356fe86d3314cea9"
+        "hash": "0e6b9592b9fd4ed1"
       },
       "secret-portal": {
         "name": "Портал в Vice City 2002",
-        "hash": "92f365fe65a54147"
+        "hash": "735c55fa8b57b837"
       },
       "secret-gliding-man": {
         "name": "Скользящий человек — Gliding Man",
-        "hash": "397123edf2a08eb7"
+        "hash": "46bfb607bc101b2c"
       },
       "secret-la-llorona": {
         "name": "La Llorona — проклятый автомобиль",
-        "hash": "6bfd1798b3bc471f"
+        "hash": "03b4e53c684ded8f"
       },
       "secret-dino-golf": {
         "name": "Dino Golf — 18 лунок",
@@ -13204,7 +13223,7 @@
       },
       "secret-old-goliath": {
         "name": "Old Goliath — инициалы J+L",
-        "hash": "0a95a92285b1e053"
+        "hash": "c7da71aa97dea679"
       },
       "secret-fountain-youth": {
         "name": "Фонтан молодости",
@@ -13220,15 +13239,15 @@
       },
       "secret-nancy-garage": {
         "name": "Прослушка Нэнси — гараж 6156",
-        "hash": "154656f5f57962e4"
+        "hash": "6cac7c993925dbae"
       },
       "secret-belpoint-mystery": {
         "name": "Тайна острова Belpoint",
-        "hash": "bee7b0cb188b3daf"
+        "hash": "e7526ccf434c2fdc"
       },
       "secret-half-respirator": {
         "name": "Half Respirator — Black Paint Stained",
-        "hash": "1750beb1b2dfed60"
+        "hash": "9140587022634688"
       }
     },
     "bugs": {
