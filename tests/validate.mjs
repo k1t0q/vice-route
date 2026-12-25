@@ -99,6 +99,7 @@ for(const t of ink.items){const bytes=readFileSync(new URL('../'+t.image,import.
 for(const key of ink.mapTiles)assert(readFileSync(new URL('../assets/map/3-'+key+'.webp',import.meta.url)).length>0,key);
 assert(ink.mapTiles.includes('3-3'),'central map tile must not be dropped');
 const atlasScope=vm.createContext({lootKey:(g,i)=>'loot:'+g.id+':'+i,G,state:{items:{},missions:{}},window:context.window,view:'atlas',category:'Все',findOnly:'Все',query:'',atlasSelection:null,atlasSalonSelection:{},atlasGangKey:g=>'gang-group:'+String(g.group||'Независимые')});
+vm.runInContext(html.match(/const communityMoved=\{[^}]*\};/)[0].replace('const ','var '),atlasScope);
 vm.runInContext(html.match(/function hideoutLootDone\(g,i\)\{[\s\S]*?(?=\nfunction renderAtlas)/)[0],atlasScope);
 assert(vm.runInContext("atlasRows().every(r=>r.kind!=='mission'&&r.cat!=='Задание')",atlasScope),'missions on atlas');
 vm.runInContext("category='Притоны'",atlasScope);assert.equal(vm.runInContext('atlasRows().length',atlasScope),41);assert.equal(G.gangs.length,40);for(const [key,id] of Object.entries(context.window.VICE_HIDEOUT_LINKS)){const [,gid,n]=key.split(':');assert(G.gangs.find(g=>g.id===gid)?.loot[+n]);assert(G.finds.some(f=>f.id===id),id)}
@@ -108,7 +109,7 @@ vm.runInContext("query='Blood Sugar'",atlasScope);
 assert.equal(vm.runInContext('atlasRows().length',atlasScope),1);
 
 vm.runInContext("category=['Оружие в мире','Оружие в магазинах','Часы'];query=''",atlasScope);
-assert.equal(vm.runInContext('atlasRows().length',atlasScope),G.finds.filter(f=>f.catalogActive&&['Оружие в мире','Оружие в магазинах','Часы'].includes(f.catalogGroup)).length,'combined weapon/watch filter must be a union');
+assert.equal(vm.runInContext('atlasRows().length',atlasScope),G.finds.filter(f=>f.catalogActive&&['Оружие в мире','Оружие в магазинах','Часы'].includes(f.catalogGroup)).length+G.secretIndex.filter(o=>['Оружие в мире','Оружие в магазинах','Часы'].includes(o.rewardCatalogGroup)).length,'combined weapon/watch filter must be a union');
 vm.runInContext("category=['Машины','Машины из контейнеров']",atlasScope);
 assert.equal(vm.runInContext('atlasRows().length',atlasScope),G.finds.filter(f=>f.catalogActive&&['Машины','Машины из контейнеров'].includes(f.catalogGroup)).length,'combined car/container filter must be a union');
 vm.runInContext("category=[]",atlasScope);assert.equal(vm.runInContext('atlasRows().length',atlasScope),0,'no checked categories must hide every marker');
