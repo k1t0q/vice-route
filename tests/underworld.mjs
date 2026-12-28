@@ -12,14 +12,16 @@ vm.runInContext(fs.readFileSync(new URL('../assets/underworld.js',import.meta.ur
 const G=ctx.window.GUIDE,C=ctx.window.GuideCore,U=ctx.window.VRUnderworld;
 const empty={items:{},missions:{}},all={items:Object.fromEntries(G.finds.map(x=>[x.id,'done'])),missions:Object.fromEntries(C.storyRoute(G).map(x=>[x.id,true]))};
 for(const f of G.finds.filter(x=>x.raceTracker?.type==='race'))for(const e of f.raceTracker.events)all.missions['extra-race-place:'+f.id+':'+e.id+':1']=true;
-let count=0,steps=0; const themes=new Set();
-for(const progress of [empty,{items:{},missions:{coffee:true}},all,{items:{},missions:{m159:true}}]){
+let count=0,steps=0; const themes=new Set(),allowed=new Set(['raid','stash','robbery','race']);
+// An unmarked early-game profile cannot safely form a chain with separate reserves. Never pad it with collectibles.
+assert.equal(U.generate(G,empty,U.clean(null),123),null);
+for(const progress of [{items:{},missions:{coffee:true}},{items:{},missions:{m73:true}},all,{items:{},missions:{m159:true}}]){
  let memory=U.clean(null);const pool=U.catalog(G,progress);assert(pool.length>=3); const by=new Map(pool.map(x=>[x.key,x]));
  for(let i=0;i<1000;i++){
-  const p=U.generate(G,progress,memory,i+1);assert(p,'generation should succeed');assert(p.stages.length>=3&&p.stages.length<=6);assert(U.validate(p,pool));themes.add(p.theme);
+  const p=U.generate(G,progress,memory,i+1);assert(p,'generation should succeed');assert(p.stages.length>=2&&p.stages.length<=6);assert(U.validate(p,pool));assert(U.tactical(p));assert.equal(p.stages[0].options[0].type,'raid','first task is always stealth gameplay');themes.add(p.theme);
   const keys=p.stages.flatMap(s=>s.options.map(t=>t.kind+':'+t.id));assert.equal(keys.length,new Set(keys).size,'unique planned locations');
-  const theme=U.themes.find(t=>t.id===p.theme);if(theme.same){const raids=p.stages.map(s=>s.options[0]).filter(t=>t.type==='raid');assert(raids.every(t=>t.group===raids[0].group),'gang campaigns use one verified faction');}
-  for(const s of p.stages){assert(s.options.length>=2);for(const t of s.options){assert(by.has(t.key));assert(t.kind==='gang'||t.kind==='find');assert(t.photo||t.type==='race');assert(Number.isFinite(t.x)&&Number.isFinite(t.y));assert(!t.bonus||!progress.items[t.bonus.id]||progress.items[t.bonus.id]!=='done');}}
+  const theme=U.themes.find(t=>t.id===p.theme);if(theme.same){const raids=p.stages.map(s=>s.options[0]).filter(t=>['raid','stash'].includes(t.type));assert(raids.every(t=>t.group===raids[0].group),'gang campaigns use one verified faction');}
+  for(const s of p.stages){assert(s.options.length>=2);for(const t of s.options){assert(by.has(t.key));assert(allowed.has(t.type),'no scans, photos, sightseeing or one-time collections, even as reserve');assert(t.bonus===null);assert(t.kind==='gang'||t.kind==='find');assert(t.photo||t.type==='race');assert(Number.isFinite(t.x)&&Number.isFinite(t.y));assert(!t.bonus||!progress.items[t.bonus.id]||progress.items[t.bonus.id]!=='done');}}
   memory=U.start(memory,p);assert.equal(memory.active.index,0);
   // Both branch outcomes and unavailable paths are exercised across the seed sweep.
   for(let n=0;memory.active&&n<24;n++){
@@ -42,9 +44,11 @@ function walk(m,seen=new Set()){
  assert(!seen.has(key),'no actual route repeats a location');const add=new Set(seen);add.add(key);covered.add(t.type);
  for(const status of ['success','partial','failed','unavailable']){branches++;const next=U.report(m,status,Date.now());assert(next!==m);if(next.active&&next.active.index>a.index&&status!=='success')assert.notEqual(next.active.order[0],0,'complication must lead to a distinct preplanned branch');walk(next,add);}
 }
-for(const progress of [empty,all,{items:{},missions:{m159:true}}]){
+for(const progress of [{items:{},missions:{coffee:true}},all,{items:{},missions:{m159:true}}]){
  const p=U.generate(G,progress,U.clean(null),123);walk(U.start(U.clean(null),p));
 }
-assert(covered.has('raid')&&covered.has('photo'));assert(branches>1000);
+assert(covered.has('raid')&&covered.has('stash'));assert([...covered].every(t=>allowed.has(t)));assert(branches>100);
 console.log('Exhaustive branch transitions:',branches,'rare/legendary tiers verified');
-assert(themes.size>=7,'varied templates'); console.log('UNDERWORLD PASS',count,'campaigns,',steps,'transitions,',themes.size,'themes');
+assert(themes.size>=5,'varied operational templates'); console.log('UNDERWORLD PASS',count,'campaigns,',steps,'transitions,',themes.size,'themes');
+
+const migratedPlan=JSON.parse(JSON.stringify(U.generate(G,all,U.clean(null),555)));delete migratedPlan.ruleset;migratedPlan.theme='missing';migratedPlan.name='Пропавший след';const old=migratedPlan.stages[0].options[0];migratedPlan.stages[0].options[0]={...old,key:'scan:legacy',id:'legacy',kind:'find',type:'scan'};assert(U.validate(migratedPlan));const oldMemory={...U.clean(null),active:{plan:migratedPlan,index:0,order:[0,1],attempt:0,log:[],xp:0}};const replaced=U.migrate(G,all,oldMemory,777);assert(replaced.active&&U.tactical(replaced.active.plan));assert.equal(U.current(replaced.active).type,'raid');assert.equal(replaced.history.length,0);assert.equal(replaced.xp,0);assert.notEqual(replaced.active.plan.id,migratedPlan.id);const progressed={...oldMemory,active:{...oldMemory.active,log:[{key:'scan:legacy',location:'find:legacy',title:'Прежняя запись',status:'success',at:10,stage:0}],xp:55}};const preserved=U.migrate(G,all,progressed,778);assert.equal(preserved.history.at(-1).status,'superseded');assert.equal(preserved.xp,55);assert(U.tactical(preserved.active.plan));console.log('PASS legacy active scan replaced without failure or lost XP');

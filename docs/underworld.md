@@ -14,3 +14,6 @@
 - Проверки: тысячи сценариев на реальном каталоге, обход всех вариантов исходов, недоступность, экспорт/импорт, сохранение, навигация, веб-десктоп и мобильный размер.
 
 Источники по механикам: https://www.vice.com/en/article/gta-6-illegal-operations-locations/ ; https://gamertagmythras.com/blog/gta-6/gta-6-illegal-operations-locations ; https://gta6.thesentinelsystems.com/money/gang-hideouts-illegal-operations ; https://www.powerpyx.com/gta-6-all-unique-race-locations-racing-activities ; https://vicecitysupport.com/gameplay/how-to-unlock-street-races-in-gta-6/ ; https://gtajim.com/guides/switch-characters/ ; https://www.powerpyx.com/gta-6-all-landmark-scan-locations/
+
+## Правила выпуска 2
+По первому игровому отзыву исключены все пассивные задания: WAiNK, фото, простые поездки и поиск уникальных коллекционных предметов. Каждое дело открывается зачисткой, все основные и запасные цели — игровые операции, обычная добыча, проверенные повторяемые ограбления или редкие ранее открытые гонки. Если для полноценной цепи не хватает отдельных подтверждённых баз, создаётся короткое двухэтапное дело с резервами либо генератор ждёт допуска. Начатый старый сценарий автоматически заменяется без штрафа; заработанный опыт и история сохраняются.

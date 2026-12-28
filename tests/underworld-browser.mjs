@@ -24,7 +24,7 @@ try{
   const get=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('vice-route-underworld-v1')));
   const baseline=await page.evaluate(()=>JSON.parse(localStorage.getItem('vice-route-v1')));
   await page.locator('[data-uw-action=start]').click();await page.locator('.uw-active').waitFor();
-  let active=(await get()).active;assert(active);assert.equal(active.index,0);assert.notEqual(active.plan.hero,'Текущий персонаж');
+  let active=(await get()).active;assert(active);assert.equal(active.index,0);assert.equal(active.plan.ruleset,2);assert.equal(active.plan.stages[0].options[0].type,'raid');assert(active.plan.stages.every(s=>s.options.every(t=>['raid','stash','robbery','race'].includes(t.type))));assert.notEqual(active.plan.hero,'Текущий персонаж');
   assert.equal(await page.locator('.uw-stage.is-locked').count(),active.plan.stages.length-1);
   const title=await page.locator('.uw-card h4').innerText();
   await page.locator('.uw-map').click();await page.locator('.atlas-viewport').waitFor({state:'visible',timeout:30000});
@@ -39,6 +39,6 @@ try{
   for(let i=0;i<7&&(await get()).active;i++){await page.locator('[data-uw-action=success]').click();}
   assert.equal((await get()).active,null);assert.equal((await get()).history.length,1);assert.equal((await get()).history[0].status,'partial');assert.equal(await page.locator('.uw-history').count(),1);
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('vice-route-v1'))),baseline,'Underworld must not modify existing progress');
-  assert.deepEqual(errors,[],'page errors in '+name);await page.close();console.log('UNDERWORLD_BROWSER_PASS',name);
+  const compact=await page.locator('.uw-rules').evaluate(e=>({h:e.getBoundingClientRect().height,summary:e.querySelector('summary').getBoundingClientRect().height}));assert(compact.h<=48&&compact.summary<=46,'closed admission disclosure is one compact row '+JSON.stringify(compact));await page.locator('.uw-rules summary').click();assert(await page.locator('.uw-rules').evaluate(e=>e.open));assert.deepEqual(errors,[],'page errors in '+name);await page.close();console.log('UNDERWORLD_BROWSER_PASS',name);
  }
 }finally{await browser.close()}

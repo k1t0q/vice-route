@@ -21,3 +21,11 @@ body.underworld-view main>.section-head{display:none!important}
 @media(max-width:750px){.uw-side{width:100%!important}}
 
 .uw-card-body .uw-hero-note{font-size:12px;color:var(--muted);margin:0 0 10px}
+
+/* A closed disclosure is a single compact line, not a card with default details padding. */
+body.underworld-view #content .uw-rules{padding:0!important;min-height:0!important;height:auto!important;margin:12px 0 0!important;overflow:hidden}
+body.underworld-view #content .uw-rules>summary{display:flex!important;align-items:center;gap:8px;list-style:none;padding:9px 12px!important;margin:0!important;min-height:38px!important;height:auto!important;line-height:1.2!important;font-size:13px!important;border:0!important;background:transparent!important}
+body.underworld-view #content .uw-rules>summary::-webkit-details-marker{display:none}
+body.underworld-view #content .uw-rules>summary::before{content:'▸';color:var(--uw-accent);font-size:14px;line-height:1;flex:none}
+body.underworld-view #content .uw-rules[open]>summary::before{transform:rotate(90deg)}
+body.underworld-view #content .uw-rules>p{margin:0!important;padding:0 12px 10px!important;line-height:1.45}
