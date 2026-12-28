@@ -12,6 +12,18 @@ for(const s of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)){
 }
 const G=ctx.window.GUIDE,C=ctx.window.GuideCore,progress={items:Object.fromEntries(G.finds.map(x=>[x.id,'done'])),missions:Object.fromEntries(C.storyRoute(G).map(x=>[x.id,true]))};
 for(const f of G.finds.filter(x=>x.raceTracker?.type==='race'))for(const e of f.raceTracker.events)progress.missions['extra-race-place:'+f.id+':'+e.id+':1']=true;
+vm.runInContext(fs.readFileSync(new URL('../assets/underworld.js',import.meta.url),'utf8'),ctx);
+const U=ctx.window.VRUnderworld;
+const oldResult={version:1,active:null,xp:360,history:[{id:'UW-1GTD4AG',name:'Перекрёсток',theme:'crossroads',status:'complete',ending:'След закрыт',at:10,xp:360,log:['cascara','june','kingpin'].map((id,i)=>({key:'raid:'+id,location:'gang:'+id,title:id,stage:i,at:10+i,status:'success'}))}],recent:['gang:cascara','gang:june','gang:kingpin']};
+let rangeFixture=null,seq=U.clean(null);
+for(let seed=100;seed<150&&!rangeFixture;seed++){
+ const p=U.generate(G,progress,seq,seed);seq=U.start(seq,p);
+ if(p.theme==='range'){seq=U.report(seq,'success',99);if(U.current(seq.active).type==='range'){rangeFixture=JSON.parse(JSON.stringify(seq));break;}}
+ while(seq.active)seq=U.report(seq,'success',99);
+}
+assert(rangeFixture,'real range theme must occur in rotation');
+let saleFixture=null,saleSeq=U.clean(null);for(let seed=500;seed<540&&!saleFixture;seed++){saleSeq=U.start(saleSeq,U.generate(G,progress,saleSeq,seed));while(saleSeq.active){if(['stash','robbery'].includes(U.current(saleSeq.active).type)){saleFixture=JSON.parse(JSON.stringify(saleSeq));break;}saleSeq=U.report(saleSeq,'success',99);}}
+assert(saleFixture);
 const browser=await chromium.launch({args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 const url=process.env.VR_TEST_URL||'http://127.0.0.1:8765';
 try{
@@ -24,7 +36,7 @@ try{
   const get=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('vice-route-underworld-v1')));
   const baseline=await page.evaluate(()=>JSON.parse(localStorage.getItem('vice-route-v1')));
   await page.locator('[data-uw-action=start]').click();await page.locator('.uw-active').waitFor();
-  let active=(await get()).active;assert(active);assert.equal(active.index,0);assert.equal(active.plan.ruleset,3);assert.equal(active.plan.stages[0].options[0].type,'raid');assert(active.plan.stages.every(s=>s.options.every(t=>['raid','stash','robbery','race'].includes(t.type))));assert.notEqual(active.plan.hero,'Текущий персонаж');
+  let active=(await get()).active;assert(active);assert.equal(active.index,0);assert.equal(active.plan.ruleset,4);assert.equal(active.plan.stages[0].options[0].type,'raid');assert(active.plan.stages.every(s=>s.options.every(t=>['raid','stash','robbery','race','range'].includes(t.type))));assert.notEqual(active.plan.hero,'Текущий персонаж');
   assert.equal(await page.locator('.uw-stage.is-locked').count(),active.plan.stages.length-1);
   const title=await page.locator('.uw-card h4').innerText();
   await page.locator('.uw-map').click();await page.locator('.atlas-viewport').waitFor({state:'visible',timeout:30000});
@@ -48,6 +60,22 @@ try{
   assert((await get()).active.escape);await page.locator('.uw-pursuit').waitFor();
   await page.reload();await page.locator('#vr-startup').waitFor({state:'hidden',timeout:30000});await page.locator('.uw-pursuit').waitFor();
   await page.locator('[data-uw-action=success]').click();assert.equal((await get()).active.index,1);assert.equal((await get()).active.log[0].escape,'escaped');assert.equal((await get()).history.length,1);
+  await page.evaluate(m=>localStorage.setItem('vice-route-underworld-v1',JSON.stringify(m)),oldResult);await page.reload();await page.locator('#vr-startup').waitFor({state:'hidden',timeout:30000});
+  await page.locator('[data-uw-action=start]').click();await page.locator('.uw-ruleset').waitFor();
+  assert.match(await page.locator('.uw-ruleset').innerText(),/Пистолет без концентрации/);assert.match(await page.locator('.uw-ruleset').innerText(),/Без концентрации/);
+  const mid=(await get()).active;await page.locator('[data-uw-action=replace-rule]').click();
+  assert.match(await page.locator('.uw-ruleset').innerText(),/Без концентрации/);assert.equal(await page.locator('[data-uw-action=replace-rule]').count(),0);
+  const held=await get();assert.equal(held.active.plan.id,mid.plan.id);assert.equal(held.active.index,mid.index);assert.equal(held.active.xp,mid.xp);assert.equal(held.xp,360);assert.equal(held.history[0].id,'UW-1GTD4AG');
+  await page.reload();await page.locator('#vr-startup').waitFor({state:'hidden',timeout:30000});await page.locator('.uw-ruleset').waitFor();
+  assert.match(await page.locator('.uw-ruleset').innerText(),/Без концентрации/);assert.equal(await page.locator('[data-uw-action=replace-rule]').count(),0);
+  await page.evaluate(m=>localStorage.setItem('vice-route-underworld-v1',JSON.stringify(m)),saleFixture);await page.reload();await page.locator('#vr-startup').waitFor({state:'hidden',timeout:30000});await page.locator('[data-uw-action=sale]').click();await page.locator('.uw-sale').waitFor();assert((await get()).active.sale);
+  await page.reload();await page.locator('#vr-startup').waitFor({state:'hidden',timeout:30000});await page.locator('.uw-sale').waitFor();await page.locator('[data-uw-action=success]').click();
+  const saleResult=await get();assert.equal((saleResult.active?.log.at(-1)||saleResult.history.at(-1).log.at(-1)).sale,'sold');
+  await page.evaluate(m=>localStorage.setItem('vice-route-underworld-v1',JSON.stringify(m)),rangeFixture);await page.reload();await page.locator('#vr-startup').waitFor({state:'hidden',timeout:30000});await page.locator('.uw-card').waitFor();
+  assert.match(await page.locator('.uw-card').innerText(),/Полевой экзамен в тире/);assert.equal(await page.locator('[data-uw-action=pursuit]').count(),0);
+  const mapKey=await page.locator('.uw-map').getAttribute('data-map');assert.match(mapKey,/^stat:stat-secret-stat-(griffin|rodgers)$/);
+  await page.locator('.uw-map').click();await page.locator('.atlas-viewport').waitFor({state:'visible',timeout:30000});
+  assert.equal(await page.evaluate(()=>location.hash),'#atlas','range map link navigates to real stat pin');
   assert.deepEqual(errors,[],'page errors in '+name);await page.close();console.log('UNDERWORLD_BROWSER_PASS',name);
  }
 }finally{await browser.close()}

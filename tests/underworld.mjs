@@ -12,7 +12,7 @@ vm.runInContext(fs.readFileSync(new URL('../assets/underworld.js',import.meta.ur
 const G=ctx.window.GUIDE,C=ctx.window.GuideCore,U=ctx.window.VRUnderworld;
 const empty={items:{},missions:{}},all={items:Object.fromEntries(G.finds.map(x=>[x.id,'done'])),missions:Object.fromEntries(C.storyRoute(G).map(x=>[x.id,true]))};
 for(const f of G.finds.filter(x=>x.raceTracker?.type==='race'))for(const e of f.raceTracker.events)all.missions['extra-race-place:'+f.id+':'+e.id+':1']=true;
-let count=0,steps=0; const themes=new Set(),allowed=new Set(['raid','stash','robbery','race']);
+let count=0,steps=0; const themes=new Set(),allowed=new Set(['raid','stash','robbery','race','range']);
 // An unmarked early-game profile cannot safely form a chain with separate reserves. Never pad it with collectibles.
 assert.equal(U.generate(G,empty,U.clean(null),123),null);
 for(const progress of [{items:{},missions:{coffee:true}},{items:{},missions:{m73:true}},all,{items:{},missions:{m159:true}}]){
@@ -21,7 +21,7 @@ for(const progress of [{items:{},missions:{coffee:true}},{items:{},missions:{m73
   const p=U.generate(G,progress,memory,i+1);assert(p,'generation should succeed');assert(p.stages.length>=2&&p.stages.length<=6);assert(U.validate(p,pool));assert(U.tactical(p));assert.equal(p.stages[0].options[0].type,'raid','first task is always stealth gameplay');themes.add(p.theme);
   const keys=p.stages.flatMap(s=>s.options.map(t=>t.kind+':'+t.id));assert.equal(keys.length,new Set(keys).size,'unique planned locations');
   const theme=U.themes.find(t=>t.id===p.theme);if(theme.same){const raids=p.stages.map(s=>s.options[0]).filter(t=>['raid','stash'].includes(t.type));assert(raids.every(t=>t.group===raids[0].group),'gang campaigns use one verified faction');}
-  for(const s of p.stages){assert(s.options.length>=2);for(const t of s.options){assert(by.has(t.key));assert(allowed.has(t.type),'no scans, photos, sightseeing or one-time collections, even as reserve');assert(t.bonus===null);assert(t.kind==='gang'||t.kind==='find');assert(t.photo||t.type==='race');assert(Number.isFinite(t.x)&&Number.isFinite(t.y));assert(!t.bonus||!progress.items[t.bonus.id]||progress.items[t.bonus.id]!=='done');}}
+  for(const s of p.stages){assert(s.options.length>=2);for(const t of s.options){assert(by.has(t.key));assert(allowed.has(t.type),'no scans, photos, sightseeing or one-time collections, even as reserve');assert(t.bonus===null);assert(['gang','find','stat'].includes(t.kind));assert(t.photo||t.type==='race');assert(Number.isFinite(t.x)&&Number.isFinite(t.y));assert(!t.bonus||!progress.items[t.bonus.id]||progress.items[t.bonus.id]!=='done');}}
   memory=U.start(memory,p);assert.equal(memory.active.index,0);
   // Both branch outcomes and unavailable paths are exercised across the seed sweep.
   for(let n=0;memory.active&&n<24;n++){
@@ -35,8 +35,11 @@ for(const progress of [{items:{},missions:{coffee:true}},{items:{},missions:{m73
 let advanced=U.clean(null);const levels=new Set();
 for(let i=0;i<20;i++){const p=U.generate(G,all,advanced,10000+i);assert(p);levels.add(p.level);advanced=U.start(advanced,p);while(advanced.active)advanced=U.report(advanced,'success',10000+i);}
 assert.deepEqual([...levels],[1,2,3]);assert.equal(advanced.history.at(-1).ending,'Безупречный финал');
-const endPool=U.catalog(G,all);assert(endPool.some(t=>t.type==='race'));assert(endPool.some(t=>t.type==='robbery'));assert(!endPool.some(t=>t.type==='scan'||t.type==='recover'),'no one-time goals on full save');
-assert(!U.catalog(G,empty).some(t=>t.type==='race'||t.type==='robbery'||t.type==='recover'),'do not assume unlocks');
+vm.runInContext(fs.readFileSync(new URL('../data/stat-map.js',import.meta.url),'utf8'),ctx);
+const pins=new Map(ctx.window.VICE_STAT_POINTS.main.filter(x=>x[0].includes('griffin')||x[0].includes('rodgers')).map(x=>['stat-'+x[0],x[2]]));
+const endPool=U.catalog(G,all);
+for(const t of endPool.filter(x=>x.type==='range')){const xy=pins.get(t.id);assert(xy,'range target must use exact existing atlas stat ID');assert.equal(t.x,xy[0]);assert.equal(t.y,xy[1]);}assert(endPool.some(t=>t.type==='race'));assert.equal(endPool.filter(t=>t.type==='range').length,12);assert(endPool.some(t=>t.variant==='bank'));assert(endPool.some(t=>t.variant==='payday'));assert(endPool.some(t=>t.type==='robbery'));assert(!endPool.some(t=>t.type==='scan'||t.type==='recover'),'no one-time goals on full save');
+assert(!U.catalog(G,empty).some(t=>t.type==='race'||t.type==='range'||t.type==='robbery'||t.type==='recover'),'do not assume unlocks');
 let branches=0;const covered=new Set();
 function walk(m,seen=new Set()){
  if(!m.active){assert(m.history.length);return}
@@ -76,3 +79,75 @@ const caught=U.report(restored,'failed',126);assert.equal(caught.active.log[0].e
 const oldV2=JSON.parse(JSON.stringify(next));oldV2.ruleset=2;const oldActive=U.start(sample,oldV2);assert.equal(U.migrate(G,all,oldActive).active.plan.ruleset,2);
 assert.equal(U.challenge(oldActive.active).id,'legacy-raid');
 console.log('PASS real pursuit interlude, save/reload, escape and failure paths; legacy v2 preserved');
+
+// Combat rules are deterministic, admitted by actual mechanics, and varied across
+// dossiers. A missing owned weapon swaps only the rule, never the active target.
+let veteran=U.clean(null);veteran=U.start(veteran,U.generate(G,all,veteran,456789));
+let rookieRule=U.challenge(veteran.active).rule;
+assert(rookieRule && rookieRule.conditions.some(c=>c.id==='no-focus'),'post-story first dossier exercises concentration restriction');
+let ruleIds=new Set(),weaponIds=new Set(),mechanics=new Set(),swept=0;
+for(let seed=101;seed<301;seed++){
+ let m=U.clean(null),p=U.generate(G,all,m,seed);m=U.start(m,p);
+ while(m.active){
+  const a=m.active,d=U.challenge(a),r=d.rule,t=U.current(a);assert(r&&r.conditions.length);
+  ruleIds.add(r.id);if(r.weapon)weaponIds.add(r.weapon);r.conditions.forEach(x=>mechanics.add(x.id));
+  assert.equal(U.challenge(U.clean(JSON.parse(JSON.stringify(m))).active).rule.id,r.id);
+  if(['sniper','machine-gun','launcher'].includes(r.weapon))assert(U.openGround(t.id)&&t.type==='raid');
+  if(['machine-gun','launcher'].includes(r.weapon))assert.equal(a.plan.level,3);
+  if(['shotgun','machine-gun','launcher','sniper'].includes(r.weapon))assert(!d.stealth);
+  if(r.id==='melee-only'||r.id==='no-firearms')assert(t.type==='stash'&&t.safeAccess);
+  if(t.type==='range')assert(t.kind==='stat'&&r.conditions.every(x=>['no-focus','one-run'].includes(x.id)));
+  if(t.type==='race')assert(r.conditions.every(x=>x.id==='one-run'));
+  if(r.needsWeapon){
+   const swapped=U.replaceRule(m);assert.equal(U.current(swapped.active).key,t.key);assert.equal(swapped.active.index,a.index);assert.equal(swapped.active.xp,a.xp);assert.equal(swapped.recent.length,m.recent.length);assert.equal(swapped.active.log.length,a.log.length);
+   assert.equal(U.challenge(swapped.active).rule.needsWeapon,false);assert.notEqual(U.challenge(swapped.active).rule.id,r.id);assert.equal(JSON.stringify(U.replaceRule(swapped)),JSON.stringify(swapped));swept++;
+  }
+  m=U.report(m,'success',Date.now());
+ }
+}
+assert(ruleIds.size>=8&&weaponIds.size>=3&&mechanics.has('no-focus')&&mechanics.has('weapon-only')&&swept>50,'diverse real-mechanic packs');
+const earlyP=U.generate(G,{items:{},missions:{coffee:true}},U.clean(null),998);
+let earlyM=U.start(U.clean(null),earlyP);while(earlyM.active){const d=U.challenge(earlyM.active);assert(!d.rule.conditions.some(x=>x.id==='no-focus'),'not a fake restriction before verified focus access');earlyM=U.report(earlyM,'success',Date.now());}
+console.log('PASS',ruleIds.size,'mechanic packs,',weaponIds.size,'weapon classes,',swept,'no-weapon replacements');
+
+const oldResult={version:1,active:null,xp:360,history:[{id:'UW-1GTD4AG',name:'Перекрёсток',theme:'crossroads',status:'complete',ending:'След закрыт',at:10,xp:360,log:['cascara','june','kingpin'].map((id,i)=>({key:'raid:'+id,location:'gang:'+id,title:id,stage:i,at:10+i,status:'success'}))}],recent:['gang:cascara','gang:june','gang:kingpin']};
+const personal=U.start(oldResult,U.generate(G,{items:{},missions:{m159:true,coffee:true}},oldResult,10300));
+assert.equal(personal.xp,360);assert.equal(personal.active.plan.level,2);assert.equal(U.challenge(personal.active).rule.id,'pistol-focus');
+const replacedPersonal=U.replaceRule(personal);assert.equal(U.challenge(replacedPersonal.active).rule.id,'focus-off');assert.equal(replacedPersonal.xp,360);assert.equal(replacedPersonal.history[0].id,'UW-1GTD4AG');
+const chased=U.report(personal,'pursuit',130);assert.equal(U.challenge(chased.active).rule.id,'escape-no-firearms');
+const leftWithBreach=U.report(chased,'partial',131);assert.equal(leftWithBreach.active.log[0].escape,'escaped-with-breach');assert.equal(leftWithBreach.active.xp,chased.active.xp+40);
+const old3=JSON.parse(JSON.stringify(personal.active.plan));old3.ruleset=3;const old3Active=U.start(oldResult,old3);assert.equal(U.migrate(G,all,old3Active).active.plan.ruleset,3);assert.equal(U.challenge(old3Active.active).rule,undefined);assert(U.report(old3Active,'pursuit').active.escape);
+console.log('PASS 360 OP legacy archive, immediately assigned focus + pistol, neutral equipment substitute, v3 preserved');
+
+let saleFixture=null,saleSeq=U.clean(null);
+for(let seed=500;seed<540&&!saleFixture;seed++){
+ const p=U.generate(G,all,saleSeq,seed);saleSeq=U.start(saleSeq,p);
+ while(saleSeq.active){if(['stash','robbery'].includes(U.current(saleSeq.active).type)){saleFixture=saleSeq;break;}saleSeq=U.report(saleSeq,'success',99);}
+}
+assert(saleFixture);const pendingSale=U.report(saleFixture,'sale',140),targetSale=U.current(pendingSale.active),saleLevel=pendingSale.active.plan.level;
+assert(pendingSale.active.sale);assert.equal(U.challenge(pendingSale.active).id,'sale');assert.equal(pendingSale.active.index,saleFixture.active.index);assert.equal(JSON.stringify(U.clean(JSON.parse(JSON.stringify(pendingSale)))),JSON.stringify(pendingSale));
+const sold=U.report(pendingSale,'success',141),skippedSale=U.report(pendingSale,'sale-skip',141),lostSale=U.report(pendingSale,'failed',141);
+const lastSale=x=>x.active?.log.at(-1)||x.history.at(-1).log.at(-1);
+assert.equal(lastSale(sold).sale,'sold');assert.equal(lastSale(skippedSale).sale,'skipped');assert.equal(lastSale(lostSale).status,'partial');
+const totalSale=x=>x.xp+(x.active?.xp||0);
+assert.equal(totalSale(sold)-totalSale(skippedSale),55*saleLevel);
+assert.equal(totalSale(skippedSale)-totalSale(saleFixture),U.points[targetSale.type]*saleLevel);
+assert.equal(totalSale(lostSale)-totalSale(saleFixture),Math.floor(U.points[targetSale.type]*saleLevel/2));
+assert.equal(JSON.stringify(U.report(personal,'sale',141)),JSON.stringify(personal),'no fake sale on normal raid');
+console.log('PASS actual loot sale interlude, sold/skipped/lost and save compatibility');
+const expertWeapons=new Set();let expertMemory=advanced;
+for(let seed=2200;seed<2700;seed++){
+ let m=U.start(expertMemory,U.generate(G,all,expertMemory,seed));
+ assert.equal(m.active.plan.level,3);
+ while(m.active){
+  const a=m.active,d=U.challenge(a),r=d.rule,t=U.current(a);if(r.weapon)expertWeapons.add(r.weapon);
+  if(['machine-gun','launcher','sniper'].includes(r.weapon))assert(t.type==='raid'&&U.openGround(t.id)&&!d.stealth);
+  if(r.weapon==='launcher'||r.weapon==='machine-gun')assert.equal(a.plan.level,3);
+  assert(!r.conditions.some(x=>x.id==='weapon-only')||r.weapon);
+  assert(new Set(r.conditions.map(x=>x.id)).size===r.conditions.length,'no contradictory duplicate rules');
+  m=U.report(m,'success',150);
+ }expertMemory=m;
+}
+assert(expertWeapons.has('machine-gun')&&expertWeapons.has('launcher'),'rare heavy game classes must actually be reachable');
+assert([...['pistol','revolver','smg','shotgun','rifle','tactical','sniper','machine-gun','launcher']].every(x=>expertWeapons.has(x)||weaponIds.has(x)));
+console.log('PASS all nine weapon classes reachable over veteran trajectories', [...expertWeapons].sort().join(', '));

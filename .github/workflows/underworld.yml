@@ -1,7 +1,7 @@
 name: Validate Underworld
 on:
   push:
-    branches: [main, feature/underworld, fix/underworld-operational, fix/underworld-campaign]
+    branches: [main, feature/underworld, fix/underworld-operational, fix/underworld-campaign, feat/underworld-mechanics]
     paths: ['index.html','assets/underworld*','tests/underworld*','data/**','.github/workflows/underworld.yml']
   pull_request:
     branches: [main]

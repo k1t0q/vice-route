@@ -50,3 +50,14 @@ body.underworld-view #content .uw-history>summary{padding:7px 10px!important;min
 .uw-next-level{display:block;color:var(--uw-accent);font-size:12px;margin-top:8px;font-weight:650}
 
 .uw-pursuit{margin-top:12px;border-color:#e7bf8360}.uw-pursuit-action{width:100%;border:1px solid #e7bf8360;border-radius:9px;color:var(--uw-warn);background:#e7bf8310;font-size:13px!important;padding:7px;margin:3px 0}.uw-pursuit .uw-result-buttons{grid-template-columns:1fr 1fr}.uw-pursuit .uw-result-buttons .uw-primary{grid-column:auto}
+
+.uw-ruleset{border:1px solid #c5a5e66b;background:#bfa5e10c;border-radius:10px;padding:12px 13px;margin:12px 0;display:grid;gap:7px}
+.uw-ruleset>.uw-kicker{color:var(--uw-accent)}.uw-ruleset>strong{font-size:16px;line-height:1.25;color:var(--text)}
+.uw-rule-condition{display:grid;gap:2px;border-top:1px solid var(--line);padding-top:7px}
+.uw-rule-condition b{font-size:13px;color:var(--uw-accent)}.uw-rule-condition span{font-size:13px;color:var(--muted);line-height:1.45}
+.uw-rule-swap{width:100%;min-height:36px!important;border:1px solid var(--line);border-radius:8px;color:var(--uw-accent);background:transparent;font-size:12px!important;padding:6px 8px}
+.uw-history li span small{display:inline;color:var(--muted);font-size:10px}
+
+@media(max-width:750px){.uw-pursuit .uw-result-buttons:has([data-uw-action=partial]) .uw-primary{grid-column:span 2}}
+
+.uw-sale .uw-result-buttons .uw-primary{grid-column:span 2}
