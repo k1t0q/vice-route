@@ -62,7 +62,7 @@ try{
   await page.locator('[data-uw-action=success]').click();assert.equal((await get()).active.index,1);assert.equal((await get()).active.log[0].escape,'escaped');assert.equal((await get()).history.length,1);
   await page.evaluate(m=>localStorage.setItem('vice-route-underworld-v1',JSON.stringify(m)),oldResult);await page.reload();await page.locator('#vr-startup').waitFor({state:'hidden',timeout:30000});
   await page.locator('[data-uw-action=start]').click();await page.locator('.uw-ruleset').waitFor();
-  assert.match(await page.locator('.uw-ruleset').innerText(),/Пистолет без концентрации/);assert.match(await page.locator('.uw-ruleset').innerText(),/Без концентрации/);
+  assert.match(await page.locator('.uw-card h3').innerText(),/Пистолет без концентрации/);assert.match(await page.locator('.uw-ruleset').innerText(),/Без концентрации/);
   const mid=(await get()).active;await page.locator('[data-uw-action=replace-rule]').click();
   assert.match(await page.locator('.uw-ruleset').innerText(),/Без концентрации/);assert.equal(await page.locator('[data-uw-action=replace-rule]').count(),0);
   const held=await get();assert.equal(held.active.plan.id,mid.plan.id);assert.equal(held.active.index,mid.index);assert.equal(held.active.xp,mid.xp);assert.equal(held.xp,360);assert.equal(held.history[0].id,'UW-1GTD4AG');

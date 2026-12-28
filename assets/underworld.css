@@ -61,3 +61,5 @@ body.underworld-view #content .uw-history>summary{padding:7px 10px!important;min
 @media(max-width:750px){.uw-pursuit .uw-result-buttons:has([data-uw-action=partial]) .uw-primary{grid-column:span 2}}
 
 .uw-sale .uw-result-buttons .uw-primary{grid-column:span 2}
+
+.uw-goal-sub{display:block;color:var(--muted);font-size:12px;line-height:1.2;margin-top:3px}.uw-ruleset{gap:5px;padding:10px 12px}.uw-rule-condition{padding-top:6px}
