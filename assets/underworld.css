@@ -63,3 +63,34 @@ body.underworld-view #content .uw-history>summary{padding:7px 10px!important;min
 .uw-sale .uw-result-buttons .uw-primary{grid-column:span 2}
 
 .uw-goal-sub{display:block;color:var(--muted);font-size:12px;line-height:1.2;margin-top:3px}.uw-ruleset{gap:5px;padding:10px 12px}.uw-rule-condition{padding-top:6px}
+
+/* Chapter-first interface. The live path is disclosed, not pre-announced. */
+.uw-campaign-cover{min-height:320px}
+.uw-cover-chapter{position:absolute;top:24px;right:26px;text-align:right;color:var(--uw-accent);z-index:1}
+.uw-cover-chapter>b{font-size:30px;line-height:1;font-weight:750}.uw-cover-chapter>.uw-kicker{font-size:9px}
+.uw-campaign-cover .uw-cover-mark{opacity:.52}
+.uw-campaign-cover>h2{max-width:100%;margin-top:12px}
+.uw-cover-meter{border:1px solid var(--line);border-radius:11px;padding:10px 13px;background:var(--panel);margin:10px 0}
+.uw-cover-meter>div:first-child{display:flex;justify-content:space-between;align-items:center}.uw-cover-meter b{color:var(--uw-accent);font-size:13px}
+.uw-cover-pips{display:flex;gap:5px;margin:6px 0}.uw-cover-pips i{height:5px;flex:1;background:var(--line);border-radius:6px}.uw-cover-pips .on{background:var(--uw-good)}.uw-cover-meter.is-risk .uw-cover-pips .on{background:var(--uw-warn)}
+.uw-cover-meter>small{font-size:11px;color:var(--muted)}
+.uw-scene{border-left:3px solid var(--uw-accent);padding:11px 13px;background:#a587cf10;border-radius:4px 11px 11px 4px;margin:0 0 12px}
+.uw-scene-label{display:flex;align-items:center;gap:7px;color:var(--uw-accent)}.uw-scene-label svg{width:15px;height:15px}.uw-scene-label .uw-kicker{color:var(--uw-accent)}
+.uw-scene p{font-size:14px;line-height:1.45;margin:5px 0 0}.uw-scene small{display:block;color:var(--muted);font-size:11px;margin-top:6px}
+.uw-world{margin-top:16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:13px}
+.uw-world-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.uw-world-grid>div{border:1px solid var(--line);border-radius:9px;padding:8px}.uw-world-grid small,.uw-world-grid b{display:block}.uw-world-grid small{font-size:10px;color:var(--muted)}.uw-world-grid b{font-size:20px;line-height:1.25;color:var(--uw-accent)}
+.uw-world-factions{margin-top:12px}.uw-world-factions>div{display:flex;gap:8px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:6px 0;font-size:12px}.uw-world-factions span{color:var(--muted)}
+.uw-chapter-route .uw-stage>span:nth-child(2){min-width:0}.uw-chapter-route .uw-stage b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}.uw-chapter-route .uw-stage-num{flex:0 0 32px}
+.uw-after-action{margin:0 10px 9px;padding:9px;border:1px solid var(--line);border-radius:8px}.uw-after-action>b,.uw-after-action>small{display:block}.uw-after-action>small{font-size:11px;color:var(--muted)}.uw-unopened>small{margin-top:5px}.uw-unopened svg{width:13px;height:13px;color:var(--muted)}
+.uw-exposed{border-color:var(--uw-warn)}.uw-exposed .uw-primary{background:#e8c392;border-color:#e8c392;color:#33240d}
+.uw-exposed-action{border-color:#e7bf83a0;color:var(--uw-warn)}
+@media(max-width:750px){.uw-cover-chapter{top:12px;right:12px}.uw-cover-chapter>b{font-size:23px}.uw-cover-chapter>.uw-kicker{font-size:8px}.uw-campaign-cover>.uw-kicker{font-size:9px;max-width:66%}.uw-scene p{font-size:13px}.uw-world-grid small{font-size:9px}.uw-chapter-route{grid-template-columns:1fr}}
+
+.uw-upgrade{padding:9px 12px;border:1px solid #c5a5e66b;border-radius:10px;background:#bfa5e10c;margin:0 0 10px;display:grid;gap:6px;color:var(--muted);font-size:12px}
+
+.uw-scene .uw-cover-meter{padding:7px 0 0;margin:6px 0 0;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;display:flex;align-items:center;gap:12px}
+.uw-scene .uw-cover-meter>div:first-child{gap:7px;flex:0 0 auto}.uw-scene .uw-cover-meter .uw-kicker{font-size:9px}.uw-scene .uw-cover-pips{flex:1;margin:0}
+.uw-target-head{font-size:14px;line-height:1.25;color:var(--text);margin-top:5px!important}
+.uw-active:has(.uw-scene) .uw-dossier-head p{font-size:13px}
+.uw-active:has(.uw-scene) .uw-card-top{align-items:flex-start}
+@media(max-width:750px){.uw-active:has(.uw-scene) .uw-image{height:170px}.uw-active:has(.uw-scene) .uw-dossier-head{padding:11px 12px}.uw-active:has(.uw-scene) .uw-dossier-head h2{font-size:20px}}

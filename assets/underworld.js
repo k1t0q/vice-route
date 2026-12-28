@@ -6,8 +6,10 @@ const types={raid:'Операция',photo:'Досье',scan:'Находка',ra
 const results={success:'Выполнено',partial:'С осложнениями',failed:'Провалено',unavailable:'Недоступно'};
 const points={raid:120,photo:55,scan:70,race:100,range:105,drive:65,robbery:105,recover:110,stash:135};
 const OPERATION_TYPES=new Set(['raid','stash','robbery','race','range']);
-const RULESET=4;
+const RULESET=5, LEGACY_RULESET=4;
 const adaptive=p=>p.ruleset>=3&&p.ruleset<=RULESET;
+const mechanics=p=>p.ruleset>=4&&p.ruleset<=RULESET;
+const campaign=p=>p?.ruleset===RULESET&&p.campaign&&p.stages.length===4;
 const themes=[
  {id:'shadow',name:'Теневая сеть',brief:'Подавить несколько действующих объектов одной группировки и вынести обычную добычу.',steps:['raid','stash','raid'],same:true},
  {id:'echo',name:'Тихий оборот',brief:'После первой зачистки перейти к операциям на обычную добычу и выйти с ней живым.',steps:['raid','stash','stash']},
@@ -17,6 +19,15 @@ const themes=[
  {id:'velocity',name:'Красная линия',brief:'Зачистка, проверенный гоночный контракт и заключительная зачистка. Только реальные игровые активности.',steps:['raid','race','raid'],race:true},
  {id:'range',name:'Полевой экзамен',brief:'Первая операция, конкретный игровой курс стрельбища и заключительное испытание навыка. Без сбора медалей ради галочки.',steps:['raid','range','raid'],range:true},
  {id:'ledger',name:'Цена риска',brief:'Зачистка, повторное игровое ограбление и заключительная операция в том же районе.',steps:['raid','robbery','raid'],robbery:true},
+ // The new engine starts on different real activities and can skip or open a
+ // contingency node. Narrative is explicitly the website's fictional contract.
+ {id:'blackbook',chapter:true,name:'Чёрная бухгалтерия',goal:'Вынос обычной добычи, подтверждение игровой операции и закрытие следа в этом секторе.',steps:['stash','raid','stash','raid'],opening:'Начни с добычи, а не с зачистки. Полный состав противников не является целью.',clean:'Первая линия закрыта. Теперь проверь связанный объект, а не возвращайся к пройденному.',trouble:'Первый путь сорвался. Приоритет меняется: сохрани героя и добудь результат на резервной линии.',final:'Последняя проверка сектора. Только результат текущего дела определит, закрыт ли контракт.'},
+ {id:'relay',chapter:true,name:'Двойная игра',goal:'Провести две связанные операции разными героями и завершить дело без потери прикрытия.',steps:['raid','stash','raid','stash'],opening:'Первая часть поручена одному герою. Продолжение будет поручено второму, если игра позволяет.',clean:'Первая часть подтверждена. Передай следующую игровую операцию второму герою.',trouble:'План смены героев пересмотрен. Другой герой подхватывает восстановительную цель.',final:'Выведи результат второй линии. Дело закрывается итогом команды, а не количеством зачисток.'},
+ {id:'blindspot',chapter:true,name:'Слепая зона',goal:'Пройти операции малой заметности; при обнаружении цель меняется прямо по ходу игры.',steps:['stash','raid','raid','stash'],opening:'Добыча первична. Лишняя зачистка не требуется. Если замечен до получения цели, сообщи сразу: сценарий переключит задачу на выход.',clean:'Тихий результат сохранил основную линию. Следующая цель проверяет, можно ли завершить дело без нового риска.',trouble:'Незаметная линия сорвана. Следующая цель нужна для восстановления дела, а не для повтора той же зачистки.',final:'Финальная добыча. Уход живым и завершённый игровой результат важнее повторного боя.'},
+ {id:'fieldproof',chapter:true,name:'Последний экзамен',goal:'Связать конкретное игровое испытание в тире с полевой операцией.',steps:['range','raid','stash','raid'],range:true,fast:true,opening:'Тир — не коллекционная отметка: начни с реального курса. Его исход определит полевое задание.',clean:'Экзамен пройден. Теперь применяется подтверждённый навык на реальной игровой точке.',trouble:'Экзамен не дал чистого результата. Контракт меняется на извлечение и более доступную полевую цель.',final:'Полевой результат подтверждает, что испытание было не просто поездкой в тир.'},
+ {id:'redroute',chapter:true,name:'Красный маршрут',goal:'Соединить настоящее гоночное испытание с активными контрактами в одном районе.',steps:['race','stash','raid','raid'],race:true,fast:true,opening:'Начни с настоящего уже открытого заезда. Результат определит следующую фазу дела.',clean:'Заезд закрыт. Переход к активной игровой добыче, без поездок ради отметки.',trouble:'Гоночный результат не получен. Основная линия заменена запасным контрактом.',final:'Замкни маршрут последней игровой операцией.'},
+ {id:'bigscore',chapter:true,name:'Цена сделки',goal:'Получить результат на повторяемом ограблении, затем провести связанную игровую операцию и закрыть сделку.',steps:['robbery','stash','raid','robbery'],robbery:true,opening:'Первое поручение — повторяемый игровой контракт, который уже был открыт в твоём прохождении.',clean:'Игровой контракт подтверждён. Теперь извлеки обычную добычу на связанной точке.',trouble:'Основная сделка сорвалась. Новый адрес назначен для восстановления дела.',final:'Закрой сделку на ранее подтверждённой игровой точке. Новых обязательных сюжетных условий нет.'},
+ {id:'sector',chapter:true,name:'Перелом',goal:'Проверить несколько реально доступных объектов сектора; при неудаче меняется маршрут всей главы.',steps:['raid','stash','raid','stash'],opening:'Первый объект — точка отсчёта. После твоего отчёта движок откроет одну из двух линий.',clean:'Основной путь открыт. Следующий объект выбран по доступности и истории посещений.',trouble:'Основной путь закрыт. Восстановительная линия не повторяет уже посещённую точку.',final:'Финальная цель сектора. Операция завершается итогом главы, даже если план пришлось менять.'},
  // Preserve names/IDs for the archives of the first release, but never generate these again.
  {id:'missing',name:'Пропавший след',legacy:true,steps:[]},
  {id:'retrieval',name:'Незакрытые дела',legacy:true,steps:[]}
@@ -38,7 +49,7 @@ const ranges=[
   ['3-Point Range','Advanced'],['Hook Range','Advanced'],['Loop Range','Advanced'],['Maze Range','Master'],['Compound Range','Master'],['Villa Range','Master']
  ]},
  {id:'stat-secret-stat-rodgers',title:'Rodgers Ranch & Shooting Range',x:-5966.7,y:4553.7,area:'Port Gellhorn',photo:'assets/stat-photos/rodgers.webp',courses:[
-  ['Market Range','Master',['pistol','pistol','pistol']],['Zombie Range','Master'],['Hunting Range','Master'],['Saloon Range','Master'],['Cops & Robbers Range','Master',['sniper','sniper','sniper']],['Alien Range','Master']
+  ['Market Range','Master',['pistol','pistol','pistol'],['pistol','pistol','pistol']],['Zombie Range','Master',[],['smg','shotgun','shotgun']],['Hunting Range','Master',[],['pistol','shotgun','pistol']],['Saloon Range','Master',[],['revolver','tactical','tactical']],['Cops & Robbers Range','Master',['sniper','sniper','sniper'],['sniper','sniper','sniper']],['Alien Range','Master',[],[]]
  ]}
 ];
 function catalog(G,p){
@@ -75,13 +86,14 @@ function catalog(G,p){
  }
  // The ranges are replayable and rent eligible weapons; use only the post-story
  // profile here. Their IDs and coordinates match the existing stats-map pins.
- if(pr.endgame)for(const r of ranges)for(const [i,course] of r.courses.entries())out.push({key:'range:'+r.id+':'+i,id:r.id,kind:'stat',type:'range',title:r.title,area:r.area,group:'',x:r.x,y:r.y,photo:r.photo,bonus:null,event:{id:'range-'+i,title:course[0],advanced:course[1],weapons:course[2]||[]},approach:''});
+ if(pr.endgame)for(const r of ranges)for(const [i,course] of r.courses.entries())out.push({key:'range:'+r.id+':'+i,id:r.id,kind:'stat',type:'range',title:r.title,area:r.area,group:'',x:r.x,y:r.y,photo:r.photo,bonus:null,event:{id:'range-'+i,title:course[0],advanced:course[1],weapons:course[2]||[],exactWeapons:course[3]||[]},approach:''});
  return out;
 }
 function rng(seed){let n=seed>>>0||1;return ()=>{n^=n<<13;n^=n>>>17;n^=n<<5;return (n>>>0)/4294967296}}
 function validTarget(t){return !!t&&string(t.key,220)&&string(t.id,160)&&['gang','find','stat'].includes(t.kind)&&has(types,t.type)&&string(t.title)&&typeof t.area==='string'&&typeof t.group==='string'&&finite(t.x)&&finite(t.y)&&typeof t.photo==='string'&&typeof t.approach==='string'&&(t.bonus===null||string(t.bonus?.id,160)&&string(t.bonus?.title))&&(t.event===null||string(t.event?.id,100)&&string(t.event?.title))&&(!['race','range'].includes(t.type)||t.event!==null)&&(t.type!=='recover'||t.bonus!==null)&&(t.type==='range'?t.kind==='stat':['raid','recover','stash'].includes(t.type)?t.kind==='gang':t.kind==='find');}
 function validate(p,pool=null){
  if(!p||!string(p.id,60)||!themes.some(t=>t.id===p.theme)||!string(p.name)||!string(p.brief)||!['Джейсон','Люсия','Текущий персонаж'].includes(p.hero)||!Number.isInteger(p.level)||p.level<1||p.level>3||!Array.isArray(p.stages)||p.stages.length<2||p.stages.length>6||!Number.isFinite(p.radius)||!finite(p.anchor?.x)||!finite(p.anchor?.y))return false;
+ if(p.ruleset===RULESET&&(!p.campaign||!string(p.campaign.faction,100)||!Number.isInteger(p.campaign.chapter)||p.campaign.chapter<1||!string(p.campaign.goal)||p.stages.length!==4||!themes.find(t=>t.id===p.theme)?.chapter))return false;
  const seen=new Set(),available=pool&&new Map(pool.map(t=>[t.key,t]));
  for(const s of p.stages){
   if(!s||!Array.isArray(s.options)||s.options.length<2||s.options.length>3)return false;
@@ -93,7 +105,7 @@ function validate(p,pool=null){
  }
  return p.stages.some(s=>s.options[0].type==='raid');
 }
-function tactical(p){return validate(p)&&[2,3,RULESET].includes(p.ruleset)&&p.stages[0].options[0].type==='raid'&&p.stages.every(s=>s.options.every(t=>OPERATION_TYPES.has(t.type)&&t.bonus===null))&&p.stages.filter(s=>['raid','stash'].includes(s.options[0].type)).length>=2}
+function tactical(p){return validate(p)&&[2,3,LEGACY_RULESET,RULESET].includes(p.ruleset)&&(campaign(p)||p.stages[0].options[0].type==='raid')&&p.stages.every(s=>s.options.every(t=>OPERATION_TYPES.has(t.type)&&t.bonus===null))&&p.stages.filter(s=>['raid','stash'].includes(s.options[0].type)).length>=2}
 function clean(x){
  const blank={version:VERSION,active:null,history:[],recent:[],xp:0};
  if(!x||x.version!==VERSION)return blank;
@@ -104,7 +116,8 @@ function clean(x){
  let active=null;
  if(x.active&&validate(x.active.plan)&&Number.isInteger(x.active.index)&&x.active.index>=0&&x.active.index<x.active.plan.stages.length&&Array.isArray(x.active.order)&&x.active.order.length>0&&new Set(x.active.order).size===x.active.order.length&&x.active.order.every(n=>Number.isInteger(n)&&n>=0&&n<x.active.plan.stages[x.active.index].options.length)&&Number.isInteger(x.active.attempt)&&x.active.attempt>=0&&x.active.attempt<x.active.order.length&&finite(x.active.xp))active={...x.active,log:log(x.active.log)};
  if(active?.ruleSkips){active.ruleSkips=Array.isArray(active.ruleSkips)?active.ruleSkips.filter(x=>x&&Number.isInteger(x.stage)&&x.stage>=0&&x.stage<active.plan.stages.length&&string(x.id,50)).slice(-6):[];}
- if(active?.sale&&!(active.plan.ruleset===RULESET&&active.log.at(-1)?.stage===active.index&&active.log.at(-1)?.status==='success'&&active.log.at(-1)?.sale==='pending'))delete active.sale;
+ if(active?.sale&&!(mechanics(active.plan)&&active.log.at(-1)?.stage===active.index&&active.log.at(-1)?.status==='success'&&active.log.at(-1)?.sale==='pending'))delete active.sale;
+ if(active?.exposed&&!(campaign(active.plan)&&active.log.at(-1)?.stage===active.index&&active.log.at(-1)?.exposed==='pending'))delete active.exposed;
  if(active?.escape&&!(adaptive(active.plan)&&active.log.at(-1)?.stage===active.index&&active.log.at(-1)?.status==='partial'&&active.log.at(-1)?.escape==='pending'))delete active.escape;
  return {version:VERSION,active,history,recent,xp:finite(x.xp)?Math.max(0,x.xp):0};
 }
@@ -122,12 +135,12 @@ function rulesContext(profile,memory){
  const usedFocus=history.some(h=>h.log.some(l=>Array.isArray(l.mechanics)&&l.mechanics.includes('no-focus')&&l.status!=='unavailable'));
  return {focus,partner:profile.partner,recent,missing,firstFocus:focus&&!usedFocus};
 }
-function generate(G,progress,memory,seed=Date.now()){
+function generateLegacy(G,progress,memory,seed=Date.now()){
  const p=profile(G,progress),pool=catalog(G,progress),rand=rng(seed),mem=clean(memory),raids=pool.filter(x=>x.type==='raid');
  if(raids.length<4)return null; // four distinct operational positions, even for the short early-game dossier
  const tail=mem.history.filter(h=>h.status!=='superseded').slice(-5),level=masteryFor(mem),ruleContext=rulesContext(p,mem);
  const novelty=t=>{const i=mem.recent.lastIndexOf(location(t));return i===-1?0:9000+450*i};
- const recentThemes=tail.map(x=>x.theme),ordered=themes.filter(t=>!t.legacy&&(!t.race||pool.some(x=>x.type==='race'))&&(!t.robbery||pool.some(x=>x.type==='robbery'))&&(!t.range||pool.some(x=>x.type==='range'))).map(t=>[t,recentThemes.filter(x=>x===t.id).length*4+(t.race ? .9 : 0)+(t.range ? .7 : 0)+(t.id==='ghost'?1.5:0)+rand()]).sort((a,b)=>a[1]-b[1]).map(a=>a[0]);
+ const recentThemes=tail.map(x=>x.theme),ordered=themes.filter(t=>!t.legacy&&!t.chapter&&(!t.race||pool.some(x=>x.type==='race'))&&(!t.robbery||pool.some(x=>x.type==='robbery'))&&(!t.range||pool.some(x=>x.type==='range'))).map(t=>[t,recentThemes.filter(x=>x===t.id).length*4+(t.race ? .9 : 0)+(t.range ? .7 : 0)+(t.id==='ghost'?1.5:0)+rand()]).sort((a,b)=>a[1]-b[1]).map(a=>a[0]);
  const anchors=raids.map(t=>[t,novelty(t)+rand()*6000]).sort((a,b)=>a[1]-b[1]).map(a=>a[0]);
  // Allocate every main target first; reserves never steal necessary main targets.
  // All branches use real gameplay (no visits, scans, photos, unique item collection or empty driving).
@@ -162,24 +175,98 @@ function generate(G,progress,memory,seed=Date.now()){
    if(alternative)s.options.push(alternative);
   }
   const hero=p.partner?(mem.history.length%2===0?'Люсия':'Джейсон'):'Текущий персонаж';
-  const plan={id:'UW-'+(seed>>>0).toString(36).toUpperCase().padStart(6,'0'),ruleset:RULESET,ruleContext,theme:theme.id,name:theme.name+(theme.same?' · '+anchor.group:''),brief:theme.brief+(theme.same?' Цель: '+anchor.group+'.':''),hero,level,radius,anchor:{x:anchor.x,y:anchor.y,area:anchor.area},stages};
+  const plan={id:'UW-'+(seed>>>0).toString(36).toUpperCase().padStart(6,'0'),ruleset:LEGACY_RULESET,ruleContext,theme:theme.id,name:theme.name+(theme.same?' · '+anchor.group:''),brief:theme.brief+(theme.same?' Цель: '+anchor.group+'.':''),hero,level,radius,anchor:{x:anchor.x,y:anchor.y,area:anchor.area},stages};
   if(tactical(plan)&&validate(plan,pool))return plan;
  }
  // A compact two-step dossier, still with real combat reserves, if the early region has a small pool.
  for(const anchor of anchors){
   const local=raids.filter(t=>distance(anchor,t)<=6000).sort((a,b)=>novelty(a)-novelty(b)||distance(anchor,a)-distance(anchor,b)),other=local.filter(t=>t.id!==anchor.id);
   if(other.length<3)continue;
-  const plan={id:'UW-'+(seed>>>0).toString(36).toUpperCase().padStart(6,'0'),ruleset:RULESET,ruleContext,theme:'crossroads',name:'Локальный протокол',brief:'Две реальные зачистки и две независимые резервные точки. Без случайных находок.',hero:p.partner?(mem.history.length%2===0?'Люсия':'Джейсон'):'Текущий персонаж',level:1,radius:6000,anchor:{x:anchor.x,y:anchor.y,area:anchor.area},stages:[{options:[anchor,other[1]]},{options:[other[0],other[2]]}]};
+  const plan={id:'UW-'+(seed>>>0).toString(36).toUpperCase().padStart(6,'0'),ruleset:LEGACY_RULESET,ruleContext,theme:'crossroads',name:'Локальный протокол',brief:'Две реальные зачистки и две независимые резервные точки. Без случайных находок.',hero:p.partner?(mem.history.length%2===0?'Люсия':'Джейсон'):'Текущий персонаж',level:1,radius:6000,anchor:{x:anchor.x,y:anchor.y,area:anchor.area},stages:[{options:[anchor,other[1]]},{options:[other[0],other[2]]}]};
   if(tactical(plan)&&validate(plan,pool))return plan;
  }
  return null;
 }
+// Chapter selection is conditioned on past outcomes, unplayed activity families,
+// and verified location clusters. Every reachable branch exists before start.
+function world(memory){
+ const m=clean(memory),chapters=m.history.filter(h=>h.campaign&&h.status!=='superseded');
+ const groups=new Map(),typesSeen=new Set();let perfect=0,recovered=0,broken=0;
+ for(const h of chapters){
+  if(h.status==='complete')perfect++;else if(h.campaign?.ending==='recovered')recovered++;else broken++;
+  for(const l of h.log.filter(x=>x.status!=='unavailable')){
+   if(l.type)typesSeen.add(l.type);
+   if(!l.group||l.group==='Независимые')continue;
+   const o=groups.get(l.group)||{group:l.group,clean:0,complications:0,visits:0};o.visits++;if(l.status==='success')o.clean++;else o.complications++;groups.set(l.group,o);
+  }
+ }
+ return {chapter:Math.max(0,...chapters.map(h=>Number(h.campaign.chapter)||0))+1,finished:chapters.length,perfect,recovered,broken,groups:[...groups.values()].sort((a,b)=>b.visits-a.visits||a.group.localeCompare(b.group)),types:[...typesSeen]};
+}
+function generate(G,progress,memory,seed=Date.now()){
+ const p=profile(G,progress),mem=clean(memory),pool=catalog(G,progress),rand=rng(seed),level=masteryFor(mem),ruleContext=rulesContext(p,mem),ledger=world(mem);
+ // Preserve the conservative early-game behaviour, but use the full chapter
+ // engine as soon as enough real locations are available.
+ if(!p.endgame&&p.chapter<3)return generateLegacy(G,progress,memory,seed);
+ const history=mem.history.slice(-7),latest=history.at(-1),recentThemes=history.map(x=>x.theme),recentTypes=history.flatMap(h=>h.log.filter(l=>l.status!=='unavailable').map(l=>l.type||l.key.split(':')[0]));
+ const novelty=t=>{const i=mem.recent.lastIndexOf(location(t));return i===-1?0:9000+450*i};
+ const groupVisits=g=>ledger.groups.find(x=>x.group===g)?.visits||0;
+ const priorFaction=latest?.campaign?.faction,unresolved=latest?.status==='partial'&&!!priorFaction;
+ const factionBias=g=>!g||g==='Независимые'?0:groupVisits(g)*550+(g===priorFaction?(unresolved?-4200:3200):0);
+ const arcList=themes.filter(t=>t.chapter&&t.steps.every(type=>pool.some(x=>x.type===type))&&(!t.robbery||pool.some(x=>x.type==='robbery'))).map(t=>[t,recentThemes.filter(x=>x===t.id).length*12+recentTypes.filter(x=>x===t.steps[0]).length*.45+(t.steps[0]==='raid'?1:0)+(unresolved&&['blackbook','sector','relay'].includes(t.id)?-2:0)+rand()*3]).sort((a,b)=>a[1]-b[1]).map(a=>a[0]);
+ for(const theme of arcList){
+  const anchors=pool.filter(x=>x.type===theme.steps[0]).map(t=>[t,novelty(t)+factionBias(t.group)+rand()*2000]).sort((a,b)=>a[1]-b[1]).map(a=>a[0]);
+  for(const anchor of anchors)for(const radius of [2800,4300,6000]){
+   const local=pool.filter(t=>distance(anchor,t)<=radius),used=new Set([location(anchor)]),stages=[{options:[anchor]}];let bad=false;
+   const practiced=anchor.type==='range'?anchor.event.exactWeapons?.[level-1]:null;
+   const take=(type,preferGroup='',accept=()=>true)=>{
+    const candidates=local.filter(t=>t.type===type&&!used.has(location(t))&&accept(t));
+    if(!candidates.length)return null;
+    const t=candidates.map(x=>[x,novelty(x)+distance(anchor,x)*.7+factionBias(x.group)*.5+(preferGroup&&x.group!==preferGroup?1800:0)+rand()*1800]).sort((a,b)=>a[1]-b[1])[0][0];used.add(location(t));return t;
+   };
+   const group=anchor.group&&anchor.group!=='Независимые'?anchor.group:'';
+   for(let i=1;i<theme.steps.length;i++){const t=take(theme.steps[i],i===2?'':group,i===1&&practiced==='sniper'?x=>x.type==='raid'&&openGround(x.id):()=>true);if(!t){bad=true;break}stages.push({options:[t]});}
+   if(bad)continue;
+   // Same-kind reserve preferred, never reuse a location anywhere in the graph.
+   for(const [i,stage] of stages.entries()){const first=stage.options[0],accept=i===1&&practiced==='sniper'?x=>x.type==='raid'&&openGround(x.id):()=>true;const reserve=take(first.type,first.group,accept)||take('stash')||take('raid');if(!reserve){bad=true;break}stage.options.push(reserve);}
+   if(bad)continue;
+   const faction=anchor.kind==='gang'?(anchor.group||'Независимые'):(stages.map(s=>s.options[0].group).find(x=>x&&x!=='Независимые')||'Независимые');
+   const lastFaction=latest?.campaign?.faction;
+   const followup=latest?.status==='partial'&&lastFaction===faction;
+   const hero=p.partner?(mem.history.length%2===0?'Люсия':'Джейсон'):'Текущий персонаж';
+   const plan={id:'UW-'+(seed>>>0).toString(36).toUpperCase().padStart(6,'0'),ruleset:RULESET,ruleContext,theme:theme.id,name:theme.name+' · '+(anchor.kind==='gang'?faction:'Леонида'),brief:theme.goal,hero,level,radius,anchor:{x:anchor.x,y:anchor.y,area:anchor.area},stages,campaign:{faction,chapter:ledger.chapter,goal:theme.goal,followup,fast:!!theme.fast,opening:anchor.title,skill:practiced||null}};
+   if(tactical(plan)&&validate(plan,pool))return plan;
+  }
+ }
+ return generateLegacy(G,progress,memory,seed);
+}
+function stepNumber(a){
+ const seen=new Set(a.log.map(l=>l.stage));return seen.size+(seen.has(a.index)?0:1);
+}
+function cover(a){
+ let n=3;for(const l of a.log){if(l.status==='failed'||l.escape==='caught')n-=2;else if(l.status==='partial')n-=1;}
+ return clamp(n,0,3);
+}
+function scene(a){
+ if(!campaign(a.plan))return null;
+ const theme=themes.find(t=>t.id===a.plan.theme),last=a.log.filter(l=>l.stage!==a.index).at(-1),target=current(a),phase=a.index===0?'Входная линия':a.index===1?'Основная линия':a.index===2?'План Б':'Финальная директива';
+ const text=a.exposed?'Цель меняется в той же игровой ситуации. Нужно выйти живым: продолжать зачистку не требуется.':a.escape?'Включён выход из фактического игрового розыска.':a.sale?'Сценарий ждёт подтверждения реальной игровой продажи.':a.index===0?theme.opening:a.index===1?theme.clean:a.index===2?theme.trouble:theme.final;
+ const context=last?('Предыдущий результат: «'+last.title+'» · '+(results[last.status]||last.status)+'.'+(last.sale==='sold'&&a.index===3?' Сбыт подтверждён: промежуточную линию можно закрыть без дополнительного задания.':'')):(target.kind==='gang'?(a.plan.campaign.followup?'Продолжение незакрытой линии '+(target.group||'Независимые')+'.':'Объект группы: '+(target.group||'Независимые')+'.'):'Начальная точка: '+target.title+'.');
+ return {phase,text,context,target:target?.event?.title||target?.title,step:stepNumber(a),cover:cover(a),goal:a.plan.campaign.goal};
+}
 function migrate(G,progress,memory,seed=Date.now()){
- const m=clean(memory),a=m.active;if(!a||tactical(a.plan))return m;
+ const m=clean(memory),a=m.active;if(!a)return m;
+ if(a.plan.ruleset===LEGACY_RULESET&&!a.log.length&&!a.escape&&!a.sale){const plan=generate(G,progress,{...m,active:null},seed);if(plan&&campaign(plan))return start({...m,active:null},plan);}
+ if(tactical(a.plan))return m;
  // Discontinue the old non-operational dossier without a failure or lost earned points.
  let next={...m,active:null};
  if(a.log.some(x=>x.status==='success'||x.status==='partial'))next=finish(m,a,'superseded',Date.now());
  const plan=generate(G,progress,next,seed);return plan?start(next,plan):next;
+}
+function restartChapter(G,progress,memory,seed=Date.now()){
+ const m=clean(memory),a=m.active;if(!a||campaign(a.plan))return m;
+ const next=a.log.some(l=>l.status==='success'||l.status==='partial')?finish(m,a,'superseded',Date.now()):{...m,active:null};
+ const plan=generate(G,progress,next,seed);
+ return plan&&campaign(plan)?start(next,plan):m;
 }
 function order(stage,recovery=false){return recovery?(stage.options.length===3?[2,0,1]:[1,0]):stage.options.map((_,i)=>i)}
 function start(memory,plan){
@@ -199,14 +286,15 @@ function heroFor(a){
  const t=current(a),hero=a.plan.hero;if(t?.type==='race')return 'Доступный герой';
  if(!adaptive(a.plan)||hero==='Текущий персонаж')return hero;
  // A handoff is predetermined by the stage or a failed operation, not a random setting.
- return (a.index===a.plan.stages.length-1||previousResult(a)==='failed')?(hero==='Люсия'?'Джейсон':'Люсия'):hero;
+ return ((campaign(a.plan)?(a.index===1||a.index===2||a.index===3):(a.index===a.plan.stages.length-1))||previousResult(a)==='failed')?(hero==='Люсия'?'Джейсон':'Люсия'):hero;
 }
 function baseChallenge(a){
  const t=current(a);if(!t)return null;
+ if(a.exposed)return {id:'exposed',title:'Прервать текущую цель и выйти',body:'Ты подтвердил обнаружение до выполнения цели. По сценарию теперь не нужно добивать противников или искать добычу. Покинь эту игровую территорию живым и дождись исчезновения розыска, если он активен.',criteria:'Герой вышел живым и активного розыска нет. Это спасение операции, не чистая зачистка.',successLabel:'Вышел живым',partialLabel:'',branch:'Ситуация изменилась',recovery:true};
  if(a.sale)return {id:'sale',title:'Получить расчёт за игровую добычу',body:'Ты подтвердил, что в сумке есть добыча, которую GTA VI позволяет продать. Воспользуйся доступным внутриигровым скупщиком для этого содержимого и получи оплату. Если вещь уже превратилась в деньги или скупщик недоступен, сообщи об этом без штрафа.',criteria:'Игра подтвердила продажу добычи. Обычная зачистка или поездка без продажи не считаются дополнительным успехом.',successLabel:'Продажа подтверждена',partialLabel:'',branch:'Расчёт по контракту',recovery:false};
  if(a.escape)return {id:'escape',title:'Оторваться от игрового розыска',body:'Ты подтвердил, что основная цель выполнена, но розыск активен. Сейчас никаких новых адресов и заданий: продолжай ту же игровую ситуацию, пока розыск не исчезнет или герой не погибнет.',criteria:'Розыск снят, герой жив. Не начинай новый этап до результата.',successLabel:'Розыск снят',partialLabel:'',branch:'Неожиданное осложнение',recovery:true};
  const level=a.plan.level,old=!adaptive(a.plan),prior=previousResult(a),last=a.index===a.plan.stages.length-1;
- const heat=pressure(a),recovery=!old&&(prior==='failed'||prior==='partial'||heat>=2);
+ const heat=pressure(a),recovery=!old&&(prior==='failed'||prior==='partial'||heat>=2||(campaign(a.plan)&&a.index===2));
  const branch=recovery?(heat>=2?'Аварийный контракт':'Восстановление контракта'):prior==='unavailable'?'План изменён':last?'Финальная проверка':a.index===0?'Первый контакт':'Продолжение дела';
  const resource=level===3?'Без потери здоровья и без восполнения брони в ходе этапа.':level===2?'Не восстанавливай здоровье и броню во время этапа.':'Покинь территорию без розыска.';
  const raidBody='Зачисти присутствующих игровых противников и покинь точку. Если база пуста или банда не вернулась, запроси резерв.';
@@ -215,7 +303,7 @@ function baseChallenge(a){
  if(t.type==='raid'){
   if(old)return make('legacy-raid','Закрыть игровую операцию',raidBody,'Без обнаружения. Если тебя заметили, но цель выполнена, отметь осложнение.','Чисто','С обнаружением');
   if(recovery)return make('recover-raid','Исправить последствия',raidBody,'Выполни цель и закончи без розыска. Если розыск остался, но зачистка выполнена — осложнение.','Зачистка без розыска','Зачистка с розыском');
-  if(a.index===0){const exact=a.plan.theme==='ghost'||a.plan.theme==='shadow'||a.plan.theme==='echo';return exact?make('first-ghost-'+level,'Незаметный вход',raidBody,'Ни одного обнаружения. '+(level>1?resource:'Покинь территорию живым.'),'Чистая операция'):make('first-control-'+level,'Первый контакт',raidBody,'Зачистка и выход без розыска. '+(level>1?resource:'Не погибай во время этапа.'));}
+  if(a.index===0){const exact=['ghost','shadow','echo','blindspot','relay'].includes(a.plan.theme);return exact?make('first-ghost-'+level,'Незаметный вход',raidBody,'Ни одного обнаружения. '+(level>1?resource:'Покинь территорию живым.'),'Чистая операция'):make('first-control-'+level,'Первый контакт',raidBody,'Зачистка и выход без розыска. '+(level>1?resource:'Не погибай во время этапа.'));}
   if(last)return make('final-'+level,'Финал: чистый выход',raidBody,'Зачистка и выход без розыска. '+(level>1?resource:'Не погибай во время этапа.'));
   if(a.plan.theme==='ghost')return make('ghost-'+level,'Тень без следа',raidBody,'Без обнаружения. '+resource);
   return make('precision-'+level,'Проверка выдержки',raidBody,resource+' '+(level>1?'Не погибай и не начинай этап заново.':'Если цель выполнена, но остался розыск, отметь осложнение.'));
@@ -223,13 +311,13 @@ function baseChallenge(a){
  if(t.type==='stash'){
   if(old)return make('legacy-stash','Вынести обычную добычу',stashBody,'Добыча вынесена — успех. Если вышел живым, но без добычи, отметь частичное выполнение.','Добыча вынесена','Частично');
   if(recovery)return make('recover-stash','Спасти контракт добычей',stashBody,'Покинь игровую территорию с обычной добычей, живым и без розыска. Если добыча вынесена, но розыск остался — осложнение.','Добыча без розыска','Добыча с розыском');
-  if(a.plan.theme==='echo')return make('loot-quiet-'+level,'Добыча вместо зачистки',stashBody,'Обычная добыча вынесена без обнаружения. '+(level>1?resource:''),'Добыча без обнаружения','Добыча с нарушением');
+  if(['echo','blindspot','blackbook'].includes(a.plan.theme))return make('loot-quiet-'+level,'Добыча вместо зачистки',stashBody,'Обычная добыча вынесена без обнаружения. '+(level>1?resource:''),'Добыча без обнаружения','Добыча с нарушением');
   return make('loot-exit-'+level,'Вынос добычи',stashBody,'Добыча вынесена и розыска нет. '+(level>1?resource:''),'Условия выполнены','Добыча с нарушением');
  }
  if(t.type==='robbery')return make('contract-'+level+(recovery?'-recovery':''),t.variant==='payday'?'Контракт в микрозаймах':t.variant==='bank'?'Банковский контракт':'Ювелирный контракт','Вернись к уже пройденной точке ограбления в GTA VI, только если она снова доступна. Заверши внутриигровую активность и выйди живым. Если точка закрыта, запроси резерв.',level>1&&!recovery?'Активность завершена, без гибели и без восполнения здоровья/брони после начала.':'Активность завершена и герой вышел живым.','Контракт выполнен','Контракт с нарушением');
  if(t.type==='range'){
   const difficulty=level===1?'Начальный (Beginner)':level===2?'Средний (Intermediate)':t.event.advanced==='Master'?'Мастер (Master)':'Продвинутый (Advanced)';
-  return make('range-'+level+(recovery?'-recovery':''),'Полевой экзамен в тире','В игровом меню тира выбери «'+t.event.title+'», сложность '+difficulty+'. Если ступень ещё закрыта, возьми ближайшую открытую более низкую. Подходящее оружие можно арендовать в тире.','Финиш с '+(level===1?'серебряной или золотой':'золотой')+' медалью. Учитывается сам новый результат, не старая отметка.','Результат получен','Финиш без цели');
+  return make('range-'+level+(recovery?'-recovery':''),'Полевой экзамен в тире','В игровом меню тира выбери «'+t.event.title+'», сложность '+difficulty+'. '+(campaign(a.plan)?'Если именно эта ступень закрыта, используй резерв.':'Если ступень ещё закрыта, возьми ближайшую открытую более низкую.')+' Подходящее оружие можно арендовать в тире.','Финиш с '+(level===1?'серебряной или золотой':'золотой')+' медалью. Учитывается сам новый результат, не старая отметка.','Результат получен','Финиш без цели');
  }
  if(t.type==='race')return make('race-'+level+(recovery?'-recovery':''),'Проверка на трассе','Открой уже пройденный игровой заезд «'+t.event.title+'» на '+t.title+'. Используй допущенного игрой героя и транспорт.',level===3&&!recovery?'Первое место. Остальной финиш — осложнение.':'Место 1–3. Остальной финиш — осложнение.','Цель достигнута','Финиш без цели');
  return make('legacy','Игровая операция','Выполни указанную игровую активность.','Подтверди только фактический результат.');
@@ -308,6 +396,7 @@ function mechanicRule(a,base){
  if(prior?.status==='success'&&practiced&&t.type==='raid'&&!base.recovery&&!skipped.length){
   const carry=eligible.find(x=>x.weapon===practiced);
   if(carry){const cs=carry.conditions.slice();if(focus&&level>=2)cs.push(conditions['no-focus']);return {...carry,id:carry.id,title:carry.title+' · после тира',conditions:cs,stealth};}
+  if(campaign(a.plan)&&focus)return {id:'focus-off',title:'Полевой экзамен без концентрации',conditions:[conditions['no-focus']],weapon:null,needsWeapon:false,stealth};
  }
  const pool=eligible.length?eligible:available.filter(x=>!x.needsWeapon&&!x.needsPartner);
  const chosen=pool.map(x=>[x,x.weight+used.filter(y=>y===x.id).length*6+rand()*2.2]).sort((a,b)=>a[1]-b[1])[0][0];
@@ -317,7 +406,7 @@ function mechanicRule(a,base){
 }
 function challenge(a){
  const base=baseChallenge(a);
- if(!base||a.plan.ruleset!==RULESET||a.sale)return base;
+ if(!base||!mechanics(a.plan)||a.sale||a.exposed)return base;
  if(a.escape){
   const cs=a.plan.level>=3&&a.plan.ruleContext?.focus?[conditions['no-firearms'],conditions['no-focus']]:[conditions['no-firearms']];
   return {...base,rule:{id:'escape-no-firearms',title:'Выход без выстрелов',conditions:cs,needsWeapon:false,needsPartner:false}};
@@ -338,18 +427,40 @@ function ruleTitle(id){
 }
 function replaceRule(memory){
  const m=clean(memory),a=m.active,d=a&&challenge(a);
- if(!a||a.escape||a.sale||a.plan.ruleset!==RULESET||!d?.rule||(!d.rule.needsWeapon&&!d.rule.needsPartner))return m;
+ if(!a||a.escape||a.sale||a.exposed||!mechanics(a.plan)||!d?.rule||(!d.rule.needsWeapon&&!d.rule.needsPartner))return m;
  const id=d.rule.weapon==='pistol'?'pistol':d.rule.id;
  return {...m,active:{...a,ruleSkips:[...(a.ruleSkips||[]),{stage:a.index,id}]}};
 }
 function finish(m,active,status,at){
  const recovered=adaptive(active.plan)&&active.log.at(-1)?.status==='success'&&active.log.some(l=>l.status==='partial'||l.status==='failed');
- const ending=status==='superseded'?'Заменено при обновлении':status==='abandoned'?'Архив закрыт':status==='complete'?(active.plan.level===3?'Безупречный финал':'След закрыт'):recovered?'Контракт спасён':active.log.at(-1)?.escape?.startsWith('escaped')?'Выход подтверждён':active.log.some(l=>l.status==='success'||l.status==='partial')?'Незавершённый след':'Без подтверждения';
- const entry={id:active.plan.id,name:active.plan.name,theme:active.plan.theme,status,ending,at,xp:active.xp,log:active.log,...(active.ruleSkips?.length?{ruleSkips:active.ruleSkips}:{})};
+ const end=active.campaignEnding;
+ const ending=status==='superseded'?'Заменено при обновлении':status==='abandoned'?'Архив закрыт':end==='clean'?'Основная линия закрыта':end==='recovered'?'План Б сработал':end==='burned'?'Прикрытие потеряно':status==='complete'?(active.plan.level===3?'Безупречный финал':'След закрыт'):recovered?'Контракт спасён':active.log.at(-1)?.escape?.startsWith('escaped')?'Выход подтверждён':active.log.some(l=>l.status==='success'||l.status==='partial')?'Незавершённый след':'Без подтверждения';
+ const entry={id:active.plan.id,name:active.plan.name,theme:active.plan.theme,status,ending,at,xp:active.xp,log:active.log,...(active.ruleSkips?.length?{ruleSkips:active.ruleSkips}:{}),...(campaign(active.plan)?{campaign:{faction:active.plan.campaign.faction,chapter:active.plan.campaign.chapter,goal:active.plan.campaign.goal,ending:end||'incomplete',cover:cover(active),route:[...new Set(active.log.map(l=>l.stage))],unopened:active.plan.stages.filter((_,i)=>!active.log.some(l=>l.stage===i)).map(s=>({title:s.options[0].event?.title||s.options[0].title,type:s.options[0].type}))}}:{})};
  return {...m,active:null,history:[...m.history,entry].slice(-40),xp:m.xp+active.xp};
 }
 function advance(state,next,status,at){
- const a=next,index=a.index+1;delete next.escape;delete next.sale;
+ const a=next;delete next.escape;delete next.sale;delete next.exposed;
+ if(campaign(a.plan)){
+  const finalLogs=[...new Map(next.log.map(l=>[l.stage,l])).values()];
+  const clean=finalLogs.every(l=>l.status==='success');
+  const coverLost=cover(a)===0;
+  let index=null;
+  if(!coverLost&&a.index!==3){
+   if(a.index===0){const paid=a.log.at(-1)?.sale==='sold'&&['blackbook','bigscore'].includes(a.plan.theme);index=status==='success'?(paid?3:1):2;}
+   else if(a.index===1)index=status==='success'?(a.plan.campaign.fast&&a.plan.level>=2?null:3):2;
+   else if(a.index===2)index=3;
+  }
+  if(index===null){
+   const closed=!coverLost&&clean;
+   const saved=!coverLost&&status==='success'&&!clean;
+   const ending=closed?'clean':saved?'recovered':coverLost?'burned':'incomplete';
+   next.campaignEnding=ending;
+   if(closed||saved)next.xp+=(closed?120:45)*a.plan.level;
+   return finish(state,next,closed?'complete':'partial',at);
+  }
+  return {...state,active:{...next,index,attempt:0,order:order(a.plan.stages[index])}};
+ }
+ const index=a.index+1;
  if(index===a.plan.stages.length){
   const final=next.plan.stages.map((_,i)=>next.log.filter(l=>l.stage===i).at(-1)?.status);
   return finish(state,next,final.every(x=>x==='success')?'complete':'partial',at);
@@ -358,6 +469,12 @@ function advance(state,next,status,at){
 }
 function report(memory,status,at=Date.now()){
  const m=clean(memory),a=m.active,t=current(a);if(!t||!finite(at))return m;
+ if(a.exposed){
+  if(!['success','failed'].includes(status))return m;
+  const last=a.log.at(-1),survived=status==='success',outcome=survived?'partial':'failed';
+  const next={...a,log:[...a.log.slice(0,-1),{...last,status:outcome,exposed:survived?'withdrawn':'lost'}],xp:a.xp+(survived?25*a.plan.level:0)};
+  return advance(m,next,outcome,at);
+ }
  if(a.sale){
   if(!['success','failed','sale-skip'].includes(status))return m;
   const last=a.log.at(-1),lost=status==='failed',sold=status==='success',outcome=lost?'partial':'success';
@@ -371,14 +488,16 @@ function report(memory,status,at=Date.now()){
   const next={...a,log:[...a.log.slice(0,-1),{...last,escape}],xp:a.xp+(status==='success'?40*a.plan.level:status==='partial'?20*a.plan.level:0)};
   return advance(m,next,escaped?'partial':'failed',at);
  }
- const pursuit=status==='pursuit',sale=status==='sale';
- if(sale&&(a.plan.ruleset!==RULESET||!['stash','robbery'].includes(t.type)))return m;
+ const pursuit=status==='pursuit',sale=status==='sale',exposed=status==='exposed';
+ if(exposed&&(!campaign(a.plan)||!['raid','stash','robbery'].includes(t.type)))return m;
+ if(sale&&(!mechanics(a.plan)||!['stash','robbery'].includes(t.type)))return m;
  if(pursuit&&(!adaptive(a.plan)||['race','range'].includes(t.type)))return m;
- if(!pursuit&&!sale&&!has(results,status))return m;
- const outcome=pursuit?'partial':sale?'success':status,objective=challenge(a);
- const record={key:t.key,location:location(t),title:t.event?t.event.title:t.title,status:outcome,at,stage:a.index,...(adaptive(a.plan)?{objective:objective.id,hero:heroFor(a)}:{}),...(objective.rule?{rule:objective.rule.id,mechanics:objective.rule.conditions.map(c=>c.id)}:{}),...(t.type==='range'&&t.event.weapons?.[a.plan.level-1]?{rangeWeapon:t.event.weapons[a.plan.level-1]}:{}),...(pursuit?{escape:'pending'}:{}),...(sale?{sale:'pending'}:{})};
- const xp=sale?0:outcome==='success'?points[t.type]*a.plan.level:outcome==='partial'?Math.floor(points[t.type]*a.plan.level/2):0;
+ if(!pursuit&&!sale&&!exposed&&!has(results,status))return m;
+ const outcome=pursuit||exposed?'partial':sale?'success':status,objective=challenge(a);
+ const record={key:t.key,location:location(t),title:t.event?t.event.title:t.title,status:outcome,at,stage:a.index,...(adaptive(a.plan)?{objective:objective.id,hero:heroFor(a)}:{}),...(campaign(a.plan)?{step:stepNumber(a),group:t.group,type:t.type,area:t.area}:{}),...(objective.rule?{rule:objective.rule.id,mechanics:objective.rule.conditions.map(c=>c.id)}:{}),...(t.type==='range'&&(campaign(a.plan)?t.event.exactWeapons:t.event.weapons)?.[a.plan.level-1]?{rangeWeapon:(campaign(a.plan)?t.event.exactWeapons:t.event.weapons)[a.plan.level-1]}:{}),...(pursuit?{escape:'pending'}:{}),...(sale?{sale:'pending'}:{}),...(exposed?{exposed:'pending'}:{})};
+ const xp=sale||exposed?0:outcome==='success'?points[t.type]*a.plan.level:outcome==='partial'?Math.floor(points[t.type]*a.plan.level/2):0;
  let next={...a,log:[...a.log,record],xp:a.xp+xp},state={...m,recent:[...m.recent,location(t)].slice(-60)};
+ if(exposed)return {...state,active:{...next,exposed:true}};
  if(pursuit)return {...state,active:{...next,escape:true}};
  if(sale)return {...state,active:{...next,sale:true}};
  if(status==='unavailable'&&a.attempt+1<a.order.length)return {...state,active:{...next,attempt:a.attempt+1}};
@@ -387,5 +506,5 @@ function report(memory,status,at=Date.now()){
 function abandon(memory,at=Date.now()){const m=clean(memory);return m.active?finish(m,m.active,'abandoned',at):m}
 const mutable=()=>{try{return clean(JSON.parse(root.localStorage.getItem(key)))}catch{return clean(null)}};
 function save(m){const cleanState=clean(m);try{root.localStorage.setItem(key,JSON.stringify(cleanState));return true}catch{return false}}
-root.VRUnderworld={VERSION,RULESET,types,results,points,themes,profile,catalog,generate,validate,tactical,migrate,clean,start,current,challenge,openGround,ruleTitle,replaceRule,pressure,heroFor,masteryFor,report,abandon,load:mutable,save,backup:mutable,restore:save};
+root.VRUnderworld={VERSION,RULESET,types,results,points,themes,profile,catalog,generate,generateLegacy,campaign,mechanics,world,scene,stepNumber,cover,validate,tactical,migrate,restartChapter,clean,start,current,challenge,openGround,ruleTitle,replaceRule,pressure,heroFor,masteryFor,report,abandon,load:mutable,save,backup:mutable,restore:save};
 })(window);
