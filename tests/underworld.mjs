@@ -159,7 +159,7 @@ const v5Profile={items:{},missions:{m159:true,coffee:true}};
 let archive=U.clean(null),v5Count=0,v5Transitions=0,openings=new Set(),routes=new Set(),chapters=new Set();
 for(let i=0;i<500;i++){
  const p=U.generate(G,all,archive,88000+i);assert(U.campaign(p));assert.equal(p.ruleset,5);assert(U.validate(p,U.catalog(G,all)));chapters.add(p.theme);openings.add(p.stages[0].options[0].type);const opening=p.stages[0].options[0];if(opening.kind==='gang')assert.equal(p.campaign.faction,opening.group||'Независимые','do not falsely attach an independent opening to a different gang');else assert(p.name.endsWith('Леонида'),'later faction is not revealed at a non-gang opening');
- const loc=p.stages.flatMap(s=>s.options.map(t=>t.kind+':'+t.id));assert.equal(loc.length,new Set(loc).size);
+ assert(p.stages.every(s=>s.options.every(t=>t.type===s.options[0].type)),'no unrelated activity as a replacement in a chapter');const loc=p.stages.flatMap(s=>s.options.map(t=>t.kind+':'+t.id));assert.equal(loc.length,new Set(loc).size);
  let m=U.start(archive,p),actual=[];
  for(let n=0;m.active&&n<16;n++){
   const a=m.active,d=U.challenge(a),sc=U.scene(a),t=U.current(a);assert(d&&sc&&sc.text&&sc.goal&&sc.step>=1);assert(allowed.has(t.type));

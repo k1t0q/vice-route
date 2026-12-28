@@ -227,7 +227,12 @@ function generate(G,progress,memory,seed=Date.now()){
    for(let i=1;i<theme.steps.length;i++){const t=take(theme.steps[i],i===2?'':group,i===1&&practiced==='sniper'?x=>x.type==='raid'&&openGround(x.id):()=>true);if(!t){bad=true;break}stages.push({options:[t]});}
    if(bad)continue;
    // Same-kind reserve preferred, never reuse a location anywhere in the graph.
-   for(const [i,stage] of stages.entries()){const first=stage.options[0],accept=i===1&&practiced==='sniper'?x=>x.type==='raid'&&openGround(x.id):()=>true;const reserve=take(first.type,first.group,accept)||take('stash')||take('raid');if(!reserve){bad=true;break}stage.options.push(reserve);}
+   for(const [i,stage] of stages.entries()){
+    const first=stage.options[0];
+    const accept=i===1&&practiced==='sniper'?x=>openGround(x.id):i===0&&first.type==='range'?x=>x.event.exactWeapons?.[level-1]!=='sniper'||openGround(stages[1].options[0].id):()=>true;
+    const reserve=take(first.type,first.group,accept);
+    if(!reserve){bad=true;break}stage.options.push(reserve);
+   }
    if(bad)continue;
    const faction=anchor.kind==='gang'?(anchor.group||'Независимые'):(stages.map(s=>s.options[0].group).find(x=>x&&x!=='Независимые')||'Независимые');
    const lastFaction=latest?.campaign?.faction;
@@ -251,7 +256,8 @@ function scene(a){
  const theme=themes.find(t=>t.id===a.plan.theme),last=a.log.filter(l=>l.stage!==a.index).at(-1),target=current(a),phase=a.index===0?'Входная линия':a.index===1?'Основная линия':a.index===2?'План Б':'Финальная директива';
  const text=a.exposed?'Цель меняется в той же игровой ситуации. Нужно выйти живым: продолжать зачистку не требуется.':a.escape?'Включён выход из фактического игрового розыска.':a.sale?'Сценарий ждёт подтверждения реальной игровой продажи.':a.index===0?theme.opening:a.index===1?theme.clean:a.index===2?theme.trouble:theme.final;
  const context=last?('Предыдущий результат: «'+last.title+'» · '+(results[last.status]||last.status)+'.'+(last.sale==='sold'&&a.index===3?' Сбыт подтверждён: промежуточную линию можно закрыть без дополнительного задания.':'')):(target.kind==='gang'?(a.plan.campaign.followup?'Продолжение незакрытой линии '+(target.group||'Независимые')+'.':'Объект группы: '+(target.group||'Независимые')+'.'):'Начальная точка: '+target.title+'.');
- return {phase,text,context,target:target?.event?.title||target?.title,step:stepNumber(a),cover:cover(a),goal:a.plan.campaign.goal};
+ const reserve=a.attempt>0&&!a.exposed&&!a.escape&&!a.sale;
+ return {phase:reserve?'Резервная директива':phase,text:reserve?'Исходная точка недоступна. Выполни ту же игровую цель на резервной точке: '+(target.event?.title||target.title)+'.':text,context:reserve&&target.group?'Фактическая группа резервной точки: '+target.group+'.':context,target:target?.event?.title||target?.title,step:stepNumber(a),cover:cover(a),goal:a.plan.campaign.goal};
 }
 function migrate(G,progress,memory,seed=Date.now()){
  const m=clean(memory),a=m.active;if(!a)return m;
