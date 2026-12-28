@@ -94,3 +94,7 @@ body.underworld-view #content .uw-history>summary{padding:7px 10px!important;min
 .uw-active:has(.uw-scene) .uw-dossier-head p{font-size:13px}
 .uw-active:has(.uw-scene) .uw-card-top{align-items:flex-start}
 @media(max-width:750px){.uw-active:has(.uw-scene) .uw-image{height:170px}.uw-active:has(.uw-scene) .uw-dossier-head{padding:11px 12px}.uw-active:has(.uw-scene) .uw-dossier-head h2{font-size:20px}}
+/* Long generated chapter names must not enlarge the closed archive row. */
+body.underworld-view #content .uw-history:not([open])>summary>span:nth-child(2)>b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.2}
+body.underworld-view #content .uw-history>summary>.uw-result{white-space:nowrap;line-height:1.2}
+body.underworld-view #content .uw-history:not([open])>summary>span:nth-child(2)>small{line-height:1.2}
