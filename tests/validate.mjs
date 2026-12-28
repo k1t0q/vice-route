@@ -9,8 +9,8 @@ const context=vm.createContext({window:{},matchMedia:()=>({matches:false})});
 for(const script of scripts){if(script.includes('window.VRBootCoverUrl=')&&script.includes('document.head.append(preload)'))continue;vm.runInContext(script,context);if(context.window.GuideCore)break;}
 const G=context.window.GUIDE,C=context.window.GuideCore;
 const brandNav=html.match(/<nav id="main-nav"[\s\S]*?<\/nav>/)[0];
-assert.equal((brandNav.match(/class="nav-icon vr-nav-brand-icon"/g)||[]).length,7);
-for(const view of ['home','atlas','missions','tattoos','secrets','achievements','news'])assert(brandNav.includes('data-view="'+view+'"><svg class="nav-icon vr-nav-brand-icon" viewBox="0 0 24 24"'));
+assert.equal((brandNav.match(/class="nav-icon vr-nav-brand-icon"/g)||[]).length,8);
+for(const view of ['home','atlas','missions','tattoos','secrets','achievements','underworld','news'])assert(brandNav.includes('data-view="'+view+'"><svg class="nav-icon vr-nav-brand-icon" viewBox="0 0 24 24"'));
 assert(html.includes('id="vr-brand-navigation-icons"'));
 assert(html.includes('M3.9 18.4 17.1 5.2'));
 console.log('Passed: eight custom navigation SVGs and pawn price tag.');

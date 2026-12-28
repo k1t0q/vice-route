@@ -1,0 +1,30 @@
+name: Validate Underworld
+on:
+  push:
+    branches: [main, feature/underworld]
+    paths: ['index.html','assets/underworld*','tests/underworld*','data/**','.github/workflows/underworld.yml']
+  pull_request:
+    branches: [main]
+    paths: ['index.html','assets/underworld*','tests/underworld*','data/**','.github/workflows/underworld.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scenarios:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/underworld.mjs
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - run: python3 -m http.server 8765 --bind 127.0.0.1 & node tests/underworld-browser.mjs
