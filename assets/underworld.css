@@ -29,3 +29,24 @@ body.underworld-view #content .uw-rules>summary::-webkit-details-marker{display:
 body.underworld-view #content .uw-rules>summary::before{content:'▸';color:var(--uw-accent);font-size:14px;line-height:1;flex:none}
 body.underworld-view #content .uw-rules[open]>summary::before{transform:rotate(90deg)}
 body.underworld-view #content .uw-rules>p{margin:0!important;padding:0 12px 10px!important;line-height:1.45}
+
+/* Compact archive and correct clearance under the floating mobile navigation. */
+body.underworld-view #content .uw-history{padding:0!important;min-height:0!important;height:auto!important}
+body.underworld-view #content .uw-history>summary{padding:7px 10px!important;min-height:48px!important;height:auto!important;margin:0!important;line-height:1.2!important;background:transparent!important;border:0!important;gap:8px}
+.uw-history-icon{width:30px;height:30px;flex:0 0 30px}
+.uw-history summary>span:nth-child(2){min-width:0;flex:1}
+.uw-history summary>span:nth-child(2) small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:3px}
+.uw-history summary .uw-result{flex:none}
+.uw-last{padding:8px 11px;gap:6px;min-height:0;line-height:1.25}
+.uw-last>span{font-size:12px}.uw-last>b{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}.uw-last>small{flex:none}
+.uw-pressure{margin-bottom:-7px}
+@media(max-width:760px){
+ body.underworld-view #content .uw{padding-top:8px}
+ .uw-dossier-head,.uw-cover{scroll-margin-top:calc(var(--vr-float-clearance,72px) + 10px)}
+ .uw-last{flex-wrap:nowrap}.uw-last>span{font-size:10px}.uw-last>b{font-size:11px}.uw-last>small{font-size:10px}
+ .uw-history summary b{font-size:13px}.uw-history summary small{font-size:10px}
+}
+
+.uw-next-level{display:block;color:var(--uw-accent);font-size:12px;margin-top:8px;font-weight:650}
+
+.uw-pursuit{margin-top:12px;border-color:#e7bf8360}.uw-pursuit-action{width:100%;border:1px solid #e7bf8360;border-radius:9px;color:var(--uw-warn);background:#e7bf8310;font-size:13px!important;padding:7px;margin:3px 0}.uw-pursuit .uw-result-buttons{grid-template-columns:1fr 1fr}.uw-pursuit .uw-result-buttons .uw-primary{grid-column:auto}

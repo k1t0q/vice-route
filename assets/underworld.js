@@ -6,12 +6,12 @@ const types={raid:'Операция',photo:'Досье',scan:'Находка',ra
 const results={success:'Выполнено',partial:'С осложнениями',failed:'Провалено',unavailable:'Недоступно'};
 const points={raid:120,photo:55,scan:70,race:100,drive:65,robbery:105,recover:110,stash:135};
 const OPERATION_TYPES=new Set(['raid','stash','robbery','race']);
-const RULESET=2;
+const RULESET=3;
 const themes=[
  {id:'shadow',name:'Теневая сеть',brief:'Подавить несколько действующих объектов одной группировки и вынести обычную добычу.',steps:['raid','stash','raid'],same:true},
  {id:'echo',name:'Тихий оборот',brief:'После первой зачистки перейти к операциям на обычную добычу и выйти с ней живым.',steps:['raid','stash','stash']},
- {id:'crossroads',name:'Перекрёсток',brief:'Провести операции на территориях разных группировок и закончить дело в том же секторе.',steps:['raid','raid','raid'],multi:true},
- {id:'ghost',name:'Призрачный протокол',brief:'Вся глава состоит из чистых зачисток объектов одной группировки. Резервные точки готовы заранее.',steps:['raid','raid','raid'],same:true},
+ {id:'crossroads',name:'Перекрёсток',brief:'Две группировки, один сектор. Первой проверкой определится дальнейший ход дела.',steps:['raid','stash','raid'],multi:true},
+ {id:'ghost',name:'Призрачный протокол',brief:'Один противник, три разных испытания точности. Цена ошибки — изменение дальнейшего контракта.',steps:['raid','raid','raid'],same:true},
  {id:'horizon',name:'Разрыв цепи',brief:'Закрыть две вражеские точки и провести заключительную операцию на обычную добычу.',steps:['raid','raid','stash']},
  {id:'velocity',name:'Красная линия',brief:'Зачистка, проверенный гоночный контракт и заключительная зачистка. Только реальные игровые активности.',steps:['raid','race','raid'],race:true},
  {id:'ledger',name:'Цена риска',brief:'Зачистка, повторное игровое ограбление и заключительная операция в том же районе.',steps:['raid','robbery','raid'],robbery:true},
@@ -78,7 +78,7 @@ function validate(p,pool=null){
  }
  return p.stages.some(s=>s.options[0].type==='raid');
 }
-function tactical(p){return validate(p)&&p.ruleset===RULESET&&p.stages[0].options[0].type==='raid'&&p.stages.every(s=>s.options.every(t=>OPERATION_TYPES.has(t.type)&&t.bonus===null))&&p.stages.filter(s=>['raid','stash'].includes(s.options[0].type)).length>=2}
+function tactical(p){return validate(p)&&[2,RULESET].includes(p.ruleset)&&p.stages[0].options[0].type==='raid'&&p.stages.every(s=>s.options.every(t=>OPERATION_TYPES.has(t.type)&&t.bonus===null))&&p.stages.filter(s=>['raid','stash'].includes(s.options[0].type)).length>=2}
 function clean(x){
  const blank={version:VERSION,active:null,history:[],recent:[],xp:0};
  if(!x||x.version!==VERSION)return blank;
@@ -88,22 +88,29 @@ function clean(x){
  const recent=Array.isArray(x.recent)?x.recent.filter(a=>string(a,180)).slice(-60):[];
  let active=null;
  if(x.active&&validate(x.active.plan)&&Number.isInteger(x.active.index)&&x.active.index>=0&&x.active.index<x.active.plan.stages.length&&Array.isArray(x.active.order)&&x.active.order.length>0&&new Set(x.active.order).size===x.active.order.length&&x.active.order.every(n=>Number.isInteger(n)&&n>=0&&n<x.active.plan.stages[x.active.index].options.length)&&Number.isInteger(x.active.attempt)&&x.active.attempt>=0&&x.active.attempt<x.active.order.length&&finite(x.active.xp))active={...x.active,log:log(x.active.log)};
+ if(active?.escape&&!(active.plan.ruleset===RULESET&&active.log.at(-1)?.stage===active.index&&active.log.at(-1)?.status==='partial'&&active.log.at(-1)?.escape==='pending'))delete active.escape;
  return {version:VERSION,active,history,recent,xp:finite(x.xp)?Math.max(0,x.xp):0};
+}
+function masteryFor(memory){
+ const m=clean(memory),played=m.history.filter(h=>h.status!=='superseded'&&h.log.some(l=>l.status!=='unavailable'));
+ const completed=played.filter(h=>h.status==='complete').length;
+ const recent=played.slice(-5).flatMap(h=>h.log.filter(l=>l.status!=='unavailable'));
+ const rate=recent.length?recent.filter(l=>l.status==='success').length/recent.length:0;
+ return completed>=3&&rate>=.85?3:completed>=1&&rate>=.65?2:1;
 }
 function generate(G,progress,memory,seed=Date.now()){
  const p=profile(G,progress),pool=catalog(G,progress),rand=rng(seed),mem=clean(memory),raids=pool.filter(x=>x.type==='raid');
  if(raids.length<4)return null; // four distinct operational positions, even for the short early-game dossier
- const completed=mem.history.filter(h=>h.status==='complete').length,tail=mem.history.filter(h=>h.status!=='superseded').slice(-5),rate=tail.length?tail.reduce((n,h)=>n+(h.status==='complete'),0)/tail.length:0;
- const mastery=completed>=6&&rate>=.8?3:completed>=2&&rate>=.6?2:1;
+ const tail=mem.history.filter(h=>h.status!=='superseded').slice(-5),level=masteryFor(mem);
  const novelty=t=>{const i=mem.recent.lastIndexOf(location(t));return i===-1?0:9000+450*i};
- const recentThemes=tail.map(x=>x.theme),ordered=themes.filter(t=>!t.legacy&&(!t.race||pool.some(x=>x.type==='race'))&&(!t.robbery||pool.some(x=>x.type==='robbery'))).map(t=>[t,recentThemes.filter(x=>x===t.id).length*4+(t.race ? .9 : 0)+rand()]).sort((a,b)=>a[1]-b[1]).map(a=>a[0]);
+ const recentThemes=tail.map(x=>x.theme),ordered=themes.filter(t=>!t.legacy&&(!t.race||pool.some(x=>x.type==='race'))&&(!t.robbery||pool.some(x=>x.type==='robbery'))).map(t=>[t,recentThemes.filter(x=>x===t.id).length*4+(t.race ? .9 : 0)+(t.id==='ghost'?1.5:0)+rand()]).sort((a,b)=>a[1]-b[1]).map(a=>a[0]);
  const anchors=raids.map(t=>[t,novelty(t)+rand()*6000]).sort((a,b)=>a[1]-b[1]).map(a=>a[0]);
  // Allocate every main target first; reserves never steal necessary main targets.
  // All branches use real gameplay (no visits, scans, photos, unique item collection or empty driving).
- for(const level of Array.from({length:mastery},(_,i)=>mastery-i))for(const theme of ordered)for(const anchor of anchors)for(const radius of [2800,4300,6000]){
+ for(const theme of ordered)for(const anchor of anchors)for(const radius of [2800,4300,6000]){
   const local=pool.filter(t=>distance(anchor,t)<=radius),used=new Set([location(anchor)]),stages=[{options:[anchor]}],mainGroups=new Set([anchor.group]);
   if(theme.same&&anchor.group==='Независимые')continue;
-  const slots=[...theme.steps];if(level>=2)slots.push('raid');if(level===3)slots.push('stash');
+  const slots=[...theme.steps];
   const take=(type,group=null,different=false)=>{
    const candidates=local.filter(t=>t.type===type&&!used.has(location(t))&&(!group||t.group===group)&&(!different||!mainGroups.has(t.group)));
    if(!candidates.length)return null;
@@ -115,7 +122,6 @@ function generate(G,progress,memory,seed=Date.now()){
    const type=slots[i],group=theme.same&&['raid','stash'].includes(type)?anchor.group:null;
    const different=theme.multi&&i===1;
    let t=take(type,group,different);
-   if(!t&&type==='stash'&&level===3&&i===slots.length-1)t=take('raid',group,different);
    if(!t){bad=true;break}
    stages.push({options:[t]});mainGroups.add(t.group);
   }
@@ -157,26 +163,83 @@ function start(memory,plan){
  return {...m,active:{plan,index:0,order:order(plan.stages[0]),attempt:0,log:[],xp:0}};
 }
 function current(active){return active?.plan.stages[active.index]?.options[active.order[active.attempt]]||null}
+// A result changes both the preplanned route and the objective. All constraints are
+// player-reported GTA VI challenges, never a claim that the website altered the actual game.
+function previousResult(a){
+ const last=a.log.filter(l=>l.stage<a.index).at(-1);return last?.escape==='caught'?'failed':last?.status||null;
+}
+function pressure(a){
+ return a.log.reduce((n,l)=>l.escape==='caught'?Math.min(3,n+2):l.status==='partial'?Math.min(3,n+1):l.status==='failed'?Math.min(3,n+2):l.status==='success'?Math.max(0,n-1):n,0);
+}
+function heroFor(a){
+ const t=current(a),hero=a.plan.hero;if(t?.type==='race')return 'Доступный герой';
+ if(a.plan.ruleset!==RULESET||hero==='Текущий персонаж')return hero;
+ // A handoff is predetermined by the stage or a failed operation, not a random setting.
+ return (a.index===a.plan.stages.length-1||previousResult(a)==='failed')?(hero==='Люсия'?'Джейсон':'Люсия'):hero;
+}
+function challenge(a){
+ const t=current(a);if(!t)return null;
+ if(a.escape)return {id:'escape',title:'Оторваться от игрового розыска',body:'Ты подтвердил, что основная цель выполнена, но розыск активен. Сейчас никаких новых адресов и заданий: продолжай ту же игровую ситуацию, пока розыск не исчезнет или герой не погибнет.',criteria:'Розыск снят, герой жив. Не начинай новый этап до результата.',successLabel:'Розыск снят',partialLabel:'',branch:'Неожиданное осложнение',recovery:true};
+ const level=a.plan.level,old=a.plan.ruleset!==RULESET,prior=previousResult(a),last=a.index===a.plan.stages.length-1;
+ const heat=pressure(a),recovery=!old&&(prior==='failed'||prior==='partial'||heat>=2);
+ const branch=recovery?(heat>=2?'Аварийный контракт':'Восстановление контракта'):prior==='unavailable'?'План изменён':last?'Финальная проверка':a.index===0?'Первый контакт':'Продолжение дела';
+ const resource=level===3?'Без потери здоровья и без восполнения брони в ходе этапа.':level===2?'Не восстанавливай здоровье и броню во время этапа.':'Покинь территорию без розыска.';
+ const raidBody='Заверши зачистку присутствующих противников GTA VI и покинь игровую базу. Если база пуста или банда ещё не вернулась, запроси резерв. Коллекционные предметы не нужны.';
+ const stashBody='Вынеси обычную доступную добычу с игровой точки и уйди живым. Полная зачистка не требуется. Если база пуста или добычи нет, запроси резерв.';
+ const make=(id,title,body,criteria,successLabel='Условия выполнены',partialLabel='Цель с нарушением')=>({id,title,body,criteria,successLabel,partialLabel,branch,recovery});
+ if(t.type==='raid'){
+  if(old)return make('legacy-raid','Закрыть игровую операцию',raidBody,'Без обнаружения. Если тебя заметили, но цель выполнена, отметь осложнение.','Чисто','С обнаружением');
+  if(recovery)return make('recover-raid','Исправить последствия',raidBody,'Выполни цель и закончи без розыска. Если розыск остался, но зачистка выполнена — осложнение.','Зачистка без розыска','Зачистка с розыском');
+  if(a.index===0){const exact=a.plan.theme==='ghost'||a.plan.theme==='shadow'||a.plan.theme==='echo';return exact?make('first-ghost-'+level,'Незаметный вход',raidBody,'Ни одного обнаружения. '+(level>1?resource:'Покинь территорию живым.'),'Чистая операция'):make('first-control-'+level,'Первый контакт',raidBody,'Зачистка и выход без розыска. '+(level>1?resource:'Не погибай во время этапа.'));}
+  if(last)return make('final-'+level,'Финал: чистый выход',raidBody,'Зачистка и выход без розыска. '+(level>1?resource:'Не погибай во время этапа.'));
+  if(a.plan.theme==='ghost')return make('ghost-'+level,'Тень без следа',raidBody,'Без обнаружения. '+resource);
+  return make('precision-'+level,'Проверка выдержки',raidBody,resource+' '+(level>1?'Не погибай и не начинай этап заново.':'Если цель выполнена, но остался розыск, отметь осложнение.'));
+ }
+ if(t.type==='stash'){
+  if(old)return make('legacy-stash','Вынести обычную добычу',stashBody,'Добыча вынесена — успех. Если вышел живым, но без добычи, отметь частичное выполнение.','Добыча вынесена','Частично');
+  if(recovery)return make('recover-stash','Спасти контракт добычей',stashBody,'Покинь игровую территорию с обычной добычей, живым и без розыска. Если добыча вынесена, но розыск остался — осложнение.','Добыча без розыска','Добыча с розыском');
+  if(a.plan.theme==='echo')return make('loot-quiet-'+level,'Добыча вместо зачистки',stashBody,'Обычная добыча вынесена без обнаружения. '+(level>1?resource:''),'Добыча без обнаружения','Добыча с нарушением');
+  return make('loot-exit-'+level,'Вынос добычи',stashBody,'Добыча вынесена и розыска нет. '+(level>1?resource:''),'Условия выполнены','Добыча с нарушением');
+ }
+ if(t.type==='robbery')return make('contract-'+level+(recovery?'-recovery':''),'Повторный игровой контракт','Вернись к уже пройденной точке ограбления в GTA VI, только если она снова доступна. Заверши внутриигровую активность и выйди живым. Если точка закрыта, запроси резерв.',level>1&&!recovery?'Активность завершена, без гибели и без восполнения здоровья/брони после начала.':'Активность завершена и герой вышел живым.','Контракт выполнен','Контракт с нарушением');
+ if(t.type==='race')return make('race-'+level+(recovery?'-recovery':''),'Проверка на трассе','Открой уже пройденный игровой заезд «'+t.event.title+'» на '+t.title+'. Используй допущенного игрой героя и транспорт.',level===3&&!recovery?'Первое место. Остальной финиш — осложнение.':'Место 1–3. Остальной финиш — осложнение.','Цель достигнута','Финиш без цели');
+ return make('legacy','Игровая операция','Выполни указанную игровую активность.','Подтверди только фактический результат.');
+}
 function finish(m,active,status,at){
- const ending=status==='superseded'?'Заменено при обновлении':status==='abandoned'?'Архив закрыт':status==='complete'?(active.plan.level===3?'Безупречный финал':'След закрыт'):active.log.some(l=>l.status==='success'||l.status==='partial')?'Незавершённый след':'Без подтверждения';
+ const recovered=active.plan.ruleset===RULESET&&active.log.at(-1)?.status==='success'&&active.log.some(l=>l.status==='partial'||l.status==='failed');
+ const ending=status==='superseded'?'Заменено при обновлении':status==='abandoned'?'Архив закрыт':status==='complete'?(active.plan.level===3?'Безупречный финал':'След закрыт'):recovered?'Контракт спасён':active.log.at(-1)?.escape==='escaped'?'Выход подтверждён':active.log.some(l=>l.status==='success'||l.status==='partial')?'Незавершённый след':'Без подтверждения';
  const entry={id:active.plan.id,name:active.plan.name,theme:active.plan.theme,status,ending,at,xp:active.xp,log:active.log};
  return {...m,active:null,history:[...m.history,entry].slice(-40),xp:m.xp+active.xp};
 }
-function report(memory,status,at=Date.now()){
- const m=clean(memory),a=m.active,t=current(a);if(!t||!has(results,status)||!finite(at))return m;
- const record={key:t.key,location:location(t),title:t.event?t.event.title:t.title,status,at,stage:a.index};
- const xp=status==='success'?points[t.type]*a.plan.level:status==='partial'?Math.floor(points[t.type]*a.plan.level/2):0;
- let next={...a,log:[...a.log,record],xp:a.xp+xp},state={...m,recent:[...m.recent,location(t)].slice(-60)};
- if(status==='unavailable'&&a.attempt+1<a.order.length)return {...state,active:{...next,attempt:a.attempt+1}};
- const index=a.index+1;
+function advance(state,next,status,at){
+ const a=next,index=a.index+1;delete next.escape;
  if(index===a.plan.stages.length){
   const final=next.plan.stages.map((_,i)=>next.log.filter(l=>l.stage===i).at(-1)?.status);
   return finish(state,next,final.every(x=>x==='success')?'complete':'partial',at);
  }
  return {...state,active:{...next,index,attempt:0,order:order(a.plan.stages[index],status!=='success')}};
 }
+function report(memory,status,at=Date.now()){
+ const m=clean(memory),a=m.active,t=current(a);if(!t||!finite(at))return m;
+ if(a.escape){
+  if(status!=='success'&&status!=='failed')return m;
+  const escaped=status==='success',last=a.log.at(-1);
+  const next={...a,log:[...a.log.slice(0,-1),{...last,escape:escaped?'escaped':'caught'}],xp:a.xp+(escaped?40*a.plan.level:0)};
+  return advance(m,next,escaped?'partial':'failed',at);
+ }
+ const pursuit=status==='pursuit';
+ if(pursuit&&(a.plan.ruleset!==RULESET||t.type==='race'))return m;
+ if(!pursuit&&!has(results,status))return m;
+ const outcome=pursuit?'partial':status,objective=challenge(a);
+ const record={key:t.key,location:location(t),title:t.event?t.event.title:t.title,status:outcome,at,stage:a.index,...(a.plan.ruleset===RULESET?{objective:objective.id,hero:heroFor(a)}:{}),...(pursuit?{escape:'pending'}:{})};
+ const xp=outcome==='success'?points[t.type]*a.plan.level:outcome==='partial'?Math.floor(points[t.type]*a.plan.level/2):0;
+ let next={...a,log:[...a.log,record],xp:a.xp+xp},state={...m,recent:[...m.recent,location(t)].slice(-60)};
+ if(pursuit)return {...state,active:{...next,escape:true}};
+ if(status==='unavailable'&&a.attempt+1<a.order.length)return {...state,active:{...next,attempt:a.attempt+1}};
+ return advance(state,next,status,at);
+}
 function abandon(memory,at=Date.now()){const m=clean(memory);return m.active?finish(m,m.active,'abandoned',at):m}
 const mutable=()=>{try{return clean(JSON.parse(root.localStorage.getItem(key)))}catch{return clean(null)}};
 function save(m){const cleanState=clean(m);try{root.localStorage.setItem(key,JSON.stringify(cleanState));return true}catch{return false}}
-root.VRUnderworld={VERSION,RULESET,types,results,points,themes,profile,catalog,generate,validate,tactical,migrate,clean,start,current,report,abandon,load:mutable,save,backup:mutable,restore:save};
+root.VRUnderworld={VERSION,RULESET,types,results,points,themes,profile,catalog,generate,validate,tactical,migrate,clean,start,current,challenge,pressure,heroFor,masteryFor,report,abandon,load:mutable,save,backup:mutable,restore:save};
 })(window);

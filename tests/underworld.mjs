@@ -52,3 +52,27 @@ console.log('Exhaustive branch transitions:',branches,'rare/legendary tiers veri
 assert(themes.size>=5,'varied operational templates'); console.log('UNDERWORLD PASS',count,'campaigns,',steps,'transitions,',themes.size,'themes');
 
 const migratedPlan=JSON.parse(JSON.stringify(U.generate(G,all,U.clean(null),555)));delete migratedPlan.ruleset;migratedPlan.theme='missing';migratedPlan.name='Пропавший след';const old=migratedPlan.stages[0].options[0];migratedPlan.stages[0].options[0]={...old,key:'scan:legacy',id:'legacy',kind:'find',type:'scan'};assert(U.validate(migratedPlan));const oldMemory={...U.clean(null),active:{plan:migratedPlan,index:0,order:[0,1],attempt:0,log:[],xp:0}};const replaced=U.migrate(G,all,oldMemory,777);assert(replaced.active&&U.tactical(replaced.active.plan));assert.equal(U.current(replaced.active).type,'raid');assert.equal(replaced.history.length,0);assert.equal(replaced.xp,0);assert.notEqual(replaced.active.plan.id,migratedPlan.id);const progressed={...oldMemory,active:{...oldMemory.active,log:[{key:'scan:legacy',location:'find:legacy',title:'Прежняя запись',status:'success',at:10,stage:0}],xp:55}};const preserved=U.migrate(G,all,progressed,778);assert.equal(preserved.history.at(-1).status,'superseded');assert.equal(preserved.xp,55);assert(U.tactical(preserved.active.plan));console.log('PASS legacy active scan replaced without failure or lost XP');
+
+// A repeat player earns harder *objectives*, not additional errands.
+let sample=U.clean(null),first=U.generate(G,all,sample,90210);sample=U.start(sample,first);
+const initial=U.challenge(sample.active);assert(initial.id&&initial.criteria&&initial.successLabel);
+while(sample.active)sample=U.report(sample,'success',123);
+const saved=JSON.stringify(sample),next=U.generate(G,all,sample,90211);
+assert.equal(next.level,2,'a single clean operation unlocks the second tactical tier');
+assert.equal(next.stages.length,first.stages.length,'difficulty must not just append stages');
+let run=U.start(sample,next),clean=U.report(run,'success',124),complication=U.report(run,'partial',124);
+assert.notEqual(U.challenge(clean.active).id,U.challenge(complication.active).id,'result changes the next objective, not merely the address');
+assert.notEqual(U.current(clean.active).key,U.current(complication.active).key);
+assert.equal(JSON.stringify(sample),saved,'starting a new case preserves prior archive and XP');
+const fallback=U.report(run,'unavailable',124);assert.equal(fallback.active.index,0);assert.equal(U.pressure(fallback.active),0,'an unavailable location is not a player failure');
+assert.equal(U.challenge(U.clean(JSON.parse(JSON.stringify(run))).active).id,U.challenge(run.active).id,'challenge is stable across reload');
+assert.equal(U.pressure(complication.active),1);
+console.log('PASS adaptive objectives, consequences and preserved first result');
+
+const pursued=U.report(run,'pursuit',125);assert(pursued.active.escape);assert.equal(pursued.active.index,0);assert.equal(U.challenge(pursued.active).id,'escape');
+const restored=U.clean(JSON.parse(JSON.stringify(pursued)));assert.equal(JSON.stringify(restored),JSON.stringify(pursued));
+const escaped=U.report(restored,'success',126);assert(!escaped.active.escape);assert.equal(escaped.active.index,1);assert.equal(escaped.active.log[0].escape,'escaped');assert.equal(escaped.active.log[0].status,'partial');assert.equal(escaped.active.xp,pursued.active.xp+40*next.level);
+const caught=U.report(restored,'failed',126);assert.equal(caught.active.log[0].escape,'caught');assert.equal(U.pressure(caught.active),2);assert.equal(caught.active.index,1);
+const oldV2=JSON.parse(JSON.stringify(next));oldV2.ruleset=2;const oldActive=U.start(sample,oldV2);assert.equal(U.migrate(G,all,oldActive).active.plan.ruleset,2);
+assert.equal(U.challenge(oldActive.active).id,'legacy-raid');
+console.log('PASS real pursuit interlude, save/reload, escape and failure paths; legacy v2 preserved');
