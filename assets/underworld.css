@@ -19,3 +19,5 @@
 
 body.underworld-view main>.section-head{display:none!important}
 @media(max-width:750px){.uw-side{width:100%!important}}
+
+.uw-card-body .uw-hero-note{font-size:12px;color:var(--muted);margin:0 0 10px}

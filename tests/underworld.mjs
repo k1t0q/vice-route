@@ -40,7 +40,7 @@ function walk(m,seen=new Set()){
  if(!m.active){assert(m.history.length);return}
  const a=m.active,t=U.current(a),key=t.kind+':'+t.id;
  assert(!seen.has(key),'no actual route repeats a location');const add=new Set(seen);add.add(key);covered.add(t.type);
- for(const status of ['success','partial','failed','unavailable']){branches++;const next=U.report(m,status,Date.now());assert(next!==m);walk(next,add);}
+ for(const status of ['success','partial','failed','unavailable']){branches++;const next=U.report(m,status,Date.now());assert(next!==m);if(next.active&&next.active.index>a.index&&status!=='success')assert.notEqual(next.active.order[0],0,'complication must lead to a distinct preplanned branch');walk(next,add);}
 }
 for(const progress of [empty,all,{items:{},missions:{m159:true}}]){
  const p=U.generate(G,progress,U.clean(null),123);walk(U.start(U.clean(null),p));

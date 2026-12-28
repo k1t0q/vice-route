@@ -147,7 +147,7 @@ function generate(G,progress,memory,seed=Date.now()){
  const t=themes[4],plan={id:'UW-'+(seed>>>0).toString(36).toUpperCase().padStart(6,'0'),theme:t.id,name:t.name,brief:t.brief,hero:'Текущий персонаж',level:1,radius:6000,anchor:{x:anchor.x,y:anchor.y,area:anchor.area},stages:[{options:[anchor,photos[0]]},{options:photos.slice(1,3)},{options:photos.slice(3,5)}]};
  return validate(plan,pool)?plan:null;
 }
-function order(stage,recovery=false){return recovery&&stage.options.length===3?[2,0,1]:stage.options.map((_,i)=>i)}
+function order(stage,recovery=false){return recovery?(stage.options.length===3?[2,0,1]:[1,0]):stage.options.map((_,i)=>i)}
 function start(memory,plan){
  const m=clean(memory);if(m.active||!validate(plan))return m;
  return {...m,active:{plan,index:0,order:order(plan.stages[0]),attempt:0,log:[],xp:0}};
