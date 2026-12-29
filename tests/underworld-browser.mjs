@@ -96,6 +96,18 @@ try{
   await page.evaluate(m=>localStorage.setItem('vice-route-underworld-v1',JSON.stringify(m)),chapterFixture);await page.reload();await page.locator('#vr-startup').waitFor({state:'hidden',timeout:30000});
   const firstContactTarget=await page.locator('.uw-card h4').innerText();await page.locator('[data-uw-action=shift]').click();assert((await get()).active.shifted);assert.equal((await get()).active.index,0);assert.equal((await get()).active.xp,0);assert.equal(await page.locator('.uw-card h4').innerText(),firstContactTarget);assert.match(await page.locator('.uw-card h3').innerText(),/Новая директива/);
   await page.reload();await page.locator('#vr-startup').waitFor({state:'hidden',timeout:30000});assert.equal(await page.locator('[data-uw-action=shift]').count(),0);assert.equal(await page.locator('.uw-card h4').innerText(),firstContactTarget);
+  const report=page.locator('.uw-report');await report.waitFor();
+  assert.equal(await report.locator('.uw-report-final button').count(),3);
+  assert.deepEqual(await report.locator('.uw-report-final b').allTextContents(),['Выполнено','С нарушением','Провалено']);
+  assert.match(await report.locator('.uw-report-events').innerText(),/Розыск после цели/);
+  assert.equal(await report.locator('[data-uw-action=exposed]').count(),0);
+  assert.match(await report.locator('[data-uw-action=unavailable]').innerText(),/резерв без штрафа/);
+  const reportGeometry=await report.evaluate(e=>{const box=e.getBoundingClientRect(),buttons=[...e.querySelectorAll('button')],final=[...e.querySelectorAll('.uw-report-final button')];return {width:box.width,overflow:buttons.some(b=>{const r=b.getBoundingClientRect();return r.left<box.left-1||r.right>box.right+1||b.scrollWidth>b.clientWidth+1}),tops:final.map(b=>Math.round(b.getBoundingClientRect().top)),heights:final.map(b=>b.getBoundingClientRect().height)}});
+  assert(!reportGeometry.overflow,'reports must not clip or overflow '+JSON.stringify(reportGeometry));
+  assert(reportGeometry.heights.every(x=>x>=44),'touch targets must be at least 44 px');
+  assert.equal(new Set(reportGeometry.tops).size,name==='mobile'?3:1,'readable result rows on mobile and desktop');
+  if(process.env.VR_REPORT_SCREENSHOT_DIR)await report.screenshot({path:process.env.VR_REPORT_SCREENSHOT_DIR+'/report-'+name+'.png'});
+
   await page.locator('[data-uw-action=success]').click();assert.equal((await get()).active.log[0].firstContact,true);
   await page.evaluate(m=>localStorage.setItem('vice-route-underworld-v1',JSON.stringify(m)),saleChapterFixture);await page.reload();await page.locator('#vr-startup').waitFor({state:'hidden',timeout:30000});await page.locator('[data-uw-action=sale]').click();await page.locator('.uw-sale').waitFor();await page.locator('[data-uw-action=success]').click();assert.equal((await get()).active.index,3);assert.match(await page.locator('.uw-scene').innerText(),/Сбыт подтверждён/);
   await page.evaluate(m=>localStorage.setItem('vice-route-underworld-v1',JSON.stringify(m)),legacyActive);await page.reload();await page.locator('#vr-startup').waitFor({state:'hidden',timeout:30000});await page.locator('.uw-ruleset').waitFor();

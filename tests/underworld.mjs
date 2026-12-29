@@ -455,3 +455,29 @@ assert.doesNotMatch(dynamicHtml,/data-map="dynamic:/);
 assert(ctx.window.VRUnderworldUI.action('unavailable',G,crimeFull,()=>{}));
 assert(!U.current(U.load().active).dynamic);
 console.log('PASS generator-only shop map link and dynamic reserve via actual UI action');
+
+// Report controls are short, explain their exact meaning and separate results
+// from mid-stage transitions and a no-penalty replacement.
+U.save(revealed);
+const reportHtml=ctx.window.VRUnderworldUI.render(G,all);
+assert.match(reportHtml,/ОТЧЁТ ПО ЭТАПУ/);
+assert.match(reportHtml,/uw-report-final/);
+assert.match(reportHtml,/uw-report-events/);
+assert.match(reportHtml,/data-uw-action="success"[^>]*>.*?<b>Выполнено<\/b>/);
+assert.match(reportHtml,/Цель выполнена, все правила соблюдены/);
+assert.match(reportHtml,/Цель выполнена, но нарушено правило/);
+assert.match(reportHtml,/Цель не выполнена или герой погиб/);
+assert.match(reportHtml,/Розыск после цели/);
+assert.match(reportHtml,/без штрафа/i);
+assert.doesNotMatch(reportHtml,/data-uw-action="exposed"/,'already revealed open phase has no detection-only action');
+U.save(streetFirst);
+const openingReport=ctx.window.VRUnderworldUI.render(G,all);
+assert.match(openingReport,/data-uw-action="shift"/);
+assert.match(openingReport,/Только если противник был один/);
+assert.match(openingReport,/data-uw-action="exposed"/);
+const activeReport=U.report(streetFirst,'exposed',1300);U.save(activeReport);
+const exposureReport=ctx.window.VRUnderworldUI.render(G,all);
+assert.match(exposureReport,/РЕЗУЛЬТАТ НОВОЙ ЦЕЛИ/);
+assert.match(exposureReport,/data-uw-action="success"/);
+assert.doesNotMatch(exposureReport,/data-uw-action="unavailable"/);
+console.log('PASS report labels, contextual choices, and distinct interim result');
