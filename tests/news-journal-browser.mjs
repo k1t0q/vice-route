@@ -14,6 +14,9 @@ try {
   const all=await page.locator('.vr-journal-entry').count();assert(all>=60,'current site updates are included');
   assert.equal(rawRequests.length,0,'same-origin feed must take priority over stale raw mirror');
   const aligned=await page.evaluate(()=>{const a=document.querySelector('.vr-journal').getBoundingClientRect(),b=document.querySelector('.vr-journal-tabs').getBoundingClientRect();return Math.abs(a.left-b.left)<2&&Math.abs(a.right-b.right)<2});assert(aligned,'journal spans available width on desktop and mobile');
+  const box=await page.locator('.vr-journal-entry').filter({has:page.getByRole('heading',{name:'Новый дизайн VICE ROUTE'})}).locator('details').evaluate(d=>{const s=d.querySelector('summary'),dr=d.getBoundingClientRect(),sr=s.getBoundingClientRect();return {height:dr.height,top:sr.top-dr.top,bottom:dr.bottom-sr.bottom}});
+  assert(box.top<=2&&box.bottom<=2&&Math.abs(box.top-box.bottom)<1,'details summary is centered without inherited padding '+JSON.stringify(box));
+  assert(box.height<=(name==='mobile'?46:42),'compact details control '+JSON.stringify(box));
   assert((await page.locator('.vr-journal-day time').first().getAttribute('datetime'))>='2026-12-29');
   const days=await page.locator('.vr-journal-day time').evaluateAll(a=>a.map(e=>e.getAttribute('datetime')));
   assert.deepEqual(days,[...days].sort().reverse(),'newest dates first');
