@@ -35,6 +35,13 @@ try {
   async function toggle(){if(name==='mobile'&&await nav.getAttribute('aria-expanded')!=='true')await nav.click();await page.locator('.vr-design-switch-'+name).click();if(name==='mobile'&&await nav.getAttribute('aria-expanded')==='true')await nav.click()}
   await toggle();assert.equal(await page.locator('.vr-journal').count(),0);assert.equal(await page.locator('.news-grid .site-news-card').count(),all,'classic journal restores immediately');await toggle();assert.equal(await page.locator('.vr-journal-entry').count(),all);
   assert.equal(await page.evaluate(()=>localStorage.getItem('vice-route-v1')),saved);
+  const marker=page.locator('.vr-journal-point[data-map="find:secret-half-respirator-point"]').first();
+  await marker.locator('xpath=ancestor::details').locator('summary').click();
+  assert.match(await marker.innerText(),/Маска-респиратор/);assert.match(await marker.innerText(),/Capri · Vela Rota Drive/);assert.match(await marker.innerText(),/Примерное место/);
+  const markerWidth=await marker.evaluate(e=>{const b=e.getBoundingClientRect(),p=e.parentElement.getBoundingClientRect(),style=getComputedStyle(e.parentElement);return {ratio:b.width/(p.width-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)),height:b.height}});
+  assert(markerWidth.ratio>.98&&markerWidth.height>=44,'full-width location row '+JSON.stringify(markerWidth));
+  await marker.click();await page.waitForURL(/#atlas/);await page.locator('.atlas-shell').waitFor();
+
   const overflow=await page.evaluate(()=>document.body.scrollWidth>document.documentElement.clientWidth);assert.equal(overflow,false);
   assert.deepEqual(errors,[]);await page.close();console.log('NEWS_JOURNAL_PASS',name);
  }

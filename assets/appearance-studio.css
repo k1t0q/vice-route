@@ -1,0 +1,164 @@
+/* VICE ROUTE / Appearance Studio. All rules are isolated to the new renderer. */
+body[data-vr-design=tattoos].appearance-view #content .vr-studio {
+  --studio-accent:#eab0db;
+  --studio-tint:color-mix(in srgb,var(--panel) 91%,var(--studio-accent) 9%);
+  --studio-edge:color-mix(in srgb,var(--line) 75%,var(--studio-accent) 25%);
+  gap:12px!important;
+}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio.lucia{--studio-accent:#f0aacc}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio.jason{--studio-accent:#c7b5ee}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio .appearance-tabs {
+  gap:10px!important;padding:0!important;
+}
+.vr-studio-masthead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:center;padding:0 0 2px}
+.vr-studio-heading>span{display:block;color:var(--studio-accent);font-size:10px;font-weight:750;letter-spacing:.13em;margin-bottom:4px;}
+.vr-studio-heading h2{color:var(--text);font-size:32px;line-height:1.04;letter-spacing:-.04em;margin:0;font-weight:800}
+.vr-studio-heading p{color:var(--muted);font-size:13px;margin:6px 0 0}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio .vr-studio-heroes{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;
+}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio .vr-studio-heroes.is-clothing{grid-template-columns:minmax(0,.8fr) repeat(2,minmax(0,1fr))!important}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio .vr-studio-heroes button{
+ position:relative;display:flex!important;align-items:center;gap:10px!important;min-width:0!important;width:100%!important;height:80px!important;min-height:80px!important;padding:8px!important;background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:12px!important;color:var(--muted)!important;text-align:left;overflow:hidden;isolation:isolate;
+}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio .vr-studio-heroes button[aria-pressed=true]{background:var(--studio-tint)!important;border-color:var(--studio-accent)!important;color:var(--text)!important}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio .vr-studio-heroes button:hover{border-color:var(--studio-accent)!important;color:var(--text)!important}
+.vr-studio-portrait{display:block;flex:0 0 65px;width:65px;height:64px;border-radius:8px;background-size:195% auto;background-repeat:no-repeat;background-color:#5d416b}
+.vr-studio [data-appearance-hero=jason]>.vr-studio-portrait,.vr-studio [data-studio-clothing-hero=jason]>.vr-studio-portrait{background-image:url("appearance/jason-hd.jpg");background-position:63% 0}
+.vr-studio [data-appearance-hero=lucia]>.vr-studio-portrait,.vr-studio [data-studio-clothing-hero=lucia]>.vr-studio-portrait{background-image:url("appearance/lucia-hd.jpg");background-position:42% 0}
+.vr-studio-hero-name{font-weight:750;font-size:16px;min-width:0;line-height:1.15;overflow-wrap:anywhere}
+.vr-studio-check{color:var(--studio-accent);font-size:13px;border:1px solid currentColor;border-radius:50%;width:19px;height:19px;display:grid;place-items:center;flex:none;margin-left:auto;opacity:0;transform:scale(.88);transition:opacity 140ms,transform 180ms cubic-bezier(.2,0,0,1)}
+.vr-studio-heroes button[aria-pressed=true] .vr-studio-check{opacity:1;transform:scale(1)}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio .vr-studio-tabs{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;border:0!important;padding:0!important;margin:0!important;min-width:0!important;
+}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio .vr-studio-tabs>button{
+ position:relative;display:flex!important;flex-direction:column;justify-content:center;align-items:flex-start!important;width:100%!important;min-width:0!important;min-height:56px!important;height:auto!important;padding:9px 14px!important;gap:3px;border:1px solid var(--line)!important;border-radius:9px!important;background:var(--panel)!important;text-align:left!important;color:var(--muted)!important;box-shadow:none!important;
+}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio .vr-studio-tabs>button[aria-pressed=true]{background:var(--studio-tint)!important;border-color:var(--studio-edge)!important;color:var(--text)!important}
+.vr-studio-tabs>button::before{content:'';position:absolute;inset:10px auto 10px 0;border-radius:0 3px 3px 0;width:3px;background:var(--studio-accent);transform:scaleY(.5);opacity:0;transition:opacity 120ms,transform 180ms cubic-bezier(.2,0,0,1)}
+.vr-studio-tabs>button[aria-pressed=true]::before{opacity:1;transform:scaleY(1)}
+.vr-studio-tabs>button span{font-size:15px;line-height:1.2;font-weight:750;white-space:normal}
+.vr-studio-tabs>button small{font-size:11px;line-height:1.15;color:var(--muted);white-space:normal}
+.vr-studio-catalog-head{display:flex;justify-content:space-between;align-items:center;gap:8px;min-width:0;margin:0 0 8px;padding:0 0 5px;border-bottom:1px solid var(--line)}
+.vr-studio-catalog-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+.vr-studio-catalog-title h3{margin:0;color:var(--text);font-size:19px;line-height:1.2;letter-spacing:-.025em}
+.vr-studio-count{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio .vr-studio-catalog-head>.vr-appearance-nav{width:auto!important;flex:0 0 auto!important;margin:0!important}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio .vr-studio-catalog-head .vr-appearance-modes{gap:4px!important;border:1px solid var(--line)!important;border-radius:9px!important;padding:3px!important;background:var(--panel)!important}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio .vr-studio-catalog-head .vr-appearance-modes>button{padding:0 12px!important;height:32px!important;min-height:32px!important;font-size:12px!important;border-radius:6px!important;border:0!important}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio .vr-studio-catalog-head .vr-appearance-modes>button[aria-pressed=true]{background:var(--studio-tint)!important;color:var(--text)!important}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio .vr-studio-filters{display:flex!important;gap:8px!important;align-items:center!important;margin:0 0 10px!important;flex-wrap:wrap!important;justify-content:start!important}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio .vr-studio-filters>.appearance-local-search{flex:1 1 190px!important;max-width:none!important}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio .vr-studio-filters>.appearance-picker{flex:0 1 205px!important;max-width:205px!important}
+.vr-studio-sort{font:inherit;font-size:12px!important;min-width:0;min-height:44px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:0 8px}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio .appearance-catalog-scroll{padding:0 2px 14px 0!important}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio .appearance-grid{grid-auto-rows:auto!important;gap:12px!important;}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio .appearance-grid .appearance-item{border-radius:11px!important;overflow:hidden;border:1px solid var(--line)!important;background:var(--panel)!important;height:auto!important}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio .appearance-grid .appearance-item:focus-within{border-color:var(--studio-accent)!important}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio .appearance-grid .appearance-photo{position:relative;overflow:hidden;aspect-ratio:1.08!important}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio .appearance-grid .appearance-image{transition:filter 160ms,transform 250ms cubic-bezier(.2,0,0,1)}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio .appearance-grid .appearance-image img{filter:none!important}
+@media (hover:hover) {body[data-vr-design=tattoos].appearance-view #content .vr-studio .appearance-image:hover{transform:scale(1.025);filter:brightness(1.06)}}
+.vr-studio-photo-tag{position:absolute;bottom:8px;left:8px;max-width:calc(100% - 16px);background:#121116df;border:1px solid #ffffff24;color:#f5dcf1;padding:4px 7px;border-radius:6px;font-size:10px;font-weight:700;letter-spacing:.02em;pointer-events:none}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio .appearance-item-info{padding:10px!important;gap:4px!important}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio .appearance-item-info h3{font-size:14px!important;font-weight:750;min-height:0!important;line-height:1.22!important}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio .appearance-item-info>small{font-size:11px!important;color:var(--muted)!important;min-height:0!important}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio .appearance-item-info .appearance-meta{min-height:24px!important;margin:2px 0 0!important;align-items:center;gap:6px}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio .appearance-meta strong{color:var(--studio-accent)!important;font-size:14px!important}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio .appearance-item-info>.open{margin-top:auto!important;background:transparent!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;color:var(--text)!important;padding:9px 0 0!important;min-height:36px!important;justify-content:space-between!important}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio .appearance-item-info>.open>svg{color:var(--studio-accent)!important;flex:none}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio .appearance-item-info>.open>span:nth-child(2){flex:1;text-align:left}
+.vr-studio-empty{grid-column:1/-1;color:var(--muted);padding:24px 12px;text-align:center}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio .beauty-salon-grid{gap:12px!important}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio .beauty-salon-tile{border:1px solid var(--line)!important;border-radius:12px!important;background:var(--panel)!important}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio .beauty-salon-count{color:var(--studio-accent)!important}
+.vr-studio-clothing-filter{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.vr-studio-clothing-filter>.vr-unique-search{flex:1 1 210px;margin:0!important}
+.vr-studio-clothing-filter>.vr-exploration-controls{flex:0 1 auto;margin:0!important}
+@media(min-width:761px){
+ body[data-vr-design=tattoos].appearance-view #content .vr-studio .appearance-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ body[data-vr-design=tattoos].appearance-view #content .vr-studio .vr-exploration-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}
+}
+@media(min-width:1250px){body[data-vr-design=tattoos].appearance-view #content .vr-studio .appearance-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+@media(min-width:1650px){body[data-vr-design=tattoos].appearance-view #content .vr-studio .appearance-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}body[data-vr-design=tattoos].appearance-view #content .vr-studio .vr-exploration-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(max-width:760px){
+ body[data-vr-design=tattoos].appearance-view #content .vr-studio{gap:8px!important}
+ body[data-vr-design=tattoos].appearance-view #content .vr-studio .appearance-tabs{gap:8px!important}
+ .vr-studio-masthead{grid-template-columns:1fr;gap:6px;padding:0}
+ .vr-studio-heading{display:none}
+ body[data-vr-design=tattoos].appearance-view #content .vr-studio .vr-studio-heroes button{min-height:42px!important;height:42px!important;justify-content:center!important;padding:6px 8px!important;border-radius:8px!important;gap:5px!important}
+ .vr-studio-portrait{display:none!important;background-image:none!important}
+ .vr-studio-hero-name{font-size:13px}
+ .vr-studio-check{margin-left:0;width:16px;height:16px;font-size:10px}
+ body[data-vr-design=tattoos].appearance-view #content .vr-studio .vr-studio-tabs{gap:5px!important}
+ body[data-vr-design=tattoos].appearance-view #content .vr-studio .vr-studio-tabs>button{min-height:44px!important;padding:5px!important;align-items:center!important;text-align:center!important;border-radius:7px!important}
+ .vr-studio-tabs>button span{font-size:12px}
+ .vr-studio-tabs>button small{display:none}
+ .vr-studio-catalog-head{gap:5px;margin:0 0 7px;padding:0 0 6px}
+ .vr-studio-catalog-title{gap:2px;display:grid}
+ .vr-studio-catalog-title h3{font-size:15px}
+ .vr-studio-count{font-size:10px}
+ body[data-vr-design=tattoos].appearance-view #content .vr-studio .vr-studio-catalog-head .vr-appearance-modes>button{min-height:36px!important;padding:0 8px!important;font-size:11px!important}
+ body[data-vr-design=tattoos].appearance-view #content .vr-studio .vr-studio-filters{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 42px 42px!important;gap:5px!important;margin-bottom:8px!important}
+ body[data-vr-design=tattoos].appearance-view #content .vr-studio .vr-studio-filters>.appearance-local-search{grid-column:1/3;max-width:none!important;width:100%!important}
+ body[data-vr-design=tattoos].appearance-view #content .vr-studio .vr-studio-filters>.vr-appearance-zone{grid-column:1;grid-row:2;width:100%!important;min-width:0!important}
+ body[data-vr-design=tattoos].appearance-view #content .vr-studio .vr-studio-filters>.vr-studio-sort{grid-column:2/5;grid-row:2;width:100%;min-height:38px}
+ body[data-vr-design=tattoos].appearance-view #content .vr-studio .vr-studio-filters:not(:has(.vr-appearance-zone))>.vr-studio-sort{grid-column:1/5}
+ body[data-vr-design=tattoos].appearance-view #content .vr-studio .vr-studio-filters>.appearance-favorite-toggle{grid-row:1;grid-column:3}
+ body[data-vr-design=tattoos].appearance-view #content .vr-studio .vr-studio-filters>.appearance-map-button{grid-row:1;grid-column:4}
+ body[data-vr-design=tattoos].appearance-view #content .vr-studio .vr-studio-filters:not(:has(.appearance-favorite-toggle))>.appearance-local-search{grid-column:1/4}
+ body[data-vr-design=tattoos].appearance-view #content .vr-studio .appearance-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ body[data-vr-design=tattoos].appearance-view #content .vr-studio .appearance-item-info{padding:8px!important}
+ body[data-vr-design=tattoos].appearance-view #content .vr-studio .appearance-item-info h3{font-size:13px!important}
+ body[data-vr-design=tattoos].appearance-view #content .vr-studio .appearance-meta strong{font-size:12px!important}
+ body[data-vr-design=tattoos].appearance-view #content .vr-studio .appearance-item-info>.open{min-height:44px!important}
+ .vr-studio-photo-tag{font-size:9px;bottom:5px;left:5px;padding:3px 5px}
+ .vr-studio-clothing-filter{gap:6px}
+ .vr-studio-clothing-filter>.vr-unique-search,.vr-studio-clothing-filter>.vr-exploration-controls{flex:1 1 100%;width:100%}
+}
+@media(prefers-reduced-motion:reduce){.vr-studio-check,.vr-studio-tabs>button::before,.vr-studio .appearance-image{transition:none!important}}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio .vr-studio-catalog-head .vr-appearance-modes{width:auto!important;flex:0 0 auto!important}
+@media(max-width:760px){body[data-vr-design=tattoos].appearance-view #content .vr-studio .vr-studio-tabs{margin-top:7px!important}}
+/* The clothing section uses image-first cards instead of squeezing four controls
+   into a 180px tile. All original detail, map and bookmark actions survive. */
+body[data-vr-design=tattoos].appearance-view #content .vr-studio.vr-unique-workspace{gap:12px!important}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio .vr-exploration-grid{align-items:stretch!important}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio .vr-exploration-grid>article.find.vr-exploration-tile{
+ display:grid!important;grid-template-columns:44px minmax(0,1fr)!important;grid-template-rows:auto minmax(65px,1fr) 44px!important;align-content:stretch!important;align-items:stretch!important;align-self:stretch!important;gap:0!important;padding:0!important;min-height:0!important;height:auto!important;max-height:none!important;
+}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio .vr-exploration-tile>.vr-start-thumb{grid-column:1/-1;grid-row:1;width:100%!important;height:auto!important;aspect-ratio:16/10;min-height:0!important;border-radius:0!important;overflow:hidden}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio .vr-exploration-tile>.vr-start-thumb>img{width:100%;height:100%;object-fit:cover;border-radius:0!important}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio .vr-exploration-tile>.vr-start-copy{grid-column:1/-1;grid-row:2;max-height:none!important;padding:10px!important;display:flex!important;flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:4px!important;overflow:visible!important}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio .vr-exploration-tile .vr-start-copy>h3{display:block!important;line-height:1.26!important;overflow:visible!important;white-space:normal!important;font-size:14px!important}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio .vr-exploration-tile .vr-start-copy>.vr-start-desc{display:block!important;white-space:normal;line-height:1.3!important;font-size:11px!important}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio .vr-exploration-tile .vr-start-meta{margin-top:auto;flex-wrap:nowrap;gap:5px}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio .vr-exploration-tile .vr-start-meta .vr-start-status{font-size:11px}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio .vr-exploration-tile .vr-exploration-category-icon{display:inline-flex!important}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio .vr-exploration-tile>.vr-start-favorite{grid-column:1;grid-row:3;align-self:stretch!important;border-top:1px solid var(--line);border-right:1px solid var(--line)}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio .vr-exploration-tile>.vr-start-favorite>.vr-bookmark{width:44px!important;min-width:44px!important}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio .vr-exploration-tile>.vr-start-map-hit{grid-column:2;grid-row:3;position:relative!important;inset:auto!important;width:100%!important;height:44px!important;border-top:1px solid var(--line)!important;border-radius:0!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:6px;color:var(--studio-accent)!important}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio .vr-exploration-tile>.vr-start-map-hit::after{content:'На карте';font-size:12px;font-weight:650;color:var(--text)}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio .vr-exploration-tile>.vr-start-map-hit>svg{width:17px!important;height:17px!important}
+body[data-vr-design=tattoos].appearance-view #content .vr-studio .vr-exploration-tile .vr-start-desc[hidden]{display:block!important}
+@media(min-width:1250px){body[data-vr-design=tattoos].appearance-view #content .vr-studio .vr-exploration-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(min-width:1650px){body[data-vr-design=tattoos].appearance-view #content .vr-studio .vr-exploration-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+@media(max-width:760px){
+ body[data-vr-design=tattoos].appearance-view #content .vr-studio.vr-unique-workspace{gap:8px!important}
+ body[data-vr-design=tattoos].appearance-view #content .vr-studio .vr-exploration-tile>.vr-start-copy{padding:8px!important}
+ body[data-vr-design=tattoos].appearance-view #content .vr-studio .vr-exploration-tile .vr-start-copy>h3{font-size:12px!important}
+ body[data-vr-design=tattoos].appearance-view #content .vr-studio .vr-exploration-tile>.vr-start-map-hit::after{font-size:11px}
+ .vr-studio-clothing-filter>.vr-exploration-controls{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px!important;gap:6px!important}
+ .vr-studio-clothing-filter>.vr-exploration-controls select{width:100%!important;min-width:0!important}
+ .vr-studio-clothing-filter>.vr-exploration-controls button[data-exploration-favorites]{padding:6px!important;min-width:44px!important;min-height:44px!important;justify-content:center}
+ .vr-studio-clothing-filter>.vr-exploration-controls button[data-exploration-favorites] span{display:none!important}
+ .vr-studio-clothing-filter>.vr-exploration-controls button[data-exploration-favorites] svg{width:20px!important;height:20px!important}
+}
+/* Match the gallery-style detail sheets without changing the existing dismiss,
+   touch swipe, zones or map navigation handlers. */
+body[data-vr-design=tattoos] #modal:is(.vr-salon-dialog,.vr-appearance-locations){border-color:var(--vr-design-edge)!important}
+body[data-vr-design=tattoos] #modal.vr-salon-dialog .vr-salon-heading #dialog-title{font-weight:780;letter-spacing:-.025em}
+body[data-vr-design=tattoos] #modal.vr-salon-dialog .vr-salon-kicker{color:var(--vr-design-accent);letter-spacing:.08em;font-weight:700}
+body[data-vr-design=tattoos] #modal.vr-salon-dialog .vr-salon-grid .appearance-item{background:var(--panel)!important;border-color:var(--line)!important;border-radius:10px!important;overflow:hidden}
+body[data-vr-design=tattoos] #modal.vr-salon-dialog .vr-salon-grid .appearance-meta strong{color:var(--vr-design-accent)!important}
+body[data-vr-design=tattoos] #modal.vr-appearance-locations .appearance-location-list>.appearance-place{border-color:var(--line)!important;border-radius:8px!important;background:var(--panel)!important}
