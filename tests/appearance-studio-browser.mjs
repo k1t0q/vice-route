@@ -34,6 +34,21 @@ try {
   const tile=studio.locator('.vr-exploration-tile').first();
   assert((await tile.locator('.vr-start-copy').boundingBox()).width>width/(mobile?3:12),'clothing title has enough width');
   await tile.locator('.vr-start-copy').click();await page.locator('.vr-exploration-dialog').waitFor({state:'visible'});assert((await page.locator('.vr-exploration-dialog .vr-exploration-detail').count())>0);await page.locator('.vr-exploration-dialog .vr-catalog-close').click();await page.locator('.vr-exploration-dialog').waitFor({state:'hidden'});
+  const suit=studio.locator('.vr-exploration-tile').filter({has:page.getByRole('heading',{name:/Красный костюм/})}).first();
+  await suit.locator('.vr-start-copy').click();const detail=page.locator('.vr-studio-detail-dialog');await detail.waitFor({state:'visible'});
+  const gallery=detail.locator('.vr-studio-detail-gallery'),slides=gallery.locator('.item-photo'),count=await slides.count();assert(count>1,'red suit has multiple actual photos');assert.equal(await gallery.locator('.item-photo:visible').count(),1);
+  const counter=gallery.locator('.vr-studio-photo-count');assert.equal(await counter.innerText(),'1 / '+count);
+  await counter.click();assert.equal(await counter.innerText(),'2 / '+count);assert.equal(await gallery.locator('.item-photo:visible').count(),1);assert.equal(await slides.nth(1).isVisible(),true);await counter.press('ArrowLeft');assert.equal(await counter.innerText(),'1 / '+count);
+  if(mobile&&width===390){const box=await gallery.boundingBox(),cdp=await page.context().newCDPSession(page);const x=box.x+box.width*.72,y=box.y+box.height*.45;
+   await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
+   for(let i=1;i<=5;i++)await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x-i*18,y}]});
+   await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await cdp.detach();assert.equal(await counter.innerText(),'2 / '+count,'touch swipe advances gallery');await counter.press('ArrowLeft');
+  }
+
+  const g=await gallery.boundingBox(),w=await slides.first().boundingBox();assert(g&&w&&Math.abs(g.height-w.height)<3,'single-photo-height gallery');assert((await detail.locator('.vr-exploration-detail .bottom').count())===1,'progress and actions preserved');
+  if(shots&&['desktop','mobile'].includes(name))await detail.screenshot({path:shots+'/'+name+'-suit-detail.png'});
+  await detail.locator('.vr-catalog-close').click();await detail.waitFor({state:'hidden'});
+
 
   await studio.locator('[data-studio-clothing-hero=jason]').click();assert.equal(await studio.locator('[data-studio-clothing-hero=jason]').getAttribute('aria-pressed'),'true');
   await studio.locator('[data-studio-clothing-hero=all]').click();assert.equal(await studio.locator('.vr-studio-count').innerText(),total);
