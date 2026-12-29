@@ -18,7 +18,7 @@ export default {
    const path=new URL(request.url).pathname,origin=request.headers.get('Origin');
    if(origin&&origin!==ORIGIN)return json({error:'Origin not allowed'},403);
    if(request.method==='OPTIONS')return json({ok:true});
-   if(path==='/health'&&request.method==='GET')return json({ok:true,version:1});
+   if(path==='/health'&&request.method==='GET')return json({ok:true,version:2});
    const ip=request.headers.get('CF-Connecting-IP')||'unknown';
    if(!(await env.REQUEST_LIMIT.limit({key:ip})).success)return json({error:'Too many requests'},429);
    if(path==='/v1/create'&&request.method==='POST'){
@@ -46,18 +46,20 @@ export default {
     ]);
     return json({code:code.match(/.{4}/g).join('-'),expires});
    }
-   if(path==='/v1/sync'&&['GET','POST'].includes(request.method)){
+   if(['/v1/sync','/v2/sync'].includes(path)&&['GET','POST'].includes(request.method)){
+    const v2=path==='/v2/sync';
+    const visible=records=>v2?records:Object.fromEntries(Object.entries(records).filter(([key])=>key!==Core.UNDERWORLD));
     const auth=await room(request,env);
-    if(request.method==='GET')return json({records:JSON.parse(auth.row.data),revision:auth.row.revision});
+    if(request.method==='GET')return json({records:visible(JSON.parse(auth.row.data)),revision:auth.row.revision});
     const input=await boundedJSON(request),ops=input.ops;
-    if(!Array.isArray(ops)||ops.length>500||!ops.every(Core.validOp))return json({error:'Invalid operations'},400);
+    if(!Array.isArray(ops)||ops.length>500||!ops.every(op=>Core.validOp(op)&&(v2||op.key!==Core.UNDERWORLD)))return json({error:'Invalid operations'},400);
     let row=auth.row;
     for(let attempt=0;attempt<5;attempt++){
      const records=Core.merge(JSON.parse(row.data),ops),data=JSON.stringify(records);
-     if(data===row.data)return json({records,revision:row.revision});
+     if(data===row.data)return json({records:visible(records),revision:row.revision});
      // Compare-and-swap prevents one simultaneous device write from replacing another.
      const updated=await env.DB.prepare('UPDATE progress_rooms SET data=?,revision=revision+1,updated=? WHERE id=? AND revision=? RETURNING revision').bind(data,Date.now(),auth.id,row.revision).first();
-     if(updated)return json({records,revision:updated.revision});
+     if(updated)return json({records:visible(records),revision:updated.revision});
      row=await env.DB.prepare('SELECT data,revision FROM progress_rooms WHERE id=?').bind(auth.id).first();
     }
     return json({error:'Please retry'},409);
