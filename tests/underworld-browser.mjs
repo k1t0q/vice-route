@@ -69,6 +69,11 @@ try{
   let active=(await get()).active;assert(active);
   assert.equal(await page.locator('.uw-rank-track').count(),1);
   assert.equal(await page.locator('.uw-main-grid .uw-side .uw-report').count(),1);
+  const abandon=page.locator('.uw-timeline [data-uw-action=abandon]');assert.equal(await abandon.count(),1,'abandon belongs in the chapter summary');
+  const abandonBounds=await abandon.evaluate(e=>{const b=e.getBoundingClientRect(),p=e.closest('.uw-timeline').getBoundingClientRect();return b.left>=p.left&&b.right<=p.right+1&&b.top>=p.top&&b.bottom<=p.bottom+1});
+  assert(abandonBounds,'abandon must not float away from the chapter card');
+  const beforeAbandon=await get();page.once('dialog',d=>d.dismiss());await abandon.click();assert.deepEqual(await get(),beforeAbandon,'canceling abandonment must preserve the operation');
+
   const layout=await page.locator('.uw-main-grid').evaluate(e=>{const target=e.querySelector('.uw-card').getBoundingClientRect(),report=e.querySelector('.uw-report').getBoundingClientRect();return {targetTop:target.top,targetRight:target.right,targetBottom:target.bottom,reportTop:report.top,reportLeft:report.left}});
   if(name==='desktop'){assert(Math.abs(layout.targetTop-layout.reportTop)<2&&layout.reportLeft>=layout.targetRight,'report must be beside active target');}
   else {assert(layout.reportTop>=layout.targetBottom,'mobile report follows active target');await page.locator('.uw-report-jump').click();assert.equal(await page.locator('.uw-report').evaluate(e=>e===document.activeElement),true,'mobile shortcut focuses report');assert.equal((await get()).active.index,0,'report shortcut must not alter active stage');}assert.equal(active.index,0);assert.equal(active.plan.ruleset,5);assert(U.campaign(active.plan)&&U.streetPlan(active.plan)&&active.plan.street);assert.equal(active.plan.theme,'tempo');assert(active.plan.stages.every(s=>s.options.every(t=>['raid','stash'].includes(t.type)&&t.kind==='gang')));assert.notEqual(active.plan.hero,'Текущий персонаж');

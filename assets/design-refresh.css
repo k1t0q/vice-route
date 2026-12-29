@@ -93,16 +93,23 @@ body[data-vr-design=missions] #content .vr-mission-flip.current .vr-mission-curr
 body[data-vr-design=missions] #content .vr-mission-front>.vr-front-title{border-bottom-color:var(--line)!important}
 body[data-vr-design=missions] #content .vr-mission-front .vr-mission-cover-blur{border-radius:8px!important}
 body[data-vr-design=missions] #content .vr-mission-cover-blur>.vr-mission-cover-bg{filter:blur(10px) brightness(.65)}
+/* Only an active mission with a full-width card may use the two-column layout.
+   A completed prologue/search result is a normal card, not half an image and half a footer. */
 @media(min-width:1050px){
- body[data-vr-design=missions]:not(.mission-list-view) #content .tracker-grid>article.vr-mission-flip:only-child{--vr-flip-height:268px!important}
- body[data-vr-design=missions]:not(.mission-list-view) #content .tracker-grid>article.vr-mission-flip:only-child .vr-mission-front{
+ body[data-vr-design=missions]:not(.mission-list-view) #content .tracker-grid:has(>article.vr-mission-flip:only-child:not(.current)){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+
+ body[data-vr-design=missions]:not(.mission-list-view) #content .tracker-grid>article.vr-mission-flip.current:only-child{grid-column:1/-1!important;--vr-flip-height:268px!important}
+ body[data-vr-design=missions]:not(.mission-list-view) #content .tracker-grid>article.vr-mission-flip.current:only-child .vr-mission-front{
   grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)!important;grid-template-rows:40px 32px minmax(0,1fr) 44px!important;column-gap:18px!important;row-gap:5px!important
  }
- body[data-vr-design=missions]:not(.mission-list-view) #content .tracker-grid>article.vr-mission-flip:only-child .vr-mission-front>.vr-front-title{grid-column:2!important;grid-row:1!important}
- body[data-vr-design=missions]:not(.mission-list-view) #content .tracker-grid>article.vr-mission-flip:only-child .vr-mission-front>.vr-mission-meta{grid-column:2!important;grid-row:2!important}
- body[data-vr-design=missions]:not(.mission-list-view) #content .tracker-grid>article.vr-mission-flip:only-child .vr-mission-front>.vr-mission-cover-blur{grid-column:1!important;grid-row:1/5!important;height:100%!important;max-height:none!important;align-self:stretch}
- body[data-vr-design=missions]:not(.mission-list-view) #content .tracker-grid>article.vr-mission-flip:only-child .vr-mission-front>.vr-mission-copy{grid-column:2!important;grid-row:3!important;align-self:start;padding-top:6px!important}
- body[data-vr-design=missions]:not(.mission-list-view) #content .tracker-grid>article.vr-mission-flip:only-child .vr-mission-front>.vr-mission-footer{grid-column:2!important;grid-row:4!important}
+ body[data-vr-design=missions]:not(.mission-list-view) #content .tracker-grid>article.vr-mission-flip.current:only-child .vr-mission-front>.vr-front-title{grid-column:2!important;grid-row:1!important}
+ body[data-vr-design=missions]:not(.mission-list-view) #content .tracker-grid>article.vr-mission-flip.current:only-child .vr-mission-front>.vr-mission-meta{grid-column:2!important;grid-row:2!important}
+ body[data-vr-design=missions]:not(.mission-list-view) #content .tracker-grid>article.vr-mission-flip.current:only-child .vr-mission-front>.vr-mission-cover-blur{grid-column:1!important;grid-row:1/5!important;height:100%!important;max-height:none!important;align-self:stretch}
+ body[data-vr-design=missions]:not(.mission-list-view) #content .tracker-grid>article.vr-mission-flip.current:only-child .vr-mission-front>.vr-mission-copy{grid-column:2!important;grid-row:3!important;align-self:start;padding-top:6px!important}
+ body[data-vr-design=missions]:not(.mission-list-view) #content .tracker-grid>article.vr-mission-flip.current:only-child .vr-mission-front>.vr-mission-footer{grid-column:2!important;grid-row:4!important}
+}
+@media(min-width:1250px){
+ body[data-vr-design=missions]:not(.mission-list-view) #content .tracker-grid:has(>article.vr-mission-flip:only-child:not(.current)){grid-template-columns:repeat(4,minmax(0,1fr))!important}
 }
 /* APPEARANCE: same direct hero filters, same 6-up catalog; clearer product presentation. */
 body[data-vr-design=tattoos] #content .vr-appearance-direct .vr-appearance-heroes{gap:10px!important}
