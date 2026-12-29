@@ -2,10 +2,10 @@ name: Validate design refresh
 on:
   pull_request:
     branches: [main]
-    paths: ['index.html','assets/design-refresh.*','tests/design-refresh-browser.mjs','tests/achievement-motion-browser.mjs','.github/workflows/design-refresh.yml']
+    paths: ['index.html','assets/design-refresh.*','tests/design-refresh-browser.mjs','tests/achievement-motion-browser.mjs','tests/mission-card-layout-browser.mjs','.github/workflows/design-refresh.yml']
   push:
     branches: [main]
-    paths: ['index.html','assets/design-refresh.*','tests/design-refresh-browser.mjs','tests/achievement-motion-browser.mjs','.github/workflows/design-refresh.yml']
+    paths: ['index.html','assets/design-refresh.*','tests/design-refresh-browser.mjs','tests/achievement-motion-browser.mjs','tests/mission-card-layout-browser.mjs','.github/workflows/design-refresh.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,7 +19,7 @@ jobs:
           node-version: '22'
       - run: npm install --no-save --package-lock=false playwright
       - run: npx playwright install --with-deps chromium
-      - run: python3 -m http.server 8765 --bind 127.0.0.1 & node tests/design-refresh-browser.mjs && node tests/achievement-motion-browser.mjs
+      - run: python3 -m http.server 8765 --bind 127.0.0.1 & node tests/design-refresh-browser.mjs && node tests/achievement-motion-browser.mjs && node tests/mission-card-layout-browser.mjs
         env:
           VR_DESIGN_SCREENSHOT_DIR: /tmp/design-preview
       - name: Save preview layouts

@@ -282,12 +282,11 @@ body.underworld-view #content .uw-history:not([open])>summary>span:nth-child(2)>
 .uw-meta .uw-hero-name{color:var(--text);font-weight:600}
 .uw-chapter-route .uw-stage b{white-space:normal;overflow-wrap:anywhere}
 @media(min-width:1001px){
- .uw-main-grid{grid-template-areas:"target report" "timeline abandon";align-items:start}
+ .uw-main-grid{grid-template-areas:"target report" "timeline report";align-items:start}
  .uw-main-grid>.uw-card{grid-area:target}
  .uw-main-grid>.uw-side{display:contents!important}
  .uw-main-grid .uw-side>.uw-report{grid-area:report;margin:0}
  .uw-main-grid .uw-timeline{grid-area:timeline}
- .uw-main-grid .uw-abandon{grid-area:abandon;margin:0}
  .uw-main-grid .uw-chapter-route{grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:7px}
  .uw-main-grid .uw-chapter-route .uw-stage{align-items:flex-start;padding:8px;min-width:0}
  .uw-main-grid .uw-chapter-route .uw-stage:not(:last-child)::after{display:none}
@@ -309,3 +308,7 @@ body.underworld-view #content .uw-history:not([open])>summary>span:nth-child(2)>
 .uw-image-unavailable>span{display:none}
 @media(max-width:1000px){.uw-report-jump{display:inline-flex}}
 @media(max-width:750px){.uw-action-row{margin-bottom:13px;flex-wrap:wrap}.uw-action-row>.uw-notice{flex-basis:100%}}
+
+/* Abandon acts on the entire operation, not on the current report. Keep it in the chapter summary. */
+.uw-timeline .uw-abandon{display:flex;align-items:center;justify-content:center;width:100%;margin:12px 0 0;min-height:44px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--muted)}
+.uw-timeline .uw-abandon:hover{color:var(--uw-warn);border-color:#e7bf8360;background:#e7bf8308}
