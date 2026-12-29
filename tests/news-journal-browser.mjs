@@ -17,6 +17,8 @@ try {
   const box=await page.locator('.vr-journal-entry').filter({has:page.getByRole('heading',{name:'Новый дизайн VICE ROUTE'})}).locator('details').evaluate(d=>{const s=d.querySelector('summary'),dr=d.getBoundingClientRect(),sr=s.getBoundingClientRect();return {height:dr.height,top:sr.top-dr.top,bottom:dr.bottom-sr.bottom}});
   assert(box.top<=2&&box.bottom<=2&&Math.abs(box.top-box.bottom)<1,'details summary is centered without inherited padding '+JSON.stringify(box));
   assert(box.height<=(name==='mobile'?46:42),'compact details control '+JSON.stringify(box));
+  const arrows=await page.locator('.vr-journal-entry details>summary').evaluateAll(nodes=>nodes.map(n=>{const p=getComputedStyle(n,'::before');return {width:p.width,height:p.height,align:p.alignSelf,mask:p.maskImage,content:p.content}}));
+  assert(arrows.length>0&&arrows.every(a=>a.width==='12px'&&a.height==='12px'&&a.align==='center'&&a.mask!=='none'&&a.content==='""'),'all disclosure arrows are centered SVG shapes, not misaligned glyphs');
   assert((await page.locator('.vr-journal-day time').first().getAttribute('datetime'))>='2026-12-29');
   const days=await page.locator('.vr-journal-day time').evaluateAll(a=>a.map(e=>e.getAttribute('datetime')));
   assert.deepEqual(days,[...days].sort().reverse(),'newest dates first');
