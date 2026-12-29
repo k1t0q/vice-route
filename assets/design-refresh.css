@@ -285,3 +285,127 @@ body[data-vr-design=achievements] #content .vr-ach-turning :is(.vr-ach-front,.vr
  body[data-vr-design=achievements] #content .vr-ach-flip.is-flipped .vr-ach-inner,
  body[data-vr-design=achievements] #content .vr-ach-back{transform:none!important}
 }
+
+/* NEWS JOURNAL: chronology and source identity, with expanded details on demand. */
+body[data-vr-design=news] #mission-top .vr-journal-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 0}
+body[data-vr-design=news] .vr-journal-tab{
+ min-width:0;display:flex;align-items:center;justify-content:space-between;gap:7px;min-height:62px;padding:10px 13px;
+ border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--text);font:inherit;text-align:left;cursor:pointer;
+ transition:background 140ms var(--vr-design-ease),border-color 140ms var(--vr-design-ease)
+}
+body[data-vr-design=news] .vr-journal-tab[aria-pressed=true]{border-color:#e4afd3a3;background:color-mix(in srgb,var(--panel) 86%,var(--vr-design-accent) 14%)}
+body[data-vr-design=news] .vr-journal-tab>span:first-child{min-width:0}
+body[data-vr-design=news] .vr-journal-tab b,body[data-vr-design=news] .vr-journal-tab small{display:block}
+body[data-vr-design=news] .vr-journal-tab b{font-size:15px;line-height:1.2}
+body[data-vr-design=news] .vr-journal-tab small{font-size:11px;line-height:1.25;color:var(--muted);margin-top:4px}
+body[data-vr-design=news] .vr-journal-tab-count{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted)}
+body[data-vr-design=news] .vr-journal-tab[aria-pressed=true] .vr-journal-tab-count{color:var(--vr-design-accent)}
+body[data-vr-design=news] .vr-journal-tab-count .news-tab-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#eda2c6}
+body[data-vr-design=news] .vr-journal{max-width:1180px;margin:0 auto 28px;display:grid;gap:20px;--journal-line:var(--line)}
+body[data-vr-design=news] .vr-journal-hero{
+ position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,29%);gap:20px;align-items:center;overflow:hidden;
+ border:1px solid #6f536b;border-radius:14px;padding:24px;
+ background:linear-gradient(95deg,#1d1720 0%,#1d1720 55%,#332432 100%);color:#f7edf7;
+}
+body[data-vr-design=news] .vr-journal-game .vr-journal-hero{
+ border-color:#76614a;background:linear-gradient(92deg,#1b1a1b 0%,#1b1a1bee 48%,#1b1a1b3c 100%),url('images/loading/jason-lucia-01-desktop.webp') center top/cover no-repeat,#211d1e;
+}
+body[data-vr-design=news] .vr-journal-research .vr-journal-hero{border-color:#69563f;background:linear-gradient(100deg,#211c18,#30281e)}
+body[data-vr-design=news] .vr-journal-kicker{display:block;font-size:10px;font-weight:750;letter-spacing:.15em;color:#dcb4d3;margin-bottom:7px}
+body[data-vr-design=news] .vr-journal-game .vr-journal-kicker,body[data-vr-design=news] .vr-journal-research .vr-journal-kicker{color:#e5c28e}
+body[data-vr-design=news] .vr-journal-hero h2{font-size:clamp(23px,3vw,34px);line-height:1.12;letter-spacing:-.03em;color:#fff4fb;margin:0 0 8px}
+body[data-vr-design=news] .vr-journal-hero p{margin:0;color:#d5c7d4;font-size:14px;line-height:1.5;max-width:530px}
+body[data-vr-design=news] .vr-journal-hero-status{display:grid;gap:5px;min-width:0;border-left:1px solid #ffffff22;padding-left:20px}
+body[data-vr-design=news] .vr-journal-hero-status small{color:#d5c3d1;font-size:11px}
+body[data-vr-design=news] .vr-journal-hero-status strong{color:#f5d2ed;font-size:clamp(18px,2.1vw,25px);line-height:1.2;overflow-wrap:anywhere}
+body[data-vr-design=news] .vr-journal-hero-status>span{font-size:12px;color:#e3cce0}
+body[data-vr-design=news] .vr-journal-game .vr-journal-hero-status{background:#16151ad9;padding:12px;border:1px solid #ffffff22;border-radius:9px}
+body[data-vr-design=news] .vr-journal-game .vr-journal-hero-status strong,body[data-vr-design=news] .vr-journal-research .vr-journal-hero-status strong{color:#f1d29e}
+body[data-vr-design=news] .vr-journal-versions{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+body[data-vr-design=news] .vr-journal-versions span{font-size:12px;border:1px solid #ffffff32;background:#151419c9;border-radius:6px;padding:5px 8px;color:#e9dfed}
+body[data-vr-design=news] .vr-journal-versions span:first-child{border-color:#99b9f08f;color:#c5dcff;font-weight:700}
+body[data-vr-design=news] .vr-journal-note{border-left:2px solid #d5b9f5;background:var(--vr-design-tint);border-radius:0 8px 8px 0;padding:10px 13px;font-size:12px;line-height:1.5;color:var(--muted)}
+body[data-vr-design=news] .vr-journal-note b{color:var(--text)}
+body[data-vr-design=news] .vr-journal-note.is-warning{border-color:#dfb478;color:#d8b886}
+body[data-vr-design=news] .vr-journal-note.is-warning b{color:#efd09d}
+body[data-vr-design=news] .vr-journal-timeline{display:grid;gap:18px}
+body[data-vr-design=news] .vr-journal-day{display:grid;grid-template-columns:116px minmax(0,1fr);gap:16px;align-items:start;min-width:0}
+body[data-vr-design=news] .vr-journal-date{position:relative;display:grid;gap:4px;padding:15px 10px 0 17px;border-left:1px solid var(--line);min-width:0}
+body[data-vr-design=news] .vr-journal-date::before{content:'';position:absolute;top:21px;left:-4px;width:7px;height:7px;background:var(--vr-design-accent);border-radius:50%;box-shadow:0 0 0 4px var(--bg)}
+body[data-vr-design=news] .vr-journal-date time{font-size:19px;color:var(--text);font-weight:770;text-transform:lowercase;line-height:1.1}
+body[data-vr-design=news] .vr-journal-date small{font-size:11px;color:var(--muted)}
+body[data-vr-design=news] .vr-journal-date span{font-size:11px;color:var(--muted);line-height:1.3}
+body[data-vr-design=news] .vr-journal-day-entries{border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden;min-width:0}
+body[data-vr-design=news] .vr-journal-entry{padding:18px 20px;display:grid;gap:7px;min-width:0;background:transparent}
+body[data-vr-design=news] .vr-journal-entry+.vr-journal-entry{border-top:1px solid var(--line)}
+body[data-vr-design=news] .vr-journal-entry-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+body[data-vr-design=news] .vr-journal-tag{font-size:10px;font-weight:750;color:#e5b3d2;background:#e5b3d212;border:1px solid #e5b3d22e;border-radius:5px;padding:3px 7px;line-height:1.3}
+body[data-vr-design=news] .vr-journal-tag.is-research{color:#e9c78e;background:#e9c78e10;border-color:#e9c78e35}
+body[data-vr-design=news] .vr-journal-tag.is-latest{color:#e7ce9a;background:#e7ce9a14;border-color:#e7ce9a45}
+body[data-vr-design=news] .vr-journal-version{color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+body[data-vr-design=news] .vr-journal-entry h3{margin:0;font-size:clamp(17px,2vw,21px);line-height:1.25;letter-spacing:-.02em;color:var(--text)}
+body[data-vr-design=news] .vr-journal-entry p{margin:0;font-size:14px;line-height:1.5;color:var(--text)}
+body[data-vr-design=news] .vr-journal-entry .vr-news-changes{margin:0;padding:0 0 0 18px;font-size:13px;line-height:1.5;color:var(--text)}
+body[data-vr-design=news] .vr-journal-entry .vr-news-changes li+li{margin-top:4px}
+body[data-vr-design=news] .vr-journal-entry-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:flex-end}
+body[data-vr-design=news] .vr-journal-entry-actions:empty{display:none}
+body[data-vr-design=news] .vr-journal-link{display:inline-flex;align-items:center;gap:7px;min-height:38px;border:1px solid var(--line);background:var(--vr-design-tint);border-radius:8px;padding:7px 12px;color:var(--vr-design-accent);font:inherit;font-size:12px;text-decoration:none;cursor:pointer;white-space:normal}
+body[data-vr-design=news] .vr-journal-link:hover{border-color:var(--vr-design-accent);color:var(--text)}
+body[data-vr-design=news] .vr-journal-hero-status .vr-journal-link{justify-self:start;min-height:32px;color:#f2d5a4;background:#151419a0;border-color:#ffffff30}
+body[data-vr-design=news] .vr-journal-entry details{margin:4px 0 0;border:1px solid var(--line);border-radius:9px;background:var(--vr-design-tint);overflow:hidden}
+body[data-vr-design=news] .vr-journal-entry details>summary{display:flex;align-items:center;gap:8px;min-height:43px;padding:9px 12px;list-style:none;cursor:pointer;color:var(--text);font-size:13px;font-weight:650}
+body[data-vr-design=news] .vr-journal-entry details>summary::-webkit-details-marker{display:none}
+body[data-vr-design=news] .vr-journal-entry details>summary::before{content:'›';font-size:18px;line-height:1;color:var(--vr-design-accent);transition:transform 150ms var(--vr-design-ease)}
+body[data-vr-design=news] .vr-journal-entry details[open]>summary::before{transform:rotate(90deg)}
+body[data-vr-design=news] .vr-journal-entry details>summary span{margin-left:auto;font-size:11px;color:var(--muted)}
+body[data-vr-design=news] .vr-journal-entry details>.vr-news-changes{padding:7px 12px 12px 30px}
+body[data-vr-design=news] .vr-journal-entry .patch-section{padding:10px 14px;border-top:1px solid var(--line)}
+body[data-vr-design=news] .vr-journal-entry .patch-section h4{margin:0 0 6px;font-size:14px;color:var(--vr-design-accent)}
+body[data-vr-design=news] .vr-journal-entry .patch-section ul{margin:0;padding-left:19px;font-size:13px;line-height:1.5}
+body[data-vr-design=news] .vr-journal-entry .patch-section li+li{margin-top:5px}
+body[data-vr-design=news] .vr-journal-entry .news-points>div{display:grid;padding:4px 12px 10px}
+body[data-vr-design=news] .vr-journal-entry .news-points button{display:flex;justify-content:space-between;gap:6px;text-align:left;min-height:42px}
+@media(prefers-reduced-motion:no-preference){body[data-vr-design=news].vr-design-enter .vr-journal-hero{animation:vr-design-arrive 260ms var(--vr-design-ease) both}}
+@media(max-width:760px){
+ body[data-vr-design=news] #mission-top .vr-journal-tabs{gap:5px;margin-top:9px}
+ body[data-vr-design=news] .vr-journal-tab{min-height:63px;padding:8px 6px;gap:3px;align-items:flex-start}
+ body[data-vr-design=news] .vr-journal-tab b{font-size:12px}
+ body[data-vr-design=news] .vr-journal-tab small{font-size:9px;overflow-wrap:anywhere}
+ body[data-vr-design=news] .vr-journal-tab-count{font-size:11px}
+ body[data-vr-design=news] .vr-journal-tab-count .news-tab-dot{width:5px;height:5px}
+ body[data-vr-design=news] .vr-journal{gap:13px}
+ body[data-vr-design=news] .vr-journal-hero{grid-template-columns:1fr;gap:13px;padding:16px}
+ body[data-vr-design=news] .vr-journal-hero h2{font-size:23px}
+ body[data-vr-design=news] .vr-journal-hero p{font-size:13px}
+ body[data-vr-design=news] .vr-journal-hero-status{border-left:0;border-top:1px solid #ffffff22;padding:10px 0 0}
+ body[data-vr-design=news] .vr-journal-game .vr-journal-hero-status{padding:10px}
+ body[data-vr-design=news] .vr-journal-day{grid-template-columns:1fr;gap:6px}
+ body[data-vr-design=news] .vr-journal-date{grid-template-columns:auto auto 1fr;align-items:baseline;gap:8px;padding:7px 4px 5px 12px;border-left:0}
+ body[data-vr-design=news] .vr-journal-date::before{top:12px;left:1px;width:5px;height:5px;box-shadow:none}
+ body[data-vr-design=news] .vr-journal-date time{font-size:15px}
+ body[data-vr-design=news] .vr-journal-date span{text-align:right}
+ body[data-vr-design=news] .vr-journal-entry{padding:13px 14px}
+ body[data-vr-design=news] .vr-journal-entry h3{font-size:17px}
+ body[data-vr-design=news] .vr-journal-entry p{font-size:13px}
+ body[data-vr-design=news] .vr-journal-entry-actions{justify-content:flex-start}
+ body[data-vr-design=news] .vr-journal-link{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){body[data-vr-design=news] .vr-journal-tab,body[data-vr-design=news] .vr-journal-entry details>summary::before{transition:none!important}}
+/* Avoid a detached button row on wide screens; align actions next to the entry title. */
+@media(min-width:761px){
+ body[data-vr-design=news] .vr-journal-entry{grid-template-columns:minmax(0,1fr) auto;column-gap:12px}
+ body[data-vr-design=news] .vr-journal-entry-top{grid-column:1;grid-row:1}
+ body[data-vr-design=news] .vr-journal-entry h3{grid-column:1;grid-row:2}
+ body[data-vr-design=news] .vr-journal-entry>:is(p,ul,details){grid-column:1/-1}
+ body[data-vr-design=news] .vr-journal-entry-actions{grid-column:2;grid-row:1/3;align-self:start}
+}
+@media(max-width:760px){
+ body[data-vr-design=news] .vr-journal-tab{min-height:46px;align-items:center}
+ body[data-vr-design=news] .vr-journal-tab small{display:none}
+}
+ /* Hideout detail card: remove the unused action-row spacing, not the loot hit targets. */
+body[data-vr-design=atlas] #content .atlas-card-host article.find:has(>.vr-hideout-stealth):has(>.vr-loot-section){
+ padding-bottom:12px!important
+}
+body[data-vr-design=atlas] #content .atlas-card-host article.find:has(>.vr-hideout-stealth)>.vr-loot-section{margin-bottom:3px!important}
+body[data-vr-design=atlas] #content .atlas-card-host article.find:has(>.vr-hideout-stealth)>.card-actions:empty{display:none!important;margin:0!important;padding:0!important}

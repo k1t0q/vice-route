@@ -15,7 +15,7 @@
    if(!sections.has(current))return;
    if(classic[current])delete classic[current];else classic[current]=true;
    try{root.localStorage.setItem(key,JSON.stringify(classic))}catch{}
-   apply(current);
+   apply(current);root.dispatchEvent(new Event('vr-design-changed'));
   });
   parent.append(b);switches.push(b);
  }
