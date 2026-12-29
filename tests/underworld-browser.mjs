@@ -66,7 +66,12 @@ try{
   const get=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('vice-route-underworld-v1')));
   const baseline=await page.evaluate(()=>JSON.parse(localStorage.getItem('vice-route-v1')));
   await page.locator('[data-uw-action=start]').click();await page.locator('.uw-active').waitFor();
-  let active=(await get()).active;assert(active);assert.equal(active.index,0);assert.equal(active.plan.ruleset,5);assert(U.campaign(active.plan)&&U.streetPlan(active.plan)&&active.plan.street);assert.equal(active.plan.theme,'tempo');assert(active.plan.stages.every(s=>s.options.every(t=>['raid','stash'].includes(t.type)&&t.kind==='gang')));assert.notEqual(active.plan.hero,'Текущий персонаж');
+  let active=(await get()).active;assert(active);
+  assert.equal(await page.locator('.uw-rank-track').count(),1);
+  assert.equal(await page.locator('.uw-main-grid .uw-side .uw-report').count(),1);
+  const layout=await page.locator('.uw-main-grid').evaluate(e=>{const target=e.querySelector('.uw-card').getBoundingClientRect(),report=e.querySelector('.uw-report').getBoundingClientRect();return {targetTop:target.top,targetRight:target.right,targetBottom:target.bottom,reportTop:report.top,reportLeft:report.left}});
+  if(name==='desktop'){assert(Math.abs(layout.targetTop-layout.reportTop)<2&&layout.reportLeft>=layout.targetRight,'report must be beside active target');}
+  else {assert(layout.reportTop>=layout.targetBottom,'mobile report follows active target');await page.locator('.uw-report-jump').click();assert.equal(await page.locator('.uw-report').evaluate(e=>e===document.activeElement),true,'mobile shortcut focuses report');assert.equal((await get()).active.index,0,'report shortcut must not alter active stage');}assert.equal(active.index,0);assert.equal(active.plan.ruleset,5);assert(U.campaign(active.plan)&&U.streetPlan(active.plan)&&active.plan.street);assert.equal(active.plan.theme,'tempo');assert(active.plan.stages.every(s=>s.options.every(t=>['raid','stash'].includes(t.type)&&t.kind==='gang')));assert.notEqual(active.plan.hero,'Текущий персонаж');
   assert.equal(await page.locator('.uw-stage.is-locked').count(),1);assert.equal(await page.locator('.uw-scene').count(),1);assert.match(await page.locator('.uw-stage.is-locked').innerText(),/Раскроется по результату/);
   const title=await page.locator('.uw-card h4').innerText();
   await page.locator('.uw-map').click();await page.locator('.atlas-viewport').waitFor({state:'visible',timeout:30000});
@@ -105,7 +110,7 @@ try{
   const reportGeometry=await report.evaluate(e=>{const box=e.getBoundingClientRect(),buttons=[...e.querySelectorAll('button')],final=[...e.querySelectorAll('.uw-report-final button')];return {width:box.width,overflow:buttons.some(b=>{const r=b.getBoundingClientRect();return r.left<box.left-1||r.right>box.right+1||b.scrollWidth>b.clientWidth+1}),tops:final.map(b=>Math.round(b.getBoundingClientRect().top)),heights:final.map(b=>b.getBoundingClientRect().height)}});
   assert(!reportGeometry.overflow,'reports must not clip or overflow '+JSON.stringify(reportGeometry));
   assert(reportGeometry.heights.every(x=>x>=44),'touch targets must be at least 44 px');
-  assert.equal(new Set(reportGeometry.tops).size,name==='mobile'?3:1,'readable result rows on mobile and desktop');
+  assert.equal(new Set(reportGeometry.tops).size,3,'readable vertical result choices on mobile and desktop');
   if(process.env.VR_REPORT_SCREENSHOT_DIR)await report.screenshot({path:process.env.VR_REPORT_SCREENSHOT_DIR+'/report-'+name+'.png'});
 
   await page.locator('[data-uw-action=success]').click();assert.equal((await get()).active.log[0].firstContact,true);

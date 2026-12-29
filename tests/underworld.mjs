@@ -460,7 +460,7 @@ console.log('PASS generator-only shop map link and dynamic reserve via actual UI
 // from mid-stage transitions and a no-penalty replacement.
 U.save(revealed);
 const reportHtml=ctx.window.VRUnderworldUI.render(G,all);
-assert.match(reportHtml,/ОТЧЁТ ПО ЭТАПУ/);
+assert.match(reportHtml,/Как прошёл этап\?/);
 assert.match(reportHtml,/uw-report-final/);
 assert.match(reportHtml,/uw-report-events/);
 assert.match(reportHtml,/data-uw-action="success"[^>]*>.*?<b>Выполнено<\/b>/);

@@ -139,3 +139,173 @@ body.underworld-view #content .uw-history:not([open])>summary>span:nth-child(2)>
  .uw-report-copy b{font-size:13px}
  .uw-report-copy small{font-size:11px}
 }
+
+/* V8.2: an operation board, not a stack of equally weighted cards. */
+.uw{--uw-ease:cubic-bezier(.2,0,0,1);--uw-quick:120ms;--uw-standard:240ms}
+.uw-brand{align-items:center;margin-bottom:14px}
+.uw-brand h2{font-size:clamp(23px,3vw,30px);letter-spacing:-.03em}
+.uw-stats{grid-template-columns:1.55fr 1fr 1fr;gap:0;border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden;margin-bottom:22px}
+.uw-stats>div{border:0;border-radius:0;background:transparent;padding:13px 20px;align-content:center;min-width:0}
+.uw-stats>div+div{border-left:1px solid var(--line)}
+.uw-stats small{letter-spacing:0;font-size:12px}
+.uw-stats strong{font-size:22px;font-variant-numeric:tabular-nums}
+.uw-rank-stat{display:flex;align-items:center;gap:12px}
+.uw-rank-stat>div{flex:1;min-width:0}
+.uw-rank-badge{display:grid;place-items:center;flex:none;width:42px;height:48px;color:var(--uw-accent);background:#d5b9f510;border:1px solid #d5b9f54d;border-radius:8px;font-size:21px;font-weight:750}
+.uw-rank-track{display:block;width:100%;height:3px;margin:6px 0 4px;appearance:none;border:0;border-radius:5px;background:var(--line);overflow:hidden}
+.uw-rank-track::-webkit-progress-bar{background:var(--line)}
+.uw-rank-track::-webkit-progress-value{background:var(--uw-accent);border-radius:5px}
+.uw-rank-track::-moz-progress-bar{background:var(--uw-accent)}
+.uw-stats .uw-rank-next{font-size:10px}
+.uw-campaign-cover{min-height:365px;background:linear-gradient(90deg,#141419 0%,#141419f5 27%,#1414199c 52%,#14141910 84%),url('../assets/images/loading/jason-lucia-robbery-desktop.webp') center right/cover no-repeat,#141419;border-radius:15px;border-color:#514758;isolation:isolate}
+.uw-cover::after{display:none}
+.uw-cover-chapter{top:22px;right:24px;padding:8px 12px;border-radius:8px;background:#111119b8;border:1px solid #e8d7fa27;color:#f1ddff}
+.uw-cover h2{font-size:clamp(36px,5.4vw,70px);letter-spacing:-.065em;font-weight:820}
+.uw-cover>p{font-size:clamp(16px,2vw,21px)}
+.uw-cover-copy{max-width:440px;margin:10px 0 22px;line-height:1.55}
+.uw-cover .uw-primary{padding:10px 18px;font-size:14px}
+.uw-cover>small{max-width:440px}
+.uw-primary,.uw-map,.uw-rule-swap,.uw-report-choice{transition:background var(--uw-quick) var(--uw-ease),border-color var(--uw-quick) var(--uw-ease),transform var(--uw-quick) var(--uw-ease)}
+.uw-primary:active:not(:disabled),.uw .uw-report-choice:active:not(:disabled),.uw-map:active{transform:scale(.985)}
+.uw-chapter-context{border:1px solid var(--line);border-radius:14px;background:var(--panel);margin-bottom:14px;overflow:hidden}
+.uw-chapter-context .uw-dossier-head{border:0;background:none;border-radius:0;padding:16px 20px;align-items:center}
+.uw-chapter-context .uw-dossier-head h2{font-size:clamp(22px,2.4vw,29px);letter-spacing:-.03em}
+.uw-chapter-context .uw-dossier-head p{font-size:13px;max-width:820px}
+.uw-seal{border-left:1px solid var(--line);padding-left:22px;align-self:center}
+.uw-seal strong{font-size:30px;font-variant-numeric:tabular-nums;line-height:1.1}
+.uw-chapter-context .uw-scene{border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;margin:0;padding:12px 20px;display:grid;grid-template-columns:minmax(0,1fr) 150px;column-gap:22px}
+.uw-scene-label{grid-column:1;color:var(--uw-accent)}
+.uw-scene p,.uw-scene>small{grid-column:1}
+.uw-chapter-context .uw-cover-meter{grid-column:2;grid-row:1/4;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:8px;border:0;border-left:1px solid var(--line);margin:0;padding:0 0 0 18px}
+.uw-chapter-context .uw-cover-meter .uw-kicker{font-size:10px}
+.uw-chapter-context .uw-cover-pips{flex:0 0 auto}
+.uw-chapter-context .uw-cover-meter>div:first-child{justify-content:space-between}
+.uw-main-grid{grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:14px}
+.uw-card{border-radius:14px}
+.uw-target-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);align-items:stretch;border-bottom:1px solid var(--line)}
+.uw-target-intro .uw-card-top{flex-wrap:wrap;align-content:center;align-items:flex-start;padding:20px;gap:10px}
+.uw-target-intro .uw-card-top>div{min-width:0;width:100%}
+.uw-target-intro .uw-card-top h3{font-size:15px;font-weight:600;line-height:1.35;color:var(--muted)}
+.uw-target-intro .uw-target-head{font-size:clamp(20px,2vw,26px);font-weight:760;letter-spacing:-.025em;margin-top:8px!important;overflow-wrap:anywhere}
+.uw-target-intro .uw-type{border:0;background:#d5b9f511;padding:4px 8px;white-space:normal}
+.uw-target-intro .uw-image,.uw-active:has(.uw-scene) .uw-target-intro .uw-image{height:100%;min-height:155px;border-left:1px solid var(--line)}
+.uw-target-intro .uw-image img{position:absolute;inset:0}
+.uw-image>span{left:10px;bottom:10px;font-size:9px;max-width:calc(100% - 20px)}
+.uw-graphic>svg{width:48px;height:48px}
+.uw-card-body{padding:16px 20px 20px}
+.uw-meta{margin:0 0 10px;gap:8px}
+.uw-meta span{padding:3px 0;border:0;border-radius:0}
+.uw-meta span+span::before{content:'·';color:var(--muted);margin-right:4px}
+.uw-map{margin:0 0 16px;justify-content:flex-start;background:#d5b9f50c;padding:9px 12px}
+.uw-map::after{content:'↗';margin-left:auto;color:var(--uw-accent)}
+.uw-task-label{margin-bottom:5px;color:var(--uw-accent)}
+.uw-card-body p{font-size:14px;line-height:1.5}
+.uw-ruleset{border:0;border-left:2px solid var(--uw-accent);background:#d5b9f509;border-radius:0 8px 8px 0;padding:12px 14px;margin:16px 0}
+.uw-rule-condition:first-of-type{border-top:0}
+.uw-check{margin:12px 0 0;border:none;border-top:1px solid var(--line);border-radius:0;background:none;padding:12px 0 0}
+.uw-check span{color:var(--text);font-size:13px}
+.uw-main-grid .uw-side>.uw-report{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:16px;margin:0 0 14px}
+.uw-main-grid .uw-report-heading{font-size:16px;letter-spacing:0;text-transform:none;font-weight:700}
+.uw-main-grid .uw-report-grid,.uw-main-grid .uw-report-events .uw-report-grid{grid-template-columns:1fr}
+.uw-main-grid .uw-report-choice{min-height:50px;align-items:center;padding:9px 11px;gap:10px}
+.uw-main-grid .uw-report-copy b{font-size:13px}
+.uw-main-grid .uw-report-copy small{font-size:12px}
+.uw-report-choice.uw-report-continue{background:#d5b9f522;border-color:#d5b9f5a0}
+.uw-timeline{padding:16px}
+.uw-timeline h3{font-size:16px;margin:3px 0 10px}
+.uw-stage-list{gap:0}
+.uw-stage{border:0;border-radius:8px;padding:10px 8px;position:relative}
+.uw-stage:not(:last-child)::after{content:'';position:absolute;left:23px;top:42px;bottom:-10px;width:1px;background:var(--line);pointer-events:none}
+.uw-stage.is-current{background:#d5b9f50e}
+.uw-stage.is-locked{opacity:.74}
+.uw-stage-num{background:transparent}
+.uw-session{margin-top:11px;padding-top:9px;border-top:1px solid var(--line)}
+.uw-pressure{margin-bottom:0}
+.uw-mini{margin-top:9px}
+.uw-archive{margin-top:22px}
+.uw-section-head h3{font-size:18px}
+.uw-history summary::after{content:'›';font-size:19px;color:var(--muted);transition:transform var(--uw-quick) var(--uw-ease)}
+.uw-history[open] summary::after{transform:rotate(90deg)}
+.uw-empty{background:none;border-style:dashed;font-size:13px}
+.uw-pursuit{margin-top:0}
+@keyframes uw-arrive{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:no-preference){
+ .uw-active .uw-card,.uw-campaign-cover{animation:uw-arrive 260ms var(--uw-ease) both}
+ .uw-main-grid .uw-side>.uw-report{animation:uw-arrive 240ms 55ms var(--uw-ease) both}
+}
+@media(max-width:1000px){
+ .uw-main-grid{display:flex;flex-direction:column}
+ .uw-main-grid .uw-side,.uw-main-grid .uw-card{width:100%!important}
+ .uw-main-grid .uw-side>.uw-report{margin-bottom:12px}
+}
+@media(max-width:750px){
+ .uw-brand{margin-bottom:10px}
+ .uw-brand h2{font-size:23px}
+ .uw-stats{grid-template-columns:1.45fr 1fr 1fr;margin-bottom:14px}
+ .uw-stats>div{padding:10px 9px}
+ .uw-rank-badge{display:none}
+ .uw-stats strong{font-size:16px;overflow-wrap:anywhere}
+ .uw-stats small{font-size:10px}
+ .uw-stats .uw-rank-next{font-size:9px;line-height:1.3}
+ .uw-campaign-cover{min-height:410px;justify-content:flex-end;padding:190px 17px 18px;background:linear-gradient(0deg,#141419 0%,#141419 35%,#141419ee 47%,#1414190a 85%),url('../assets/images/loading/jason-lucia-robbery-desktop.webp') 66% top/auto 255px no-repeat,#141419}
+ .uw-cover-chapter{top:12px;right:12px}
+ .uw-cover h2{font-size:39px;margin:6px 0}
+ .uw-cover-copy{font-size:13px;margin:9px 0 16px;max-width:none}
+ .uw-cover>small{font-size:11px}
+ .uw-chapter-context .uw-dossier-head{padding:13px 14px;gap:10px}
+ .uw-chapter-context .uw-dossier-head h2{font-size:20px}
+ .uw-chapter-context .uw-dossier-head p{font-size:12px}
+ .uw-seal{padding-left:12px}
+ .uw-seal strong{font-size:24px}
+ .uw-chapter-context .uw-scene{grid-template-columns:1fr;padding:12px 14px}
+ .uw-chapter-context .uw-cover-meter{grid-row:auto;grid-column:1;border-left:0;border-top:1px solid var(--line);margin-top:9px;padding:8px 0 0;flex-direction:row;align-items:center;gap:10px}
+ .uw-chapter-context .uw-cover-meter>div:first-child{gap:8px}
+ .uw-chapter-context .uw-cover-pips{flex:1}
+ .uw-target-intro{grid-template-columns:minmax(0,1fr) minmax(0,.82fr)}
+ .uw-target-intro .uw-card-top{padding:13px 12px;gap:6px}
+ .uw-target-intro .uw-card-top h3{font-size:12px}
+ .uw-target-intro .uw-target-head{font-size:17px}
+ .uw-target-intro .uw-image,.uw-active:has(.uw-scene) .uw-target-intro .uw-image{min-height:145px}
+ .uw-target-intro .uw-image>span{font-size:8px;padding:4px;left:6px;bottom:7px;max-width:calc(100% - 12px)}
+ .uw-target-intro .uw-goal-sub{font-size:11px}
+ .uw-card-body{padding:13px 14px 16px}
+ .uw-meta{font-size:11px;gap:5px}
+ .uw-meta span{font-size:11px}
+ .uw-map{margin-bottom:13px}
+ .uw-main-grid .uw-side>.uw-report{padding:13px}
+ .uw-main-grid .uw-report-choice{min-height:48px}
+ .uw-main-grid .uw-report-copy small{font-size:11px}
+}
+@media(max-width:360px){.uw-target-intro{grid-template-columns:1fr}.uw-target-intro .uw-image,.uw-active:has(.uw-scene) .uw-target-intro .uw-image{height:140px;border-left:0;border-top:1px solid var(--line)}.uw-cover h2{font-size:32px}}
+@media(prefers-reduced-motion:reduce){.uw *{animation:none!important;transition:none!important}}
+.uw-campaign-cover{background-position:right top}
+.uw-meta .uw-hero-name{color:var(--text);font-weight:600}
+.uw-chapter-route .uw-stage b{white-space:normal;overflow-wrap:anywhere}
+@media(min-width:1001px){
+ .uw-main-grid{grid-template-areas:"target report" "timeline abandon";align-items:start}
+ .uw-main-grid>.uw-card{grid-area:target}
+ .uw-main-grid>.uw-side{display:contents!important}
+ .uw-main-grid .uw-side>.uw-report{grid-area:report;margin:0}
+ .uw-main-grid .uw-timeline{grid-area:timeline}
+ .uw-main-grid .uw-abandon{grid-area:abandon;margin:0}
+ .uw-main-grid .uw-chapter-route{grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:7px}
+ .uw-main-grid .uw-chapter-route .uw-stage{align-items:flex-start;padding:8px;min-width:0}
+ .uw-main-grid .uw-chapter-route .uw-stage:not(:last-child)::after{display:none}
+}
+@media(max-width:750px){
+ .uw-campaign-cover{background-position:66% top}
+ .uw-cover-chapter{right:auto;left:12px}
+ .uw-chapter-context .uw-dossier-head p{line-height:1.35}
+}
+.uw-action-row{display:flex;align-items:stretch;gap:8px;margin:0 0 16px}
+.uw-action-row .uw-map{margin:0;flex:1}
+.uw-action-row>.uw-notice{margin:0!important;flex:1}
+.uw-report-jump{display:none;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--uw-accent);padding:8px 11px;font-size:13px!important;font-weight:650;white-space:nowrap}
+.uw .uw-report{scroll-margin-top:calc(var(--vr-float-clearance,72px) + 10px)}
+.uw-image-fallback{display:grid;place-content:center;justify-items:center;gap:6px;position:absolute;inset:0;color:var(--muted);background:#1b1921}
+.uw-image-fallback svg{width:26px;height:26px}
+.uw-image-fallback small{font-size:11px}
+.uw-image img[hidden]{display:none}
+.uw-image-unavailable>span{display:none}
+@media(max-width:1000px){.uw-report-jump{display:inline-flex}}
+@media(max-width:750px){.uw-action-row{margin-bottom:13px;flex-wrap:wrap}.uw-action-row>.uw-notice{flex-basis:100%}}
