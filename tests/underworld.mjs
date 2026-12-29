@@ -158,7 +158,7 @@ console.log('PASS all nine weapon classes reachable over veteran trajectories', 
 const v5Profile={items:{},missions:{m159:true,coffee:true}};
 let archive=U.clean(null),v5Count=0,v5Transitions=0,openings=new Set(),routes=new Set(),chapters=new Set();
 for(let i=0;i<500;i++){
- const p=U.generate(G,all,archive,88000+i);assert(U.campaign(p)&&p.street&&U.streetPlan(p));assert.equal(p.ruleset,5);assert(U.validate(p,U.catalog(G,all)));chapters.add(p.theme);openings.add(p.stages[0].options[0].type);const opening=p.stages[0].options[0];if(opening.kind==='gang')assert.equal(p.campaign.faction,opening.group||'Независимые','do not falsely attach an independent opening to a different gang');else assert(p.name.endsWith('Леонида'),'later faction is not revealed at a non-gang opening');
+ const p=U.generateGang(G,all,archive,88000+i);assert(U.campaign(p)&&p.street&&U.streetPlan(p));assert.equal(p.ruleset,5);assert(U.validate(p,U.catalog(G,all)));chapters.add(p.theme);openings.add(p.stages[0].options[0].type);const opening=p.stages[0].options[0];if(opening.kind==='gang')assert.equal(p.campaign.faction,opening.group||'Независимые','do not falsely attach an independent opening to a different gang');else assert(p.name.endsWith('Леонида'),'later faction is not revealed at a non-gang opening');
  assert(p.stages.every(s=>s.options.every(t=>t.type===s.options[0].type)),'no unrelated activity as a replacement in a chapter');const loc=p.stages.flatMap(s=>s.options.map(t=>t.kind+':'+t.id));assert.equal(loc.length,new Set(loc).size);
  let m=U.start(archive,p),actual=[];
  for(let n=0;m.active&&n<16;n++){
@@ -181,7 +181,7 @@ for(let i=0;i<500;i++){
 }
 assert.deepEqual([...openings].sort(),['raid','stash'],'only gang clearances, with or without ordinary loot');assert(chapters.size>=6);assert(routes.size>=4,'simulation produces different real paths');
 assert(U.world(archive).chapter>400,'chapter numbering does not reset when archive capacity is reached');
-let p5=null;for(let seed=99900;seed<100100;seed++){const p=U.generate(G,v5Profile,oldResult,seed);if(U.campaign(p)&&!p.campaign.fast&&['raid','stash','robbery'].includes(p.stages[0].options[0].type)){p5=p;break;}}assert(p5);let run5=U.start(oldResult,p5);
+let p5=null;for(let seed=99900;seed<100100;seed++){const p=U.generateGang(G,v5Profile,oldResult,seed);if(U.campaign(p)&&!p.campaign.fast&&['raid','stash','robbery'].includes(p.stages[0].options[0].type)){p5=p;break;}}assert(p5);let run5=U.start(oldResult,p5);
 const clean5=U.report(run5,'success',200),breach5=U.report(run5,'partial',200);
 assert.equal(clean5.active.index,1);assert.equal(breach5.active.index,2);assert.notEqual(U.current(clean5.active).key,U.current(breach5.active).key);assert.notEqual(U.scene(clean5.active).phase,U.scene(breach5.active).phase);assert.equal(U.cover(clean5.active),3);assert.equal(U.cover(breach5.active),2);
 let perfect=clean5;while(perfect.active)perfect=U.report(perfect,'success',201);
@@ -194,7 +194,7 @@ const t5=U.current(run5.active);if(['raid','stash','robbery'].includes(t5.type))
  assert.equal(JSON.stringify(U.clean(JSON.parse(JSON.stringify(mid5)))),JSON.stringify(mid5));
  let left=U.report(mid5,'success',204);assert.equal(left.active.index,2);assert(['withdrawn','rerouted-clear'].includes(left.active.log[0].exposed));assert.equal(left.xp,360);assert.equal(U.cover(left.active),2);
 }
-let salePlan=null;for(let seed=9330;seed<9500;seed++){const p=U.generate(G,all,perfect,seed);if(U.campaign(p)&&['blackbook','bigscore'].includes(p.theme)){salePlan=p;break;}}assert(salePlan);
+let salePlan=null;for(let seed=9330;seed<9500;seed++){const p=U.generateGang(G,all,perfect,seed);if(U.campaign(p)&&['blackbook','bigscore'].includes(p.theme)){salePlan=p;break;}}assert(salePlan);
 let saleChapter=U.start(perfect,salePlan),salePending=U.report(saleChapter,'sale',200),saleClosed=U.report(salePending,'success',201);
 assert.equal(saleClosed.active.index,3,'actual sold loot unlocks a shorter story branch');assert.equal(U.report(saleChapter,'success',200).active.index,1,'ordinary success alone does not skip the middle line');
 console.log('PASS causal clean, fallback, four-act, actual sale and mid-stage withdrawal paths');
@@ -220,7 +220,7 @@ console.log('PASS migration to chapter preserves all earned points and prior arc
 
 // The first new chapter must actually demonstrate the intra-clearance director,
 // not send the player to a different activity. No points or visits are invented.
-const streetFirst=U.start(oldResult,U.generate(G,v5Profile,oldResult,50001));
+const streetFirst=U.start(oldResult,U.generateGang(G,v5Profile,oldResult,50001));
 assert.equal(streetFirst.active.plan.theme,'tempo');assert(streetFirst.active.plan.street);assert(U.streetPlan(streetFirst.active.plan));
 assert.equal(U.current(streetFirst.active).type,'raid');assert(U.challenge(streetFirst.active).shift);
 const revealed=U.report(streetFirst,'shift',300);assert(revealed.active.shifted);assert.equal(U.current(revealed.active).key,U.current(streetFirst.active).key);assert.equal(revealed.active.index,0);assert.equal(revealed.active.xp,0);assert.equal(revealed.recent.length,streetFirst.recent.length);assert.equal(revealed.active.log.length,0);
@@ -229,13 +229,14 @@ const finishedFirst=U.report(revealed,'success',301);assert.equal(finishedFirst.
 const sameTarget=U.report(streetFirst,'exposed',302);assert.equal(sameTarget.active.exposureMode,'continue');assert.equal(U.challenge(sameTarget.active).id,'exposed-continue');assert.equal(U.current(sameTarget.active).key,U.current(streetFirst.active).key);
 const resumed=U.report(sameTarget,'success',303);assert.equal(resumed.active.log[0].exposed,'rerouted-clear');assert.equal(resumed.active.index,2);
 let sparse=U.clean(null);const sparseStarts=new Set();
-for(let i=0;i<100;i++){const p=U.generate(G,v5Profile,sparse,14000+i);assert(U.campaign(p)&&U.streetPlan(p));sparseStarts.add(p.stages[0].options[0].type);let m=U.start(sparse,p);while(m.active)m=U.report(m,'success',301);sparse=m;}
+for(let i=0;i<100;i++){const p=U.generateGang(G,v5Profile,sparse,14000+i);assert(U.campaign(p)&&U.streetPlan(p));sparseStarts.add(p.stages[0].options[0].type);let m=U.start(sparse,p);while(m.active)m=U.report(m,'success',301);sparse=m;}
 assert.deepEqual([...sparseStarts].sort(),['raid','stash']);console.log('PASS actual mid-clearance change, exposure continuation, and 100 gang-only chapters on sparse marks');
-const secondSwap=U.replaceRule(revealed);assert.equal(U.current(secondSwap.active).key,U.current(revealed.active).key);assert.equal(secondSwap.active.index,0);assert(secondSwap.active.shifted);assert.equal(U.challenge(secondSwap.active).rule.id,'melee-only');assert.equal(U.challenge(secondSwap.active).rule.needsWeapon,false);assert.equal(JSON.stringify(U.replaceRule(secondSwap)),JSON.stringify(secondSwap));assert.equal(secondSwap.active.xp,0);
+const legacyShift=JSON.parse(JSON.stringify(revealed));delete legacyShift.active.plan.ruleContext.director;
+const secondSwap=U.replaceRule(legacyShift);assert.equal(U.current(secondSwap.active).key,U.current(revealed.active).key);assert.equal(secondSwap.active.index,0);assert(secondSwap.active.shifted);assert.equal(U.challenge(secondSwap.active).rule.id,'melee-only');assert.equal(U.challenge(secondSwap.active).rule.needsWeapon,false);assert.equal(JSON.stringify(U.replaceRule(secondSwap)),JSON.stringify(secondSwap));assert.equal(secondSwap.active.xp,0);
 console.log('PASS second-phase equipment fallback is same-location and deterministic');
 let streetExpert=advanced,mechanicsStreet=new Set(),classesStreet=new Set(),streetTargets=new Set();
 for(let i=0;i<350;i++){
- const p=U.generate(G,all,streetExpert,910000+i);assert(U.streetPlan(p));let m=U.start(streetExpert,p);
+ const p=U.generateGang(G,all,streetExpert,910000+i);assert(U.streetPlan(p));let m=U.start(streetExpert,p);
  while(m.active){
   let a=m.active,d=U.challenge(a),t=U.current(a);assert(['raid','stash'].includes(t.type));
   if(d.shift){mechanicsStreet.add(d.rule.id);m=U.report(m,'shift',400);a=m.active;d=U.challenge(a);}
@@ -248,3 +249,209 @@ for(const id of ['silent-first','no-reload','precision-only','hip-only','suppres
 for(const id of ['pistol','revolver','smg','shotgun','rifle','tactical','sniper','machine-gun','launcher'])assert(classesStreet.has(id),id+' must be reachable in live gang-only expert progression');
 assert(streetTargets.size>=25);
 console.log('PASS 350 clean veteran gang chapters:',mechanicsStreet.size,'distinct gameplay rule packs,',classesStreet.size,'weapon requirements,',streetTargets.size,'real bases');
+
+// V7: new plans balance protagonists after the archive cap and rotate
+// actual gameplay modifiers rather than just changing chapter names.
+let rotation=U.clean(null),newArcs=new Set(),secondRules=new Set(),startHeroes=[],compound=0,autoReload=false,fastClean=false;
+for(let i=0;i<100;i++){
+ const p=U.generateGang(G,all,rotation,770001+i);
+ assert.equal(p.ruleContext.director,2,'new director is pinned in the plan so old chapters do not change');
+ startHeroes.push(p.hero);newArcs.add(p.theme);
+ let m=U.start(rotation,p),lastRule=null,seen=new Set();
+ while(m.active){
+  let a=m.active,d=U.challenge(a);
+  if(d.shift){
+   assert(d.criteria.includes('Первый контакт'));
+   m=U.report(m,'shift',800);a=m.active;d=U.challenge(a);
+   assert(d.shifted);secondRules.add(d.rule.id);
+   assert.equal(U.current(a).key,U.current(U.clean(JSON.parse(JSON.stringify(m))).active).key);
+   if(p.level>=2)assert.match(d.criteria,/здоровь/,'mid-clearance directive retains difficulty');
+   if(d.rule.needsWeapon){
+    const swap=U.replaceRule(m),replacement=U.challenge(swap.active);
+    assert(!replacement.rule.needsWeapon&&!replacement.rule.needsPartner);
+    assert.notEqual(replacement.rule.id,d.rule.id);
+    assert.equal(U.current(swap.active).key,U.current(a).key);
+   }
+  }
+  if(d.rule){
+   const ids=d.rule.conditions.map(c=>c.id);
+   assert.equal(new Set(ids).size,ids.length);
+   if(p.level>=2&&ids.length>=2)compound++;
+   if(ids.includes('no-reload')){
+    assert.match(d.rule.conditions.find(c=>c.id==='no-reload').text,/автоматическ/i);
+    assert.equal(d.rule.weapon,'two-guns');autoReload=true;
+   }
+   assert.notEqual(d.rule.id,lastRule,'no immediate repeated rule within a newly generated chapter');
+   lastRule=d.rule.id;
+   seen.add(d.rule.id);
+  }
+  m=U.report(m,'success',801);
+ }
+ if(p.theme==='shortcircuit') {assert(m.history.at(-1).campaign.route.length<=3);if(p.level>=2){assert.equal(m.history.at(-1).campaign.route.length,2);fastClean=true;}}
+ rotation=m;
+}
+assert(newArcs.has('shortcircuit')&&fastClean,'two-base clean chapter must be reachable');
+assert(secondRules.size>=7,'mid-clearance director uses more than a fixed handful of styles');
+assert(compound>100&&autoReload);
+const late=startHeroes.slice(45);assert(late.includes('Люсия')&&late.includes('Джейсон'));assert(Math.abs(late.filter(h=>h==='Люсия').length-late.filter(h=>h==='Джейсон').length)<=5);
+console.log('PASS V7',newArcs.size,'arcs,',secondRules.size,'second-phase rule types,',compound,'combined challenges, balanced heroes');
+// A cleared base cannot be thrown away just because repeatable loot is absent.
+let lootMissingFixture=null;
+for(let seed=500;seed<700&&!lootMissingFixture;seed++){
+ const p=U.generateGang(G,all,rotation,seed);
+ let m=U.start(rotation,p);
+ while(m.active){
+  if(U.current(m.active).type==='stash'){lootMissingFixture=m;break;}
+  m=U.report(m,'success',900);
+ }
+}
+assert(lootMissingFixture);
+const beforeMissing=lootMissingFixture.xp+lootMissingFixture.active.xp;
+const afterMissing=U.report(lootMissingFixture,'loot-missing',901);
+const missingLog=afterMissing.active?.log.at(-1)||afterMissing.history.at(-1).log.at(-1);
+assert.equal(missingLog.loot,'unavailable');
+assert.equal(missingLog.type,'raid');
+assert.equal(missingLog.status,'success');
+assert.equal(afterMissing.xp+(afterMissing.active?.xp||0)-beforeMissing,U.points.raid*lootMissingFixture.active.plan.level+(afterMissing.active?0:120*lootMissingFixture.active.plan.level));
+assert.equal(U.pressure(afterMissing.active||{log:[missingLog]}),0);
+assert.equal(JSON.stringify(U.report(streetFirst,'loot-missing')),JSON.stringify(streetFirst));
+console.log('PASS unavailable repeat loot preserves the actual clearance, no imaginary loot points');
+
+// V7 mechanics audit: every new concrete rule is reachable, not merely listed.
+const auditIds=['knife-throw','knife-only','distraction','whistle','move-npc','unarmed-only','melee-counter','found-only','quick-swap','sidearms','no-consumables','no-resupply','cover-only','focus-on','mark-first','shoulder-swap','throwable-use','mask-on','blunt-only','stun-gun','longarms','unsuppressed-only','flash-use','frag-use','sticky-use','molotov-use'];
+const auditSeen=new Set();let audit=rotation,contexts=0;const conflicts={'focus-on':['no-focus'],'mark-first':['no-tags'],'cover-only':['no-cover'],'throwable-use':['no-explosives'],'flash-use':['no-explosives'],'frag-use':['no-explosives'],'sticky-use':['no-explosives'],'molotov-use':['no-explosives'],'knife-only':['weapon-only']};
+for(let seed=500000;seed<500500;seed++){
+ let run=U.start(audit,U.generateGang(G,all,audit,seed));
+ while(run.active){
+  if(U.challenge(run.active).shift)run=U.report(run,'shift',921);
+  const a=run.active,d=U.challenge(a),r=d.rule;
+  if(r){
+   auditSeen.add(r.id);
+   for(const forbidden of conflicts[r.id]||[])assert(!r.conditions.some(c=>c.id===forbidden),r.id+' cannot require and forbid the same mechanic');
+   if(['knife-throw','knife-only'].includes(r.id))assert.equal(r.weapon,'knife');
+   if(['throwable-use','frag-use','sticky-use','molotov-use'].includes(r.id))assert(U.openGround(U.current(a).id)&&U.current(a).type==='raid'&&!d.stealth);
+   if(['melee-counter','focus-on','unsuppressed-only','flash-use'].includes(r.id))assert(!d.stealth);
+   if(['distraction','whistle','mark-first','mask-on','move-npc'].includes(r.id))assert(!d.shifted,'stealth setup cannot be first revealed after the first enemy');
+   if(r.needsContext||r.needsWeapon||r.needsPartner){
+    const changed=U.replaceRule(run),replacement=U.challenge(changed.active).rule;
+    assert.equal(U.current(changed.active).key,U.current(a).key);
+    assert.equal(changed.active.xp,a.xp);
+    assert.notEqual(replacement.id,r.id);
+    assert(!replacement.needsContext&&!replacement.needsWeapon&&!replacement.needsPartner,'replacement is a real no-special-kit fallback');
+    if(r.needsContext)contexts++;
+   }
+  }
+  run=U.report(run,'success',922);
+ }
+ audit=run;
+}
+assert.deepEqual(auditIds.filter(id=>!auditSeen.has(id)),[],'all verified mechanics must be reachable');
+assert(contexts>50);
+console.log('PASS detailed mechanics coverage',auditSeen.size,'distinct rules,',contexts,'context fallbacks');
+
+// Exercise the actual render and action entry point without browser-specific state.
+let persisted=null;
+ctx.window.localStorage={getItem:()=>persisted,setItem:(_,v)=>{persisted=v}};
+vm.runInContext(fs.readFileSync(new URL('../assets/underworld-ui.js',import.meta.url),'utf8'),ctx);
+U.save(lootMissingFixture);
+const markup=ctx.window.VRUnderworldUI.render(G,all);
+assert.match(markup,/data-uw-action="loot-missing"/);
+assert(ctx.window.VRUnderworldUI.action('loot-missing',G,all,()=>{}));
+assert.equal((U.load().active?.log.at(-1)||U.load().history.at(-1).log.at(-1)).loot,'unavailable');
+console.log('PASS actual UI render and report action entry point');
+
+// Displayed rank actually controls new challenge difficulty. XP never drops
+// after a failure, and active rules never change when rank thresholds are crossed.
+const rankFixtures=[{xp:0,rank:1,level:1},{xp:1000,rank:2,level:2},{xp:3000,rank:3,level:3},{xp:7000,rank:4,level:3}];
+for(const f of rankFixtures){
+ const base={...U.clean(null),xp:f.xp};
+ for(let seed=22000;seed<22035;seed++){
+  const plan=U.generateGang(G,all,base,seed);
+  assert.equal(U.rankFor(base),f.rank);
+  assert.equal(plan.ruleContext.rank,f.rank);
+  assert.equal(plan.level,f.level);
+  let run=U.start(base,plan);
+  while(run.active){
+   if(U.challenge(run.active).shift)run=U.report(run,'shift',1000);
+   const d=U.challenge(run.active),r=d.rule;
+   assert(r);
+   if(f.rank===1){
+    assert.equal(r.conditions.length,1,'novice has one understandable rule at a time');
+    assert(!['focus-off','no-cover','no-tags','knife-only','unarmed-only','machine-gun','launcher','nonlethal','blind-clear','throwable-use'].includes(r.id),'no expert challenge for novice');
+   }
+   if(f.rank<4){assert(r.conditions.length<=2);assert(!['machine-gun','launcher'].includes(r.weapon));}
+   run=U.report(run,'success',1001);
+  }
+  assert(U.rankFor(run)>=f.rank);
+ }
+}
+console.log('PASS four ranks govern mechanic access, combinations and difficulty');
+
+// Expanded criminal campaign: fixed verified map markers and dynamic opportunities,
+// never fabricated map coordinates or unrelated passive errands.
+assert.equal(G.underworldFinds.filter(f=>f.crimeVariant==='atm').length,121);
+assert.equal(G.underworldFinds.filter(f=>f.crimeVariant==='fastfood').length,21);
+assert.equal(G.underworldFinds.filter(f=>['store','liquor'].includes(f.crimeVariant)).length,87);
+const crimeFull={...all,missions:{...all.missions,m146:true,side184:true,side185:true,m84:true,m91:true,moses:true}};
+const crimePool=U.crimeCatalog(G,crimeFull);
+const categories=new Set(crimePool.map(t=>t.variant));
+for(const v of ['store','liquor','fastfood','deli','kiosk','gunstore','pawn','jewelry','payday','bank','vault','atm','vehicle','van','home','intercept','street','tip','lab'])assert(categories.has(v),v);
+assert.equal(crimePool.filter(t=>t.variant==='bank').length,14);
+assert.equal(U.streetCatalog(G,crimeFull).filter(t=>t.type==='raid').length,40,'all 39 standard gang bases plus verified supplemental Small Weed Farm');
+assert(!U.streetCatalog(G,crimeFull).some(t=>t.id==='ptt-bonus'),'Ultimate edition cannot be assumed');
+assert(U.streetCatalog(G,{...crimeFull,missions:{...crimeFull.missions,'gang-ptt-bonus':true}}).some(t=>t.id==='ptt-bonus'));
+assert.equal(crimePool.filter(t=>t.variant==='deli').length,2);
+assert.equal(crimePool.filter(t=>t.variant==='kiosk').length,1);
+assert.equal(crimePool.filter(t=>t.variant==='gunstore').length,2);
+assert.equal(crimePool.filter(t=>t.variant==='vault').length,8);
+const earlyCrime=U.crimeCatalog(G,empty);
+assert(!earlyCrime.some(t=>['bank','vault','payday','jewelry','pawn','atm','vehicle','van','lab','tip'].includes(t.variant)));
+assert(earlyCrime.some(t=>t.variant==='store'));
+let crimeMemory={...U.clean(null),xp:7000},crimeThemes=new Set(),playedCategories=new Set(),dynamicReserves=0,gangCases=0,crimeCases=0;
+for(let seed=820000;seed<820200;seed++){
+ const plan=U.generate(G,crimeFull,crimeMemory,seed);assert(plan&&U.repeatablePlan(plan)&&U.tactical(plan));
+ if(plan.crime){crimeCases++;crimeThemes.add(plan.theme);assert(U.validate(plan,crimePool));}
+ else gangCases++;
+ let run=U.start(crimeMemory,plan);
+ while(run.active){
+  const a=run.active,t=U.current(a),d=U.challenge(a);assert(d&&['raid','stash','robbery'].includes(t.type));
+  if(t.type==='robbery'){
+   playedCategories.add(t.variant);
+   assert(d.body&&d.criteria);assert(!d.stealth||t.variant!=='atm');
+   if(t.dynamic){
+    assert(t.x===null&&t.y===null,'no invented location for moving/event targets');
+    const replaced=U.report(run,'unavailable',1100);
+    if(replaced.active?.index===a.index){assert(!U.current(replaced.active).dynamic);assert.equal(U.pressure(replaced.active),U.pressure(a));dynamicReserves++;}
+   }
+  }
+  run=U.report(run,'success',1101);
+ }
+ crimeMemory=run;
+}
+assert(gangCases>50&&crimeCases>50);
+assert.deepEqual([...categories].filter(v=>!playedCategories.has(v)),[],'all eligible criminal categories actually generated on a long playthrough');
+assert(dynamicReserves>5);
+console.log('PASS broad criminal generator:',crimeCases,'crime chapters,',gangCases,'gang chapters,',playedCategories.size,'criminal categories,',crimeThemes.size,'crime chapter types');
+
+let fixedFixture,dynamicFixture,uiMemory={...U.clean(null),xp:7000};
+for(let seed=8200;seed<8300&&(!fixedFixture||!dynamicFixture);seed++){
+ const plan=U.generateCrime(G,crimeFull,uiMemory,seed);let m=U.start(uiMemory,plan);
+ while(m.active){
+  const t=U.current(m.active);
+  if(!fixedFixture&&t.kind==='find'&&t.id.startsWith('uw-crime-'))fixedFixture=m;
+  if(!dynamicFixture&&t.dynamic)dynamicFixture=m;
+  m=U.report(m,'success',1200);
+ }
+ uiMemory=m;
+}
+assert(fixedFixture&&dynamicFixture);
+assert(U.repeatablePlan(fixedFixture.active.plan));
+U.save(fixedFixture);let fixedHtml=ctx.window.VRUnderworldUI.render(G,crimeFull);
+assert.match(fixedHtml,/data-map="find:uw-crime-/);
+assert(!G.finds.some(f=>f.id===U.current(fixedFixture.active).id),'generator-only shop is not restored to the regular catalogue');
+U.save(dynamicFixture);let dynamicHtml=ctx.window.VRUnderworldUI.render(G,crimeFull);
+assert.match(dynamicHtml,/Динамическая игровая возможность/);
+assert.doesNotMatch(dynamicHtml,/data-map="dynamic:/);
+assert(ctx.window.VRUnderworldUI.action('unavailable',G,crimeFull,()=>{}));
+assert(!U.current(U.load().active).dynamic);
+console.log('PASS generator-only shop map link and dynamic reserve via actual UI action');
