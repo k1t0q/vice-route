@@ -514,3 +514,36 @@ body.underworld-view #content .uw-focus>.uw-campaign-archive{border-bottom:1px s
 @media(max-width:750px){
  .uw-focus .uw-command-scene .uw-context-details{justify-self:end}
 }
+
+/* Reading hierarchy: separate purpose, constraints and success without nested cards. */
+.uw-focus .uw-brief{display:grid;gap:22px;margin:17px 0 0;min-width:0}
+.uw-focus .uw-brief>section{min-width:0}
+.uw-focus .uw-brief-heading{display:flex;align-items:center;gap:8px;margin:0 0 9px;font-size:16px;line-height:1.35;letter-spacing:-.01em;font-weight:720;color:var(--text)}
+.uw-focus .uw-brief-heading svg{width:17px;height:17px;color:var(--uw-accent)}
+.uw-focus .uw-brief-task>p{font-size:16px;font-weight:500;line-height:1.6;max-width:76ch;color:var(--text);margin:0}
+.uw-focus .uw-brief-rules{padding-top:17px;border-top:1px solid var(--line)}
+.uw-focus .uw-brief-rules .uw-ruleset{border:0!important;padding:0!important;margin:0!important;gap:13px;background:transparent!important;max-width:80ch}
+.uw-focus .uw-brief-rules .uw-ruleset>.uw-kicker{display:none}
+.uw-focus .uw-brief-rules .uw-rule-condition{position:relative;display:grid;gap:3px;padding:0 0 0 19px;border:0!important}
+.uw-focus .uw-brief-rules .uw-rule-condition::before{content:'';position:absolute;left:2px;top:8px;width:5px;height:5px;border-radius:50%;background:var(--uw-accent)}
+.uw-focus .uw-brief-rules .uw-rule-condition b{font-size:14px;line-height:1.5;font-weight:680;color:var(--uw-accent)}
+.uw-focus .uw-brief-rules .uw-rule-condition span{font-size:14px;line-height:1.55;color:var(--text)}
+.uw-focus .uw-brief-rules .uw-rule-swap{justify-self:start;margin:1px 0 0 19px;min-height:44px!important;max-width:calc(100% - 19px)}
+.uw-focus .uw-brief .uw-brief-success{display:grid;gap:0;margin:0;padding:2px 0 2px 14px;border:0;border-left:2px solid var(--uw-good);border-radius:0;background:transparent}
+.uw-focus .uw-brief-success .uw-brief-heading{margin-bottom:6px;color:var(--uw-good)}
+.uw-focus .uw-brief-success .uw-brief-heading svg{color:inherit}
+.uw-focus .uw-brief-success>span{font-size:14px;line-height:1.55;max-width:76ch;color:var(--text)}
+.uw-focus .uw-pursuit .uw-brief{margin-top:0}
+@media(max-width:750px){
+ .uw-focus .uw-brief{gap:20px;margin-top:15px}
+ .uw-focus .uw-brief-heading{font-size:15px;margin-bottom:8px}
+ .uw-focus .uw-brief-task>p{font-size:15px;line-height:1.55}
+ .uw-focus .uw-brief-rules{padding-top:15px}
+ .uw-focus .uw-brief-rules .uw-ruleset{gap:12px}
+ .uw-focus .uw-brief-rules .uw-rule-condition{padding-left:16px}
+ .uw-focus .uw-brief-rules .uw-rule-swap{margin-left:16px;max-width:calc(100% - 16px)}
+}
+/* Avoid min-content overflow when a long rule-swap label meets a narrow phone. */
+.uw-focus .uw-brief,.uw-focus .uw-brief-rules .uw-ruleset,.uw-focus .uw-brief-rules .uw-rule-condition,.uw-focus .uw-brief .uw-brief-success{grid-template-columns:minmax(0,1fr)}
+.uw-focus .uw-brief-task>p,.uw-focus .uw-brief-rules .uw-rule-condition span,.uw-focus .uw-brief-success>span{min-width:0;overflow-wrap:anywhere}
+.uw-focus .uw-brief-rules .uw-rule-swap{white-space:normal;overflow-wrap:anywhere;min-width:0;text-align:left}
