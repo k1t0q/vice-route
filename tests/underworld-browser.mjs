@@ -67,6 +67,14 @@ try{
   const baseline=await page.evaluate(()=>JSON.parse(localStorage.getItem('vice-route-v1')));
   await page.locator('[data-uw-action=start]').click();await page.locator('.uw-active').waitFor();
   let active=(await get()).active;assert(active);
+  assert.equal(await page.locator('.uw-command-active').count(),1,'new command view enabled');
+  const fitted=await page.locator('.uw-command').evaluate(e=>{const r=e.getBoundingClientRect(),p=e.parentElement.getBoundingClientRect();return Math.abs(r.width-p.width)<3});assert(fitted,'operations use the available content width');
+  const context=page.locator('.uw-context-details');assert.equal(await context.count(),1);assert.equal(await context.evaluate(e=>e.open),false,'chapter narrative is collapsed initially');
+  const beforeContext=await get();await context.locator('summary').click();assert.equal(await context.evaluate(e=>e.open),true);assert((await context.locator('p').innerText()).length>0);await context.locator('summary').click();assert.deepEqual(await get(),beforeContext);
+  assert.equal(await page.locator('.uw-command-active .uw-goal-sub').count(),0,'duplicated rule title removed from the target header');
+  const toggle=async()=>{if(name==='mobile'&&await page.locator('#mobile-menu').getAttribute('aria-expanded')!=='true')await page.locator('#mobile-menu').click();await page.locator('.vr-design-switch-'+name).click();if(name==='mobile'&&await page.locator('#mobile-menu').getAttribute('aria-expanded')==='true')await page.locator('#mobile-menu').click()};
+  await toggle();assert.equal(await page.locator('.uw-command').count(),0,'classic view restored');assert.deepEqual(await get(),beforeContext);await toggle();assert.equal(await page.locator('.uw-command-active').count(),1);assert.deepEqual(await get(),beforeContext,'design switch leaves operation state unchanged');
+
   assert.equal(await page.locator('.uw-rank-track').count(),1);
   assert.equal(await page.locator('.uw-main-grid .uw-side .uw-report').count(),1);
   const abandon=page.locator('.uw-timeline [data-uw-action=abandon]');assert.equal(await abandon.count(),1,'abandon belongs in the chapter summary');
