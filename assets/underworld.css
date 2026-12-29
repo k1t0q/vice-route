@@ -416,3 +416,101 @@ body[data-vr-design=underworld].underworld-view #content .uw-command .uw-rules>s
  .uw-command .uw-campaign-cover{min-height:410px;background-position:66% top}
  .uw-command-active .uw-command-scene .uw-cover-meter{grid-row:2}
 }
+
+/* FOCUS VIEW — one working surface, secondary details on demand. */
+.uw-focus>.uw-brand{margin:0 0 12px;align-items:center}
+.uw-focus>.uw-brand h2{font-size:23px;margin-top:3px}
+.uw-focus .uw-chapter-context{border:0;background:transparent;border-radius:0;margin:0 0 10px}
+.uw-focus .uw-chapter-context .uw-dossier-head{padding:0 0 5px}
+.uw-focus .uw-chapter-context .uw-dossier-head h2{font-size:clamp(20px,2.1vw,27px);margin-top:4px}
+.uw-focus .uw-seal{border:0;padding-left:12px}
+.uw-focus .uw-chapter-context .uw-command-scene{border:0;padding:4px 0 5px;gap:7px 14px}
+.uw-focus .uw-command-scene .uw-cover-meter{border-left:0;padding-left:0}
+.uw-focus .uw-command-scene .uw-context-details{justify-self:end}
+.uw-focus .uw-context-details>summary{min-height:44px}
+.uw-focus .uw-main-grid{grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr);grid-template-areas:"target report" "timeline timeline";gap:0;align-items:stretch;border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
+.uw-focus .uw-main-grid>.uw-card{border:0;background:transparent;border-radius:0;overflow:visible}
+.uw-focus .uw-main-grid .uw-side>.uw-report{margin:0;border:0;border-left:1px solid var(--line);border-radius:0;background:transparent;padding:20px;align-content:start;gap:10px}
+.uw-focus .uw-target-intro{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);border-bottom:0;gap:14px;padding:18px 20px 0;align-items:center}
+.uw-focus .uw-target-intro .uw-card-top{padding:0;gap:6px;align-content:center}
+.uw-focus .uw-target-intro .uw-card-top h3{color:var(--muted);font-size:14px}
+.uw-focus .uw-target-intro .uw-target-head{font-size:clamp(22px,2.4vw,36px);line-height:1.13}
+.uw-focus .uw-target-intro .uw-type{background:none;padding:0;color:var(--uw-accent);font-size:11px}
+.uw-focus .uw-target-intro .uw-image,.uw-focus .uw-active:has(.uw-scene) .uw-target-intro .uw-image{min-height:124px;height:clamp(124px,12vw,170px);border:0;border-radius:8px}
+.uw-focus .uw-target-intro .uw-image>span{display:none}
+.uw-focus .uw-card-body{padding:10px 20px 18px}
+.uw-focus .uw-meta{margin:0 0 7px;gap:4px 8px}
+.uw-focus .uw-action-row{margin-bottom:10px}
+.uw-focus .uw-map{background:transparent}
+.uw-focus .uw-hero-note{margin-bottom:8px}
+.uw-focus .uw-card-body>p:not(.uw-hero-note):not(.uw-notice){font-size:15px;line-height:1.45}
+.uw-focus .uw-card-body .uw-check{padding-top:8px;margin-top:9px}
+.uw-focus .uw-main-grid .uw-report-heading{font-size:17px}
+.uw-focus .uw-report-final>.uw-kicker{display:none}
+.uw-focus .uw-report-grid{gap:0}
+.uw-focus .uw-main-grid .uw-report-choice{min-height:48px;padding:9px 5px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;gap:8px}
+.uw-focus .uw-main-grid .uw-report-choice.uw-report-success{color:var(--uw-good);border:1px solid #91d6ad70;background:#91d6ad0c;border-radius:8px;padding:10px;margin-bottom:3px}
+.uw-focus .uw-main-grid .uw-report-choice.uw-report-continue{border:1px solid #d5b9f5a0;border-radius:8px;background:#d5b9f522;padding:10px}
+.uw-focus .uw-main-grid .uw-report-choice.uw-report-reserve{border-bottom:0}
+.uw-focus .uw-main-grid .uw-report-choice:hover{background:#ffffff08}
+.uw-focus .uw-report-copy small{font-size:12px}
+body.underworld-view #content .uw-focus .uw-focus-disclosure{padding:0!important;margin:0!important;min-height:0!important;height:auto!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+body.underworld-view #content .uw-focus .uw-focus-disclosure>summary{margin:0!important;padding:0 0!important;min-height:44px!important;height:auto!important;background:transparent!important;border:0!important;display:flex!important;align-items:center;gap:8px;list-style:none;cursor:pointer;font-size:13px;font-weight:650;color:var(--text);line-height:1.3}
+.uw-focus .uw-focus-disclosure>summary::-webkit-details-marker{display:none}
+.uw-focus .uw-focus-disclosure>summary::before{content:'';flex:0 0 10px;width:10px;height:10px;background:var(--muted);mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M4.5 2.5 8 6 4.5 9.5' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform 150ms var(--uw-ease)}
+.uw-focus .uw-focus-disclosure[open]>summary::before{transform:rotate(90deg)}
+.uw-focus .uw-focus-disclosure>summary>small{margin-left:auto;color:var(--muted);font-size:11px;font-weight:500;text-align:right}
+.uw-focus .uw-events-disclosure>.uw-report-group>.uw-kicker{display:none}
+.uw-focus .uw-events-disclosure>.uw-report-group{margin-bottom:5px}
+body.underworld-view #content .uw-focus .uw-timeline{border-top:1px solid var(--line)!important}
+body.underworld-view #content .uw-focus .uw-timeline>summary{padding:0 20px!important}
+.uw-focus .uw-timeline-content{padding:0 20px 12px}
+.uw-focus .uw-timeline-content .uw-stage{background:none;border-bottom:1px solid var(--line);border-radius:0}
+.uw-focus .uw-timeline-content .uw-stage.is-current{color:var(--uw-accent)}
+.uw-focus .uw-timeline-content .uw-abandon{width:auto;margin:8px 0 0 auto;padding:0 12px;border:0}
+.uw-focus .uw-campaign-stats,.uw-focus .uw-campaign-archive{border-bottom:1px solid var(--line)!important}
+body.underworld-view #content .uw-focus>.uw-campaign-stats{margin-top:10px!important;border-bottom:1px solid var(--line)!important}
+body.underworld-view #content .uw-focus>.uw-campaign-archive{border-bottom:1px solid var(--line)!important}
+.uw-focus .uw-campaign-stats>.uw-stats{margin:0 0 10px}
+.uw-focus .uw-campaign-stats .uw-stats>div{border:0;background:transparent;border-radius:0;padding:8px 12px}
+.uw-focus .uw-campaign-stats .uw-stats>div+div{border-left:1px solid var(--line)}
+.uw-focus .uw-campaign-stats .uw-world{margin:0 0 10px}
+.uw-focus .uw-campaign-archive>.uw-archive{margin:0 0 9px}
+.uw-focus .uw-campaign-archive .uw-section-head{display:none}
+.uw-focus .uw-pursuit{border-radius:14px}
+@media(min-width:1001px){
+ .uw-focus .uw-timeline-content .uw-stage-list{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+ .uw-focus .uw-main-grid .uw-side>.uw-report{align-self:stretch}
+}
+@media(max-width:1000px){
+ .uw-focus .uw-main-grid{display:flex;flex-direction:column}
+ .uw-focus .uw-main-grid .uw-side>.uw-report{border-left:0;border-top:1px solid var(--line);padding:14px 16px}
+ .uw-focus .uw-target-intro{padding:13px 15px 0;gap:10px}
+ .uw-focus .uw-card-body{padding:10px 15px 15px}
+ .uw-focus .uw-timeline-content{padding:0 15px 10px}
+ body.underworld-view #content .uw-focus .uw-timeline>summary{padding:0 15px!important}
+}
+@media(max-width:750px){
+ .uw-focus>.uw-brand{margin-bottom:9px}
+ .uw-focus .uw-chapter-context .uw-dossier-head h2{font-size:20px}
+ .uw-focus .uw-chapter-context .uw-command-scene{gap:2px 8px;padding:0 0 3px}
+ .uw-focus .uw-context-details>summary{min-height:40px}
+ .uw-focus .uw-command-scene .uw-cover-meter{padding:0;border:0}
+ .uw-focus .uw-target-intro{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+ .uw-focus .uw-target-intro .uw-card-top h3{font-size:11px}
+ .uw-focus .uw-target-intro .uw-target-head{font-size:20px}
+ .uw-focus .uw-target-intro .uw-image,.uw-focus .uw-active:has(.uw-scene) .uw-target-intro .uw-image{min-height:104px;height:116px}
+ .uw-focus .uw-card-body>p:not(.uw-hero-note):not(.uw-notice){font-size:14px}
+ .uw-focus .uw-report-jump{padding:7px 10px}
+ .uw-focus .uw-campaign-stats .uw-stats>div{padding:8px 6px}
+}
+@media(max-width:360px){.uw-focus .uw-target-intro{grid-template-columns:1fr}.uw-focus .uw-target-intro .uw-image,.uw-focus .uw-active:has(.uw-scene) .uw-target-intro .uw-image{height:110px}}
+.uw-focus .uw-command-scene .uw-context-details{justify-self:start}
+.uw-focus .uw-events-disclosure>summary>span{flex:none}
+.uw-focus .uw-events-disclosure>summary>small{font-size:10px;overflow-wrap:anywhere;line-height:1.35}
+@media(min-width:1001px){
+ .uw-focus .uw-target-intro .uw-image,.uw-focus .uw-active:has(.uw-scene) .uw-target-intro .uw-image{height:clamp(124px,10.8vw,156px)}
+}
+@media(max-width:750px){
+ .uw-focus .uw-command-scene .uw-context-details{justify-self:end}
+}
