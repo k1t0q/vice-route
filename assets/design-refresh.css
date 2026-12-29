@@ -256,3 +256,25 @@ body[data-vr-design=achievements] #content .ach-score strong{color:#f3d996!impor
 
 body[data-vr-design] #modal[open]{border-color:var(--vr-design-edge)!important}
 body[data-vr-design] #modal[open] :is(.dialog-title,h2){letter-spacing:-.02em}
+
+/* Achievements: a continuous physical 180° flip, with both faces pre-painted.
+   No layout, focus, history write or face swap in the middle of the turn. */
+body[data-vr-design=achievements] #content .vr-ach-inner{
+ transform-style:preserve-3d;transform:rotateY(0deg)
+}
+body[data-vr-design=achievements] #content .vr-ach-flip.is-flipped .vr-ach-inner{transform:rotateY(180deg)}
+body[data-vr-design=achievements] #content :is(.vr-ach-front,.vr-ach-back){
+ backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px!important
+}
+body[data-vr-design=achievements] #content .vr-ach-back{transform:rotateY(180deg)}
+body[data-vr-design=achievements] #content .vr-ach-flip.vr-ach-turning{
+ transform:none!important;transition:none!important;z-index:4
+}
+body[data-vr-design=achievements] #content .vr-ach-turning .vr-ach-inner{will-change:transform}
+body[data-vr-design=achievements] #content .vr-ach-turning :is(.vr-ach-front,.vr-ach-back){
+ visibility:visible!important;pointer-events:none!important
+}
+@media(prefers-reduced-motion:reduce){
+ body[data-vr-design=achievements] #content .vr-ach-flip.is-flipped .vr-ach-inner,
+ body[data-vr-design=achievements] #content .vr-ach-back{transform:none!important}
+}
