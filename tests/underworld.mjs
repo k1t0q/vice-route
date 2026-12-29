@@ -76,7 +76,7 @@ const pursued=U.report(run,'pursuit',125);assert(pursued.active.escape);assert.e
 const restored=U.clean(JSON.parse(JSON.stringify(pursued)));assert.equal(JSON.stringify(restored),JSON.stringify(pursued));
 const escaped=U.report(restored,'success',126);assert(!escaped.active.escape);assert.equal(escaped.active.index,1);assert.equal(escaped.active.log[0].escape,'escaped');assert.equal(escaped.active.log[0].status,'partial');assert.equal(escaped.active.xp,pursued.active.xp+40*next.level);
 const caught=U.report(restored,'failed',126);assert.equal(caught.active.log[0].escape,'caught');assert.equal(U.pressure(caught.active),2);assert.equal(caught.active.index,1);
-const oldV2=JSON.parse(JSON.stringify(next));oldV2.ruleset=2;const oldActive=U.start(sample,oldV2);assert.equal(U.migrate(G,all,oldActive).active.plan.ruleset,2);
+const oldV2=JSON.parse(JSON.stringify(U.generateLegacy(G,all,sample,90211,true)));delete oldV2.street;oldV2.ruleset=2;const oldActive=U.start(sample,oldV2);assert.equal(U.migrate(G,all,oldActive).active.plan.ruleset,2);
 assert.equal(U.challenge(oldActive.active).id,'legacy-raid');
 console.log('PASS real pursuit interlude, save/reload, escape and failure paths; legacy v2 preserved');
 
@@ -116,7 +116,7 @@ assert.equal(personal.xp,360);assert.equal(personal.active.plan.level,2);assert.
 const replacedPersonal=U.replaceRule(personal);assert.equal(U.challenge(replacedPersonal.active).rule.id,'focus-off');assert.equal(replacedPersonal.xp,360);assert.equal(replacedPersonal.history[0].id,'UW-1GTD4AG');
 const chased=U.report(personal,'pursuit',130);assert.equal(U.challenge(chased.active).rule.id,'escape-no-firearms');
 const leftWithBreach=U.report(chased,'partial',131);assert.equal(leftWithBreach.active.log[0].escape,'escaped-with-breach');assert.equal(leftWithBreach.active.xp,chased.active.xp+40);
-const old3=JSON.parse(JSON.stringify(personal.active.plan));old3.ruleset=3;const old3Active=U.start(oldResult,old3);assert.equal(U.migrate(G,all,old3Active).active.plan.ruleset,3);assert.equal(U.challenge(old3Active.active).rule,undefined);assert(U.report(old3Active,'pursuit').active.escape);
+const old3=JSON.parse(JSON.stringify(U.generateLegacy(G,all,oldResult,10300,true)));delete old3.street;old3.ruleset=3;const old3Active=U.start(oldResult,old3);assert.equal(U.migrate(G,all,old3Active).active.plan.ruleset,3);assert.equal(U.challenge(old3Active.active).rule,undefined);assert(U.report(old3Active,'pursuit').active.escape);
 console.log('PASS 360 OP legacy archive, immediately assigned focus + pistol, neutral equipment substitute, v3 preserved');
 
 let saleFixture=null,saleSeq=U.clean(null);
@@ -158,11 +158,11 @@ console.log('PASS all nine weapon classes reachable over veteran trajectories', 
 const v5Profile={items:{},missions:{m159:true,coffee:true}};
 let archive=U.clean(null),v5Count=0,v5Transitions=0,openings=new Set(),routes=new Set(),chapters=new Set();
 for(let i=0;i<500;i++){
- const p=U.generate(G,all,archive,88000+i);assert(U.campaign(p));assert.equal(p.ruleset,5);assert(U.validate(p,U.catalog(G,all)));chapters.add(p.theme);openings.add(p.stages[0].options[0].type);const opening=p.stages[0].options[0];if(opening.kind==='gang')assert.equal(p.campaign.faction,opening.group||'Независимые','do not falsely attach an independent opening to a different gang');else assert(p.name.endsWith('Леонида'),'later faction is not revealed at a non-gang opening');
+ const p=U.generate(G,all,archive,88000+i);assert(U.campaign(p)&&p.street&&U.streetPlan(p));assert.equal(p.ruleset,5);assert(U.validate(p,U.catalog(G,all)));chapters.add(p.theme);openings.add(p.stages[0].options[0].type);const opening=p.stages[0].options[0];if(opening.kind==='gang')assert.equal(p.campaign.faction,opening.group||'Независимые','do not falsely attach an independent opening to a different gang');else assert(p.name.endsWith('Леонида'),'later faction is not revealed at a non-gang opening');
  assert(p.stages.every(s=>s.options.every(t=>t.type===s.options[0].type)),'no unrelated activity as a replacement in a chapter');const loc=p.stages.flatMap(s=>s.options.map(t=>t.kind+':'+t.id));assert.equal(loc.length,new Set(loc).size);
  let m=U.start(archive,p),actual=[];
  for(let n=0;m.active&&n<16;n++){
-  const a=m.active,d=U.challenge(a),sc=U.scene(a),t=U.current(a);assert(d&&sc&&sc.text&&sc.goal&&sc.step>=1);assert(allowed.has(t.type));
+  const a=m.active,d=U.challenge(a),sc=U.scene(a),t=U.current(a);assert(d&&sc&&sc.text&&sc.goal&&sc.step>=1);assert(['raid','stash'].includes(t.type)&&t.kind==='gang');
   assert.equal(JSON.stringify(U.clean(JSON.parse(JSON.stringify(m)))),JSON.stringify(m));
   const result=i%5===0?'success':i%5===1?(a.index===0?'partial':'success'):i%5===2?(a.index===1?'partial':'success'):i%5===3?'failed':(n===0?'unavailable':'success');
   const next=U.report(m,result,200+i+n);v5Transitions++;
@@ -176,10 +176,10 @@ for(let i=0;i<500;i++){
  }
  assert.equal(m.active,null,'chapter must terminate even when no points are available');
  assert.equal(m.history.at(-1).campaign.chapter,p.campaign.chapter);routes.add(m.history.at(-1).campaign.route.join(','));
- assert(m.history.at(-1).campaign.unopened.every(n=>n.title&&allowed.has(n.type)));
+ assert(m.history.at(-1).campaign.unopened.every(n=>n.title&&['raid','stash'].includes(n.type)));
  archive=m;v5Count++;
 }
-assert(openings.size>=4,'not every chapter begins with a raid');assert(chapters.size>=6);assert(routes.size>=4,'simulation produces different real paths');
+assert.deepEqual([...openings].sort(),['raid','stash'],'only gang clearances, with or without ordinary loot');assert(chapters.size>=6);assert(routes.size>=4,'simulation produces different real paths');
 assert(U.world(archive).chapter>400,'chapter numbering does not reset when archive capacity is reached');
 let p5=null;for(let seed=99900;seed<100100;seed++){const p=U.generate(G,v5Profile,oldResult,seed);if(U.campaign(p)&&!p.campaign.fast&&['raid','stash','robbery'].includes(p.stages[0].options[0].type)){p5=p;break;}}assert(p5);let run5=U.start(oldResult,p5);
 const clean5=U.report(run5,'success',200),breach5=U.report(run5,'partial',200);
@@ -190,34 +190,61 @@ let recovered5=breach5;while(recovered5.active)recovered5=U.report(recovered5,'s
 let changed5=U.report(clean5,'partial',202);assert.equal(changed5.active.index,2);while(changed5.active)changed5=U.report(changed5,'success',203);assert.deepEqual([...changed5.history.at(-1).campaign.route],[0,1,2,3]);
 let burned=U.report(run5,'failed',201);burned=U.report(burned,'failed',202);assert.equal(burned.active,null);assert.equal(burned.history.at(-1).campaign.ending,'burned');
 const t5=U.current(run5.active);if(['raid','stash','robbery'].includes(t5.type)){
- const mid5=U.report(run5,'exposed',203);assert(mid5.active.exposed);assert.equal(mid5.active.index,0);assert.equal(U.current(mid5.active).key,t5.key);assert.equal(U.challenge(mid5.active).id,'exposed');
+ const mid5=U.report(run5,'exposed',203);assert(mid5.active.exposed);assert.equal(mid5.active.index,0);assert.equal(U.current(mid5.active).key,t5.key);assert(['exposed','exposed-continue'].includes(U.challenge(mid5.active).id));
  assert.equal(JSON.stringify(U.clean(JSON.parse(JSON.stringify(mid5)))),JSON.stringify(mid5));
- let left=U.report(mid5,'success',204);assert.equal(left.active.index,2);assert.equal(left.active.log[0].exposed,'withdrawn');assert.equal(left.xp,360);assert.equal(U.cover(left.active),2);
+ let left=U.report(mid5,'success',204);assert.equal(left.active.index,2);assert(['withdrawn','rerouted-clear'].includes(left.active.log[0].exposed));assert.equal(left.xp,360);assert.equal(U.cover(left.active),2);
 }
-let salePlan=null;for(let seed=9330;seed<9500;seed++){const p=U.generate(G,all,oldResult,seed);if(U.campaign(p)&&['blackbook','bigscore'].includes(p.theme)){salePlan=p;break;}}assert(salePlan);
-let saleChapter=U.start(oldResult,salePlan),salePending=U.report(saleChapter,'sale',200),saleClosed=U.report(salePending,'success',201);
+let salePlan=null;for(let seed=9330;seed<9500;seed++){const p=U.generate(G,all,perfect,seed);if(U.campaign(p)&&['blackbook','bigscore'].includes(p.theme)){salePlan=p;break;}}assert(salePlan);
+let saleChapter=U.start(perfect,salePlan),salePending=U.report(saleChapter,'sale',200),saleClosed=U.report(salePending,'success',201);
 assert.equal(saleClosed.active.index,3,'actual sold loot unlocks a shorter story branch');assert.equal(U.report(saleChapter,'success',200).active.index,1,'ordinary success alone does not skip the middle line');
 console.log('PASS causal clean, fallback, four-act, actual sale and mid-stage withdrawal paths');
 console.log('PASS new chapter engine',v5Count,'chapters',v5Transitions,'transitions',chapters.size,'story arcs',openings.size,'opening activity families',routes.size,'actual routes');
 
-let fastPlan=null;for(let seed=120000;seed<120300;seed++){const p=U.generate(G,all,advanced,seed);if(U.campaign(p)&&p.campaign.fast){fastPlan=p;break;}}assert(fastPlan);
-let fast=U.start(advanced,fastPlan);fast=U.report(fast,'success',220);fast=U.report(fast,'success',221);assert.equal(fast.active,null);assert.deepEqual([...fast.history.at(-1).campaign.route],[0,1]);assert.equal(fast.history.at(-1).campaign.ending,'clean');
-console.log('PASS early close earned by clean two-phase expert chapter');
+const oldPool=U.catalog(G,all),oldAnchor=oldPool.find(t=>t.type==='range'&&t.id==='stat-secret-stat-rodgers'),oldReserve=oldPool.find(t=>t.type==='range'&&t.id==='stat-secret-stat-griffin');
+const usedOld=new Set([oldAnchor.kind+':'+oldAnchor.id,oldReserve.kind+':'+oldReserve.id]),oldStages=[{options:[oldAnchor,oldReserve]}];
+for(const type of ['raid','stash','raid']){
+ const opts=[];for(const t of oldPool.filter(x=>x.type===type&&Math.hypot(x.x-oldAnchor.x,x.y-oldAnchor.y)<=6000)){const k=t.kind+':'+t.id;if(usedOld.has(k))continue;usedOld.add(k);opts.push(t);if(opts.length===2)break;}
+ assert.equal(opts.length,2);oldStages.push({options:opts});
+}
+const oldCourse={id:'UW-OLDTIR',ruleset:5,ruleContext:{focus:true,partner:true,recent:[],missing:[],firstFocus:true},theme:'fieldproof',name:'Последний экзамен · Леонида',brief:'Прежнее дело в тире',hero:'Джейсон',level:2,radius:6000,anchor:{x:oldAnchor.x,y:oldAnchor.y,area:oldAnchor.area},stages:oldStages,campaign:{faction:'Независимые',chapter:1,goal:'Прежнее задание в тире',followup:false,fast:true,opening:oldAnchor.title}};
+assert(U.tactical(oldCourse));let wrong=U.start(oldResult,oldCourse);
+assert.equal(U.current(wrong.active).id,'stat-secret-stat-rodgers');
+const notPlayed=U.migrate(G,all,wrong,222);assert(U.streetPlan(notPlayed.active.plan));assert.equal(notPlayed.history.length,1);assert.equal(notPlayed.xp,360);assert.equal(notPlayed.active.plan.theme,'tempo');
+wrong=U.report(wrong,'success',220);const wrongXP=wrong.active.xp;
+const fixed=U.migrate(G,all,wrong,221);assert(U.streetPlan(fixed.active.plan));assert.equal(fixed.xp,360+wrongXP);assert.equal(fixed.history[0].id,'UW-1GTD4AG');assert.equal(fixed.history.at(-1).status,'superseded');
+console.log('PASS retired shooting-range scenario replaced without any penalty or lost XP');
 
-let old4Progress=U.start(oldResult,U.generateLegacy(G,all,oldResult,13000));old4Progress=U.report(old4Progress,'success',230);const vested=old4Progress.active.xp;
+let old4Progress=U.start(oldResult,U.generateLegacy(G,all,oldResult,13000,true));old4Progress=U.report(old4Progress,'success',230);const vested=old4Progress.active.xp;
 const nextChapter=U.restartChapter(G,all,old4Progress,13001);assert(U.campaign(nextChapter.active.plan));assert.equal(nextChapter.xp,360+vested);assert.equal(nextChapter.history.at(-1).status,'superseded');assert.equal(nextChapter.history[0].id,'UW-1GTD4AG');assert.equal(nextChapter.active.index,0);
 console.log('PASS migration to chapter preserves all earned points and prior archive');
-let field=null;
-for(let seed=50000;seed<50600;seed++){
- const p=U.generate(G,all,advanced,seed);
- if(U.campaign(p)&&p.theme==='fieldproof'&&p.campaign.skill==='sniper'){field=p;break;}
-}
-assert(field,'a real sniper course should have a compatible field continuation');
-assert(U.openGround(field.stages[1].options[0].id));
-const fieldStart=U.start(advanced,field),fieldPassed=U.report(fieldStart,'success',300);
-assert.equal(fieldPassed.active.log[0].rangeWeapon,'sniper');assert.equal(U.current(fieldPassed.active).type,'raid');
-assert.equal(U.challenge(fieldPassed.active).rule.weapon,'sniper','training class actually transfers into linked gameplay');
+
+// The first new chapter must actually demonstrate the intra-clearance director,
+// not send the player to a different activity. No points or visits are invented.
+const streetFirst=U.start(oldResult,U.generate(G,v5Profile,oldResult,50001));
+assert.equal(streetFirst.active.plan.theme,'tempo');assert(streetFirst.active.plan.street);assert(U.streetPlan(streetFirst.active.plan));
+assert.equal(U.current(streetFirst.active).type,'raid');assert(U.challenge(streetFirst.active).shift);
+const revealed=U.report(streetFirst,'shift',300);assert(revealed.active.shifted);assert.equal(U.current(revealed.active).key,U.current(streetFirst.active).key);assert.equal(revealed.active.index,0);assert.equal(revealed.active.xp,0);assert.equal(revealed.recent.length,streetFirst.recent.length);assert.equal(revealed.active.log.length,0);
+assert(U.challenge(revealed.active).shifted);assert.notEqual(U.challenge(revealed.active).rule.id,U.challenge(streetFirst.active).rule.id);assert.equal(JSON.stringify(U.clean(JSON.parse(JSON.stringify(revealed)))),JSON.stringify(revealed));assert.equal(JSON.stringify(U.report(revealed,'shift')),JSON.stringify(revealed));
+const finishedFirst=U.report(revealed,'success',301);assert.equal(finishedFirst.active.log[0].firstContact,true);assert.equal(finishedFirst.active.index,1);
+const sameTarget=U.report(streetFirst,'exposed',302);assert.equal(sameTarget.active.exposureMode,'continue');assert.equal(U.challenge(sameTarget.active).id,'exposed-continue');assert.equal(U.current(sameTarget.active).key,U.current(streetFirst.active).key);
+const resumed=U.report(sameTarget,'success',303);assert.equal(resumed.active.log[0].exposed,'rerouted-clear');assert.equal(resumed.active.index,2);
 let sparse=U.clean(null);const sparseStarts=new Set();
-for(let i=0;i<100;i++){const p=U.generate(G,v5Profile,sparse,14000+i);assert(U.campaign(p));sparseStarts.add(p.stages[0].options[0].type);let m=U.start(sparse,p);while(m.active)m=U.report(m,'success',301);sparse=m;}
-assert(sparseStarts.has('raid')&&sparseStarts.has('stash')&&sparseStarts.has('range'));assert(!sparseStarts.has('robbery')&&!sparseStarts.has('race'));
-console.log('PASS related shooting-range class and 100 campaigns with sparse post-story marks');
+for(let i=0;i<100;i++){const p=U.generate(G,v5Profile,sparse,14000+i);assert(U.campaign(p)&&U.streetPlan(p));sparseStarts.add(p.stages[0].options[0].type);let m=U.start(sparse,p);while(m.active)m=U.report(m,'success',301);sparse=m;}
+assert.deepEqual([...sparseStarts].sort(),['raid','stash']);console.log('PASS actual mid-clearance change, exposure continuation, and 100 gang-only chapters on sparse marks');
+const secondSwap=U.replaceRule(revealed);assert.equal(U.current(secondSwap.active).key,U.current(revealed.active).key);assert.equal(secondSwap.active.index,0);assert(secondSwap.active.shifted);assert.equal(U.challenge(secondSwap.active).rule.id,'melee-only');assert.equal(U.challenge(secondSwap.active).rule.needsWeapon,false);assert.equal(JSON.stringify(U.replaceRule(secondSwap)),JSON.stringify(secondSwap));assert.equal(secondSwap.active.xp,0);
+console.log('PASS second-phase equipment fallback is same-location and deterministic');
+let streetExpert=advanced,mechanicsStreet=new Set(),classesStreet=new Set(),streetTargets=new Set();
+for(let i=0;i<350;i++){
+ const p=U.generate(G,all,streetExpert,910000+i);assert(U.streetPlan(p));let m=U.start(streetExpert,p);
+ while(m.active){
+  let a=m.active,d=U.challenge(a),t=U.current(a);assert(['raid','stash'].includes(t.type));
+  if(d.shift){mechanicsStreet.add(d.rule.id);m=U.report(m,'shift',400);a=m.active;d=U.challenge(a);}
+  if(d.rule){mechanicsStreet.add(d.rule.id);if(d.rule.weapon)classesStreet.add(d.rule.weapon);if(['sniper','machine-gun','launcher'].includes(d.rule.weapon))assert(t.type==='raid'&&U.openGround(t.id)&&!d.stealth);}
+  streetTargets.add(t.id);m=U.report(m,'success',401);
+ }
+ streetExpert=m;
+}
+for(const id of ['silent-first','no-reload','precision-only','hip-only','suppressed-only','nonlethal','blind-clear','focus-off'])assert(mechanicsStreet.has(id),id+' must actually be reachable in the live gang-only generator');
+for(const id of ['pistol','revolver','smg','shotgun','rifle','tactical','sniper','machine-gun','launcher'])assert(classesStreet.has(id),id+' must be reachable in live gang-only expert progression');
+assert(streetTargets.size>=25);
+console.log('PASS 350 clean veteran gang chapters:',mechanicsStreet.size,'distinct gameplay rule packs,',classesStreet.size,'weapon requirements,',streetTargets.size,'real bases');

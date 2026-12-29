@@ -98,3 +98,5 @@ body.underworld-view #content .uw-history>summary{padding:7px 10px!important;min
 body.underworld-view #content .uw-history:not([open])>summary>span:nth-child(2)>b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.2}
 body.underworld-view #content .uw-history>summary>.uw-result{white-space:nowrap;line-height:1.2}
 body.underworld-view #content .uw-history:not([open])>summary>span:nth-child(2)>small{line-height:1.2}
+
+.uw-shift-action{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;width:100%;margin:8px 0;border-radius:10px;border:1px solid #cdb3e8;background:#d9c3ef;color:#211b2a;padding:8px;font-size:13px!important;font-weight:650}
