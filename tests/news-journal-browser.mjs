@@ -17,6 +17,8 @@ try {
   const box=await page.locator('.vr-journal-entry').filter({has:page.getByRole('heading',{name:'Новый дизайн VICE ROUTE'})}).locator('details').evaluate(d=>{const s=d.querySelector('summary'),dr=d.getBoundingClientRect(),sr=s.getBoundingClientRect();return {height:dr.height,top:sr.top-dr.top,bottom:dr.bottom-sr.bottom}});
   assert(box.top<=2&&box.bottom<=2&&Math.abs(box.top-box.bottom)<1,'details summary is centered without inherited padding '+JSON.stringify(box));
   assert(box.height<=(name==='mobile'?46:42),'compact details control '+JSON.stringify(box));
+  const arrows=await page.locator('.vr-journal-entry details>summary').evaluateAll(nodes=>nodes.map(n=>{const p=getComputedStyle(n,'::before');return {width:p.width,height:p.height,align:p.alignSelf,mask:p.maskImage,content:p.content}}));
+  assert(arrows.length>0&&arrows.every(a=>a.width==='12px'&&a.height==='12px'&&a.align==='center'&&a.mask!=='none'&&a.content==='""'),'all disclosure arrows are centered SVG shapes, not misaligned glyphs');
   assert((await page.locator('.vr-journal-day time').first().getAttribute('datetime'))>='2026-12-29');
   const days=await page.locator('.vr-journal-day time').evaluateAll(a=>a.map(e=>e.getAttribute('datetime')));
   assert.deepEqual(days,[...days].sort().reverse(),'newest dates first');
@@ -35,6 +37,13 @@ try {
   async function toggle(){if(name==='mobile'&&await nav.getAttribute('aria-expanded')!=='true')await nav.click();await page.locator('.vr-design-switch-'+name).click();if(name==='mobile'&&await nav.getAttribute('aria-expanded')==='true')await nav.click()}
   await toggle();assert.equal(await page.locator('.vr-journal').count(),0);assert.equal(await page.locator('.news-grid .site-news-card').count(),all,'classic journal restores immediately');await toggle();assert.equal(await page.locator('.vr-journal-entry').count(),all);
   assert.equal(await page.evaluate(()=>localStorage.getItem('vice-route-v1')),saved);
+  const marker=page.locator('.vr-journal-point[data-map="find:secret-half-respirator-point"]').first();
+  await marker.locator('xpath=ancestor::details').locator('summary').click();
+  assert.match(await marker.innerText(),/Маска-респиратор/);assert.match(await marker.innerText(),/Capri · Vela Rota Drive/);assert.match(await marker.innerText(),/Примерное место/);
+  const markerWidth=await marker.evaluate(e=>{const b=e.getBoundingClientRect(),p=e.parentElement.getBoundingClientRect(),style=getComputedStyle(e.parentElement);return {ratio:b.width/(p.width-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)),height:b.height}});
+  assert(markerWidth.ratio>.98&&markerWidth.height>=44,'full-width location row '+JSON.stringify(markerWidth));
+  await marker.click();await page.waitForURL(/#atlas/);await page.locator('.atlas-shell').waitFor();
+
   const overflow=await page.evaluate(()=>document.body.scrollWidth>document.documentElement.clientWidth);assert.equal(overflow,false);
   assert.deepEqual(errors,[]);await page.close();console.log('NEWS_JOURNAL_PASS',name);
  }
