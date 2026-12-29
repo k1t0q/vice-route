@@ -4,13 +4,16 @@ const {chromium}=createRequire(import.meta.url)('playwright');
 const url=process.env.VR_TEST_URL||'http://127.0.0.1:8765';
 const browser=await chromium.launch({...(process.env.VR_CHROMIUM_PATH?{executablePath:process.env.VR_CHROMIUM_PATH}:{}),args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 try {
- for(const profile of [{name:'desktop',viewport:{width:1440,height:900}},{name:'mobile',viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1}]){
+ for(const profile of [{name:'desktop',viewport:{width:1920,height:900}},{name:'mobile',viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1}]){
   const {name,...opts}=profile,page=await browser.newPage({...opts,reducedMotion:'reduce',serviceWorkers:'block'}),errors=[];
+  const rawRequests=[];page.on('request',r=>{if(r.url().includes('raw.githubusercontent.com/k1t0q/vice-route/main/data/'))rawRequests.push(r.url())});
   page.on('pageerror',e=>errors.push(e.message));await page.route('https://**/*',r=>r.abort());
   await page.goto(url+'/#news',{waitUntil:'domcontentloaded'});await page.locator('#vr-startup').waitFor({state:'hidden',timeout:30000});
   await page.locator('.vr-journal-entry').first().waitFor();
   const saved=await page.evaluate(()=>localStorage.getItem('vice-route-v1'));
   const all=await page.locator('.vr-journal-entry').count();assert(all>=60,'current site updates are included');
+  assert.equal(rawRequests.length,0,'same-origin feed must take priority over stale raw mirror');
+  const aligned=await page.evaluate(()=>{const a=document.querySelector('.vr-journal').getBoundingClientRect(),b=document.querySelector('.vr-journal-tabs').getBoundingClientRect();return Math.abs(a.left-b.left)<2&&Math.abs(a.right-b.right)<2});assert(aligned,'journal spans available width on desktop and mobile');
   assert((await page.locator('.vr-journal-day time').first().getAttribute('datetime'))>='2026-12-29');
   const days=await page.locator('.vr-journal-day time').evaluateAll(a=>a.map(e=>e.getAttribute('datetime')));
   assert.deepEqual(days,[...days].sort().reverse(),'newest dates first');

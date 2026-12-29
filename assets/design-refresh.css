@@ -301,7 +301,7 @@ body[data-vr-design=news] .vr-journal-tab small{font-size:11px;line-height:1.25;
 body[data-vr-design=news] .vr-journal-tab-count{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted)}
 body[data-vr-design=news] .vr-journal-tab[aria-pressed=true] .vr-journal-tab-count{color:var(--vr-design-accent)}
 body[data-vr-design=news] .vr-journal-tab-count .news-tab-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#eda2c6}
-body[data-vr-design=news] .vr-journal{max-width:1180px;margin:0 auto 28px;display:grid;gap:20px;--journal-line:var(--line)}
+body[data-vr-design=news] .vr-journal{width:100%;max-width:none;margin:0 0 28px;display:grid;gap:20px;--journal-line:var(--line)}
 body[data-vr-design=news] .vr-journal-hero{
  position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,29%);gap:20px;align-items:center;overflow:hidden;
  border:1px solid #6f536b;border-radius:14px;padding:24px;
