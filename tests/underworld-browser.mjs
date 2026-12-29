@@ -78,6 +78,15 @@ try{
   const baseline=await page.evaluate(()=>JSON.parse(localStorage.getItem('vice-route-v1')));
   await page.locator('[data-uw-action=start]').click();await page.locator('.uw-active').waitFor();
   let active=(await get()).active;assert(active);
+  const brief=page.locator('.uw-brief'),challenge=U.challenge(active);
+  assert.deepEqual(await brief.locator('.uw-brief-heading').allTextContents(),['Задача','Правила этапа','Условия полного успеха']);
+  assert.equal(await brief.locator('.uw-brief-task p').textContent(),challenge.body);
+  assert.equal(await brief.locator('.uw-brief-success>span').textContent(),challenge.criteria);
+  assert.deepEqual(await brief.locator('.uw-rule-condition b').allTextContents(),Array.from(challenge.rule.conditions,c=>c.title));
+  assert.deepEqual(await brief.locator('.uw-rule-condition span').allTextContents(),Array.from(challenge.rule.conditions,c=>c.text));
+  const spacing=await brief.evaluate(e=>{const rows=[...e.children].map(c=>c.getBoundingClientRect());return rows.slice(1).map((r,i)=>r.top-rows[i].bottom)});
+  assert(spacing.every(x=>x>=16),'reading groups are visually separated '+JSON.stringify(spacing));
+
   assert.equal(await page.locator('.uw-command-active').count(),1,'new command view enabled');
   const fitted=await page.locator('.uw-command').evaluate(e=>{const r=e.getBoundingClientRect(),p=e.parentElement.getBoundingClientRect();return Math.abs(r.width-p.width)<3});assert(fitted,'operations use the available content width');
   const context=page.locator('.uw-context-details');assert.equal(await context.count(),1);assert.equal(await context.evaluate(e=>e.open),false,'chapter narrative is collapsed initially');
