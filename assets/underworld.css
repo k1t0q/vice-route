@@ -100,3 +100,42 @@ body.underworld-view #content .uw-history>summary>.uw-result{white-space:nowrap;
 body.underworld-view #content .uw-history:not([open])>summary>span:nth-child(2)>small{line-height:1.2}
 
 .uw-shift-action{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;width:100%;margin:8px 0;border-radius:10px;border:1px solid #cdb3e8;background:#d9c3ef;color:#211b2a;padding:8px;font-size:13px!important;font-weight:650}
+
+/* V8 report: clear final outcomes, separate intermediate situations.
+   Flat, compact surfaces match the existing dark atlas cards. */
+.uw-report{display:grid;gap:12px;padding:15px 18px 17px}
+.uw-report-heading{font-size:11px;color:var(--text);letter-spacing:.09em}
+.uw-report-group{display:grid;gap:6px;min-width:0}
+.uw-report-group>.uw-kicker{font-size:10px;letter-spacing:.08em}
+.uw-report-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.uw-report-events .uw-report-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.uw-report-events .uw-report-grid>button:last-child:nth-child(odd){grid-column:1/-1}
+.uw-report-interlude .uw-report-grid{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.uw .uw-report-choice{width:100%;min-width:0;min-height:58px;display:grid;grid-template-columns:20px minmax(0,1fr);align-items:start;gap:9px;padding:10px 11px;background:transparent;border:1px solid var(--line);border-radius:8px;color:var(--text);text-align:left;line-height:1.28;white-space:normal;transition:background .15s,border-color .15s}
+.uw-report-icon{width:20px;height:20px;display:grid;place-items:center;color:var(--muted);margin-top:1px}
+.uw-report-icon svg{width:17px;height:17px}
+.uw-report-copy{display:grid;gap:4px;min-width:0}
+.uw-report-copy b{font-size:13px;font-weight:650;line-height:1.25;color:var(--text)}
+.uw-report-copy small{font-size:11px;font-weight:400;line-height:1.35;color:var(--muted);letter-spacing:0}
+.uw .uw-report-success{border-color:#91d6ad70;background:#91d6ad0c}
+.uw-report-success .uw-report-icon,.uw-report-success .uw-report-copy b{color:var(--uw-good)}
+.uw .uw-report-partial{border-color:#e7bf8355}
+.uw-report-partial .uw-report-icon,.uw-report-partial .uw-report-copy b{color:var(--uw-warn)}
+.uw .uw-report-failed{border-color:#d4838850}
+.uw-report-failed .uw-report-icon,.uw-report-failed .uw-report-copy b{color:#e2a2a5}
+.uw .uw-report-continue{background:#d5b9f510;border-color:#d5b9f575}
+.uw-report-continue .uw-report-icon,.uw-report-continue .uw-report-copy b{color:var(--uw-accent)}
+.uw-report-event .uw-report-icon{color:var(--uw-warn)}
+.uw .uw-report-choice:not(:disabled):hover{background:#ffffff09;border-color:var(--uw-accent)}
+.uw-report-events,.uw-report-bottom{border-top:1px solid var(--line);padding-top:10px}
+.uw .uw-report-reserve{min-height:44px;background:transparent;border-style:dashed}
+.uw-report-reserve .uw-report-copy b{color:var(--muted)}
+.uw-report-interlude .uw-report-group>.uw-kicker{color:var(--text)}
+@media(max-width:750px){
+ .uw-report{padding:12px;gap:10px}
+ .uw-report-grid,.uw-report-events .uw-report-grid,.uw-report-interlude .uw-report-grid{grid-template-columns:1fr}
+ .uw .uw-report-choice{min-height:45px;padding:8px 10px;align-items:center}
+ .uw-report-copy{gap:2px}
+ .uw-report-copy b{font-size:13px}
+ .uw-report-copy small{font-size:11px}
+}
