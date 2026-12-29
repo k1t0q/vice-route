@@ -24,13 +24,37 @@ for(let seed=100;seed<150&&!rangeFixture;seed++){
 assert(rangeFixture,'real range theme must occur in rotation');
 let saleFixture=null,saleSeq=U.clean(null);for(let seed=500;seed<540&&!saleFixture;seed++){const p=U.generateLegacy(G,progress,saleSeq,seed);if(!U.streetPlan(p))continue;saleSeq=U.start(saleSeq,p);while(saleSeq.active){if(['stash','robbery'].includes(U.current(saleSeq.active).type)){saleFixture=JSON.parse(JSON.stringify(saleSeq));break;}saleSeq=U.report(saleSeq,'success',99);}}
 assert(saleFixture);
-const chapterFixture=JSON.parse(JSON.stringify(U.start(oldResult,U.generate(G,progress,oldResult,500))));assert(U.streetPlan(chapterFixture.active.plan)&&chapterFixture.active.plan.theme==='tempo');
+const chapterFixture=JSON.parse(JSON.stringify(U.start(oldResult,U.generateGang(G,progress,oldResult,500))));assert(U.streetPlan(chapterFixture.active.plan)&&chapterFixture.active.plan.theme==='tempo');
 let doneChapter=chapterFixture;while(doneChapter.active)doneChapter=U.report(doneChapter,'success',99);
-let saleChapterFixture=null;for(let seed=500;seed<700&&!saleChapterFixture;seed++){const p=U.generate(G,progress,doneChapter,seed);if(U.campaign(p)&&['blackbook','bigscore'].includes(p.theme))saleChapterFixture=JSON.parse(JSON.stringify(U.start(doneChapter,p)));}
+let saleChapterFixture=null;for(let seed=500;seed<700&&!saleChapterFixture;seed++){const p=U.generateGang(G,progress,doneChapter,seed);if(U.campaign(p)&&['blackbook','bigscore'].includes(p.theme))saleChapterFixture=JSON.parse(JSON.stringify(U.start(doneChapter,p)));}
 assert(saleChapterFixture);
 let v4=null;for(let seed=10300;seed<10400;seed++){const p=U.generateLegacy(G,progress,oldResult,seed);if(U.streetPlan(p)){v4=p;break;}}assert(v4);const legacyActive=U.report(U.start(oldResult,v4),'unavailable',100);
 assert.equal(legacyActive.active.plan.ruleset,4);
-const browser=await chromium.launch({args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+let lootFallbackFixture=null,reloadFixture=null,rotation=doneChapter;
+for(let seed=500;seed<700&&(!lootFallbackFixture||!reloadFixture);seed++){
+ let run=U.start(rotation,U.generateGang(G,progress,rotation,seed));
+ while(run.active){
+  if(U.challenge(run.active).shift)run=U.report(run,'shift',99);
+  if(!lootFallbackFixture&&U.current(run.active).type==='stash')lootFallbackFixture=JSON.parse(JSON.stringify(run));
+  if(!reloadFixture&&U.challenge(run.active).rule?.id==='no-reload')reloadFixture=JSON.parse(JSON.stringify(run));
+  run=U.report(run,'success',99);
+ }
+ rotation=run;
+}
+assert(lootFallbackFixture&&reloadFixture);
+let fixedCrimeFixture=null,dynamicCrimeFixture=null,crimeSeq={...U.clean(null),xp:7000};
+for(let seed=8200;seed<8400&&(!fixedCrimeFixture||!dynamicCrimeFixture);seed++){
+ const p=U.generateCrime(G,progress,crimeSeq,seed);let m=U.start(crimeSeq,p);
+ while(m.active){
+  const t=U.current(m.active);
+  if(!fixedCrimeFixture&&t.kind==='find'&&t.id.startsWith('uw-crime-'))fixedCrimeFixture=JSON.parse(JSON.stringify(m));
+  if(!dynamicCrimeFixture&&t.dynamic)dynamicCrimeFixture=JSON.parse(JSON.stringify(m));
+  m=U.report(m,'success',99);
+ }
+ crimeSeq=m;
+}
+assert(fixedCrimeFixture&&dynamicCrimeFixture);
+const browser=await chromium.launch({...(process.env.VR_CHROMIUM_PATH?{executablePath:process.env.VR_CHROMIUM_PATH}:{}),args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 const url=process.env.VR_TEST_URL||'http://127.0.0.1:8765';
 try{
  for(const profile of [{name:'desktop',viewport:{width:1440,height:900}},{name:'mobile',viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2}]){
@@ -84,11 +108,36 @@ try{
   await page.evaluate(m=>localStorage.setItem('vice-route-underworld-v1',JSON.stringify(m)),saleFixture);await page.reload();await page.locator('#vr-startup').waitFor({state:'hidden',timeout:30000});await page.locator('[data-uw-action=sale]').click();await page.locator('.uw-sale').waitFor();assert((await get()).active.sale);
   await page.reload();await page.locator('#vr-startup').waitFor({state:'hidden',timeout:30000});await page.locator('.uw-sale').waitFor();await page.locator('[data-uw-action=success]').click();
   const saleResult=await get();assert.equal((saleResult.active?.log.at(-1)||saleResult.history.at(-1).log.at(-1)).sale,'sold');
+  await page.evaluate(m=>localStorage.setItem('vice-route-underworld-v1',JSON.stringify(m)),reloadFixture);await page.reload();await page.locator('#vr-startup').waitFor({state:'hidden',timeout:30000});
+  assert.match(await page.locator('.uw-ruleset').innerText(),/Автоматическая перезарядка самой игрой не считается нарушением/);
+  const oldRule=await page.locator('.uw-ruleset').innerText();
+  await page.reload();await page.locator('#vr-startup').waitFor({state:'hidden',timeout:30000});
+  assert.equal(await page.locator('.uw-ruleset').innerText(),oldRule);
+  await page.evaluate(m=>localStorage.setItem('vice-route-underworld-v1',JSON.stringify(m)),lootFallbackFixture);await page.reload();await page.locator('#vr-startup').waitFor({state:'hidden',timeout:30000});
+  await page.locator('[data-uw-action=loot-missing]').click();
+  const actualLoot=await get(),lootLog=actualLoot.active?.log.at(-1)||actualLoot.history.at(-1).log.at(-1);
+  assert.equal(lootLog.loot,'unavailable');assert.equal(lootLog.type,'raid');assert.equal(lootLog.status,'success');
   await page.evaluate(m=>localStorage.setItem('vice-route-underworld-v1',JSON.stringify(m)),rangeFixture);await page.reload();await page.locator('#vr-startup').waitFor({state:'hidden',timeout:30000});await page.locator('.uw-card').waitFor();
   const replacedRange=await get();assert(replacedRange.active.plan.street);assert(U.streetPlan(replacedRange.active.plan));assert.equal(replacedRange.xp,rangeFixture.xp+rangeFixture.active.xp);assert.equal(replacedRange.history.at(-1).status,'superseded');assert.doesNotMatch(await page.locator('.uw-card').innerText(),/Shooting Range|Полевой экзамен в тире/);
   const mapKey=await page.locator('.uw-map').getAttribute('data-map');assert.match(mapKey,/^gang:/);
   await page.locator('.uw-map').click();await page.locator('.atlas-viewport').waitFor({state:'visible',timeout:30000});
   assert.equal(await page.evaluate(()=>location.hash),'#atlas','new active goal maps to a gang pin');
+  if(name==='mobile')await page.locator('#mobile-menu').click();
+  await page.locator('#main-nav [data-view=underworld]').click();
+  await page.evaluate(m=>localStorage.setItem('vice-route-underworld-v1',JSON.stringify(m)),fixedCrimeFixture);await page.reload();await page.locator('#vr-startup').waitFor({state:'hidden',timeout:30000});await page.locator('.uw-card').waitFor();
+  const crimeName=U.current(fixedCrimeFixture.active).title;
+  assert.match(await page.locator('.uw-map').getAttribute('data-map'),/^find:uw-crime-/);
+  await page.locator('.uw-map').click();await page.locator('.atlas-viewport').waitFor({state:'visible',timeout:30000});
+  await page.locator('.atlas-card-host').waitFor({state:'visible',timeout:30000});assert.match(await page.locator('.atlas-card-host').innerText(),/UNDERWORLD/);assert((await page.locator('.atlas-card-host').innerText()).includes(crimeName));
+  if(name==='mobile')await page.locator('#mobile-menu').click();
+  await page.locator('#main-nav [data-view=underworld]').click();
+  await page.evaluate(m=>localStorage.setItem('vice-route-underworld-v1',JSON.stringify(m)),dynamicCrimeFixture);await page.reload();await page.locator('#vr-startup').waitFor({state:'hidden',timeout:30000});await page.locator('.uw-card').waitFor();
+  assert.equal(await page.locator('.uw-map').count(),0);
+  assert.match(await page.locator('.uw-card').innerText(),/Динамическая игровая возможность/);
+  const oldDynamic=(await get()).active;
+  await page.locator('[data-uw-action=unavailable]').click();
+  const fixedReserve=(await get()).active;assert.equal(fixedReserve.index,oldDynamic.index);assert(!U.current(fixedReserve).dynamic);assert.equal(fixedReserve.xp,oldDynamic.xp);
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('vice-route-v1'))),baseline,'crime generator never changes normal checklist progress');
   assert.deepEqual(errors,[],'page errors in '+name);await page.close();console.log('UNDERWORLD_BROWSER_PASS',name);
  }
 }finally{await browser.close()}
