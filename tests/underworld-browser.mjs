@@ -64,6 +64,17 @@ try{
   await page.goto(url+'/#underworld',{waitUntil:'domcontentloaded'});
   await page.locator('#vr-startup').waitFor({state:'hidden',timeout:30000});
   const get=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('vice-route-underworld-v1')));
+  const choose=async value=>{
+   const button=page.locator('[data-uw-action='+value+']');
+   if(await button.count()&&!(await button.isVisible())){
+    const details=page.locator('.uw-events-disclosure');
+    const before=await get();
+    await details.locator('summary').click();
+    assert.deepEqual(await get(),before,'expanding alternate outcomes preserves state');
+   }
+   await button.click();
+  };
+
   const baseline=await page.evaluate(()=>JSON.parse(localStorage.getItem('vice-route-v1')));
   await page.locator('[data-uw-action=start]').click();await page.locator('.uw-active').waitFor();
   let active=(await get()).active;assert(active);
@@ -76,16 +87,24 @@ try{
   await toggle();assert.equal(await page.locator('.uw-command').count(),0,'classic view restored');assert.deepEqual(await get(),beforeContext);await toggle();assert.equal(await page.locator('.uw-command-active').count(),1);assert.deepEqual(await get(),beforeContext,'design switch leaves operation state unchanged');
 
   assert.equal(await page.locator('.uw-rank-track').count(),1);
+  assert.equal(await page.locator('.uw-campaign-stats').evaluate(e=>e.open),false,'campaign stats stay out of the active view');
+  assert.equal(await page.locator('.uw-campaign-archive').evaluate(e=>e.open),false,'archive stays out of the active view');
+  assert.equal(await page.locator('.uw-timeline').evaluate(e=>e.open),false,'chronology starts collapsed');
+  const more=page.locator('.uw-events-disclosure');
+  if(await more.count())assert.equal(await more.evaluate(e=>e.open),false,'secondary outcomes start collapsed');
+  if(process.env.VR_FOCUS_SCREENSHOT_DIR)await page.screenshot({path:process.env.VR_FOCUS_SCREENSHOT_DIR+'/focus-'+name+'.png',fullPage:true});
+  await page.locator('.uw-timeline>summary').click();
+
   assert.equal(await page.locator('.uw-main-grid .uw-side .uw-report').count(),1);
   const abandon=page.locator('.uw-timeline [data-uw-action=abandon]');assert.equal(await abandon.count(),1,'abandon belongs in the chapter summary');
   const abandonBounds=await abandon.evaluate(e=>{const b=e.getBoundingClientRect(),p=e.closest('.uw-timeline').getBoundingClientRect();return b.left>=p.left&&b.right<=p.right+1&&b.top>=p.top&&b.bottom<=p.bottom+1});
   assert(abandonBounds,'abandon must not float away from the chapter card');
-  const beforeAbandon=await get();page.once('dialog',d=>d.dismiss());await abandon.click();assert.deepEqual(await get(),beforeAbandon,'canceling abandonment must preserve the operation');
+  const beforeAbandon=await get();page.once('dialog',d=>d.dismiss());await abandon.click();assert.deepEqual(await get(),beforeAbandon,'canceling abandonment must preserve the operation');await page.locator('.uw-timeline>summary').click();
 
   const layout=await page.locator('.uw-main-grid').evaluate(e=>{const target=e.querySelector('.uw-card').getBoundingClientRect(),report=e.querySelector('.uw-report').getBoundingClientRect();return {targetTop:target.top,targetRight:target.right,targetBottom:target.bottom,reportTop:report.top,reportLeft:report.left}});
   if(name==='desktop'){assert(Math.abs(layout.targetTop-layout.reportTop)<2&&layout.reportLeft>=layout.targetRight,'report must be beside active target');}
   else {assert(layout.reportTop>=layout.targetBottom,'mobile report follows active target');await page.locator('.uw-report-jump').click();assert.equal(await page.locator('.uw-report').evaluate(e=>e===document.activeElement),true,'mobile shortcut focuses report');assert.equal((await get()).active.index,0,'report shortcut must not alter active stage');}assert.equal(active.index,0);assert.equal(active.plan.ruleset,5);assert(U.campaign(active.plan)&&U.streetPlan(active.plan)&&active.plan.street);assert.equal(active.plan.theme,'tempo');assert(active.plan.stages.every(s=>s.options.every(t=>['raid','stash'].includes(t.type)&&t.kind==='gang')));assert.notEqual(active.plan.hero,'Текущий персонаж');
-  assert.equal(await page.locator('.uw-stage.is-locked').count(),1);assert.equal(await page.locator('.uw-scene').count(),1);assert.match(await page.locator('.uw-stage.is-locked').innerText(),/Раскроется по результату/);
+  assert.equal(await page.locator('.uw-stage.is-locked').count(),1);assert.equal(await page.locator('.uw-scene').count(),1);assert.match(await page.locator('.uw-stage.is-locked').textContent(),/Раскроется по результату/);
   const title=await page.locator('.uw-card h4').innerText();
   await page.locator('.uw-map').click();await page.locator('.atlas-viewport').waitFor({state:'visible',timeout:30000});
   if(name==='mobile')await page.locator('#mobile-menu').click();
@@ -97,19 +116,19 @@ try{
   await page.locator('[data-uw-action=partial]').click();assert.equal((await get()).active.index,2);assert.match(await page.locator('.uw-scene').innerText(),/План Б/i);
   if(name==='mobile'){const geo=await page.locator('.uw-card').evaluate(e=>({bottom:e.getBoundingClientRect().bottom,width:e.getBoundingClientRect().width,sideTop:e.nextElementSibling.getBoundingClientRect().top,sideWidth:e.nextElementSibling.getBoundingClientRect().width,view:document.documentElement.clientWidth,scroll:document.body.scrollWidth}));assert(geo.sideTop>=geo.bottom&&Math.abs(geo.sideWidth-geo.width)<2&&geo.scroll<=geo.view,'mobile timeline must not overlap or overflow');}
   for(let i=0;i<7&&(await get()).active;i++){await page.locator('[data-uw-action=success]').click();}
-  assert.equal((await get()).active,null);assert.equal((await get()).history.length,1);assert.equal((await get()).history[0].status,'partial');assert.equal(await page.locator('.uw-history').count(),1);
+  assert.equal((await get()).active,null);assert.equal((await get()).history.length,1);assert.equal((await get()).history[0].status,'partial');assert.equal(await page.locator('.uw-history').count(),1);await page.locator('.uw-campaign-archive>summary').click();
   const history=await page.locator('.uw-history').evaluate(e=>e.getBoundingClientRect().height);
   assert(history<=59,'archive row is compact '+history);
   if(name==='mobile'){const geo=await page.evaluate(()=>({header:document.querySelector('body>aside').getBoundingClientRect().bottom,brand:document.querySelector('.uw-brand').getBoundingClientRect().top}));assert(geo.brand>=geo.header-1,'archive heading must not overlap navigation '+JSON.stringify(geo));}
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('vice-route-v1'))),baseline,'Underworld must not modify existing progress');
   const compact=await page.locator('.uw-rules').evaluate(e=>({h:e.getBoundingClientRect().height,summary:e.querySelector('summary').getBoundingClientRect().height}));assert(compact.h<=48&&compact.summary<=46,'closed admission disclosure is one compact row '+JSON.stringify(compact));await page.locator('.uw-rules summary').click();assert(await page.locator('.uw-rules').evaluate(e=>e.open));
   await page.evaluate(m=>localStorage.setItem('vice-route-underworld-v1',JSON.stringify(m)),chapterFixture);await page.reload();await page.locator('#vr-startup').waitFor({state:'hidden',timeout:30000});
-  await page.locator('[data-uw-action=pursuit]').click();
+  await choose('pursuit');
   assert((await get()).active.escape);await page.locator('.uw-pursuit').waitFor();
   await page.reload();await page.locator('#vr-startup').waitFor({state:'hidden',timeout:30000});await page.locator('.uw-pursuit').waitFor();
   await page.locator('[data-uw-action=success]').click();assert.equal((await get()).active.index,2);assert.equal((await get()).active.log[0].escape,'escaped');assert.equal((await get()).history.length,1);
   await page.evaluate(m=>localStorage.setItem('vice-route-underworld-v1',JSON.stringify(m)),chapterFixture);await page.reload();await page.locator('#vr-startup').waitFor({state:'hidden',timeout:30000});
-  const exposedBefore=(await get()).active.plan.stages[0].options[0].key;await page.locator('[data-uw-action=exposed]').click();await page.locator('.uw-exposed').waitFor();assert((await get()).active.exposed);assert.equal((await get()).active.plan.stages[0].options[0].key,exposedBefore);
+  const exposedBefore=(await get()).active.plan.stages[0].options[0].key;await choose('exposed');await page.locator('.uw-exposed').waitFor();assert((await get()).active.exposed);assert.equal((await get()).active.plan.stages[0].options[0].key,exposedBefore);
   await page.reload();await page.locator('#vr-startup').waitFor({state:'hidden',timeout:30000});await page.locator('.uw-exposed').waitFor();await page.locator('[data-uw-action=success]').click();assert.equal((await get()).active.index,2);assert.equal((await get()).active.log[0].exposed,'rerouted-clear');assert.match(await page.locator('.uw-scene').innerText(),/План Б/i);
   await page.evaluate(m=>localStorage.setItem('vice-route-underworld-v1',JSON.stringify(m)),chapterFixture);await page.reload();await page.locator('#vr-startup').waitFor({state:'hidden',timeout:30000});
   const firstContactTarget=await page.locator('.uw-card h4').innerText();await page.locator('[data-uw-action=shift]').click();assert((await get()).active.shifted);assert.equal((await get()).active.index,0);assert.equal((await get()).active.xp,0);assert.equal(await page.locator('.uw-card h4').innerText(),firstContactTarget);assert.match(await page.locator('.uw-card h3').innerText(),/Новая директива/);
@@ -117,7 +136,7 @@ try{
   const report=page.locator('.uw-report');await report.waitFor();
   assert.equal(await report.locator('.uw-report-final button').count(),3);
   assert.deepEqual(await report.locator('.uw-report-final b').allTextContents(),['Выполнено','С нарушением','Провалено']);
-  assert.match(await report.locator('.uw-report-events').innerText(),/Розыск после цели/);
+  assert.match(await report.locator('.uw-report-events').textContent(),/Розыск после цели/);await report.locator('.uw-events-disclosure summary').click();
   assert.equal(await report.locator('[data-uw-action=exposed]').count(),0);
   assert.match(await report.locator('[data-uw-action=unavailable]').innerText(),/резерв без штрафа/);
   const reportGeometry=await report.evaluate(e=>{const box=e.getBoundingClientRect(),buttons=[...e.querySelectorAll('button')],final=[...e.querySelectorAll('.uw-report-final button')];return {width:box.width,overflow:buttons.some(b=>{const r=b.getBoundingClientRect();return r.left<box.left-1||r.right>box.right+1||b.scrollWidth>b.clientWidth+1}),tops:final.map(b=>Math.round(b.getBoundingClientRect().top)),heights:final.map(b=>b.getBoundingClientRect().height)}});
@@ -127,7 +146,7 @@ try{
   if(process.env.VR_REPORT_SCREENSHOT_DIR)await report.screenshot({path:process.env.VR_REPORT_SCREENSHOT_DIR+'/report-'+name+'.png'});
 
   await page.locator('[data-uw-action=success]').click();assert.equal((await get()).active.log[0].firstContact,true);
-  await page.evaluate(m=>localStorage.setItem('vice-route-underworld-v1',JSON.stringify(m)),saleChapterFixture);await page.reload();await page.locator('#vr-startup').waitFor({state:'hidden',timeout:30000});await page.locator('[data-uw-action=sale]').click();await page.locator('.uw-sale').waitFor();await page.locator('[data-uw-action=success]').click();assert.equal((await get()).active.index,3);assert.match(await page.locator('.uw-scene').innerText(),/Сбыт подтверждён/);
+  await page.evaluate(m=>localStorage.setItem('vice-route-underworld-v1',JSON.stringify(m)),saleChapterFixture);await page.reload();await page.locator('#vr-startup').waitFor({state:'hidden',timeout:30000});await choose('sale');await page.locator('.uw-sale').waitFor();await page.locator('[data-uw-action=success]').click();assert.equal((await get()).active.index,3);assert.match(await page.locator('.uw-scene').innerText(),/Сбыт подтверждён/);
   await page.evaluate(m=>localStorage.setItem('vice-route-underworld-v1',JSON.stringify(m)),legacyActive);await page.reload();await page.locator('#vr-startup').waitFor({state:'hidden',timeout:30000});await page.locator('.uw-ruleset').waitFor();
   assert.match(await page.locator('.uw-card h3').innerText(),/Пистолет без концентрации/);assert.match(await page.locator('.uw-ruleset').innerText(),/Без концентрации/);
   const mid=(await get()).active;await page.locator('[data-uw-action=replace-rule]').click();
@@ -135,7 +154,7 @@ try{
   const held=await get();assert.equal(held.active.plan.id,mid.plan.id);assert.equal(held.active.index,mid.index);assert.equal(held.active.xp,mid.xp);assert.equal(held.xp,360);assert.equal(held.history[0].id,'UW-1GTD4AG');
   await page.reload();await page.locator('#vr-startup').waitFor({state:'hidden',timeout:30000});await page.locator('.uw-ruleset').waitFor();
   assert.match(await page.locator('.uw-ruleset').innerText(),/Без концентрации/);assert.equal(await page.locator('[data-uw-action=replace-rule]').count(),0);
-  await page.evaluate(m=>localStorage.setItem('vice-route-underworld-v1',JSON.stringify(m)),saleFixture);await page.reload();await page.locator('#vr-startup').waitFor({state:'hidden',timeout:30000});await page.locator('[data-uw-action=sale]').click();await page.locator('.uw-sale').waitFor();assert((await get()).active.sale);
+  await page.evaluate(m=>localStorage.setItem('vice-route-underworld-v1',JSON.stringify(m)),saleFixture);await page.reload();await page.locator('#vr-startup').waitFor({state:'hidden',timeout:30000});await choose('sale');await page.locator('.uw-sale').waitFor();assert((await get()).active.sale);
   await page.reload();await page.locator('#vr-startup').waitFor({state:'hidden',timeout:30000});await page.locator('.uw-sale').waitFor();await page.locator('[data-uw-action=success]').click();
   const saleResult=await get();assert.equal((saleResult.active?.log.at(-1)||saleResult.history.at(-1).log.at(-1)).sale,'sold');
   await page.evaluate(m=>localStorage.setItem('vice-route-underworld-v1',JSON.stringify(m)),reloadFixture);await page.reload();await page.locator('#vr-startup').waitFor({state:'hidden',timeout:30000});
@@ -144,7 +163,7 @@ try{
   await page.reload();await page.locator('#vr-startup').waitFor({state:'hidden',timeout:30000});
   assert.equal(await page.locator('.uw-ruleset').innerText(),oldRule);
   await page.evaluate(m=>localStorage.setItem('vice-route-underworld-v1',JSON.stringify(m)),lootFallbackFixture);await page.reload();await page.locator('#vr-startup').waitFor({state:'hidden',timeout:30000});
-  await page.locator('[data-uw-action=loot-missing]').click();
+  await choose('loot-missing');
   const actualLoot=await get(),lootLog=actualLoot.active?.log.at(-1)||actualLoot.history.at(-1).log.at(-1);
   assert.equal(lootLog.loot,'unavailable');assert.equal(lootLog.type,'raid');assert.equal(lootLog.status,'success');
   await page.evaluate(m=>localStorage.setItem('vice-route-underworld-v1',JSON.stringify(m)),rangeFixture);await page.reload();await page.locator('#vr-startup').waitFor({state:'hidden',timeout:30000});await page.locator('.uw-card').waitFor();
