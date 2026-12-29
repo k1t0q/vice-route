@@ -1,0 +1,258 @@
+/* VICE ROUTE / DESIGN REFRESH
+   Every new surface is scoped to data-vr-design. Leaving this attribute unset
+   restores the original section, including its original navigation treatment. */
+body[data-vr-design]{
+ --vr-design-accent:#c9b2ef;--vr-design-ease:cubic-bezier(.2,0,0,1);
+ --vr-design-edge:color-mix(in srgb,var(--line) 75%,var(--vr-design-accent) 25%);
+ --vr-design-tint:color-mix(in srgb,var(--panel) 95%,var(--vr-design-accent) 5%);
+}
+body[data-vr-design=home]{--vr-design-accent:#edacd5}
+body[data-vr-design=atlas]{--vr-design-accent:#78d8ba}
+body[data-vr-design=missions]{--vr-design-accent:#a8c6f5}
+body[data-vr-design=tattoos]{--vr-design-accent:#eab0db}
+body[data-vr-design=secrets]{--vr-design-accent:#c9b2ef}
+body[data-vr-design=achievements]{--vr-design-accent:#eccd83}
+body[data-vr-design=news]{--vr-design-accent:#ebaccb}
+body[data-vr-design] #main-nav .nav{position:relative;transition:background 120ms var(--vr-design-ease),color 120ms var(--vr-design-ease)}
+body[data-vr-design] #main-nav .nav.active{
+ background:color-mix(in srgb,var(--panel) 83%,var(--vr-design-accent) 17%)!important;
+ color:var(--text)!important;
+}
+body[data-vr-design] #main-nav .nav.active::before{content:'';position:absolute;inset:10px auto 10px 0;width:3px;background:var(--vr-design-accent);border-radius:0 3px 3px 0;pointer-events:none}
+body[data-vr-design] #main-nav .nav:hover:not(.active){background:color-mix(in srgb,var(--panel) 94%,var(--vr-design-accent) 6%)}
+body[data-vr-design] #mission-top .mission-overview-heading h2,
+body[data-vr-design=tattoos] #content .vr-appearance-heading h2{letter-spacing:-.03em;font-weight:780}
+body[data-vr-design] #mission-top .mission-tabs:not(.mission-text-tabs),
+body[data-vr-design] #mission-top .mission-text-tabs,
+body[data-vr-design] #mission-top .news-tabs{border-bottom-color:var(--vr-design-edge)}
+body[data-vr-design] #mission-top :is(.mission-tabs,.news-tabs) button:is(.active,[aria-selected=true],[aria-pressed=true]){
+ color:var(--text)!important;border-bottom-color:var(--vr-design-accent)!important
+}
+body[data-vr-design] #mission-top .mission-overview-meter,
+body[data-vr-design] #content .tracker-heading progress{border-radius:5px;overflow:hidden}
+body[data-vr-design] #content :is(.vr-home-row,.vr-home-goal,.vr-home-metric,.appearance-item,.vr-catalog-tile,.patch-card) {
+ transition:border-color 150ms var(--vr-design-ease),background-color 150ms var(--vr-design-ease)
+}
+body[data-vr-design] #content :is(.vr-home-metric,.appearance-item,.vr-catalog-tile,.patch-card):hover{
+ border-color:var(--vr-design-edge)!important
+}
+body[data-vr-design] :is(button,input,select,summary):focus-visible{outline:2px solid var(--vr-design-accent);outline-offset:3px}
+/* Rollback controls are intentionally the only new element in the classic view. */
+body .vr-design-switch{display:block;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:11px;line-height:1.3;text-align:center;padding:8px 10px;cursor:pointer;min-height:36px;width:100%;margin:0 0 8px;white-space:normal}
+body .vr-design-switch:hover{color:var(--text);border-color:#b9a2eb80}
+body .vr-design-switch[hidden],body .vr-design-switch-mobile{display:none!important}
+@media(max-width:760px){
+ body .vr-design-switch-desktop{display:none!important}
+ body .vr-design-switch-mobile:not([hidden]){display:block!important;grid-column:1/-1;width:100%;min-height:44px;margin:6px 0 0}
+}
+/* HOME: a genuine campaign cover, then the player's real dashboard. */
+body[data-vr-design=home] .vr-home-hero{
+ min-height:304px;padding:27px 30px!important;gap:22px!important;
+ background:linear-gradient(90deg,#18141cfb 0%,#18141cf1 27%,#18141cb0 48%,#18141c12 79%),url('images/loading/jason-lucia-01-desktop.webp') center 20%/cover no-repeat,#19151f!important;
+ border-color:#795c7b!important;color:#fff4fb;border-radius:16px!important
+}
+body[data-vr-design=home] .vr-home-hero-main{max-width:650px;align-self:center}
+body[data-vr-design=home] .vr-home-hero h1{font-size:clamp(28px,3.8vw,48px)!important;letter-spacing:-.04em!important;line-height:1.1!important;color:#ffeff9!important}
+body[data-vr-design=home] .vr-home-hero p{color:#e1cddf!important;font-size:15px!important;margin-bottom:20px!important}
+body[data-vr-design=home] .vr-home-kicker{color:#f3bde5!important}
+body[data-vr-design=home] .vr-home-hero-progress{font-size:12px;color:#eddfeb}
+body[data-vr-design=home] .vr-home-hero .vr-home-meter{background:#ffffff25!important;margin:6px 0 19px!important}
+body[data-vr-design=home] .vr-home-rank{align-self:center;padding:14px 10px;background:#17121ab8;border:1px solid #fff3fa25;border-radius:12px;backdrop-filter:none;color:#f6e5f0}
+body[data-vr-design=home] .vr-home-rank>span{color:#e4cddd!important}
+body[data-vr-design=home] .vr-home .vr-home-primary{background:#e8c8ed!important;color:#251a29!important;min-height:42px}
+body[data-vr-design=home] .vr-home-metrics{gap:0!important;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+body[data-vr-design=home] .vr-home .vr-home-metric{border:0!important;border-radius:0!important;background:transparent!important;padding:14px 12px!important}
+body[data-vr-design=home] .vr-home-metric+.vr-home-metric{border-left:1px solid var(--line)!important}
+body[data-vr-design=home] .vr-home .vr-home-metric:hover{background:color-mix(in srgb,var(--panel) 90%,var(--home-accent) 10%)!important}
+body[data-vr-design=home] .vr-home-metric-value strong{font-variant-numeric:tabular-nums}
+body[data-vr-design=home] .vr-home-next{border-color:var(--vr-design-edge)!important}
+body[data-vr-design=home] .vr-home-next .vr-home-row{background:var(--vr-design-tint);border-radius:9px;padding:9px!important}
+body[data-vr-design=home] .vr-home-panel-head h2{font-size:17px!important;letter-spacing:-.02em}
+body[data-vr-design=home] .vr-home-panel-head button{color:var(--vr-design-accent)}
+/* MAP: strengthen controls and selected state; don't touch the map canvas, pins, camera or sheet geometry. */
+body[data-vr-design=atlas] main>#filters{border-color:var(--vr-design-edge)!important;background:var(--panel)!important}
+body[data-vr-design=atlas] #atlas-panel-toggle{border-color:var(--vr-design-edge)!important}
+body[data-vr-design=atlas] #filters .atlas-filter-group-head{
+ border-radius:8px!important;transition:background 120ms var(--vr-design-ease)
+}
+body[data-vr-design=atlas] #filters .atlas-filter-group-head:hover{background:var(--vr-design-tint)}
+body[data-vr-design=atlas] #filters .atlas-filter-group-head:has(>input:checked){background:color-mix(in srgb,var(--panel) 94%,#78d8ba 6%)}
+body[data-vr-design=atlas] #filters input[type=checkbox]{accent-color:var(--vr-design-accent)}
+body[data-vr-design=atlas] #content .atlas-shell{border-color:color-mix(in srgb,var(--line) 60%,#78d8ba 40%)!important}
+body[data-vr-design=atlas] #content .atlas-card-host:not([hidden]){border-color:var(--vr-design-edge)!important}
+body[data-vr-design=atlas] #content .atlas-card-host :is(h2,h3){letter-spacing:-.018em}
+body[data-vr-design=atlas] main :is(.atlas-filter-toolbar,.atlas-filter-group-head) button:hover{color:var(--vr-design-accent)}
+/* MISSIONS: the active mission stands out without changing any completion/back-face rules. */
+body[data-vr-design=missions] #content .tracker-heading{background:var(--vr-design-tint);padding:9px 11px 6px;border-radius:8px;border-left:2px solid var(--vr-design-edge)}
+body[data-vr-design=missions] #content .tracker-heading h3{letter-spacing:-.015em;font-size:15px}
+body[data-vr-design=missions] #content .vr-mission-flip .vr-mission-front.vr-mission-face{padding:12px!important;border-radius:11px!important}
+body[data-vr-design=missions] #content .vr-mission-flip.current .vr-mission-front{
+ border-color:var(--vr-design-accent)!important;background:color-mix(in srgb,var(--panel) 96%,var(--vr-design-accent) 4%)!important
+}
+body[data-vr-design=missions] #content .vr-mission-flip.current .vr-mission-current-badge{background:#a8c6f529!important;color:#b9d1ff!important}
+body[data-vr-design=missions] #content .vr-mission-front>.vr-front-title{border-bottom-color:var(--line)!important}
+body[data-vr-design=missions] #content .vr-mission-front .vr-mission-cover-blur{border-radius:8px!important}
+body[data-vr-design=missions] #content .vr-mission-cover-blur>.vr-mission-cover-bg{filter:blur(10px) brightness(.65)}
+@media(min-width:1050px){
+ body[data-vr-design=missions]:not(.mission-list-view) #content .tracker-grid>article.vr-mission-flip:only-child{--vr-flip-height:268px!important}
+ body[data-vr-design=missions]:not(.mission-list-view) #content .tracker-grid>article.vr-mission-flip:only-child .vr-mission-front{
+  grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)!important;grid-template-rows:40px 32px minmax(0,1fr) 44px!important;column-gap:18px!important;row-gap:5px!important
+ }
+ body[data-vr-design=missions]:not(.mission-list-view) #content .tracker-grid>article.vr-mission-flip:only-child .vr-mission-front>.vr-front-title{grid-column:2!important;grid-row:1!important}
+ body[data-vr-design=missions]:not(.mission-list-view) #content .tracker-grid>article.vr-mission-flip:only-child .vr-mission-front>.vr-mission-meta{grid-column:2!important;grid-row:2!important}
+ body[data-vr-design=missions]:not(.mission-list-view) #content .tracker-grid>article.vr-mission-flip:only-child .vr-mission-front>.vr-mission-cover-blur{grid-column:1!important;grid-row:1/5!important;height:100%!important;max-height:none!important;align-self:stretch}
+ body[data-vr-design=missions]:not(.mission-list-view) #content .tracker-grid>article.vr-mission-flip:only-child .vr-mission-front>.vr-mission-copy{grid-column:2!important;grid-row:3!important;align-self:start;padding-top:6px!important}
+ body[data-vr-design=missions]:not(.mission-list-view) #content .tracker-grid>article.vr-mission-flip:only-child .vr-mission-front>.vr-mission-footer{grid-column:2!important;grid-row:4!important}
+}
+/* APPEARANCE: same direct hero filters, same 6-up catalog; clearer product presentation. */
+body[data-vr-design=tattoos] #content .vr-appearance-direct .vr-appearance-heroes{gap:10px!important}
+body[data-vr-design=tattoos] #content .vr-appearance-direct .vr-appearance-heroes button[aria-pressed=true]{
+ border-color:var(--vr-design-accent)!important;background:color-mix(in srgb,var(--panel) 85%,var(--vr-design-accent) 15%)!important;
+ color:var(--text)!important
+}
+body[data-vr-design=tattoos] #content .vr-appearance-sections>button[aria-pressed=true]{color:var(--vr-design-accent)!important;border-bottom-color:var(--vr-design-accent)!important}
+body[data-vr-design=tattoos] #content .appearance-item{border-radius:11px!important}
+body[data-vr-design=tattoos] #content .appearance-item-info{padding:10px!important}
+body[data-vr-design=tattoos] #content .appearance-item-info>small{color:var(--muted)!important}
+body[data-vr-design=tattoos] #content .appearance-item-info .appearance-meta b{color:var(--vr-design-accent);font-variant-numeric:tabular-nums}
+body[data-vr-design=tattoos] #content .vr-appearance-direct .appearance-item-info>.open{background:var(--vr-design-tint)!important;border-color:var(--line)!important}
+body[data-vr-design=tattoos] #content .appearance-photo>.appearance-heart{background:#111118d9!important}
+@media(min-width:761px){
+ body[data-vr-design=tattoos] #content .vr-appearance-direct .vr-appearance-heroes button{height:65px!important;min-height:65px!important;padding:5px 12px 5px 5px!important}
+ body[data-vr-design=tattoos] #content .appearance-item:hover .appearance-image{filter:brightness(1.05)}
+}
+/* SECRETS: recognizable files rather than a monotone matrix. Keep all existing actions. */
+body[data-vr-design=secrets] #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid,.willie-grid){gap:10px!important}
+body[data-vr-design=secrets] #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid,.willie-grid)>article.find.vr-catalog-tile{
+ border-radius:11px!important;background:var(--panel)!important;
+}
+body[data-vr-design=secrets] #content .vr-catalog-tile:hover{background:var(--vr-design-tint)!important}
+body[data-vr-design=secrets] #content .vr-catalog-tile .vr-start-copy>h3{font-size:14px!important;line-height:1.25!important}
+body[data-vr-design=secrets] #content .vr-catalog-tile .vr-start-desc{color:var(--text)!important;opacity:.78}
+body[data-vr-design=secrets] #content .vr-catalog-tile .vr-start-status{font-size:11px!important}
+body[data-vr-design=secrets] #content .vr-catalog-tile>.vr-start-thumb{border:1px solid var(--line)}
+body[data-vr-design=secrets] #content .vr-start-thumb>.secret-photo-placeholder{background:var(--vr-design-tint)!important;color:var(--muted)!important}
+body[data-vr-design=secrets] #content>h3{font-size:19px;letter-spacing:-.02em;padding:12px 0 4px;margin:14px 0 8px;border-bottom:1px solid var(--line)}
+/* ACHIEVEMENTS: badge ceremony, less wasted vertical space. All five ranks remain visible. */
+body[data-vr-design=achievements] #content .vr-career{
+ background:radial-gradient(ellipse at 50% 35%,#3b2b2d66,transparent 58%),linear-gradient(155deg,#201a22,#13131b)!important;
+ border-color:#80694d!important;margin-top:8px!important
+}
+body[data-vr-design=achievements] #content .vr-career-top small{color:#e2c491!important}
+body[data-vr-design=achievements] #content .vr-career-top>strong{color:#f3d996!important;font-variant-numeric:tabular-nums}
+body[data-vr-design=achievements] #content .vr-career-grid{align-items:center!important;padding:0!important;gap:10px!important}
+body[data-vr-design=achievements] #content .vr-career-rank.featured{border:1px solid #cfa75f45!important;border-radius:12px;background:#cfa75f0b!important;padding:9px 7px!important}
+body[data-vr-design=achievements] #content .vr-career-rank.featured .vr-rank-emblem{max-width:122px!important}
+body[data-vr-design=achievements] #content .vr-career-rank:not(.featured) .vr-rank-emblem{max-width:82px!important}
+body[data-vr-design=achievements] #content .vr-career-rank.featured strong{font-size:25px!important}
+body[data-vr-design=achievements] #content .vr-career-history{margin-top:12px}
+body[data-vr-design=achievements] #content .vr-achievement-collection{border-color:#80694d66!important;background:linear-gradient(145deg,#221b20,#18171d)!important}
+body[data-vr-design=achievements] #content .ach-score{color:#f3d996!important}
+body[data-vr-design=achievements] #content .achievement-card{border-radius:12px!important}
+@media(min-width:761px){body[data-vr-design=achievements] #content .vr-career-grid{grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.4fr) repeat(2,minmax(0,1fr))!important}}
+/* NEWS: chronological journal, not a grid of equally tall empty tiles. */
+body[data-vr-design=news] #content .patch-newsintro{border-left:2px solid var(--vr-design-accent);background:var(--vr-design-tint);padding:10px 14px;border-radius:0 10px 10px 0;margin:0 0 14px!important}
+body[data-vr-design=news] #content .patch-newsintro p{margin:0 0 4px!important}
+body[data-vr-design=news] #content .news-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px!important;align-items:start}
+body[data-vr-design=news] #content .news-grid>.patch-card{border-radius:12px!important;min-height:0!important;padding:14px 16px!important;gap:7px!important}
+body[data-vr-design=news] #content .news-grid>.patch-card h3{font-size:18px!important;letter-spacing:-.015em;margin:4px 0!important}
+body[data-vr-design=news] #content .news-grid>.patch-card>.open{margin-top:3px!important;min-height:40px}
+body[data-vr-design=news] #content .news-grid>.patch-card .patch-tag{background:color-mix(in srgb,var(--panel) 85%,var(--vr-design-accent) 15%);color:var(--vr-design-accent)}
+body[data-vr-design=news] #content .news-grid>.patch-card>details{border-radius:9px!important}
+body[data-vr-design=news] #content .news-grid>.patch-card:first-child{border-color:var(--vr-design-edge)!important}
+/* OPERATIONS: the already-approved V8.2 content stays intact. Only integrate its section accent. */
+body[data-vr-design=underworld] .uw-stats,body[data-vr-design=underworld] .uw-chapter-context{border-color:var(--vr-design-edge)}
+/* Secondary existing catalog/utility views get the same surface treatment. */
+body[data-vr-design]:is(.collections-view,.finds-view,.saved-view) #content :is(.find,.vr-catalog-tile){border-radius:11px}
+@keyframes vr-design-arrive{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:no-preference){
+ body[data-vr-design].vr-design-enter #content :is(.vr-home-hero,.vr-career,.uw-campaign-cover,.patch-newsintro){animation:vr-design-arrive 260ms var(--vr-design-ease) both}
+}
+@media(max-width:760px){
+ body[data-vr-design=home] .vr-home-hero{
+  min-height:265px;padding:15px 13px!important;gap:9px!important;
+  background:linear-gradient(90deg,#18141cfb 0%,#18141cdd 52%,#18141c90 100%),url('images/loading/jason-lucia-01-desktop.webp') 70% top/cover no-repeat,#19151f!important;
+ }
+ body[data-vr-design=home] .vr-home-hero h1{font-size:25px!important}
+ body[data-vr-design=home] .vr-home-hero p{font-size:12px!important;margin-bottom:12px!important}
+ body[data-vr-design=home] .vr-home-rank{padding:8px 4px;border:0;background:#17121a70}
+ body[data-vr-design=home] .vr-home-metric:nth-child(3){border-left:0!important}
+ body[data-vr-design=home] .vr-home-metric:nth-child(n+3){border-top:1px solid var(--line)!important}
+ body[data-vr-design=home] .vr-home .vr-home-metric{padding:11px 9px!important}
+ body[data-vr-design=home] .vr-home-panel-head h2{font-size:15px!important}
+ body[data-vr-design=missions] #content .vr-mission-flip .vr-mission-front.vr-mission-face{padding:10px!important}
+ body[data-vr-design=missions] #content .tracker-heading{padding:7px 9px 5px}
+ body[data-vr-design=tattoos] #content .appearance-item-info{padding:8px!important}
+ /* The existing mobile tabs cut off "Уникальная одежда": give it a readable fit. */
+ body[data-vr-design=tattoos] #content .vr-appearance-direct .vr-appearance-tabbar .vr-appearance-sections{gap:8px!important;justify-content:space-between!important}
+ body[data-vr-design=tattoos] #content .vr-appearance-direct .vr-appearance-tabbar .vr-appearance-sections>button{font-size:12px!important;white-space:normal!important;text-align:center;line-height:1.2;padding:0 3px!important;flex:1 1 auto!important}
+ body[data-vr-design=secrets] #content .vr-catalog-tile .vr-start-copy>h3{font-size:13px!important}
+ body[data-vr-design=achievements] #content .vr-career-grid{gap:6px!important}
+ body[data-vr-design=achievements] #content .vr-career-grid .vr-career-rank.featured{grid-column:1/-1;display:grid;grid-template-columns:100px minmax(0,1fr);column-gap:10px;row-gap:3px;text-align:left;justify-items:start;align-items:center}
+ body[data-vr-design=achievements] #content .vr-career-rank.featured .vr-rank-emblem{grid-column:1;grid-row:1/7;width:100%;max-width:95px!important;align-self:center}
+ body[data-vr-design=achievements] #content .vr-career-rank.featured>:not(.vr-rank-emblem){grid-column:2;text-align:left}
+ body[data-vr-design=achievements] #content .vr-career-rank.featured b{font-size:16px;min-height:0}
+ body[data-vr-design=achievements] #content .vr-career-rank:not(.featured) .vr-rank-emblem{max-width:65px!important}
+ body[data-vr-design=achievements] #content .vr-career-rank:not(.featured){padding:6px 2px!important}
+ body[data-vr-design=news] #content .news-grid{grid-template-columns:1fr!important}
+ body[data-vr-design=news] #content .news-grid>.patch-card{padding:12px 13px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ body[data-vr-design] #main-nav .nav,body[data-vr-design] #content :is(.vr-home-row,.vr-home-goal,.vr-home-metric,.appearance-item,.vr-catalog-tile,.patch-card){transition:none!important}
+}
+
+/* Final responsive and control refinements, based on the actual rendered views. */
+body[data-vr-design=home] .vr-home-hero{background-position:center top!important}
+body[data-vr-design=atlas] #filters .atlas-filter-group{
+ border-bottom:1px solid var(--line)!important;padding:2px 0!important
+}
+body[data-vr-design=atlas] #filters .atlas-filter-group:last-child{border-bottom:0!important}
+html body[data-vr-design=atlas] #filters .atlas-filter-group-head:has(>input:checked){
+ background:color-mix(in srgb,var(--panel) 88%,#78d8ba 12%)!important
+}
+html body[data-vr-design=atlas] #filters .atlas-filter-group-head:has(>input:checked)>[data-atlas-group-toggle]{color:var(--text)!important}
+body[data-vr-design=atlas] #filters .vr-filter-pin-count{
+ padding:5px 8px;border-radius:6px;background:var(--vr-design-tint);color:var(--text)!important;font-variant-numeric:tabular-nums
+}
+body[data-vr-design=atlas] #filters .atlas-filter-status .find-status-tabs .selected{
+ background:#a3ddca!important;color:#16372d!important
+}
+body[data-vr-design=atlas] #filters .vr-filter-quick button:not(:disabled):first-child{color:var(--vr-design-accent)}
+body[data-vr-design=tattoos] #content .vr-appearance-direct .appearance-meta strong,
+body[data-vr-design=tattoos] #content .appearance-mobile-list .appearance-meta strong{color:var(--vr-design-accent)!important;font-variant-numeric:tabular-nums}
+body[data-vr-design=tattoos] #content .vr-appearance-direct .appearance-item-info>.open,
+body[data-vr-design=tattoos] #content .appearance-mobile-list .appearance-item-info>.open{
+ background:color-mix(in srgb,var(--panel) 88%,var(--vr-design-accent) 12%)!important;border-color:var(--vr-design-edge)!important
+}
+body[data-vr-design=secrets] #content .vr-catalog-tile .vr-start-meta .vr-start-status{
+ padding:2px 6px;border-radius:4px;background:var(--vr-design-tint);line-height:1.15!important
+}
+body[data-vr-design=secrets] #content .vr-catalog-tile.vr-start-done .vr-start-meta .vr-start-status{
+ color:#8ed6b0;background:#91d6ad18
+}
+body[data-vr-design=secrets] #content .vr-catalog-tile>.vr-start-map-hit,
+body[data-vr-design=secrets] #content .vr-catalog-tile>.vr-detail-trigger{
+ background:color-mix(in srgb,var(--panel) 90%,var(--vr-design-accent) 10%)!important;border:1px solid var(--line)!important;border-radius:7px!important
+}
+body[data-vr-design=secrets] #content .vr-catalog-tile>.vr-start-map-hit:hover{border-color:var(--vr-design-accent)!important}
+body[data-vr-design=achievements] #content .ach-score strong{color:#f3d996!important}
+@media(min-width:1050px){
+ body.secrets-view[data-vr-design=secrets] #content :is(.secret-chain-grid,.secret-index-grid,.glitch-grid,.willie-grid)>article.find.vr-catalog-tile{
+  grid-template-columns:72px minmax(0,1fr) 32px 32px!important;min-height:98px!important
+ }
+ body.secrets-view[data-vr-design=secrets] #content .vr-catalog-tile>.vr-start-thumb{width:72px!important;height:72px!important}
+}
+@media(max-width:760px){
+ body[data-vr-design=home] .vr-home-hero{background-position:70% top!important}
+ body[data-vr-design=tattoos] #content .appearance-mobile-heroes button[aria-pressed=true]{background:color-mix(in srgb,var(--panel) 83%,var(--vr-design-accent) 17%)!important;border-color:var(--vr-design-edge)!important;color:var(--text)!important}
+ body[data-vr-design=tattoos] #content .appearance-mobile-list .vr-appearance-sections{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px!important;overflow:visible!important;margin-bottom:8px!important
+ }
+ body[data-vr-design=tattoos] #content .appearance-mobile-list .vr-appearance-sections>button{
+  width:100%!important;min-width:0!important;white-space:normal!important;text-align:center;line-height:1.15!important;font-size:12px!important;padding:5px 3px!important;min-height:42px!important
+ }
+ body[data-vr-design=secrets] #content .vr-catalog-tile>.vr-start-map-hit{border-color:transparent!important}
+}
+
+body[data-vr-design] #modal[open]{border-color:var(--vr-design-edge)!important}
+body[data-vr-design] #modal[open] :is(.dialog-title,h2){letter-spacing:-.02em}
