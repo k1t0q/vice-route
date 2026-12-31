@@ -1,0 +1,39 @@
+name: Verify and assemble approved Atlas Next release
+on:
+  push:
+    branches: ['release/atlas-next-staging-20261231']
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Assemble exact reviewed release in isolated branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat .release-atlas-next/part-* > /tmp/vr-atlas-release.tar.gz
+          echo '1e83506145cbdf7678fde9614963c5fa26455a79068d3dc2bb0b408c313c2867  /tmp/vr-atlas-release.tar.gz' | sha256sum --check
+          git checkout --detach c30f99da5d681cedf1c9700d908f078906aa009c
+          tar -xzf /tmp/vr-atlas-release.tar.gz
+          git add -A
+          test "$(git write-tree)" = '7f893cbbdf4ca4490811160885b0b53bb3a67ae8'
+          node tests/validate.mjs
+          PREVIOUS_REVISION=c30f99da5d681cedf1c9700d908f078906aa009c node tests/progress-compat.mjs
+          node tests/atlas-next.mjs
+          node tests/atlas-next-photos.mjs
+          node tests/map-cache.mjs
+          node tests/cloud-sync.mjs
+          node tests/career.mjs
+          node tests/v2-media.mjs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish tested VICE ROUTE Atlas Next as opt-in edition"
+          test "$(git rev-parse HEAD^{tree})" = '7f893cbbdf4ca4490811160885b0b53bb3a67ae8'
+          git push origin HEAD:refs/heads/release/atlas-next-verified-20261231
