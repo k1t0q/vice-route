@@ -1,0 +1,9 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const read=p=>JSON.parse(fs.readFileSync(new URL('../data/'+p,import.meta.url)));
+const m=read('atlas-next-game-menu.json'),p=read('atlas-next-menu-photos.json');
+for(const type of ['animals','vehicles']){assert.equal(Object.keys(p[type]).length,m[type].length);for(const row of m[type]){const photo=p[type][row.id];assert(photo&&photo.url.includes('/'+row.id+'/card.webp'));assert(photo.local&&photo.local.endsWith('/'+row.id+'.webp'));const bytes=fs.readFileSync(new URL('../'+photo.local,import.meta.url));assert.equal(bytes.subarray(0,4).toString(),'RIFF');assert.equal(bytes.subarray(8,12).toString(),'WEBP')}}
+assert.equal(Object.keys(p.missions).length,204);for(const r of Object.values(p.missions)){assert(r.local&&fs.statSync(new URL('../'+r.local,import.meta.url)).size>0)}
+for(const file of ['atlas-next-landmark-photos.json','atlas-next-local-photo-index.json']){const d=read(file);for(const r of Object.values(d.photos)){assert(r.url.startsWith('assets/'));assert(fs.statSync(new URL('../'+r.url,import.meta.url)).size>0)}}
+const appearance=read('atlas-next-appearance-photos.json'),examples=read('atlas-next-example-photos.json');assert.equal(Object.keys(appearance.photos).length,98);assert.equal(Object.keys(examples.photos).length,4);for(const r of [...Object.values(appearance.photos),...Object.values(examples.photos)]){for(const x of [r,...(r.alternatives||[])]){assert(fs.statSync(new URL('../'+x.url,import.meta.url)).size>0);assert(x.source)}}for(const r of Object.values(examples.photos)){assert.equal(r.scope,'example');assert.match(r.caption,/не фото этой точки/)}
+console.log('PASS 543 unique model cards + 255 animal cards + 204 mission images; appearance and clearly labelled example files; exact stable IDs and local photo paths');

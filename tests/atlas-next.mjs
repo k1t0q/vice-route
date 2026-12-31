@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {createRequire} from 'node:module';
+const require=createRequire(import.meta.url),A=require('../assets/atlas-next-core.js');
+const d=JSON.parse(fs.readFileSync(new URL('../data/atlas-next-open.json',import.meta.url)));
+assert.equal(d.rows.length+d.excluded.length,10235);assert.equal(new Set(d.rows.map(x=>x.id)).size,d.rows.length);assert(d.rows.every(x=>Number.isFinite(x.x)&&Number.isFinite(x.y)&&d.catalog[x.kind]));
+const old=[{key:'find:legacy',id:'legacy',kind:'watch',name:'Watch',x:10,y:20,sourceIds:['watch-1'],track:true},{key:'gang:base',id:'base',kind:'gang',name:'Base',x:100,y:100,sourceIds:[],track:true},{key:'find:other',id:'other',kind:'watch',name:'Other',x:10,y:20,sourceIds:[],track:true}];
+const sample={catalog:d.catalog,rows:[{id:'watch-1',kind:'watch',name:'Watch',x:10,y:20},{id:'watch-2',kind:'watch',name:'Mystery',x:10,y:20},{id:'base-1',kind:'gang',name:'Base',x:110,y:101},{id:'new-1',kind:'vehicle',name:'New',x:300,y:300}]};
+const merged=A.merge(old,sample);assert.equal(merged.rows.length,5);assert.equal(merged.rows.find(x=>x.key==='find:legacy').associated.id,'watch-1');assert.equal(merged.rows.find(x=>x.key==='gang:base').associated.id,'base-1');assert(merged.rows.some(x=>x.key==='open:watch-2'),'ambiguous colocated item not merged');assert(merged.rows.some(x=>x.key==='open:new-1'&&x.markId==='atlas-next-open-new-1'));
+const r=A.nearestRoute([{key:'1',x:0,y:0},{key:'2',x:5,y:1},{key:'3',x:12,y:12}],{x:0,y:0},2);assert.deepEqual(r.map(x=>x.key),['1','2']);assert.deepEqual(A.nearestRoute([], {x:0,y:0},2),[]);
+assert(A.matches({name:'Очки',en:'Glasses',area:'Vice Beach',type:'Eyewear'},'vice очки'));assert(!A.matches({name:'Очки',en:'Glasses',area:'Vice Beach'},'машина'));
+const cl=A.cluster([{key:'1',sx:5,sy:5},{key:'2',sx:8,sy:8},{key:'3',sx:55,sy:55}],34,'3');assert.equal(cl.length,2);assert.equal(cl[0].points.length,1);assert.equal(cl[1].points.length,2);
+console.log('PASS source records, stable IDs, ambiguity, route, multilingual search, selected marker');
