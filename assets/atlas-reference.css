@@ -589,17 +589,14 @@
 #vr-next .vn-bonus-intro{padding:12px;background:#282535;border-radius:12px;margin:0 0 var(--vn-section);color:var(--ink)}
 #vr-next .vn-bonus-intro b{font-size:14px}
 #vr-next .vn-bonus-intro p,#vr-next .vn-bonus-step p{font-size:12px;line-height:1.55;margin:5px 0 0;color:var(--dim)}
-#vr-next .vn-bonus-step{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:start;padding:12px 0;border-bottom:1px solid #ffffff0f}
+#vr-next .vn-bonus-step{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:start;padding:10px 0;border-bottom:1px solid #ffffff0f}
 #vr-next .vn-bonus-copy{grid-column:2;min-width:0}
 #vr-next .vn-bonus-step-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
 #vr-next .vn-bonus-step-head h3{flex:1;min-width:0}
 #vr-next .vn-bonus-step h3{margin:0;font-size:14px;font-weight:700;line-height:1.35;color:var(--ink)}
-#vr-next .vn-bonus-step .vn-step-number{position:static!important;grid-column:1;grid-row:1;width:26px;height:26px;line-height:26px;text-align:center;padding:0;margin:0!important}
+#vr-next .vn-bonus-step .vn-step-number{position:static!important;grid-column:1;grid-row:1;box-sizing:border-box;width:26px;height:26px;display:flex;align-items:center;justify-content:center;line-height:1;text-align:center;font-family:system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums;padding:0;margin:0!important}
 #vr-next .vn-bonus-gain{flex:none;color:var(--gold);font-size:10px;max-width:100px;text-align:right;line-height:1.3;white-space:normal}
-#vr-next .vn-bonus-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+#vr-next .vn-bonus-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:3px}
 #vr-next .vn-bonus-links button{display:inline-flex;align-items:center;gap:4px;color:var(--gold);background:transparent!important;border:0;padding:4px 0;min-height:36px;font-size:12px;font-weight:650}
 #vr-next .vn-bonus-links button svg,#vr-next .vn-bonus-links button img{width:14px;height:14px;flex:none}
-#vr-next .vn-bonus-stats{display:grid;grid-template-columns:1fr 1fr;gap:var(--vn-gap);margin-bottom:8px}
-#vr-next .vn-bonus-stats>div{background:var(--surface-raised);border-radius:12px;padding:12px;display:grid;gap:8px;min-width:0}
-#vr-next .vn-bonus-stats span{display:flex;justify-content:space-between;font-size:11px;color:var(--dim);gap:5px}
-#vr-next .vn-bonus-stats strong{color:var(--gold)}
+#vr-next .vn-bonus-timeline+.vn-bonus-intro{margin-top:var(--vn-section)}

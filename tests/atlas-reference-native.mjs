@@ -20,7 +20,7 @@ assert(!app.includes("action('legacy-underworld'"));
 assert(!app.includes("link('legacy-sync'"));
 assert(app.includes("underworld:operationsPanel"));
 assert(app.includes("sync:syncPanel"));
-assert(loader.includes("atlas-reference.js?v=18"));
+assert(loader.includes("atlas-reference.js?v=19"));
 assert(!JSON.stringify(guides).includes('atlas-reference-mission-steps/'));
 console.log('PASS',Object.keys(guides).length,'mission guides,',phases,'checkpoints, public photo assets, native sync and operations, independent classic entry');
 const facts=JSON.parse(read('data/atlas-reference-vehicle-facts.json'));
