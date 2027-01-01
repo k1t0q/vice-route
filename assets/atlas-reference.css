@@ -425,3 +425,60 @@
 #vr-next .vn-filter-note{font-size:11px;color:var(--dim);line-height:1.35;margin:5px 0 7px!important}
 #vr-next .vn-operations .uw-target-intro:has(.uw-image-unavailable),#vr-next .vn-operations .uw-target-intro:has(.uw-image.uw-graphic){grid-template-columns:minmax(0,1fr)!important}
 #vr-next .vn-operations .uw-target-intro .uw-image-unavailable,#vr-next .vn-operations .uw-target-intro .uw-image.uw-graphic{display:none!important}
+
+/* Classic engine is kept intact; only the Reference container and its own UI
+   are styled. MapLibre/Leaflet natively move all pins with the same camera. */
+#vr-next .vn-native-map.atlas-viewport{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;overflow:hidden!important;border:0!important;border-radius:0!important;touch-action:none!important;background-color:#2d92ab!important}
+#vr-next .vn-native-map .atlas-gpu{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
+#vr-next .vn-native-map .maplibregl-canvas{position:absolute!important;inset:0!important;max-width:none!important}
+#vr-next .vn-native-map .atlas-pin{width:26px!important;height:26px!important;border:0!important;padding:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
+#vr-next .vn-native-map .atlas-pin-icon{display:grid!important;place-items:center!important;width:26px!important;height:26px!important}
+#vr-next .vn-native-map .atlas-pin-icon img,#vr-next .vn-native-map .atlas-pin-icon svg{width:25px!important;height:25px!important;object-fit:contain!important}
+#vr-next .vn-native-map .vn-native-cluster{width:34px!important;height:34px!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;border:2px solid #ffcf4f!important;border-radius:50%!important;background:#19202c!important}
+#vr-next .vn-native-map .vn-native-cluster-count{font:700 11px/1 system-ui,sans-serif;color:#fff}
+#vr-next .vn-native-map .vn-native-selected.vr-selected-marker{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:94px!important;height:auto!important;min-height:46px;padding:4px!important;border:2px solid #f5f1e9!important;border-radius:8px!important;background:#20212c!important;color:white!important;overflow:visible!important;pointer-events:none;box-shadow:0 3px 8px #0005!important}
+#vr-next .vn-native-map .vn-native-selected img{width:82px!important;height:52px!important;object-fit:cover!important;max-width:none!important;border-radius:4px}
+#vr-next .vn-native-map .vn-native-selected span{font:600 10px/1.18 system-ui,sans-serif;color:white!important;max-width:100%;text-align:center;overflow-wrap:anywhere}
+#vr-next .vn-native-map .vn-native-selected.vn-native-no-photo{min-width:50px;width:auto!important;max-width:110px}
+#vr-next .vn-native-map .atlas-pin>.vn-native-selected{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important}
+#vr-next .vn-native-map .atlas-pin.is-selected>.atlas-pin-icon{visibility:hidden}
+#vr-next .vn-native-map .atlas-satellite-credit{bottom:98px!important}
+#vr-next .vn-native-map .maplibregl-ctrl-bottom-left,#vr-next .vn-native-map .maplibregl-ctrl-bottom-right{bottom:96px!important}
+#vr-next .vn-rank-controls{margin:12px 0 8px;min-width:0}
+#vr-next .vn-sort-caption{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--dim);font-size:11px;font-weight:650;margin-bottom:7px}
+#vr-next .vn-sort-caption span{color:var(--ink);font-weight:600;text-align:right}
+#vr-next .vn-rank-controls .vn-group-metrics{display:flex;flex-wrap:wrap;gap:6px;overflow:visible;mask-image:none!important;-webkit-mask-image:none!important;padding:0;margin:0}
+#vr-next .vn-rank-controls .vn-group-metrics button{flex:0 0 auto;min-height:34px!important;padding:6px 10px!important;font-size:12px!important;font-weight:650!important;border-color:#ffffff30!important}
+#vr-next .vn-sheet[data-mode='vehicle-group']{background:linear-gradient(180deg,#462e52 0%,#513459 280px,#5b365f 100%)!important}
+#vr-next .vn-sheet[data-mode='vehicle-group'] .vn-vehicle-ranked .vn-rank{background:#281c3799!important}
+#vr-next .vn-sheet[data-mode='vehicle-group'] .vn-vehicle-rating .vn-line-meter i{background:#fff!important}
+#vr-next .vn-vehicle-filters{margin:10px 0!important;gap:8px!important}
+#vr-next .vn-vehicle-filters label,#vr-next .vn-vehicle-filters button{min-height:43px!important;border-radius:12px!important}
+#vr-next .vn-vehicle-filters label select{font-size:12px!important;white-space:normal!important;text-overflow:clip!important}
+#vr-next .vn-vehicle-filters button:not(.active){color:var(--ink)!important}
+#vr-next .vn-equipment-note{font-size:10px!important;line-height:1.35;color:#e4d4e5;opacity:.8;margin:5px 0 9px!important}
+#vr-next .vn-vehicle-ranked .vn-quickmark.vn-vehicle-locked::before{background:#ec77b2!important;border-color:#2b2034!important}
+#vr-next .vn-vehicle-ranked .vn-quickmark.vn-vehicle-locked svg{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;z-index:2;display:block!important;width:15px!important;height:15px!important;color:#2b2034!important;stroke-width:2!important}
+#vr-next .vn-ranked-photo .vn-thumb:has(img:not(.vn-original-icon))>img.vn-original-icon,#vr-next .vn-ranked-photo .vn-thumb:has(img:not(.vn-original-icon))>svg{display:none!important}
+#vr-next .vn-vehicle-map-action{flex:0 0 auto;display:flex!important;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 11px!important;border-radius:11px!important;background:#181a23!important;border:1px solid #ffffff24!important;font-size:12px;font-weight:650;color:var(--ink)}
+#vr-next .vn-vehicle-map-action svg,#vr-next .vn-vehicle-map-action img{width:18px!important;height:18px!important;flex:none}
+#vr-next .vn-gang-actions:has(.vn-vehicle-map-action){display:flex;gap:8px!important}
+#vr-next .vn-gang-actions:has(.vn-vehicle-map-action) .vn-primary{flex:1;min-width:0;font-size:13px!important}
+#vr-next .vn-toolrail button.vn-map-style-toggle{display:flex!important;flex-direction:column;justify-content:center;align-items:center;gap:3px;min-height:44px;font-size:9px!important;line-height:1!important;font-weight:650}
+#vr-next .vn-toolrail button.vn-map-style-toggle svg,#vr-next .vn-toolrail button.vn-map-style-toggle img{width:18px!important;height:18px!important}
+#vr-next .vn-map-style-options{margin:8px 0 12px!important}
+#vr-next .vn-vehicle-filters label{position:relative;padding-right:15px!important}
+#vr-next .vn-vehicle-filters label:after{content:'';position:absolute;right:9px;top:50%;width:5px;height:5px;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:translateY(-65%) rotate(45deg);pointer-events:none}
+@media(max-width:360px){#vr-next .vn-rank-controls .vn-group-metrics button{font-size:11px!important;padding:5px 8px!important;min-height:31px!important}#vr-next .vn-vehicle-map-action{font-size:11px;padding:6px 8px!important}}
+/* Keep controls responsive without moving them or animating scroll content. */
+#vr-next button{ -webkit-tap-highlight-color:transparent }
+@media(hover:none){#vr-next .vn-vehicle-copy:active,#vr-next .vn-row:active,#vr-next .vn-action:active{opacity:.78}}
+#vr-next .vn-native-map .maplibregl-canvas{pointer-events:auto!important;z-index:auto!important;will-change:auto!important;transition:none!important}
+#vr-next .vn-native-map .vn-native-selected img{max-width:82px!important;max-height:52px!important;object-fit:cover!important;opacity:1!important;filter:none!important}
+#vr-next .vn-native-map .vn-native-selected.vr-selected-marker{pointer-events:auto!important;cursor:pointer}
+#vr-next .vn-native-map .vn-native-selected.vr-selected-marker::after{display:block!important;content:'';position:absolute;left:50%;bottom:-6px;width:9px;height:9px;transform:translateX(-50%) rotate(45deg);background:#20212c;border-right:2px solid #f5f1e9;border-bottom:2px solid #f5f1e9;z-index:-1}
+#vr-next .vn-native-map .atlas-pin>.vn-native-selected{transform:translate(-50%,calc(-100% - 5px))!important}
+@media(max-width:760px){#vr-next .vn-sheet.vn-composite-drawer{transform-origin:top center!important;will-change:transform;contain:layout paint style;transition:none!important}#vr-next .vn-sheet.vn-composite-drawer .vn-sheet-body{mask-image:none!important;-webkit-mask-image:none!important;overflow:hidden!important}}
+#vr-next .vn-native-map .atlas-pin:not(.vn-native-cluster):active{transform:none!important}
+#vr-next .vn-native-map .vn-native-cluster:active{transform:translate(-50%,-50%)!important}
+@media(hover:none){#vr-next .vn-sheet button:active{transform:scale(.99)}#vr-next .vn-sheet .vn-handle:active{transform:none!important}}

@@ -1,0 +1,39 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import fs from 'node:fs';
+const {chromium,webkit}=createRequire(import.meta.url)('playwright');
+const type=process.env.VR_BROWSER||'webkit', engine=type==='chromium'?chromium:webkit;
+const browser=await engine.launch({headless:true,...(type==='chromium'?{args:['--no-sandbox','--disable-dev-shm-usage','--enable-unsafe-swiftshader'],...(process.env.VR_CHROMIUM_PATH?{executablePath:process.env.VR_CHROMIUM_PATH}:{})}:{})});
+const base=process.env.VR_TEST_URL||'http://127.0.0.1:8765/reference.html';
+const dir=process.env.VR_QA_DIR;
+if(dir)fs.mkdirSync(dir,{recursive:true});
+try{
+ const page=await browser.newPage({viewport:{width:430,height:932},isMobile:true,hasTouch:true,deviceScaleFactor:2,...(dir?{recordVideo:{dir,size:{width:430,height:932}}}:{})}),errors=[];
+ page.on('pageerror',e=>errors.push(e.message));await page.addInitScript(()=>localStorage.setItem('vice-route-map-style','normal'));
+ await page.route('https://**/*',r=>process.env.VR_LIVE_SATELLITE==='1'&&r.request().url().startsWith('https://tiles.gtamap.io/gta6/satellite-r2/')?r.continue():r.abort());
+ await page.goto(base,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.VRAtlasNext&&VRAtlasNext.inspect().rows>1000&&['webgl','leaflet'].includes(VRAtlasNext.inspect().map.renderer),null,{timeout:60000});
+ const q=s=>page.locator('#vr-next '+s).first(),settle=()=>page.waitForFunction(()=>!document.querySelector('.vn-sheet')?.classList.contains('vn-dragging'),null,{timeout:12000});
+ const click=async s=>{await q(s).click();await settle();await page.waitForTimeout(100)},shot=async name=>{if(dir)await page.screenshot({path:dir+'/'+name+'.png'})};
+ assert.equal(await page.locator('#vr-next .vn-map-host>canvas').count(),0,'no separately redrawn marker canvas');
+ await page.waitForFunction(()=>{const m=VRAtlasNext.inspect().map;return m.renderer==='webgl'?m.renderedMarkers>0:document.querySelectorAll('.atlas-leaflet-pin').length>0},null,{timeout:45000});await shot('home');await click('.vn-handle');await click('.vn-sheet [data-act="vehicles"]');await click('[data-vehicle-filter="special"]');
+ assert.equal(await q('.vn-vehicle-rating strong').textContent(),'873');assert.equal(await page.locator('[data-vehicle-sort-chip]').count(),7);await shot('ranking');
+ await click('[data-vehicle-sort-chip="road"]');assert.equal(await q('.vn-vehicle-rating strong').textContent(),'8.8');await click('[data-vehicle-sort-chip="roadScore"]');
+ await click('[data-vehicle-tab="sets"]');await click('[data-vehicle-group="Ultra-Luxe"]');
+ assert.equal(await page.locator('.vn-vehicle-ranked').count(),17);assert(await page.locator('.vn-vehicle-locked').count()>=6);await shot('ultra');await q('[data-vehicle-tracker]').selectOption('advanced');assert.equal(await page.locator('.vn-vehicle-ranked').count(),17);await q('[data-vehicle-tracker]').selectOption('standard');
+ async function locate(name,key){
+  await page.locator('.vn-vehicle-copy').filter({hasText:name}).first().click();await settle();
+  assert.equal(await page.locator('[data-act="vehicle-pins"]').count(),1,'one unambiguous map action');await click('.vn-vehicle-map-action');
+  await page.waitForFunction(k=>{const a=VRAtlasNext.inspect(),m=a.map,el=document.querySelector('.vn-native-selected'),h=m.hits.find(h=>h.keys.includes(k));return a.mode==='home'&&a.selected===k&&!m.paused&&m.zoom>2.3&&m.hdTilesActive>0&&h&&h.y>200&&h.y<innerHeight-180&&el&&el.getBoundingClientRect().width>40},key,{timeout:35000});
+  await page.waitForTimeout(1800);const v=await page.evaluate(k=>{const a=VRAtlasNext.inspect(),h=a.map.hits.find(h=>h.keys.includes(k)),el=document.querySelector('.vn-native-selected'),b=el.getBoundingClientRect();return{h,rect:b.toJSON(),renderer:a.map.renderer,hd:a.map.hdTilesActive}},key);
+  assert(Math.abs(v.rect.x+v.rect.width/2-v.h.x)<5);assert(Math.abs(v.rect.bottom+5-v.h.y)<12,JSON.stringify(v));console.log('PASS',name,v.renderer,'HD tile count',v.hd,'selected point',v.h.x.toFixed(1),v.h.y.toFixed(1));await shot(key.replace(':','-'));
+ }
+ await locate('Purple Drank Emerus','open:standout-vehicle-051');
+ // Real mouse movement exercises the actual native map driver, rather than a JS animation mock.
+ const trace=[];await page.mouse.move(100,330);await page.mouse.down();for(let i=1;i<=12;i++){await page.mouse.move(100+i*9,330+i*3);const v=await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>{const a=VRAtlasNext.inspect(),h=a.map.hits.find(x=>x.keys.includes(a.selected)),r=document.querySelector('.vn-native-selected')?.getBoundingClientRect();resolve(h&&r?[h.x,h.y,r.x+r.width/2,r.bottom+5]:null)}))));if(v)trace.push(v)}await page.mouse.up();await page.waitForTimeout(500);
+ assert(trace.length>=8,'frame samples '+JSON.stringify(trace));assert(new Set(trace.map(x=>Math.round(x[0]))).size>=5,'camera actually moved '+JSON.stringify(trace));const max=Math.max(...trace.map(x=>Math.hypot(x[0]-x[2],x[1]-x[3])));assert(max<14,'native marker drift '+max);console.log('PASS actual camera movement, selected marker tracking, max deviation',max.toFixed(2),'CSS px');
+ await click('.vn-handle');await click('.vn-handle');await click('.vn-sheet [data-act="vehicles"]');if(await page.locator('[data-vehicle-group="Ultra-Luxe"]').count())await click('[data-vehicle-group="Ultra-Luxe"]');
+ await locate('Royal Ruby Emerus','open:standout-vehicle-044');
+ await click('.vn-map-style-toggle');if(process.env.VR_LIVE_SATELLITE==='1'){await page.waitForFunction(()=>{const m=VRAtlasNext.inspect().map;return m.satelliteTilesActive>=3&&(m.renderer==='leaflet'||m.satelliteReady&&m.satellitePending===0&&m.satelliteErrors===0)},null,{timeout:90000});await page.waitForTimeout(800);console.log('PASS original online GTAMap Satellite tiles',await page.evaluate(()=>VRAtlasNext.inspect().map.satelliteTilesActive));await shot('original-color-HD')}
+ assert.equal(await q('.vn-map-style-toggle').textContent(),'Схема');await click('.vn-map-style-toggle');assert.equal(await q('.vn-map-style-toggle').textContent(),'Цвет');assert.deepEqual(errors,[]);
+ await page.close();
+}finally{await browser.close()}

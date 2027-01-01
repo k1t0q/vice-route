@@ -1,0 +1,48 @@
+"""Generate reference-only adapters from the existing classic raster/GPU map.
+The original files and classic entry remain untouched. Small hooks add count
+symbols and a selected photo; the tile source, renderer, camera and cache are
+the same as classic, with the original online color layer enabled in Reference.
+"""
+from pathlib import Path
+def edit(s,a,b):
+    assert s.count(a)==1,a[:140]
+    return s.replace(a,b,1)
+s=Path('assets/atlas-engine.js').read_text()
+# Reference fallback uses exactly the old local HD scheme; color requests the
+# same original GTAMap source as the GPU engine and falls back to local aerial.
+a=s.index('aerialTiles=L.GridLayer.extend(');b=s.index(';const aerialLayer=',a)
+s=s[:a]+'''aerialTiles=L.GridLayer.extend({createTile(coords,done){
+ const img=document.createElement('img'),z=coords.z+4;img.alt='';img.decoding='async';img.onload=()=>done(null,img);
+ img.onerror=()=>{img.onerror=()=>{img.onerror=null;img.src=transparent};if(z<=7&&root.ViceMapCache?.aerialTile){root.ViceMapCache.aerialTile(z,coords.x,coords.y).then(blob=>{const url=URL.createObjectURL(blob);img.addEventListener('load',()=>URL.revokeObjectURL(url),{once:true});img.addEventListener('error',()=>URL.revokeObjectURL(url),{once:true});img.src=url}).catch(()=>{img.src=transparent})}else img.src=transparent};
+ img.dataset.satellite='original';img.src='https://tiles.gtamap.io/gta6/satellite-r2/'+z+'/'+coords.x+'/'+coords.y+'.webp';return img
+}})'''+s[b:]
+s=edit(s,'minNativeZoom:-4,maxNativeZoom:3,noWrap:true,minZoom:-4','minNativeZoom:-3,maxNativeZoom:5,noWrap:true,minZoom:-3')
+s=edit(s,"const marker=document.createElement('span');marker.className='vr-selected-marker';marker.setAttribute('aria-hidden','true');marker.append(glyph.cloneNode(true));button.append(marker)","const marker=opts.referenceSelectedElement?.(entry.p)||document.createElement('span');marker.classList.add('vr-selected-marker');marker.setAttribute('aria-hidden','true');if(!marker.hasChildNodes())marker.append(glyph.cloneNode(true));button.append(marker)")
+# identify all classic native HD tiles, not merely requested URLs
+s=edit(s,'camera:current,refresh:update,destroy()','camera:current,refresh:update,inspect(){return {renderer:"leaflet",hdTilesActive:[...el.querySelectorAll("img[data-detail-level=\\\"7\\\"]")].filter(t=>t.complete&&t.naturalWidth===2048).length,satelliteTilesActive:[...el.querySelectorAll("img[data-satellite]")].filter(t=>t.complete&&t.naturalWidth>=512&&t.src.startsWith("https://tiles.gtamap.io/")).length}},destroy()')
+Path('assets/atlas-reference-leaflet.js').write_text(s)
+s=Path('assets/atlas-webgl.js').read_text()
+a="const satellitePreview=satelliteHost&&(satelliteParam==='1'||(satelliteParam!=='0'&&(satelliteRemembered==='1'||(standalone&&satelliteRemembered!=='0'))));"
+s=edit(s,a,"const satellitePreview=satelliteHost;")
+# avoid changing the classic stored selection even in a reference PWA
+s=edit(s,"if(satellitePreview&&standalone&&satelliteRemembered===null)try{root.localStorage.setItem('vice-route-satellite-preview','1')}catch{}","// Reference never writes the classic map preference.")
+s=edit(s,"if(satelliteHost)try{if(satelliteParam==='1'||satelliteParam==='0')root.localStorage.setItem('vice-route-satellite-preview',satelliteParam);satelliteRemembered=root.localStorage.getItem('vice-route-satellite-preview')}catch{}","if(satelliteHost)try{satelliteRemembered=root.localStorage.getItem('vice-route-satellite-preview')}catch{}")
+s=edit(s,"const iconKey=p=>p.routeNumber?","const iconKey=p=>p.refClusterCount?'ref-cluster-'+p.refClusterCount:p.routeNumber?")
+# raw count images are registered once per count; the original GPU symbol layer
+# handles all movement and camera updates without a second moving canvas.
+a=" function refresh(pinsChanged=true){hint.clear();if(ready){"
+b=""" function registerClusterImages(){for(const p of pins){if(!p.refClusterCount)continue;const key=iconKey(p);if(map.hasImage(key))continue;const c=document.createElement('canvas');c.width=c.height=72;const ctx=c.getContext('2d');ctx.beginPath();ctx.arc(36,36,31,0,Math.PI*2);ctx.fillStyle='#19202c';ctx.fill();ctx.strokeStyle='#ffcf4f';ctx.lineWidth=3.5;ctx.stroke();ctx.fillStyle='#fff';ctx.font='700 '+(p.refClusterCount>999?19:23)+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(p.refClusterCount),36,36);map.addImage(key,ctx.getImageData(0,0,72,72),{pixelRatio:2})}}
+ function refresh(pinsChanged=true){hint.clear();if(ready){registerClusterImages();"""
+s=edit(s,a,b)
+s=edit(s,"const element=document.createElement('div');element.className='vr-selected-marker';element.setAttribute('aria-hidden','true');const glyph=p.el.querySelector('.atlas-pin-icon')||p.el.querySelector('svg');if(glyph)element.append(glyph.cloneNode(true));","const element=opts.referenceSelectedElement?.(p)||document.createElement('div');element.classList.add('vr-selected-marker');element.setAttribute('aria-hidden','true');const glyph=p.el.querySelector('.atlas-pin-icon')||p.el.querySelector('svg');if(glyph&&!element.hasChildNodes())element.append(glyph.cloneNode(true));")
+s=edit(s,"let p=pins.find(p=>pinKind(p)===kind);","let p=pins.find(p=>!p.refClusterCount&&pinKind(p)===kind);")
+s=edit(s,"new M.Marker({element,anchor:'center',offset:[0,0]})","new M.Marker({element,anchor:opts.referenceSelectedElement?'bottom':'center',offset:[0,opts.referenceSelectedElement?-5:0]})")
+s=edit(s,"function chosen(){const p=pins.find(p=>p.key===selected);","function chosen(){const p=opts.referenceSelectedElement?null:pins.find(p=>p.key===selected);")
+s=edit(s,"overview:{type:'image',url:asset('map/overview-low.webp')","overview:{type:'image',url:asset('map/overview.webp')")
+s=edit(s,"el.style.backgroundImage=satellitePreview&&aerial?'none':(dark?","el.style.backgroundImage=(dark?")
+s=edit(s,"syncRouteDisplay(true);map.addSource('route-leaders'","registerClusterImages();syncRouteDisplay(true);map.addSource('route-leaders'")
+# Actual renderer telemetry, useful for regression tests. Does not fabricate tile count.
+s=edit(s,"if(!cached)root.ViceMapCache?.saveTile(z,x,y,data);return {data}","if(!cached)root.ViceMapCache?.saveTile(z,x,y,data);opts.onNativeTile?.(z,x,y);return {data}")
+s=edit(s,"if(generation===satelliteGeneration){satelliteErrors.delete(path);satelliteDone++}","if(generation===satelliteGeneration){satelliteErrors.delete(path);satelliteDone++;opts.onSatelliteTile?.(path)}")
+s=edit(s,"camera(){return fallback?fallback.camera():snapshot()},refresh()","camera(){return fallback?fallback.camera():snapshot()},inspect(){return fallback?.inspect?.()||{renderer:el.dataset.renderer,ready,renderedMarkers:ready&&map?.getLayer('places')?map.queryRenderedFeatures({layers:['places']}).length:0,satelliteReady,satellitePending:satellitePending.size,satelliteErrors:satelliteErrors.size}},refresh()")
+Path('assets/atlas-reference-basemap.js').write_text(s)

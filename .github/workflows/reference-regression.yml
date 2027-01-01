@@ -1,0 +1,68 @@
+name: Reference atlas regressions
+on:
+  push:
+    branches: [main, 'fix/reference-native-map-20270101']
+    paths:
+      - 'reference.html'
+      - 'assets/atlas-reference*'
+      - 'assets/atlas-next-loader.js'
+      - 'data/atlas-reference-*'
+      - 'scripts/build-reference*'
+      - 'tests/atlas-reference-*'
+      - '.github/workflows/reference-regression.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify the original map engine generation and saved progress
+        run: |
+          python3 scripts/build-reference-map-engine.py
+          git diff --exit-code -- assets/atlas-reference-basemap.js assets/atlas-reference-leaflet.js
+          node tests/atlas-reference-native.mjs
+          node tests/validate.mjs
+          node tests/progress-compat.mjs
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Native map and exact vehicle locations
+        env:
+          VR_BROWSER: ${{ matrix.browser }}
+          VR_QA_DIR: /tmp/reference-native
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/vr-reference-server.log 2>&1 &
+          node tests/atlas-reference-native-map.mjs
+      - name: Mission navigation, drawer gestures, transport and operations
+        env:
+          VR_BROWSER: ${{ matrix.browser }}
+          VR_QA_DIR: /tmp/reference-interaction
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/vr-reference-server.log 2>&1 &
+          node tests/atlas-reference-interaction.mjs
+      - name: Navigation, search, appearance, collections and native sync
+        env:
+          VR_BROWSER: ${{ matrix.browser }}
+          VR_QA_DIR: /tmp/reference-walkthrough
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/vr-reference-server.log 2>&1 &
+          node tests/atlas-reference-walkthrough.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reference-${{ matrix.browser }}
+          path: |
+            /tmp/reference-native
+            /tmp/reference-interaction
+            /tmp/reference-walkthrough
+          if-no-files-found: ignore

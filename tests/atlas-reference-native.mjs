@@ -19,7 +19,7 @@ assert(!app.includes("action('legacy-underworld'"));
 assert(!app.includes("link('legacy-sync'"));
 assert(app.includes("underworld:operationsPanel"));
 assert(app.includes("sync:syncPanel"));
-assert(loader.includes("atlas-reference.js?v=10"));
+assert(loader.includes("atlas-reference.js?v=11"));
 assert(!JSON.stringify(guides).includes('atlas-reference-mission-steps/'));
 console.log('PASS',Object.keys(guides).length,'mission guides,',phases,'checkpoints, public photo assets, native sync and operations, independent classic entry');
 const facts=JSON.parse(read('data/atlas-reference-vehicle-facts.json'));
@@ -36,3 +36,5 @@ for(const name of groups){const land=menu.filter(v=>v.class===name&&Number.isFin
 assert(app.includes("'vehicle-group':vehicleGroupPanel"));
 assert(app.includes('function settleDrawer(')&&!app.includes('function settleHome('));
 console.log('PASS',Object.keys(facts.models).length,'validated vehicle fact records; scored land vehicles in the two reported sets; shared drawer');
+
+assert(reference.includes('atlas-reference-basemap.js')&&reference.includes('atlas-reference-leaflet.js'));assert(!classic.includes('atlas-reference-basemap.js'));assert(read('assets/atlas-reference-map.js').includes('root.ViceAtlas.create('));console.log('PASS Reference uses generated classic map engine; main entry unchanged');
