@@ -90,20 +90,21 @@
 @media(max-width:760px){
  #vr-next .vn-sheet[data-mode='home']{
   --vn-bottom-fade:32px;
+  box-shadow:none!important;
   transition:height .25s cubic-bezier(.2,.8,.25,1),bottom .25s cubic-bezier(.2,.8,.25,1),left .25s cubic-bezier(.2,.8,.25,1),right .25s cubic-bezier(.2,.8,.25,1),width .25s cubic-bezier(.2,.8,.25,1),border-radius .25s cubic-bezier(.2,.8,.25,1),transform .27s cubic-bezier(.2,.8,.25,1),opacity .18s ease!important;
  }
  #vr-next .vn-sheet[data-mode='home'][data-snap='peek']:not(.vn-dragging){--vn-bottom-fade:0px}
- #vr-next .vn-sheet[data-mode='home']::after{
-  content:'';position:absolute;left:0;right:0;bottom:0;height:var(--vn-bottom-fade);
-  z-index:3;pointer-events:none;border-radius:inherit;
-  background:linear-gradient(to bottom,transparent 0%,var(--surface) 88%,var(--surface) 100%);
-  transition:height .25s cubic-bezier(.2,.8,.25,1);
+ /* Mask the scrolling content itself, not an overlapping layer that can leak outside rounded corners on iOS. */
+ #vr-next .vn-sheet[data-mode='home'] .vn-sheet-body{
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 calc(100% - var(--vn-bottom-fade)),transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 calc(100% - var(--vn-bottom-fade)),transparent 100%);
  }
+ #vr-next .vn-sheet[data-mode='home'][data-snap='peek']:not(.vn-dragging) .vn-sheet-body{-webkit-mask-image:none;mask-image:none}
  #vr-next .vn-sheet[data-mode='home'].vn-expanded:not(.vn-dragging){--vn-bottom-fade:calc(24px + env(safe-area-inset-bottom))}
  #vr-next .vn-sheet[data-mode='home'].vn-expanded:not(.vn-dragging) .vn-sheet-body{padding-bottom:calc(40px + env(safe-area-inset-bottom))!important}
- #vr-next .vn-sheet[data-mode='home'].vn-dragging,#vr-next .vn-sheet[data-mode='home'].vn-dragging::after{transition:none!important}
+ #vr-next .vn-sheet[data-mode='home'].vn-dragging{transition:none!important}
  #vr-next .vn-sheet[data-mode='home'].vn-dragging{max-height:calc(100dvh - env(safe-area-inset-top) - 8px)!important}
 }
 @media(max-width:760px) and (prefers-reduced-motion:reduce){
- #vr-next .vn-sheet[data-mode='home'],#vr-next .vn-sheet[data-mode='home']::after,#vr-next .vn-sheet[data-mode='home'] .vn-sheet-body>:not(.vn-home-search){transition:none!important}
+ #vr-next .vn-sheet[data-mode='home'],#vr-next .vn-sheet[data-mode='home'] .vn-sheet-body>:not(.vn-home-search){transition:none!important}
 }
