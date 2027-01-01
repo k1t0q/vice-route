@@ -49,3 +49,23 @@
 #vr-next .vn-external-guide{display:block;color:var(--gold);font-size:13px;font-weight:650;text-align:center;padding:11px 6px;margin:6px 0;border-radius:10px;background:#171922;text-decoration:none}
 #vr-next [data-watch-model] img:not(.vn-original-icon){object-fit:contain;background:#e8e4ed}
 #vr-next .vn-preview-label{font-size:10px;line-height:1.2;color:var(--dim);text-align:center;letter-spacing:.03em;margin:-9px 0 10px}
+/* One top bar and full-sheet gestures on the reference app only. */
+#vr-next .vn-sheet-head,#vr-next .vn-sheet-foot{background:transparent!important;box-shadow:none!important;border:0!important}
+#vr-next .vn-sheet-head{min-height:44px!important;height:44px!important;display:flex;justify-content:space-between;align-items:center;padding:0 12px!important;gap:8px!important;margin:0!important;flex:0 0 44px!important}
+#vr-next .vn-head-back,#vr-next .vn-head-close,#vr-next .vn-overlay-title>button,#vr-next .vn-search-head>button{display:flex!important;align-items:center;justify-content:center;min-height:44px!important;min-width:44px!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;color:#d9d7e1!important;opacity:1!important;outline-offset:2px}
+#vr-next .vn-head-back{justify-content:flex-start;gap:5px!important;width:auto!important;font:600 15px/1 var(--heading-font)!important;padding:0 5px!important;letter-spacing:.015em}
+#vr-next .vn-head-back svg,#vr-next .vn-head-close svg,#vr-next .vn-overlay-title>button svg,#vr-next .vn-search-head>button svg{width:18px!important;height:18px!important;flex:none;display:block}
+#vr-next .vn-sheet-head>div{flex:1;min-width:0;visibility:hidden!important}
+#vr-next .vn-head-close{width:44px!important;flex:0 0 44px!important}
+#vr-next .vn-sheet:is([data-mode='home'],[data-mode='layers'],[data-mode='settings'],[data-mode='search']) .vn-sheet-head{display:none!important}
+#vr-next .vn-sheet:is([data-mode='detail'],[data-mode='mission'],[data-mode='vehicle'],[data-mode='weapon-detail'],[data-mode='watch-model'],[data-mode='appearance-detail']) .vn-head-close{visibility:hidden!important}
+#vr-next .vn-sheet[data-mode='mission'] .vn-head-back{color:#fff!important}
+#vr-next .vn-overlay-title>button,#vr-next .vn-search-head>button{flex:0 0 44px}
+@media(max-width:760px){
+ #vr-next .vn-sheet:not(.vn-expanded) .vn-sheet-body{overflow-y:hidden!important;overscroll-behavior:contain;touch-action:pan-x}
+ #vr-next .vn-sheet.vn-expanded .vn-sheet-body{overflow-y:auto!important;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
+ #vr-next .vn-sheet.vn-dragging .vn-sheet-body{overflow-y:hidden!important;-webkit-overflow-scrolling:auto!important;user-select:none}
+ #vr-next .vn-sheet-head,#vr-next .vn-handle,#vr-next .vn-overlay-title{touch-action:none}
+ #vr-next .vn-sheet[data-mode='mission'] .vn-sheet-head{height:44px!important;top:15px!important;flex-basis:auto!important}
+ #vr-next .vn-sheet:not(.vn-expanded) .vn-sheet-body .vn-reference-gallery,#vr-next .vn-sheet:not(.vn-expanded) .vn-sheet-body .vn-home-essentials{touch-action:pan-x!important}
+}
