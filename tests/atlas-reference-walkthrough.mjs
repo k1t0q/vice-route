@@ -31,6 +31,6 @@ try{
  await home();await click('.vn-sheet [data-act="search"]');await q('#vn-query').fill('Emerus');await page.waitForFunction(()=>document.querySelector('#vn-search-results')?.innerText.includes('Emerus'),null,{timeout:10000});await audit('search');
  await home();await click('.vn-handle');await click('.vn-toolrail [data-act="layers"]');await audit('layers');await click('[data-act="hide-found"]');await audit('layers-switch');await click('[data-act="hide-found"]');await click('.vn-overlay-title [data-act="close"]');
  await click('.vn-toolrail [data-act="settings"]');await audit('settings');await click('.vn-sheet [data-act="sync"]');await audit('native-sync');assert.equal(await state(),'sync');assert(page.url().includes('reference.html'));
- await back();await click('.vn-overlay-title [data-act="close"]');assert.equal(await state(),'home');await audit('home-peek');
+ await back();await click('.vn-overlay-title [data-act="close"]');assert.equal(await state(),'home');await audit('home-peek');const peek=await q('.vn-sheet').evaluate(e=>e.getBoundingClientRect().toJSON());assert(peek.height<=72&&peek.bottom<=844&&peek.top>=700,JSON.stringify(peek));
  assert.deepEqual(errors,[]);await page.close();
 }finally{await browser.close()}

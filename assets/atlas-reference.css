@@ -492,3 +492,7 @@
 #vr-next .vn-search-model .vn-rank{display:none!important}
 #vr-next .vn-sheet[data-mode='weapons'] .vn-chips,#vr-next .vn-sheet[data-mode='search'] .vn-chips{flex-wrap:wrap!important;overflow:visible!important;mask-image:none!important;-webkit-mask-image:none!important;padding-right:0!important}
 @media(max-width:360px){#vr-next .vn-vehicle-ranked.vn-search-model{grid-template-columns:59px minmax(0,1fr) 38px!important}}
+/* The drawer is already animated by its one compositor trajectory. Letting
+   legacy CSS interpolate height/width/transform again after the snap causes a
+   second jump and can briefly send the floating search bar below the screen. */
+@media(max-width:760px){#vr-next .vn-sheet{transition:none!important}}
