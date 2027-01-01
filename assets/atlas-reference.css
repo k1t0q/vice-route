@@ -549,3 +549,21 @@
 #vr-next .vn-layer-group-items .vn-layer-tile{background:#20222d!important;border-radius:10px!important;min-height:54px;padding:8px;gap:7px}
 #vr-next .vn-layer-group-items .vn-layer-tile>b,#vr-next .vn-layer-group-items .vn-layer-tile b{overflow-wrap:anywhere;white-space:normal;line-height:1.25}
 @media(max-width:360px){#vr-next .vn-layer-group-items .vn-layer-tile{padding:6px;gap:5px}#vr-next .vn-layer-group-items .vn-layer-tile .vn-original-icon,#vr-next .vn-layer-group-items .vn-layer-tile svg{width:22px;height:22px}}
+
+/* Preserve the approved circle/check artwork; remove the anonymous text grid
+   cell so the actual circle is centred on the row, not above it. */
+#vr-next .vn-list-entry .vn-quickmark{display:flex!important;align-items:center!important;justify-content:center!important;align-self:center!important;padding:0!important;line-height:0!important}
+#vr-next .vn-list-entry .vn-quickmark::before{flex:none;line-height:1}
+/* Only confirmations with Undo become larger; timing and action are unchanged. */
+#vr-next .vn-toast.vn-toast-undo:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(338px,calc(100% - 32px));max-width:none;min-height:60px;padding:8px 10px 8px 15px;border-radius:15px;background:#181b24f7;border:1px solid #474956;box-shadow:0 6px 20px #0005;text-align:left;font-size:15px;font-weight:650}
+#vr-next .vn-toast-undo .vn-toast-message{flex:1;min-width:0;font-size:16px;line-height:1.3}
+#vr-next .vn-toast-undo button{margin:0!important;padding:0 14px!important;flex:none;min-height:44px!important;border-radius:10px!important;background:#ffcf741c!important;color:var(--gold)!important;font-size:15px!important;font-weight:700;white-space:nowrap}
+@media(max-width:360px){#vr-next .vn-toast.vn-toast-undo:not([hidden]){gap:8px;padding-left:12px}#vr-next .vn-toast-undo .vn-toast-message{font-size:15px}#vr-next .vn-toast-undo button{padding-inline:11px!important}}
+/* The two large progress rings inherited a generic text-span display rule. */
+#vr-next .vn-completion-aim>.vn-ring,#vr-next .vn-completion-aim>.vn-ring>span{display:grid!important;place-items:center!important}
+#vr-next .vn-completion-aim>.vn-ring svg,#vr-next .vn-completion-aim>.vn-ring img{width:28px!important;height:28px!important}
+/* Optical centring of the two-element map style control (same hit area). */
+#vr-next .vn-toolrail button.vn-map-style-toggle{padding:0 0 4px!important;gap:2px!important}
+@keyframes vn-toast-undo-in{from{transform:translate(-50%,6px);opacity:.45}to{transform:translate(-50%,0);opacity:1}}
+#vr-next .vn-toast.vn-toast-undo:not([hidden]){animation:vn-toast-undo-in 180ms ease-out}
+@media(prefers-reduced-motion:reduce){#vr-next .vn-toast.vn-toast-undo:not([hidden]){animation:none}}
