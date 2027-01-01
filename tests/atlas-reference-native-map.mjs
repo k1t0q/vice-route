@@ -37,7 +37,7 @@ try{
  }
  await click('.vn-handle');await click('.vn-handle');await click('.vn-sheet [data-act="vehicles"]');if(await page.locator('[data-vehicle-group="Ultra-Luxe"]').count())await click('[data-vehicle-group="Ultra-Luxe"]');
  await locate('Royal Ruby Emerus','open:standout-vehicle-044');
- await click('.vn-map-style-toggle');if(process.env.VR_LIVE_SATELLITE==='1'){await page.waitForFunction(()=>{const m=VRAtlasNext.inspect().map;return m.satelliteTilesActive>=3&&(m.renderer==='leaflet'||m.satelliteReady&&m.satellitePending===0&&m.satelliteErrors===0)},null,{timeout:90000});await page.waitForTimeout(800);console.log('PASS original online GTAMap Satellite tiles',await page.evaluate(()=>VRAtlasNext.inspect().map.satelliteTilesActive));await shot('original-color-HD')}
+ await click('.vn-map-style-toggle');const during=await page.evaluate(()=>VRAtlasNext.inspect().map);if(during.renderer==='webgl')assert(during.baseVisible||during.referenceSatelliteShown,'must keep a real basemap visible while switching');if(process.env.VR_LIVE_SATELLITE==='1'){await page.waitForFunction(()=>{const m=VRAtlasNext.inspect().map;return m.satelliteTilesActive>=3&&(m.renderer==='leaflet'||m.referenceSatelliteShown&&m.satelliteReady&&m.satellitePending===0&&m.satelliteErrors===0)},null,{timeout:90000});await page.waitForTimeout(800);console.log('PASS original online GTAMap Satellite tiles',await page.evaluate(()=>VRAtlasNext.inspect().map.satelliteTilesActive));await shot('original-color-HD')}
  assert.equal(await q('.vn-map-style-toggle').textContent(),'Схема');await click('.vn-map-style-toggle');assert.equal(await q('.vn-map-style-toggle').textContent(),'Цвет');assert.deepEqual(errors,[]);
  await page.close();
 }finally{await browser.close()}

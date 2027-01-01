@@ -496,3 +496,4 @@
    legacy CSS interpolate height/width/transform again after the snap causes a
    second jump and can briefly send the floating search bar below the screen. */
 @media(max-width:760px){#vr-next .vn-sheet{transition:none!important}#vr-next .vn-sheet:not(.vn-dragging){transform:none!important;transition:none!important}}
+#vr-next .vn-native-map .atlas-satellite-status{position:absolute!important;left:16px!important;top:calc(65px + env(safe-area-inset-top))!important;z-index:4!important;background:#20212ce8!important;color:#fff!important;padding:5px 8px!important;border-radius:8px!important;pointer-events:none!important;margin:0!important;font-size:10px!important}

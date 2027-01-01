@@ -45,4 +45,21 @@ s=edit(s,"syncRouteDisplay(true);map.addSource('route-leaders'","registerCluster
 s=edit(s,"if(!cached)root.ViceMapCache?.saveTile(z,x,y,data);return {data}","if(!cached)root.ViceMapCache?.saveTile(z,x,y,data);opts.onNativeTile?.(z,x,y);return {data}")
 s=edit(s,"if(generation===satelliteGeneration){satelliteErrors.delete(path);satelliteDone++}","if(generation===satelliteGeneration){satelliteErrors.delete(path);satelliteDone++;opts.onSatelliteTile?.(path)}")
 s=edit(s,"camera(){return fallback?fallback.camera():snapshot()},refresh()","camera(){return fallback?fallback.camera():snapshot()},inspect(){return fallback?.inspect?.()||{renderer:el.dataset.renderer,ready,renderedMarkers:ready&&map?.getLayer('places')?map.queryRenderedFeatures({layers:['places']}).length:0,satelliteReady,satellitePending:satellitePending.size,satelliteErrors:satelliteErrors.size}},refresh()")
+# Keep the already visible classic scheme until the original color map is ready.
+# Crossfade the three original raster layers once, rather than flashing ocean.
+s=edit(s,"let satelliteAttribution=null,satelliteStatus=null,satelliteTimer=0,satelliteGeneration=0;","let satelliteAttribution=null,satelliteStatus=null,satelliteTimer=0,satelliteGeneration=0,referenceSatelliteShown=false,referenceFadeTimer=0;")
+s=edit(s,"if(map.isSourceLoaded('gtamap-research')){satelliteReady=true;reportSatellite('Satellite · 100%');scheduleMedium()}","if(map.isSourceLoaded('gtamap-research')){satelliteReady=true;if(!referenceSatelliteShown){referenceSatelliteShown=true;for(const id of ['gtamap-overview','gtamap-medium','gtamap-research'])if(map.getLayer(id)){map.setPaintProperty(id,'raster-opacity-transition',{duration:160,delay:0});map.setPaintProperty(id,'raster-opacity',1)}clearTimeout(referenceFadeTimer);referenceFadeTimer=setTimeout(()=>{if(aerial&&referenceSatelliteShown&&map?.getLayer('basemap'))map.setLayoutProperty('basemap','visibility','none')},180)}reportSatellite('Satellite · 100%');scheduleMedium()}")
+for layer in ['gtamap-overview','gtamap-medium','gtamap-research']:
+    # only replace the corresponding addLayer paint declaration
+    start=s.index("map.addLayer({id:'"+layer+"'")
+    end=s.index("},'secret-route-outline')",start)
+    piece=s[start:end]
+    assert "'raster-fade-duration':0" in piece
+    s=s[:start]+piece.replace("'raster-fade-duration':0","'raster-fade-duration':0,'raster-opacity':0",1)+s[end:]
+s=edit(s,"map.setLayoutProperty(id,'visibility',aerial?'none':'visible');","map.setLayoutProperty(id,'visibility',!aerial||!referenceSatelliteShown||id==='overview'?'visible':'none');")
+s=edit(s,"cancelSatelliteWarm();cancelMedium();satelliteGeneration++;satellitePending.clear();","referenceSatelliteShown=false;clearTimeout(referenceFadeTimer);cancelSatelliteWarm();cancelMedium();satelliteGeneration++;satellitePending.clear();")
+s=edit(s,"function clean(){satelliteAttribution?.remove();","function clean(){clearTimeout(referenceFadeTimer);satelliteAttribution?.remove();")
+s=edit(s,"const host=el.closest('.atlas-shell')?.querySelector('.atlas-caption');\n  if(!host)return;","const host=el.closest('.atlas-shell')?.querySelector('.atlas-caption')||el;\n  if(!host)return;")
+s=edit(s,"satelliteStatus.textContent=label;","satelliteStatus.textContent=label.includes('недоступна')?'Цветная карта недоступна · схема':referenceSatelliteShown?'':'Загрузка цветной карты…';satelliteStatus.hidden=!satelliteStatus.textContent;")
+s=edit(s,"renderer:el.dataset.renderer,ready,renderedMarkers:","renderer:el.dataset.renderer,ready,referenceSatelliteShown,baseVisible:map?.getLayer('basemap')?map.getLayoutProperty('basemap','visibility')!=='none':false,renderedMarkers:")
 Path('assets/atlas-reference-basemap.js').write_text(s)
