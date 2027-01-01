@@ -27,6 +27,11 @@ try{
  const photo=page.locator('#vr-next .vn-map-host:last-child .vn-native-preview.is-ready').first();
  const box=await photo.boundingBox();assert(box.width>=43&&box.width<=54&&box.height>=35&&box.height<=45);
  assert.equal(await page.locator('#vr-next .vn-map-host:last-child .vn-native-preview.is-ready .vn-native-preview-badge').count(),2);await shot('mini-photo-pins');await photo.click();assert((await page.evaluate(()=>window.__miniOpened))?.startsWith('preview-'));
+ // Distinct source artwork must reach the native renderer, including two
+ // different types under the same general shop kind.
+ await page.evaluate(()=>window.__miniMap.setRows([{id:'atm-001',key:'icon-atm',origin:'open',kind:'shop',name:'ATM',type:'Банкомат',x:-1000,y:0,photos:[]},{id:'gas-station-001',key:'icon-gas',origin:'open',kind:'shop',name:'Gas station',type:'Заправка',x:1000,y:0,photos:[]}]));
+ await page.waitForFunction(()=>{const a=window.__miniMap.inspect();return a.renderer==='webgl'?['ref-art-atm','ref-art-gas-station'].every(k=>a.renderedIconKeys?.includes(k)):['atm','gas-station'].every(k=>[...window.__miniHost.querySelectorAll('img.atlas-pin-image')].some(e=>e.src.endsWith('/reference-icons/'+k+'.webp')&&e.complete&&e.naturalWidth>0))},null,{timeout:30000});
+ console.log('PASS distinct real ATM and fuel-station artwork in the native renderer');
  await page.evaluate(()=>{window.__miniMap.destroy();window.__miniHost.remove()});
  console.log('PASS photo pins with local image and badge, missing image fallback, no duplicated layer switch');
 
@@ -64,7 +69,9 @@ try{
  // The user requested the original two-column tiles, merely sorted. All
  // original names/keys are retained inside expandable headings; gang names are separate.
  await click('.vn-head-close');await click('.vn-toolrail [data-act="layers"]');
- assert.equal(await page.locator('.vn-layer-expand,.vn-layer-check').count(),0,'headings must not turn into new filter controls');assert.equal(await page.locator('.vn-layer-section-toggle').count(),11);
+ assert.equal(await page.locator('.vn-layer-expand,.vn-layer-check').count(),0,'headings must not turn into new filter controls');assert.equal(await page.locator('.vn-layer-section-toggle').count(),11);assert.equal(await page.locator('.vn-layer-section-icon .vn-reference-marker-art').count(),0,'category heading icons changed');
+ const sources=await page.evaluate(()=>({basket:VRAtlasNextMap.markerSource('hoop'),restaurant:VRAtlasNextMap.markerSource('food',{origin:'open',id:'bar-001',type:'Бар'}),originalCar:VRAtlasNextMap.markerSource('vehicle',{origin:'open',id:'standout-vehicle-001'}),originalGun:VRAtlasNextMap.markerSource('weapon'),originalGang:VRAtlasNextMap.markerSource('gang')}));
+ assert.equal(sources.basket,'assets/reference-icons/basketball.webp');assert.equal(sources.restaurant,'assets/reference-icons/bar.webp');assert.equal(sources.originalCar,null);assert.equal(sources.originalGun,null);assert.equal(sources.originalGang,null);
  // Opening a low or long section must reveal the actual tile grid, not just its header.
  const revealGroup=async title=>{
   const selector='[data-layer-section-toggle="'+title+'"]';await click(selector);

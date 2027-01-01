@@ -1,0 +1,377 @@
+{
+  "ahol-street-art": {
+    "source": "https://gta6.fbritoferreira.com/icons/pins/ahol-street-art.webp",
+    "changes": "Pointer removed; padded to a square for the existing marker system.",
+    "sha256": "84c13aa881134787451a617dbad5be917b642da11dfa994c05213a701606f8c5"
+  },
+  "arcade": {
+    "source": "https://gta6.fbritoferreira.com/icons/pins/arcade.webp",
+    "changes": "Pointer removed; padded to a square for the existing marker system.",
+    "sha256": "e03cc87f4016017cb25b2048534014b3ba95241ef8dfd7148c2fe8bd9039f67d"
+  },
+  "atm": {
+    "source": "https://gta6.fbritoferreira.com/icons/pins/atm.webp",
+    "changes": "Pointer removed; padded to a square for the existing marker system.",
+    "sha256": "879df8302c0621447085c3b066cc649fc4f3cf790368f733531121fb6e12dc06"
+  },
+  "bar": {
+    "source": "https://gta6.fbritoferreira.com/icons/pins/bar.webp",
+    "changes": "Pointer removed; padded to a square for the existing marker system.",
+    "sha256": "4977b59759c80fab2d2002ea7c76bc11231b2859712c1de57176e5499466e16d"
+  },
+  "base-jump": {
+    "source": "https://gta6.fbritoferreira.com/icons/pins/base-jump.webp",
+    "changes": "Pointer removed; padded to a square for the existing marker system.",
+    "sha256": "9f13cae63901e2c06a0564f06d20416f1874526520ae570c239b86ed9a535aeb"
+  },
+  "basketball": {
+    "source": "https://gta6.fbritoferreira.com/icons/pins/basketball.webp",
+    "changes": "Pointer removed; padded to a square for the existing marker system.",
+    "sha256": "0043e678d03d42e94a0fe4ff884ba73a9e08d45847224876cf3fe8ae98ecad5b"
+  },
+  "bus-stop": {
+    "source": "https://gta6.fbritoferreira.com/icons/pins/bus-stop.webp",
+    "changes": "Pointer removed; padded to a square for the existing marker system.",
+    "sha256": "5185de97f543024e37efda955ddb588d02d4022495814dc2b58057ec1448f947"
+  },
+  "car-meet": {
+    "source": "https://gta6.fbritoferreira.com/icons/pins/car-meet.webp",
+    "changes": "Pointer removed; padded to a square for the existing marker system.",
+    "sha256": "e53b69b4ac6067906f0a0849a86e0a66125d56bb6fcf0abc706695073de640c9"
+  },
+  "car-wash": {
+    "source": "https://gta6.fbritoferreira.com/icons/pins/car-wash.webp",
+    "changes": "Pointer removed; padded to a square for the existing marker system.",
+    "sha256": "06586e21edc6aa49110fc9219524919b6e83196f726d0514887f68f23033b2b7"
+  },
+  "cinema": {
+    "source": "https://gta6.fbritoferreira.com/icons/pins/cinema.webp",
+    "changes": "Pointer removed; padded to a square for the existing marker system.",
+    "sha256": "7eece9a95271df77cc3d88f4ab3266c2892c031ad529473572e7f5fb223ac94d"
+  },
+  "drone-race": {
+    "source": "https://gta6.fbritoferreira.com/icons/pins/drone-race.webp",
+    "changes": "Pointer removed; padded to a square for the existing marker system.",
+    "sha256": "7c2f9a313b4d4a38ad3fb4adb24bce2628bc2b40585aaff1d59bcee129f80ece"
+  },
+  "electronics": {
+    "source": "https://gta6.fbritoferreira.com/icons/pins/electronics.webp",
+    "changes": "Pointer removed; padded to a square for the existing marker system.",
+    "sha256": "12aaf88228cdb4283b263dd02bbe9e803033236f53a36bac53c73e2e1346b11c"
+  },
+  "ev-charger": {
+    "source": "https://gta6.fbritoferreira.com/icons/pins/ev-charger.webp",
+    "changes": "Pointer removed; padded to a square for the existing marker system.",
+    "sha256": "02771579da4e0dffbe9fe7fec3e6b911442fc72ebdd53dd51b6973b71185ca2c"
+  },
+  "fence": {
+    "source": "https://gta6.fbritoferreira.com/icons/pins/fence.webp",
+    "changes": "Pointer removed; padded to a square for the existing marker system.",
+    "sha256": "7113309291bb7942e21e5d4f2b925002fd2dca3d9bf0206cbe82e3139deb500b"
+  },
+  "fire-station": {
+    "source": "https://gta6.fbritoferreira.com/icons/pins/fire-station.webp",
+    "changes": "Pointer removed; padded to a square for the existing marker system.",
+    "sha256": "ff511a9281727d4945e75ff8decc09747a3f71efe89a5a5ea55d63dccaede2ea"
+  },
+  "fishing": {
+    "source": "https://gta6.fbritoferreira.com/icons/pins/fishing.webp",
+    "changes": "Pointer removed; padded to a square for the existing marker system.",
+    "sha256": "21ad93a16c2ad0792f553646117a3569b96e929c0126a0aaebaba8f18a672c12"
+  },
+  "footwear": {
+    "source": "https://gta6.fbritoferreira.com/icons/pins/footwear.webp",
+    "changes": "Pointer removed; padded to a square for the existing marker system.",
+    "sha256": "227bddae925da9f1676154a170e7b2ceef7e8dda8c6d66d90ac312406ee05fc7"
+  },
+  "garage": {
+    "source": "https://gta6.fbritoferreira.com/icons/pins/garage.webp",
+    "changes": "Pointer removed; padded to a square for the existing marker system.",
+    "sha256": "e6223cee9c7055c1eb6eef9ea497bf852f7e1a98f4d176d8cbc74b42f6f3dd65"
+  },
+  "gas-station": {
+    "source": "https://gta6.fbritoferreira.com/icons/pins/gas-station.webp",
+    "changes": "Pointer removed; padded to a square for the existing marker system.",
+    "sha256": "08fe0809bcd357a700afac193f9d21c03f7f751d7a465d4e2d8bf7db78bfa405"
+  },
+  "golf": {
+    "source": "https://gta6.fbritoferreira.com/icons/pins/golf.webp",
+    "changes": "Pointer removed; padded to a square for the existing marker system.",
+    "sha256": "bfb7513ce6883adc1593703ae9531a5cb8f3cc7e600af30c5cc44844db9a75bc"
+  },
+  "gym": {
+    "source": "https://gta6.fbritoferreira.com/icons/pins/gym.webp",
+    "changes": "Pointer removed; padded to a square for the existing marker system.",
+    "sha256": "8817134b71cc9ee8143d06f06e98b0aa4c0ca68039369da64a600e68b1d4c8fe"
+  },
+  "hidden-package": {
+    "source": "https://gta6.fbritoferreira.com/icons/pins/hidden-package.webp",
+    "changes": "Pointer removed; padded to a square for the existing marker system.",
+    "sha256": "f5963c5f631b94a9024d97485da96011fe4d54ae51f9226dbe6be1aeb945b701"
+  },
+  "hospital": {
+    "source": "https://gta6.fbritoferreira.com/icons/pins/hospital.webp",
+    "changes": "Pointer removed; padded to a square for the existing marker system.",
+    "sha256": "01a89419852a0aeb459c3d680163e1b02c57b5da2abdf62b281303a97876ddc7"
+  },
+  "hunting": {
+    "source": "https://gta6.fbritoferreira.com/icons/pins/hunting.webp",
+    "changes": "Pointer removed; padded to a square for the existing marker system.",
+    "sha256": "b6738e622450f03c05d21ab7c46761acb906c8c8cd0298bbef8f84409d594506"
+  },
+  "kitty-litter-lab": {
+    "source": "https://gta6.fbritoferreira.com/icons/pins/kitty-litter-lab.webp",
+    "changes": "Pointer removed; padded to a square for the existing marker system.",
+    "sha256": "706cc44b676839209409002ad07142db574385140d7cae865b58cf7cdfa1514a"
+  },
+  "knife-flight": {
+    "source": "https://gta6.fbritoferreira.com/icons/pins/knife-flight.webp",
+    "changes": "Pointer removed; padded to a square for the existing marker system.",
+    "sha256": "78c8137c984cda71dc8a382828aacf407dbe159d548933a5d1c9c0a9f3aba784"
+  },
+  "landmark": {
+    "source": "https://gta6.fbritoferreira.com/icons/pins/landmark.webp",
+    "changes": "Pointer removed; padded to a square for the existing marker system.",
+    "sha256": "c5cdf40747d0c954e05d06214d9e309e1115f9ed435d3951510ca2676353c2ce"
+  },
+  "liquor-store": {
+    "source": "https://gta6.fbritoferreira.com/icons/pins/liquor-store.webp",
+    "changes": "Pointer removed; padded to a square for the existing marker system.",
+    "sha256": "14050a5d0bef692d84b6438b51c6216b5f6933166b86a24eec805429973f7a53"
+  },
+  "marina": {
+    "source": "https://gta6.fbritoferreira.com/icons/pins/marina.webp",
+    "changes": "Pointer removed; padded to a square for the existing marker system.",
+    "sha256": "0a4a8990a959583d7c7047e2c4a6ad047c08d3c14168c4657f9b0313682f12f8"
+  },
+  "message-bottle": {
+    "source": "Original VICE ROUTE pictogram",
+    "changes": "Glyph rendered with a contrasting stroke on a matching rounded marker plate.",
+    "sha256": "57791076132b362f637a59db23de6a1e9ec5c844860951fd233f18e4e0c3e7ba"
+  },
+  "meteorite": {
+    "source": "https://gta6.fbritoferreira.com/icons/pins/meteorite.webp",
+    "changes": "Pointer removed; padded to a square for the existing marker system.",
+    "sha256": "7f9d1c7b4d04f1435e0d11a393ba7a167b5614c7db5e4bd3c4c5923a8fae8016"
+  },
+  "mini-golf": {
+    "source": "https://gta6.fbritoferreira.com/icons/pins/mini-golf.webp",
+    "changes": "Pointer removed; padded to a square for the existing marker system.",
+    "sha256": "bfb7513ce6883adc1593703ae9531a5cb8f3cc7e600af30c5cc44844db9a75bc"
+  },
+  "mural": {
+    "source": "https://gta6.fbritoferreira.com/icons/pins/mural.webp",
+    "changes": "Pointer removed; padded to a square for the existing marker system.",
+    "sha256": "26b27b95cf177cb710426003c929934f369c73961743a03fbc8fc53a93109cce"
+  },
+  "nightclub": {
+    "source": "Original VICE ROUTE pictogram",
+    "changes": "Glyph rendered with a contrasting stroke on a matching rounded marker plate.",
+    "sha256": "d1937be5bae09200e321b3d4958e97505ed2d2b125c0d495f62cf7eebe82e17a"
+  },
+  "pay-n-spray": {
+    "source": "https://gta6.fbritoferreira.com/icons/pins/pay-n-spray.webp",
+    "changes": "Pointer removed; padded to a square for the existing marker system.",
+    "sha256": "e9b8e4b222417499e7b8262e627d7852073fcb640f5023f2be5284ab6a94e658"
+  },
+  "playlist": {
+    "source": "https://gta6.fbritoferreira.com/icons/pins/playlist.webp",
+    "changes": "Pointer removed; padded to a square for the existing marker system.",
+    "sha256": "8bf7ffb44584e38d0e2d816f5b5f8f280c3c4eaa9e95ecedaeb9909cfdf28e69"
+  },
+  "police-station": {
+    "source": "https://gta6.fbritoferreira.com/icons/pins/police-station.webp",
+    "changes": "Pointer removed; padded to a square for the existing marker system.",
+    "sha256": "15f6ba797939052a4eff72f46a53874b5c1cfd090259df49341254e307dbf87e"
+  },
+  "pool": {
+    "source": "https://gta6.fbritoferreira.com/icons/pins/pool.webp",
+    "changes": "Pointer removed; padded to a square for the existing marker system.",
+    "sha256": "4c36d0a0cd3d8f10be969177ac5e8e00b997869f6c176ae5392d38f20c16db0c"
+  },
+  "public-transport": {
+    "source": "https://gta6.fbritoferreira.com/icons/pins/public-transport.webp",
+    "changes": "Pointer removed; padded to a square for the existing marker system.",
+    "sha256": "084483d187f5cfede76c6d3de41a40f985b0abe9a2bbf68ced114be2b06baf14"
+  },
+  "random-event": {
+    "source": "https://gta6.fbritoferreira.com/icons/pins/random-event.webp",
+    "changes": "Pointer removed; padded to a square for the existing marker system.",
+    "sha256": "68ac6ac428d13b709fb02ba689582c9ec4d5302534f92a35d218c8f573b2f157"
+  },
+  "safehouse": {
+    "source": "https://gta6.fbritoferreira.com/icons/pins/safehouse.webp",
+    "changes": "Pointer removed; padded to a square for the existing marker system.",
+    "sha256": "26fe13d79a95bc94fad91b6669a9ba53047e00d1036bb1fe14f505539c5e0c60"
+  },
+  "scoop-container": {
+    "source": "https://gta6.fbritoferreira.com/icons/pins/scoop-container.webp",
+    "changes": "Pointer removed; padded to a square for the existing marker system.",
+    "sha256": "18764d3de1ea63e549335beb7173af72d0ecb7de1bfcfcd507f2cb78e7ad5c5b"
+  },
+  "shooting-range": {
+    "source": "https://gta6.fbritoferreira.com/icons/pins/shooting-range.webp",
+    "changes": "Pointer removed; padded to a square for the existing marker system.",
+    "sha256": "bd40c1fa6a49645da269a0b384af29fc70faf58e6feb34ea21a774a60ddd9746"
+  },
+  "street-food": {
+    "source": "https://gta6.fbritoferreira.com/icons/pins/street-food.webp",
+    "changes": "Pointer removed; padded to a square for the existing marker system.",
+    "sha256": "31df76ebacda006d11ab29d671c52b9ec6dbe937105bfbc1b8e2cb36bcac1ba5"
+  },
+  "stunt-jump": {
+    "source": "https://gta6.fbritoferreira.com/icons/pins/stunt-jump.webp",
+    "changes": "Pointer removed; padded to a square for the existing marker system.",
+    "sha256": "241a2a1f52503a70fb4894ec5ad739215e9b7e29086992ce808acefe0b75e291"
+  },
+  "towable-atm": {
+    "source": "https://gta6.fbritoferreira.com/icons/pins/towable-atm.webp",
+    "changes": "Pointer removed; padded to a square for the existing marker system.",
+    "sha256": "5767ea776b3a6254bbdc5962e6fa050b88c2579b814bb9bc5aaf216a3286969b"
+  },
+  "treasure": {
+    "source": "https://gta6.fbritoferreira.com/icons/pins/treasure.webp",
+    "changes": "Pointer removed; padded to a square for the existing marker system.",
+    "sha256": "c238825a8975d8356598f857a1597f93cf37f0e4aafd438400ce93ab544e062a"
+  },
+  "under-the-bridge": {
+    "source": "https://gta6.fbritoferreira.com/icons/pins/under-the-bridge.webp",
+    "changes": "Pointer removed; padded to a square for the existing marker system.",
+    "sha256": "7a4b6af05885af58139ed587c105ceb9eb2543cb11f4e8b4876be029434ae35c"
+  },
+  "vehicle-rental": {
+    "source": "https://gta6.fbritoferreira.com/icons/pins/vehicle-rental.webp",
+    "changes": "Pointer removed; padded to a square for the existing marker system.",
+    "sha256": "9c9190ca5cac011d0366eb8ddc0f3c28762fe8f9b304099f263a54cb78931285"
+  },
+  "vehicle-request": {
+    "source": "https://gta6.fbritoferreira.com/icons/pins/vehicle-request.webp",
+    "changes": "Pointer removed; padded to a square for the existing marker system.",
+    "sha256": "acd9c93ebe4c3cd328499a832a17ede259c4db8b0b5bd3a48b8701c7d2a6d8f3"
+  },
+  "vehicle-spawn": {
+    "source": "https://gta6.fbritoferreira.com/icons/pins/vehicle-spawn.webp",
+    "changes": "Pointer removed; padded to a square for the existing marker system.",
+    "sha256": "c7d8e34cd738c11b9091152807444cc949be342951e627fdfdb5aeefdccb975c"
+  },
+  "yellow-loot-box": {
+    "source": "https://gta6.fbritoferreira.com/icons/pins/yellow-loot-box.webp",
+    "changes": "Pointer removed; padded to a square for the existing marker system.",
+    "sha256": "8c31439bf24f07274d73fdf2e0bf6c1a23ab59055c7c4b16cfe745ac2bd74afd"
+  },
+  "magazine": {
+    "source": "https://gta6.fbritoferreira.com/icons/pins/magazine.webp",
+    "changes": "Pointer removed; padded to a square for the existing marker system.",
+    "sha256": "be18315ad5c1a54f7ad0dec0b8da309b3c46501f630b6f0d1a6c453809657d7c"
+  },
+  "convenience-store": {
+    "source": "https://gta6.fbritoferreira.com/icons/pins/convenience-store.webp",
+    "changes": "Pointer removed; padded to a square for the existing marker system.",
+    "sha256": "da3e15479f9e9ee41c98de2d3b69461dd26e34b304470145b7f43aa8d7f24ff5"
+  },
+  "doubloon": {
+    "source": "https://gta6.fbritoferreira.com/icons/doubloon.svg (Lucide ISC)",
+    "changes": "Glyph rendered with a contrasting stroke on a matching rounded marker plate.",
+    "sha256": "6abd73aefd81fe0ca1e515201a13c937ed13d7ca218d6f1cd4f193ce904fc9ed"
+  },
+  "underwater": {
+    "source": "Original VICE ROUTE pictogram",
+    "changes": "Glyph rendered with a contrasting stroke on a matching rounded marker plate.",
+    "sha256": "fd3ae636d06f73602dfbc61798b7a327c12e6c682e8a1e2d391b2e6fb94c88d9"
+  },
+  "hotel": {
+    "source": "https://gta6.fbritoferreira.com/icons/hotel.svg (Lucide ISC)",
+    "changes": "Glyph rendered with a contrasting stroke on a matching rounded marker plate.",
+    "sha256": "3d68ed8d6d64bbd596ad742ea9482ce1f5a1ce98ca3bc9e72bab9b606b93e95e"
+  },
+  "nature": {
+    "source": "https://gta6.fbritoferreira.com/icons/nature.svg (Lucide ISC)",
+    "changes": "Glyph rendered with a contrasting stroke on a matching rounded marker plate.",
+    "sha256": "bc1241e7d4676333ce6fb82085dfe606033918365316ec24aa167c9741648657"
+  },
+  "food": {
+    "source": "https://gta6.fbritoferreira.com/icons/food.svg (Lucide ISC)",
+    "changes": "Glyph rendered with a contrasting stroke on a matching rounded marker plate.",
+    "sha256": "48d85abfee524661b1f0bae29589f965206e431d13ad225cedba12d3997b75d2"
+  },
+  "shop": {
+    "source": "https://gta6.fbritoferreira.com/icons/shop.svg (Lucide ISC)",
+    "changes": "Glyph rendered with a contrasting stroke on a matching rounded marker plate.",
+    "sha256": "1510fee031eebd749bf9552d35affcccfd84168f39c3736a7867f7d8e0b8b177"
+  },
+  "civic": {
+    "source": "https://gta6.fbritoferreira.com/icons/civic.svg (Lucide ISC)",
+    "changes": "Glyph rendered with a contrasting stroke on a matching rounded marker plate.",
+    "sha256": "23f2805435ad7bf4fad4c13c27f82b09f0ae57b80bd38e048f7e90b13a8d0616"
+  },
+  "leisure": {
+    "source": "https://gta6.fbritoferreira.com/icons/leisure.svg (Lucide ISC)",
+    "changes": "Glyph rendered with a contrasting stroke on a matching rounded marker plate.",
+    "sha256": "c71d556a9e8de6a801339df80452594024e003464583499d22f0caa1020a463d"
+  },
+  "building": {
+    "source": "https://gta6.fbritoferreira.com/icons/building.svg (Lucide ISC)",
+    "changes": "Glyph rendered with a contrasting stroke on a matching rounded marker plate.",
+    "sha256": "a5c626490ba1e432e20b30af4966828a78a1d6376f2629afafe51c945d09622c"
+  },
+  "store": {
+    "source": "https://gta6.fbritoferreira.com/icons/store.svg (Lucide ISC)",
+    "changes": "Glyph rendered with a contrasting stroke on a matching rounded marker plate.",
+    "sha256": "7456406cefe6ac0f62a4bf1a6943d15f46abe4e5e93b94177cec51c3f679b6a1"
+  },
+  "other": {
+    "source": "https://gta6.fbritoferreira.com/icons/other.svg (Lucide ISC)",
+    "changes": "Glyph rendered with a contrasting stroke on a matching rounded marker plate.",
+    "sha256": "ff65a93d271d2c7379d8d92fa98bb9f0bfd6c9bbcc8f2697a3a076180bacc8e6"
+  },
+  "flamingo": {
+    "source": "Original VICE ROUTE pictogram",
+    "changes": "Glyph rendered with a contrasting stroke on a matching rounded marker plate.",
+    "sha256": "aba560b417e056c5681f9eb322eeba3bef3bc39116250801e013d94a98131599"
+  },
+  "target-deck": {
+    "source": "Original VICE ROUTE pictogram",
+    "changes": "Glyph rendered with a contrasting stroke on a matching rounded marker plate.",
+    "sha256": "6d72e2d1e879e97d37594e3428c226a49851cb2814269c21e61abb7c4bea4056"
+  },
+  "parking": {
+    "source": "Original VICE ROUTE pictogram",
+    "changes": "Glyph rendered with a contrasting stroke on a matching rounded marker plate.",
+    "sha256": "14a31e456b78c5e4e378ab2930ca35afc484a6160cc917bf3d159b4f3f0cf3e9"
+  },
+  "mod-shop": {
+    "source": "Original VICE ROUTE pictogram",
+    "changes": "Glyph rendered with a contrasting stroke on a matching rounded marker plate.",
+    "sha256": "aec1a73ca901b373748d03105f25132b4c6af21febafa558eeb28848122abdd1"
+  },
+  "armor": {
+    "source": "Original VICE ROUTE pictogram",
+    "changes": "Glyph rendered with a contrasting stroke on a matching rounded marker plate.",
+    "sha256": "34335b5a634b68dbcd42d619724c50f230510001936e798bb4cea83c90c9ba8d"
+  },
+  "portal": {
+    "source": "Original VICE ROUTE pictogram",
+    "changes": "Glyph rendered with a contrasting stroke on a matching rounded marker plate.",
+    "sha256": "8c4b8aaacaf4446a9e650f28008499c17b71a32c4c980b5160346f600d04d308"
+  },
+  "dealership": {
+    "source": "Original VICE ROUTE pictogram",
+    "changes": "Glyph rendered with a contrasting stroke on a matching rounded marker plate.",
+    "sha256": "609802a4379da07c027069d1f48b8cd250e5143ae1f8517244abd578ab96085c"
+  },
+  "side-mission": {
+    "source": "Original VICE ROUTE pictogram",
+    "changes": "Glyph rendered with a contrasting stroke on a matching rounded marker plate.",
+    "sha256": "507cc6b05190767549c26753b025174496140d4955885f34faebf5caeb6db5b5"
+  },
+  "rob-store": {
+    "source": "Original VICE ROUTE pictogram",
+    "changes": "Glyph rendered with a contrasting stroke on a matching rounded marker plate.",
+    "sha256": "7015e1d8aa18aad2ac595fc2cb1b13a14be429236ffb3ed6fdfa17ab1980b85d"
+  },
+  "rob-liquor": {
+    "source": "Original VICE ROUTE pictogram",
+    "changes": "Glyph rendered with a contrasting stroke on a matching rounded marker plate.",
+    "sha256": "92ebea50f05f73842d3015190905eb9d47abe0668fc059ddb34c809536f65657"
+  }
+}

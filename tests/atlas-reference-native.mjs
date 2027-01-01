@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 const read=p=>fs.readFileSync(p,'utf8');
 const guides=JSON.parse(read('data/atlas-reference-public-missions.json'));
 assert.equal(Object.keys(guides).length,119);
@@ -19,7 +20,7 @@ assert(!app.includes("action('legacy-underworld'"));
 assert(!app.includes("link('legacy-sync'"));
 assert(app.includes("underworld:operationsPanel"));
 assert(app.includes("sync:syncPanel"));
-assert(loader.includes("atlas-reference.js?v=17"));
+assert(loader.includes("atlas-reference.js?v=18"));
 assert(!JSON.stringify(guides).includes('atlas-reference-mission-steps/'));
 console.log('PASS',Object.keys(guides).length,'mission guides,',phases,'checkpoints, public photo assets, native sync and operations, independent classic entry');
 const facts=JSON.parse(read('data/atlas-reference-vehicle-facts.json'));
@@ -38,3 +39,5 @@ assert(app.includes('function settleDrawer(')&&!app.includes('function settleHom
 console.log('PASS',Object.keys(facts.models).length,'validated vehicle fact records; scored land vehicles in the two reported sets; shared drawer');
 
 assert(reference.includes('atlas-reference-basemap.js')&&reference.includes('atlas-reference-leaflet.js'));assert(!classic.includes('atlas-reference-basemap.js'));assert(read('assets/atlas-reference-map.js').includes('root.ViceAtlas.create('));console.log('PASS Reference uses generated classic map engine; main entry unchanged');
+
+const markerManifest=JSON.parse(read('assets/reference-icons/manifest.json'));assert(Object.keys(markerManifest).length>=50);for(const [name,entry] of Object.entries(markerManifest)){const file='assets/reference-icons/'+name+'.webp';assert(fs.existsSync(file),file);assert.equal(crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex'),entry.sha256,name+' artwork integrity');assert(entry.source&&entry.changes)}assert(fs.existsSync('assets/reference-icons/sprite.webp'));console.log('PASS licensed reference marker artwork and sprite integrity');

@@ -77,4 +77,12 @@ s=edit(s,"if(focusKey!==key)map.setFilter('places',p?['!=',['get','key'],key]:nu
 s=edit(s,"map.getSource('chosen').setData(chosen());refreshFocus()}}","map.getSource('chosen').setData(chosen());refreshFocus();syncPhotoMarkers()}}")
 s=edit(s,"ready=true;refreshFocus();setMapStyle","ready=true;refreshFocus();syncPhotoMarkers();setMapStyle")
 s=edit(s,"focusMarker?.remove();focusMarker=null;if(map){map.remove();map=null}","focusMarker?.remove();focusMarker=null;for(const entry of photoMarkers.values())entry.marker.remove();photoMarkers.clear();photoFilterSignature='';if(map){map.remove();map=null}")
+# Reference-only artwork keys are distinct by actual pictogram, never by a generic
+# classic marker class. A single local sprite supplies the native GPU textures.
+s=edit(s,"const pinKind=p=>[","const pinKind=p=>p.refArtKey||[")
+s=edit(s,"let image=direct?await loadMarkerImage(direct):null;","let image=p.refSprite?.image||(direct?await loadMarkerImage(direct):null);")
+s=edit(s,"ctx.drawImage(image,2+dx,1,44,44);","if(p.refSprite){const {x,y,size}=p.refSprite;ctx.drawImage(image,x,y,size,size,2+dx,1,44,44)}else ctx.drawImage(image,2+dx,1,44,44);")
+s=edit(s,"    const routeButton=document.createElement('button');","""    const atlas=opts.referenceMarkerAtlas;if(atlas){const sprite=await loadMarkerImage(atlas.url);for(const [i,name] of atlas.names.entries()){const button=document.createElement('button');const img=document.createElement('img');img.className='atlas-pin-image';img.src='assets/reference-icons/'+name+'.webp';button.append(img);const p={el:button,refSprite:sprite?{image:sprite,x:(i%atlas.columns)*atlas.size,y:Math.floor(i/atlas.columns)*atlas.size,size:atlas.size}:null};iconJobs.push(['ref-art-'+name,iconImage(p)],['ref-art-'+name+'-found',iconImage(p,true)])}}
+    const routeButton=document.createElement('button');""")
+s=edit(s,"renderer:el.dataset.renderer,ready,referenceSatelliteShown,","renderer:el.dataset.renderer,ready,renderedIconKeys:ready&&map?.getLayer('places')?[...new Set(map.queryRenderedFeatures({layers:['places']}).map(f=>f.properties.icon))]:[],referenceSatelliteShown,")
 Path('assets/atlas-reference-basemap.js').write_text(s)
