@@ -577,3 +577,10 @@
 #vr-next .vn-completion-set summary::after{content:'';width:8px;height:8px;border:solid var(--dim);border-width:0 1.8px 1.8px 0;transform:rotate(-45deg);flex:none}
 #vr-next .vn-completion-set[open] summary::after{transform:rotate(45deg)}
 #vr-next .vn-completion-set summary b{flex:1;min-width:0}
+
+/* Bulk button state follows the selected layer mask, not a lingering tap. */
+#vr-next .vn-layer-controls .vn-layer-bulk{justify-content:space-between;border:2px solid transparent!important;transition:background-color .15s ease,border-color .15s ease}
+#vr-next .vn-layer-controls .vn-layer-bulk.active{background:#282b36!important;border-color:#f5f4f5!important;color:var(--ink)!important}
+#vr-next .vn-layer-bulk .vn-layer-bulk-check{flex:none;visibility:hidden;font-size:17px;font-weight:800;line-height:1}
+#vr-next .vn-layer-bulk.active .vn-layer-bulk-check{visibility:visible}
+@media(prefers-reduced-motion:reduce){#vr-next .vn-layer-controls .vn-layer-bulk{transition:none!important}}
