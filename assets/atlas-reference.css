@@ -69,3 +69,18 @@
  #vr-next .vn-sheet[data-mode='mission'] .vn-sheet-head{height:44px!important;top:15px!important;flex-basis:auto!important}
  #vr-next .vn-sheet:not(.vn-expanded) .vn-sheet-body .vn-reference-gallery,#vr-next .vn-sheet:not(.vn-expanded) .vn-sheet-body .vn-home-essentials{touch-action:pan-x!important}
 }
+/* Native-style resting positions: search-only, half-height, full-height.
+   The map stays fixed behind the sheet, rather than jumping as it moves. */
+@media(max-width:760px){
+ #vr-next.vn-panel-open .vn-map-host{bottom:0!important}
+ #vr-next .vn-sheet[data-mode='home'][data-snap='peek']:not(.vn-dragging){left:24px!important;right:24px!important;width:calc(100% - 48px)!important;height:70px!important;min-height:70px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;border-radius:22px!important}
+ #vr-next .vn-sheet[data-mode='home'][data-snap='peek']:not(.vn-dragging) .vn-sheet-body{padding:0 10px 6px!important;overflow:hidden!important}
+ #vr-next .vn-sheet[data-mode='home'][data-snap='peek']:not(.vn-dragging) .vn-sheet-body>:not(.vn-home-search){display:none!important}
+ #vr-next .vn-sheet[data-mode='home'][data-snap='peek']:not(.vn-dragging) .vn-home-search{margin:0!important;height:46px!important;min-height:46px!important;border-radius:14px!important}
+ #vr-next .vn-sheet[data-mode='home'][data-snap='peek'] .vn-handle{height:15px!important;min-height:15px!important}
+ #vr-next .vn-sheet[data-mode='home'].vn-dragging{min-height:66px!important}
+ #vr-next .vn-sheet[data-mode='home'][data-snap='half']:not(.vn-dragging){height:min(48dvh,520px)!important}
+}
+
+#vr-next,#vr-next .vn-map-host,#vr-next .vn-leaflet{background:#2d92ab!important}
+#vr-next .vn-map-host[data-map-mode="aerial"],#vr-next .vn-map-host[data-map-mode="aerial"] .vn-leaflet{background:#0c232f!important}
