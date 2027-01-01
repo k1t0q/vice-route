@@ -525,3 +525,27 @@
 #vr-next .vn-native-map .maplibregl-marker.vn-native-preview{position:absolute}
 
 @media(max-width:760px){#vr-next .vn-sheet[data-mode='home'].vn-composite-drawer .vn-home-search{margin-inline:var(--vn-drag-search-inset,0px)!important;width:calc(100% - var(--vn-drag-search-inset,0px) - var(--vn-drag-search-inset,0px))!important}}
+
+/* Reference layers only — familiar collapsible groups and independent tri-state
+   selection. Opening a group never changes the map or any saved progress. */
+#vr-next .vn-layer-master{margin:0 0 14px!important}
+#vr-next .vn-layer-groups{display:grid;gap:8px;margin-bottom:20px}
+#vr-next .vn-layer-group{min-width:0;background:#181a23;border-radius:14px;overflow:hidden}
+#vr-next .vn-layer-group-head{display:flex;align-items:center;gap:4px;padding:0 5px 0 12px;min-height:57px}
+#vr-next .vn-layer-expand{display:flex;flex:1;align-items:center;gap:10px;min-width:0;min-height:56px;padding:7px 0!important;text-align:left;background:transparent!important;color:var(--ink)}
+#vr-next .vn-layer-expand>.vn-original-icon,#vr-next .vn-layer-expand>svg{width:26px!important;height:26px!important;flex:none}
+#vr-next .vn-layer-expand>span:not(.vn-back-glyph){flex:1;min-width:0}
+#vr-next .vn-layer-expand b{display:block;font-size:15px;font-weight:650;line-height:1.2}
+#vr-next .vn-layer-expand small{display:block;color:var(--dim);font-size:11px;margin-top:3px}
+#vr-next .vn-layer-chevron{display:block;width:8px;height:8px;border:solid var(--dim);border-width:0 1.7px 1.7px 0;transform:rotate(-45deg);margin:0 9px 0 4px;flex:none;transition:transform 150ms ease}
+#vr-next .vn-layer-expand[aria-expanded=true] .vn-layer-chevron{transform:rotate(45deg)}
+#vr-next .vn-layer-check{display:grid;place-items:center;flex:0 0 44px;width:44px;min-height:44px;background:transparent!important;padding:0!important}
+#vr-next .vn-layer-check>i{width:20px;height:20px;border:1.5px solid #828493;border-radius:5px;display:grid;place-items:center}
+#vr-next .vn-layer-check:is([aria-checked=true],[aria-checked=mixed])>i{background:#f5f4f5;border-color:#f5f4f5}
+#vr-next .vn-layer-check[aria-checked=true]>i::after{content:'';width:9px;height:5px;border:solid #24232d;border-width:0 0 2px 2px;transform:rotate(-45deg) translateY(-1px)}
+#vr-next .vn-layer-check[aria-checked=mixed]>i::after{content:'';width:10px;height:2px;border-radius:2px;background:#24232d}
+#vr-next .vn-layer-group-items{padding:0 8px 8px;gap:6px}
+#vr-next .vn-layer-group-items[hidden]{display:none!important}
+#vr-next .vn-layer-group-items .vn-layer-tile{background:#20222d!important;border-radius:10px!important;min-height:54px;padding:8px;gap:7px}
+#vr-next .vn-layer-group-items .vn-layer-tile>b,#vr-next .vn-layer-group-items .vn-layer-tile b{overflow-wrap:anywhere;white-space:normal;line-height:1.25}
+@media(max-width:360px){#vr-next .vn-layer-group-items .vn-layer-tile{padding:6px;gap:5px}#vr-next .vn-layer-group-items .vn-layer-tile .vn-original-icon,#vr-next .vn-layer-group-items .vn-layer-tile svg{width:22px;height:22px}}

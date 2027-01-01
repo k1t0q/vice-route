@@ -56,6 +56,22 @@ try{
  assert.equal(await q('.vn-map-style-toggle').textContent(),'Схема');await click('.vn-map-style-toggle');assert.equal(await q('.vn-map-style-toggle').textContent(),'Цвет');
  await click('.vn-handle');await click('.vn-handle');await click('.vn-sheet [data-act="crime"]');
  const pressStyle=async selector=>{const el=q(selector),read=()=>el.evaluate(e=>{const c=getComputedStyle(e);return [c.backgroundColor,c.opacity,c.transform]});await page.mouse.move(8,8);const before=await read(),r=await el.boundingBox();await page.mouse.move(r.x+r.width/2,r.y+r.height/2);await page.mouse.down();let pressed;try{pressed=await read()}finally{await page.mouse.move(8,8);await page.mouse.up()}assert.deepEqual(pressed,before,selector+' changes appearance on press');};
- await pressStyle('.vn-reference-list .vn-category');await pressStyle('.vn-head-back');console.log('PASS touch press keeps category and back button resting appearance');assert.deepEqual(errors,[]);
+ await pressStyle('.vn-reference-list .vn-category');await pressStyle('.vn-head-back');console.log('PASS touch press keeps category and back button resting appearance');
+ // Every existing layer appears once in a familiar or meaningful new group.
+ await click('.vn-head-close');await click('.vn-toolrail [data-act="layers"]');
+ assert.deepEqual(await page.locator('.vn-layer-expand b').allTextContents(),['Банды','Ограбления','Транспорт','Оружие','Гонки','Внешность','Коллекции','Исследование','Занятия','Миссии и события','Места и сервисы']);
+ const tiles=await page.locator('[data-layer-tile]').evaluateAll(es=>es.map(e=>({key:e.dataset.layerTile,n:Number(e.querySelector('small').textContent.split('/').at(-1).replace(/\D/g,''))})));
+ assert.equal(new Set(tiles.map(t=>t.key)).size,tiles.length,'layer repeated');assert.equal(tiles.reduce((n,t)=>n+t.n,0),await page.evaluate(()=>VRAtlasNext.inspect().rows),'some points have no filter');
+ assert.equal(await page.locator('[data-act="layers-rest"]').count(),0);await shot('layers-grouped');
+ await click('.vn-layer-master [data-act="no-kinds"]');assert.equal(await page.evaluate(()=>VRAtlasNext.inspect().filtered),0);
+ await click('[data-layer-expand="transport"]');assert.equal(await q('[data-layer-expand="transport"]').getAttribute('aria-expanded'),'true');assert.equal(await page.evaluate(()=>VRAtlasNext.inspect().filtered),0,'opening a group changes filters');
+ const transport=q('[data-layer-group="transport"]'),group=q('[data-layer-group-toggle="transport"]');
+ await click('[data-layer-group-toggle="transport"]');assert.equal(await group.getAttribute('aria-checked'),'true');assert.equal(await transport.locator('[data-layer-tile][aria-pressed=false]').count(),0);
+ const total=await page.evaluate(()=>VRAtlasNext.inspect().filtered);const n=tiles.find(t=>t.key==='spawns').n;
+ await click('[data-layer-tile="spawns"]');assert.equal(await group.getAttribute('aria-checked'),'mixed');assert.equal(await page.evaluate(()=>VRAtlasNext.inspect().filtered),total-n);await shot('layers-expanded');
+ await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.VRAtlasNext&&VRAtlasNext.inspect().rows>1000,null,{timeout:60000});
+ if(await page.evaluate(()=>VRAtlasNext.inspect().homeSnap==='full'))await click('.vn-handle');await click('.vn-toolrail [data-act="layers"]');
+ assert.equal(await group.getAttribute('aria-checked'),'mixed');assert.equal(await q('[data-layer-tile="spawns"]').getAttribute('aria-pressed'),'false');assert.equal(await q('[data-layer-expand="transport"]').getAttribute('aria-expanded'),'true');assert.equal(await page.evaluate(()=>VRAtlasNext.inspect().filtered),total-n);
+ console.log('PASS grouped filters cover all',tiles.length,'layers once, group selection, mixed state, saved precise filters');assert.deepEqual(errors,[]);
  await page.close();
 }finally{await browser.close()}
