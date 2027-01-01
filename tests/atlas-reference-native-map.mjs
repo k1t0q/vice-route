@@ -61,7 +61,7 @@ try{
  await click('.vn-head-close');await click('.vn-toolrail [data-act="layers"]');
  assert.deepEqual(await page.locator('.vn-layer-expand b').allTextContents(),['Банды','Ограбления','Транспорт','Оружие','Гонки','Внешность','Коллекции','Исследование','Занятия','Миссии и события','Места и сервисы']);
  const tiles=await page.locator('[data-layer-tile]').evaluateAll(es=>es.map(e=>({key:e.dataset.layerTile,n:Number(e.querySelector('small').textContent.split('/').at(-1).replace(/\D/g,''))})));
- assert.equal(new Set(tiles.map(t=>t.key)).size,tiles.length,'layer repeated');assert.equal(tiles.reduce((n,t)=>n+t.n,0),await page.evaluate(()=>VRAtlasNext.inspect().rows),'some points have no filter');
+ assert.equal(new Set(tiles.map(t=>t.key)).size,tiles.length,'layer repeated');assert.equal(tiles.find(t=>t.key==='randy')?.n,18);assert.equal(tiles.find(t=>t.key==='wyman')?.n,15);assert(tiles.some(t=>t.key==='race-challenges')&&tiles.some(t=>t.key==='stats'),'classic subcategories missing');assert.equal(tiles.reduce((n,t)=>n+t.n,0),await page.evaluate(()=>VRAtlasNext.inspect().rows),'some points have no filter');
  assert.equal(await page.locator('[data-act="layers-rest"]').count(),0);await shot('layers-grouped');
  await click('.vn-layer-master [data-act="no-kinds"]');assert.equal(await page.evaluate(()=>VRAtlasNext.inspect().filtered),0);
  await click('[data-layer-expand="transport"]');assert.equal(await q('[data-layer-expand="transport"]').getAttribute('aria-expanded'),'true');assert.equal(await page.evaluate(()=>VRAtlasNext.inspect().filtered),0,'opening a group changes filters');
