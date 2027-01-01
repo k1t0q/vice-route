@@ -13,6 +13,13 @@ replacements=[
  ('<meta name="theme-color" content="#09090b">','<meta name="theme-color" content="#2d92ab">'),
  ('<meta name="apple-mobile-web-app-status-bar-style" content="black">','<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">'),
  ('<meta name="apple-mobile-web-app-title" content="VICE ROUTE">','<meta name="apple-mobile-web-app-title" content="VICE ROUTE Next">'),
+ ('assets/atlas-next-loader.js?v=5','assets/atlas-next-loader.js?v=10'),
+ (''' guide:G,
+ // Reuse the exact approved VICE ROUTE icon sources and navigation glyphs.''',''' guide:G,
+ syncEngine:()=>cloudSync,
+ syncCapture:()=>cloudSync?.capture(),
+ achievementIcon,
+ // Reuse the exact approved VICE ROUTE icon sources and navigation glyphs.'''),
  ('openLegacy:(kind,id)=>{const u=new URL(location.href);','openLegacy:(kind,id)=>{const u=new URL(\'./\',location.href);')]
 for old,new in replacements:
     assert base.count(old)==1, old
