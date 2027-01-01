@@ -472,7 +472,7 @@
 @media(max-width:360px){#vr-next .vn-rank-controls .vn-group-metrics button{font-size:11px!important;padding:5px 8px!important;min-height:31px!important}#vr-next .vn-vehicle-map-action{font-size:11px;padding:6px 8px!important}}
 /* Keep controls responsive without moving them or animating scroll content. */
 #vr-next button{ -webkit-tap-highlight-color:transparent }
-@media(hover:none){#vr-next .vn-vehicle-copy:active,#vr-next .vn-row:active,#vr-next .vn-action:active{opacity:.78}}
+
 #vr-next .vn-native-map .maplibregl-canvas{pointer-events:auto!important;z-index:auto!important;will-change:auto!important;transition:none!important}
 #vr-next .vn-native-map .vn-native-selected img{max-width:82px!important;max-height:52px!important;object-fit:cover!important;opacity:1!important;filter:none!important}
 #vr-next .vn-native-map .vn-native-selected.vr-selected-marker{pointer-events:auto!important;cursor:pointer}
@@ -481,7 +481,7 @@
 @media(max-width:760px){#vr-next .vn-sheet.vn-composite-drawer{transform-origin:top center!important;will-change:transform;contain:layout paint style;transition:none!important}#vr-next .vn-sheet.vn-composite-drawer .vn-sheet-body{mask-image:none!important;-webkit-mask-image:none!important;overflow:hidden!important}}
 #vr-next .vn-native-map .atlas-pin:not(.vn-native-cluster):active{transform:none!important}
 #vr-next .vn-native-map .vn-native-cluster:active{transform:translate(-50%,-50%)!important}
-@media(hover:none){#vr-next .vn-sheet button:active{transform:scale(.99)}#vr-next .vn-sheet .vn-handle:active{transform:none!important}}
+
 /* Image loading uses a subdued, meaningful placeholder instead of a flash of
    white. Loaded exact images retain their own background and proportions. */
 #vr-next .vn-thumb.vn-await-photo,#vr-next .vn-group-card>div.vn-await-photo,#vr-next .vn-appearance-media.vn-await-photo{background:#292c38!important}
@@ -497,3 +497,29 @@
    second jump and can briefly send the floating search bar below the screen. */
 @media(max-width:760px){#vr-next .vn-sheet{transition:none!important}#vr-next .vn-sheet:not(.vn-dragging){transform:none!important;transition:none!important}}
 #vr-next .vn-native-map .atlas-satellite-status{position:absolute!important;left:16px!important;top:calc(65px + env(safe-area-inset-top))!important;z-index:4!important;background:#20212ce8!important;color:#fff!important;padding:5px 8px!important;border-radius:8px!important;pointer-events:none!important;margin:0!important;font-size:10px!important}
+
+/* Touch is not hover: keep the resting appearance during/after a tap.
+   Real selected states and keyboard focus remain visible. */
+#vr-next, #vr-next *{-webkit-tap-highlight-color:transparent}
+#vr-next button:not(.atlas-pin):active{transform:none!important}
+@media (hover:none), (pointer:coarse){
+ #vr-next .vn-sheet-head button:hover{background:transparent!important}
+ #vr-next .vn-category:hover,#vr-next .vn-row:hover{background:transparent!important}
+ #vr-next .vn-action:not(.active):hover{background:var(--surface-raised)!important}
+ #vr-next .vn-prog button:hover{background:transparent!important}
+ #vr-next button:not(.atlas-pin){transition:none!important}
+}
+@media(max-width:760px){
+ #vr-next .vn-sheet[data-mode='home'].vn-composite-drawer .vn-handle{height:var(--vn-drag-handle,18px)!important;min-height:var(--vn-drag-handle,18px)!important;flex-basis:var(--vn-drag-handle,18px)!important}
+}
+/* Small, exact location previews: native camera anchor, original category badge. */
+#vr-next .vn-native-map .vn-native-preview{display:block;width:48px;height:40px;border:2px solid #f5f1e9;border-radius:9px;background:#20212c;position:relative;visibility:hidden;pointer-events:none;z-index:2;cursor:pointer;box-shadow:0 2px 6px #0004}
+#vr-next .vn-native-map .vn-native-preview.is-ready{visibility:visible;pointer-events:auto}
+#vr-next .vn-native-map .vn-native-preview::after{content:'';position:absolute;bottom:-5px;left:calc(50% - 3px);width:6px;height:6px;background:#f5f1e9;transform:rotate(45deg);z-index:-1}
+#vr-next .vn-native-map .vn-native-preview-photo{display:block;width:100%;height:100%;max-width:none;object-fit:cover;border-radius:6px}
+#vr-next .vn-native-map .vn-native-preview-badge{position:absolute;top:-7px;left:-7px;width:16px;height:16px;display:grid;place-items:center;border-radius:5px;background:#20212c}
+#vr-next .vn-native-map .vn-native-preview-badge>*{width:12px!important;height:12px!important;object-fit:contain}
+#vr-next .vn-native-map .atlas-pin>.vn-native-preview{position:absolute;left:50%;top:50%;transform:translate(-50%,calc(-100% - 1px))}
+#vr-next .vn-native-map .atlas-pin:has(>.vn-native-preview.is-ready):not(.is-selected)>.atlas-pin-icon{visibility:hidden}
+#vr-next .vn-native-map .atlas-pin.is-selected>.vn-native-preview{visibility:hidden;pointer-events:none}
+#vr-next .vn-native-map .maplibregl-marker.vn-native-preview{position:absolute}

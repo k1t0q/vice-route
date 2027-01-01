@@ -15,6 +15,18 @@ try{
  const q=s=>page.locator('#vr-next '+s).first(),settle=()=>page.waitForFunction(()=>!document.querySelector('.vn-sheet')?.classList.contains('vn-dragging'),null,{timeout:12000});
  const click=async s=>{await q(s).click();await settle();await page.waitForTimeout(100)},shot=async name=>{if(dir)await page.screenshot({path:dir+'/'+name+'.png'})};
  assert.equal(await page.locator('#vr-next .vn-map-host>canvas').count(),0,'no separately redrawn marker canvas');
+ // Verify the exact requested layer menu and touch highlight, without changing filters.
+ await click('.vn-toolrail [data-act="layers"]');assert.equal(await page.locator('.vn-sheet [data-map-mode]').count(),0,'duplicate map type controls in layers');await click('.vn-sheet [data-act="close"]');await click('.vn-handle');
+ // Use the addressable native renderer with sparse, known local preview photos.
+ // Production data is never modified: a disposable in-page fixture tests the same adapter.
+ const mini=await page.evaluate(async()=>{const host=document.createElement('div');host.className='vn-map-host';host.style.cssText='position:absolute;inset:0;z-index:10000';host.innerHTML='<div class="vn-leaflet" style="position:absolute;inset:0"></div>';document.querySelector('#vr-next').append(host);const rows=[{key:'preview-a',kind:'vehicle',name:'Vehicle A',x:0,y:0,photos:[{url:'assets/catalog/standout-vehicle-001.webp',scope:'existing'}]},{key:'preview-b',kind:'vehicle',name:'Vehicle B',x:1000,y:0,photos:[{url:'assets/catalog/standout-vehicle-001.webp',scope:'existing'}]},{key:'preview-missing',kind:'vehicle',name:'Vehicle missing',x:-1000,y:0,photos:[{url:'assets/does-not-exist.webp',scope:'existing'}]}];window.__miniHost=host;window.__miniMap=VRAtlasNextMap.create(host,{done:()=>false,onOpen:p=>window.__miniOpened=p.key,onBlank:()=>{},onCluster:()=>{}},{center:[-2048,2048],zoom:0,mode:'day'});window.__miniMap.setRows(rows);return rows.length});assert.equal(mini,3);
+ await page.waitForFunction(()=>document.querySelectorAll('#vr-next .vn-map-host:last-child .vn-native-preview.is-ready').length===2,null,{timeout:30000});
+ const photo=page.locator('#vr-next .vn-map-host:last-child .vn-native-preview.is-ready').first();
+ const box=await photo.boundingBox();assert(box.width>=43&&box.width<=54&&box.height>=35&&box.height<=45);
+ assert.equal(await page.locator('#vr-next .vn-map-host:last-child .vn-native-preview.is-ready .vn-native-preview-badge').count(),2);await photo.click();assert((await page.evaluate(()=>window.__miniOpened))?.startsWith('preview-'));
+ await page.evaluate(()=>{window.__miniMap.destroy();window.__miniHost.remove()});
+ console.log('PASS photo pins with local image and badge, missing image fallback, no duplicated layer switch');
+
  await page.waitForFunction(()=>{const m=VRAtlasNext.inspect().map;return m.renderer==='webgl'?m.renderedMarkers>0:document.querySelectorAll('.atlas-leaflet-pin').length>0},null,{timeout:45000});await shot('home');await click('.vn-handle');await click('.vn-sheet [data-act="vehicles"]');await click('[data-vehicle-filter="special"]');
  assert.equal(await q('.vn-vehicle-rating strong').textContent(),'873');assert.equal(await page.locator('[data-vehicle-sort-chip]').count(),7);await shot('ranking');
  await click('[data-vehicle-sort-chip="road"]');assert.equal(await q('.vn-vehicle-rating strong').textContent(),'8.8');await click('[data-vehicle-sort-chip="roadScore"]');

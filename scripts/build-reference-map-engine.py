@@ -20,6 +20,9 @@ s=edit(s,'minNativeZoom:-4,maxNativeZoom:3,noWrap:true,minZoom:-4','minNativeZoo
 s=edit(s,"const marker=document.createElement('span');marker.className='vr-selected-marker';marker.setAttribute('aria-hidden','true');marker.append(glyph.cloneNode(true));button.append(marker)","const marker=opts.referenceSelectedElement?.(entry.p)||document.createElement('span');marker.classList.add('vr-selected-marker');marker.setAttribute('aria-hidden','true');if(!marker.hasChildNodes())marker.append(glyph.cloneNode(true));button.append(marker)")
 # identify all classic native HD tiles, not merely requested URLs
 s=edit(s,'camera:current,refresh:update,destroy()','camera:current,refresh:update,inspect(){return {renderer:"leaflet",hdTilesActive:[...el.querySelectorAll("img[data-detail-level=\\\"7\\\"]")].filter(t=>t.complete&&t.naturalWidth===2048).length,satelliteTilesActive:[...el.querySelectorAll("img[data-satellite]")].filter(t=>t.complete&&t.naturalWidth>=512&&t.src.startsWith("https://tiles.gtamap.io/")).length}},destroy()')
+# The fallback uses the same native anchors and exact photos. Keep the existing
+# compact symbol visible until the thumbnail actually loads.
+s=edit(s,"});if(initialized){applyFocus();update();}","""});for(const nextPin of next){const entry=markers.get(nextPin.key),button=entry?.p.el;if(!button)continue;const url=nextPin.key===selected?null:nextPin.refPhoto;const old=button.querySelector(':scope>.vn-native-preview');if(old&&old.dataset.url===url)continue;old?.remove();if(url){const preview=opts.referencePhotoElement?.(nextPin);if(preview){preview.dataset.url=url;button.append(preview)}}}if(initialized){applyFocus();update();}""")
 Path('assets/atlas-reference-leaflet.js').write_text(s)
 s=Path('assets/atlas-webgl.js').read_text()
 a="const satellitePreview=satelliteHost&&(satelliteParam==='1'||(satelliteParam!=='0'&&(satelliteRemembered==='1'||(standalone&&satelliteRemembered!=='0'))));"
@@ -62,4 +65,16 @@ s=edit(s,"function clean(){satelliteAttribution?.remove();","function clean(){cl
 s=edit(s,"const host=el.closest('.atlas-shell')?.querySelector('.atlas-caption');\n  if(!host)return;","const host=el.closest('.atlas-shell')?.querySelector('.atlas-caption')||el;\n  if(!host)return;")
 s=edit(s,"satelliteStatus.textContent=label;","satelliteStatus.textContent=label.includes('недоступна')?'Цветная карта недоступна · схема':referenceSatelliteShown?'':'Загрузка цветной карты…';satelliteStatus.hidden=!satelliteStatus.textContent;")
 s=edit(s,"renderer:el.dataset.renderer,ready,renderedMarkers:","renderer:el.dataset.renderer,ready,referenceSatelliteShown,baseVisible:map?.getLayer('basemap')?map.getLayoutProperty('basemap','visibility')!=='none':false,renderedMarkers:")
+# Native photo overlays are reconciled only on settled camera/point changes.
+# The original symbol remains until the actual photo is ready, and returns if
+# a thumbnail is unavailable. No per-frame JS positioning.
+s=edit(s,"let focusKey=null,focusIcon=null,focusPosition=null,routeSignature=null;","""let focusKey=null,focusIcon=null,focusPosition=null,routeSignature=null;
+ const photoMarkers=new Map();let photoFilterSignature='';
+ function refreshPlaceFilter(){if(!ready||!map)return;const keys=[...(focusKey?[focusKey]:[]),...[...photoMarkers].filter(([,v])=>v.ready).map(([k])=>k)].sort(),sig=keys.join('|');if(sig===photoFilterSignature)return;photoFilterSignature=sig;map.setFilter('places',keys.length?['!', ['in',['get','key'],['literal',keys]]]:null)}
+ function syncPhotoMarkers(){if(!ready||!map)return;const wanted=new Map(pins.filter(p=>p.refPhoto&&p.key!==selected).map(p=>[p.key,p]));for(const [key,entry] of photoMarkers){const p=wanted.get(key);if(!p||p.refPhoto!==entry.url){entry.marker.remove();photoMarkers.delete(key)}}for(const [key,p] of wanted){const pos=toLngLat(displayPoint(p));let entry=photoMarkers.get(key);if(entry){entry.marker.setLngLat(pos);continue}entry={url:p.refPhoto,ready:false};const element=opts.referencePhotoElement?.(p,ok=>{if(photoMarkers.get(key)!==entry)return;entry.ready=ok;refreshPlaceFilter()});if(!element)continue;element.addEventListener('click',e=>{e.stopPropagation();opts.onOpen(key)});entry.marker=new M.Marker({element,anchor:'bottom',offset:[0,0]}).setLngLat(pos).addTo(map);if(mobile)entry.marker.setSubpixelPositioning?.(true);photoMarkers.set(key,entry)}refreshPlaceFilter()}
+""")
+s=edit(s,"if(focusKey!==key)map.setFilter('places',p?['!=',['get','key'],key]:null);focusKey=key;","focusKey=key;refreshPlaceFilter();")
+s=edit(s,"map.getSource('chosen').setData(chosen());refreshFocus()}}","map.getSource('chosen').setData(chosen());refreshFocus();syncPhotoMarkers()}}")
+s=edit(s,"ready=true;refreshFocus();setMapStyle","ready=true;refreshFocus();syncPhotoMarkers();setMapStyle")
+s=edit(s,"focusMarker?.remove();focusMarker=null;if(map){map.remove();map=null}","focusMarker?.remove();focusMarker=null;for(const entry of photoMarkers.values())entry.marker.remove();photoMarkers.clear();photoFilterSignature='';if(map){map.remove();map=null}")
 Path('assets/atlas-reference-basemap.js').write_text(s)
