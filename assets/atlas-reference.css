@@ -80,25 +80,32 @@
  #vr-next .vn-sheet[data-mode='home'][data-snap='peek']:not(.vn-dragging) .vn-home-search{margin:0!important;height:46px!important;min-height:46px!important;border-radius:14px!important}
  #vr-next .vn-sheet[data-mode='home'][data-snap='peek'] .vn-handle{height:15px!important;min-height:15px!important}
  #vr-next .vn-sheet[data-mode='home'].vn-dragging{min-height:66px!important}
- #vr-next .vn-sheet[data-mode='home'][data-snap='half']:not(.vn-dragging){height:min(48dvh,520px)!important}
+ #vr-next .vn-sheet[data-mode='home'][data-snap='half']:not(.vn-dragging){height:calc(min(48dvh,520px) + 8px + env(safe-area-inset-bottom))!important;bottom:0!important;border-radius:25px 25px 0 0!important}
 }
 
 #vr-next,#vr-next .vn-map-host,#vr-next .vn-leaflet{background:#2d92ab!important}
 #vr-next .vn-map-host[data-map-mode="aerial"],#vr-next .vn-map-host[data-map-mode="aerial"] .vn-leaflet{background:#0c232f!important}
 
-/* Keep the rounded lower edge and softly conceal content at every drag position. */
+/* The drawer expands into the bottom safe area; the search bar floats only in peek. */
+@property --vn-home-pad{syntax:'<length>';inherits:true;initial-value:16px}
+@property --vn-home-search-gap{syntax:'<length>';inherits:true;initial-value:18px}
+@property --vn-bottom-fade{syntax:'<length>';inherits:true;initial-value:0px}
+
 @media(max-width:760px){
  #vr-next .vn-sheet[data-mode='home']{
-  --vn-bottom-fade:32px;
+  --vn-bottom-fade:calc(32px + env(safe-area-inset-bottom));
+  --vn-home-pad:16px;--vn-home-search-gap:18px;
   box-shadow:none!important;
-  transition:height .25s cubic-bezier(.2,.8,.25,1),bottom .25s cubic-bezier(.2,.8,.25,1),left .25s cubic-bezier(.2,.8,.25,1),right .25s cubic-bezier(.2,.8,.25,1),width .25s cubic-bezier(.2,.8,.25,1),border-radius .25s cubic-bezier(.2,.8,.25,1),transform .27s cubic-bezier(.2,.8,.25,1),opacity .18s ease!important;
+  transition:height .30s cubic-bezier(.2,.8,.25,1),bottom .30s cubic-bezier(.2,.8,.25,1),left .30s cubic-bezier(.2,.8,.25,1),right .30s cubic-bezier(.2,.8,.25,1),width .30s cubic-bezier(.2,.8,.25,1),border-radius .30s cubic-bezier(.2,.8,.25,1),--vn-home-pad .30s cubic-bezier(.2,.8,.25,1),--vn-home-search-gap .30s cubic-bezier(.2,.8,.25,1),--vn-bottom-fade .30s cubic-bezier(.2,.8,.25,1),transform .27s cubic-bezier(.2,.8,.25,1),opacity .18s ease!important;
  }
- #vr-next .vn-sheet[data-mode='home'][data-snap='peek']:not(.vn-dragging){--vn-bottom-fade:0px}
+ #vr-next .vn-sheet[data-mode='home'][data-snap='peek']:not(.vn-dragging){--vn-bottom-fade:0px;--vn-home-pad:10px;--vn-home-search-gap:0px}
  /* Mask the scrolling content itself, not an overlapping layer that can leak outside rounded corners on iOS. */
  #vr-next .vn-sheet[data-mode='home'] .vn-sheet-body{
+  padding-inline:var(--vn-home-pad)!important;
   -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 calc(100% - var(--vn-bottom-fade)),transparent 100%);
   mask-image:linear-gradient(to bottom,#000 0%,#000 calc(100% - var(--vn-bottom-fade)),transparent 100%);
  }
+ #vr-next .vn-sheet[data-mode='home'] .vn-home-search{margin-bottom:var(--vn-home-search-gap)!important;}
  #vr-next .vn-sheet[data-mode='home'][data-snap='peek']:not(.vn-dragging) .vn-sheet-body{-webkit-mask-image:none;mask-image:none}
  #vr-next .vn-sheet[data-mode='home'].vn-expanded:not(.vn-dragging){--vn-bottom-fade:calc(24px + env(safe-area-inset-bottom))}
  #vr-next .vn-sheet[data-mode='home'].vn-expanded:not(.vn-dragging) .vn-sheet-body{padding-bottom:calc(40px + env(safe-area-inset-bottom))!important}
