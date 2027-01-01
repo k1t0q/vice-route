@@ -549,3 +549,12 @@
 #vr-next .vn-chain-nav{display:grid;gap:7px;margin:0 0 12px;color:var(--dim);font-size:13px;font-weight:650}
 #vr-next .vn-chain-nav>.vn-action{color:var(--ink);background:#181a23!important}
 #vr-next .vn-sheet-body:has(.vn-chain-nav) .vn-detail-actions:has(>[data-act="share"]:only-child){grid-template-columns:1fr}
+
+/* The existing headers expand/collapse the existing grids. No group master
+   filters, new cards or changes to the individual category tiles. */
+#vr-next .vn-layer-section-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;min-height:44px;margin:6px 0!important;padding:4px 0!important;background:transparent!important;text-align:left}
+#vr-next .vn-layer-section-toggle .vn-layer-section-label{font:600 17px/1.2 var(--heading-font)!important;color:var(--ink)!important;text-transform:uppercase;white-space:normal;flex:1}
+#vr-next .vn-layer-section-arrow{width:9px;height:9px;flex:none;margin-right:8px;border:solid var(--dim);border-width:0 1.8px 1.8px 0;transform:rotate(-45deg);transition:transform 150ms ease}
+#vr-next .vn-layer-section-toggle[aria-expanded=true] .vn-layer-section-arrow{transform:rotate(45deg)}
+#vr-next .vn-layer-section .vn-layer-grid[hidden]{display:none!important}
+#vr-next .vn-layer-section .vn-layer-grid:not([hidden]){margin-bottom:12px}
