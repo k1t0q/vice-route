@@ -482,3 +482,13 @@
 #vr-next .vn-native-map .atlas-pin:not(.vn-native-cluster):active{transform:none!important}
 #vr-next .vn-native-map .vn-native-cluster:active{transform:translate(-50%,-50%)!important}
 @media(hover:none){#vr-next .vn-sheet button:active{transform:scale(.99)}#vr-next .vn-sheet .vn-handle:active{transform:none!important}}
+/* Image loading uses a subdued, meaningful placeholder instead of a flash of
+   white. Loaded exact images retain their own background and proportions. */
+#vr-next .vn-thumb.vn-await-photo,#vr-next .vn-group-card>div.vn-await-photo,#vr-next .vn-appearance-media.vn-await-photo{background:#292c38!important}
+#vr-next .vn-await-photo img:not(.vn-original-icon):not(.atlas-pin-image){opacity:0!important}
+#vr-next .vn-await-photo>img.vn-original-icon,#vr-next .vn-await-photo>svg{display:block!important;opacity:.48!important}
+#vr-next .vn-thumb:not(:has(img:not(.vn-original-icon))){background:#292c38!important}
+#vr-next .vn-vehicle-ranked.vn-search-model{grid-template-columns:68px minmax(0,1fr) 43px!important}
+#vr-next .vn-search-model .vn-rank{display:none!important}
+#vr-next .vn-sheet[data-mode='weapons'] .vn-chips,#vr-next .vn-sheet[data-mode='search'] .vn-chips{flex-wrap:wrap!important;overflow:visible!important;mask-image:none!important;-webkit-mask-image:none!important;padding-right:0!important}
+@media(max-width:360px){#vr-next .vn-vehicle-ranked.vn-search-model{grid-template-columns:59px minmax(0,1fr) 38px!important}}
