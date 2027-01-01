@@ -495,4 +495,4 @@
 /* The drawer is already animated by its one compositor trajectory. Letting
    legacy CSS interpolate height/width/transform again after the snap causes a
    second jump and can briefly send the floating search bar below the screen. */
-@media(max-width:760px){#vr-next .vn-sheet{transition:none!important}}
+@media(max-width:760px){#vr-next .vn-sheet{transition:none!important}#vr-next .vn-sheet:not(.vn-dragging){transform:none!important;transition:none!important}}
