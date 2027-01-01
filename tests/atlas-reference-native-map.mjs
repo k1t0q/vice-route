@@ -16,14 +16,17 @@ try{
  const click=async s=>{await q(s).click();await settle();await page.waitForTimeout(100)},shot=async name=>{if(dir)await page.screenshot({path:dir+'/'+name+'.png'})};
  assert.equal(await page.locator('#vr-next .vn-map-host>canvas').count(),0,'no separately redrawn marker canvas');
  // Verify the exact requested layer menu and touch highlight, without changing filters.
- await click('.vn-toolrail [data-act="layers"]');assert.equal(await page.locator('.vn-sheet [data-map-mode]').count(),0,'duplicate map type controls in layers');await click('.vn-sheet [data-act="close"]');await click('.vn-handle');
+ await click('.vn-toolrail [data-act="layers"]');assert.equal(await page.locator('.vn-sheet [data-map-mode]').count(),0,'duplicate map type controls in layers');await click('.vn-overlay-title [data-act="close"]');
+ // The floating home panel is the exact animation shown in the user's video.
+ const homeTrace=await page.evaluate(async()=>{const s=document.querySelector('.vn-sheet'),b=s.querySelector('.vn-home-search'),trace=[];const sample=()=>{const r=s.getBoundingClientRect(),q=b.getBoundingClientRect();trace.push([r.top,q.left,q.right,q.bottom])};sample();s.querySelector('.vn-handle').click();for(let i=0;i<36;i++){await new Promise(r=>requestAnimationFrame(r));sample()}return trace});await settle();assert(homeTrace.at(-1)[0]<homeTrace[0][0]-100,'home drawer did not open');assert(homeTrace.every((v,i)=>!i||v[0]<=homeTrace[i-1][0]+2),'home drawer jumps back during opening');assert(homeTrace.every(v=>v[1]>=0&&v[2]<=430.5&&v[3]<=932.5),'search leaves viewport');console.log('PASS home sheet motion without position reversal',homeTrace.length,'frames');
+
  // Use the addressable native renderer with sparse, known local preview photos.
  // Production data is never modified: a disposable in-page fixture tests the same adapter.
  const mini=await page.evaluate(async()=>{const host=document.createElement('div');host.className='vn-map-host';host.style.cssText='position:absolute;inset:0;z-index:10000';host.innerHTML='<div class="vn-leaflet" style="position:absolute;inset:0"></div>';document.querySelector('#vr-next').append(host);const rows=[{key:'preview-a',kind:'vehicle',name:'Vehicle A',x:0,y:0,photos:[{url:'assets/catalog/standout-vehicle-001.webp',scope:'existing'}]},{key:'preview-b',kind:'vehicle',name:'Vehicle B',x:1000,y:0,photos:[{url:'assets/catalog/standout-vehicle-001.webp',scope:'existing'}]},{key:'preview-missing',kind:'vehicle',name:'Vehicle missing',x:-1000,y:0,photos:[{url:'assets/does-not-exist.webp',scope:'existing'}]}];window.__miniHost=host;window.__miniMap=VRAtlasNextMap.create(host,{done:()=>false,onOpen:p=>window.__miniOpened=p.key,onBlank:()=>{},onCluster:()=>{}},{center:[-2048,2048],zoom:0,mode:'day'});window.__miniMap.setRows(rows);return rows.length});assert.equal(mini,3);
  await page.waitForFunction(()=>document.querySelectorAll('#vr-next .vn-map-host:last-child .vn-native-preview.is-ready').length===2,null,{timeout:30000});
  const photo=page.locator('#vr-next .vn-map-host:last-child .vn-native-preview.is-ready').first();
  const box=await photo.boundingBox();assert(box.width>=43&&box.width<=54&&box.height>=35&&box.height<=45);
- assert.equal(await page.locator('#vr-next .vn-map-host:last-child .vn-native-preview.is-ready .vn-native-preview-badge').count(),2);await photo.click();assert((await page.evaluate(()=>window.__miniOpened))?.startsWith('preview-'));
+ assert.equal(await page.locator('#vr-next .vn-map-host:last-child .vn-native-preview.is-ready .vn-native-preview-badge').count(),2);await shot('mini-photo-pins');await photo.click();assert((await page.evaluate(()=>window.__miniOpened))?.startsWith('preview-'));
  await page.evaluate(()=>{window.__miniMap.destroy();window.__miniHost.remove()});
  console.log('PASS photo pins with local image and badge, missing image fallback, no duplicated layer switch');
 
@@ -50,6 +53,9 @@ try{
  await click('.vn-handle');await click('.vn-handle');await click('.vn-sheet [data-act="vehicles"]');if(await page.locator('[data-vehicle-group="Ultra-Luxe"]').count())await click('[data-vehicle-group="Ultra-Luxe"]');
  await locate('Royal Ruby Emerus','open:standout-vehicle-044');
  await click('.vn-map-style-toggle');const during=await page.evaluate(()=>VRAtlasNext.inspect().map);if(during.renderer==='webgl')assert(during.baseVisible||during.referenceSatelliteShown,'must keep a real basemap visible while switching');if(process.env.VR_LIVE_SATELLITE==='1'){await page.waitForFunction(()=>{const m=VRAtlasNext.inspect().map;return m.satelliteTilesActive>=3&&(m.renderer==='leaflet'||m.referenceSatelliteShown&&m.satelliteReady&&m.satellitePending===0&&m.satelliteErrors===0)},null,{timeout:90000});await page.waitForTimeout(800);console.log('PASS original online GTAMap Satellite tiles',await page.evaluate(()=>VRAtlasNext.inspect().map.satelliteTilesActive));await shot('original-color-HD')}
- assert.equal(await q('.vn-map-style-toggle').textContent(),'Схема');await click('.vn-map-style-toggle');assert.equal(await q('.vn-map-style-toggle').textContent(),'Цвет');assert.deepEqual(errors,[]);
+ assert.equal(await q('.vn-map-style-toggle').textContent(),'Схема');await click('.vn-map-style-toggle');assert.equal(await q('.vn-map-style-toggle').textContent(),'Цвет');
+ await click('.vn-handle');await click('.vn-handle');await click('.vn-sheet [data-act="crime"]');
+ const pressStyle=async selector=>{const el=q(selector),read=()=>el.evaluate(e=>{const c=getComputedStyle(e);return [c.backgroundColor,c.opacity,c.transform]});await page.mouse.move(8,8);const before=await read(),r=await el.boundingBox();await page.mouse.move(r.x+r.width/2,r.y+r.height/2);await page.mouse.down();let pressed;try{pressed=await read()}finally{await page.mouse.move(8,8);await page.mouse.up()}assert.deepEqual(pressed,before,selector+' changes appearance on press');};
+ await pressStyle('.vn-reference-list .vn-category');await pressStyle('.vn-head-back');console.log('PASS touch press keeps category and back button resting appearance');assert.deepEqual(errors,[]);
  await page.close();
 }finally{await browser.close()}

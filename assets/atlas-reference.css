@@ -523,3 +523,5 @@
 #vr-next .vn-native-map .atlas-pin:has(>.vn-native-preview.is-ready):not(.is-selected)>.atlas-pin-icon{visibility:hidden}
 #vr-next .vn-native-map .atlas-pin.is-selected>.vn-native-preview{visibility:hidden;pointer-events:none}
 #vr-next .vn-native-map .maplibregl-marker.vn-native-preview{position:absolute}
+
+@media(max-width:760px){#vr-next .vn-sheet[data-mode='home'].vn-composite-drawer .vn-home-search{margin-inline:var(--vn-drag-search-inset,0px)!important;width:calc(100% - var(--vn-drag-search-inset,0px) - var(--vn-drag-search-inset,0px))!important}}
