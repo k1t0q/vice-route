@@ -1,0 +1,195 @@
+{
+  "sources": [
+    "User-provided Ultra-Luxe reference screenshot (2027-01-01)",
+    "https://gtarookie.com/gta-6/vehicles/standout-ultra-luxe/",
+    "https://www.gtabase.com/gta-6/vehicles/",
+    "https://www.gtabase.com/gta-6/vehicles/dolce-vita-rsx",
+    "https://leonidalab.com/standout-vehicles/",
+    "https://allthings.how/gta-6-rare-cars-standout-vehicles-locations/",
+    "https://gta6planner.com/gta-6-best-cars/",
+    "https://www.gamerguides.com/grand-theft-auto-vi/database/vehicles-to-find/race-bikes",
+    "https://www.gamerguides.com/grand-theft-auto-vi/database/vehicles-to-find/ultra-luxe",
+    "https://www.gtaboss.gg/gta-6/vehicles/motorcycles"
+  ],
+  "notes": "Verified individual numeric game facts only. Unknown ratings and access requirements are deliberately omitted; score is not the 0–10 handling stat.",
+  "models": {
+    "vehiclepreset_vitello_unique_rialtoislands_celebrity_preset1": {
+      "roadScore": 873,
+      "dirtScore": 297,
+      "tracker": "advanced",
+      "keyCloner": true
+    },
+    "vehiclepreset_emerus_amb_exotic_cars_preset1": {
+      "roadScore": 862,
+      "dirtScore": 213,
+      "tracker": "advanced",
+      "keyCloner": true
+    },
+    "vehiclepreset_emerus_cmp_cartheftring_preset1": {
+      "roadScore": 862,
+      "dirtScore": 157,
+      "tracker": "none",
+      "keyCloner": false
+    },
+    "vehiclepreset_emerus_cmp_drug_king_pin_preset1": {
+      "roadScore": 852,
+      "dirtScore": 213,
+      "tracker": "none",
+      "keyCloner": false
+    },
+    "vehiclepreset_thrax_char_andrewnode_preset1": {
+      "roadScore": 847,
+      "tracker": "none",
+      "keyCloner": false,
+      "dirtScore": 292
+    },
+    "vehiclepreset_furia_ie_mistakenvalet_preset1": {
+      "roadScore": 810,
+      "dirtScore": 239
+    },
+    "vehiclepreset_italirsx_unique_vi_05b_garage_preset1": {
+      "roadScore": 808,
+      "dirtScore": 270,
+      "tracker": "standard"
+    },
+    "vehiclepreset_comet7_excon_motel_salton_preset1": {
+      "roadScore": 776,
+      "dirtScore": 238
+    },
+    "vehiclepreset_tempesta_mis_robber_gtvhcl_aftermath_preset1": {
+      "roadScore": 761,
+      "dirtScore": 631
+    },
+    "vehiclepreset_cheetah2_excon_artpuzzle_preset1": {
+      "roadScore": 708,
+      "name": "Grotti Cheetah 1010",
+      "dirtScore": 283
+    },
+    "vehiclepreset_jubilee_unique_leaflinks_bronze_preset1": {
+      "roadScore": 577,
+      "dirtScore": 383,
+      "tracker": "advanced",
+      "keyCloner": true
+    },
+    "vehiclepreset_dubsta_unique_rialtoislands_red_preset1": {
+      "roadScore": 581,
+      "dirtScore": 416
+    },
+    "vehiclepreset_supervolito_unique_tequesta_whiteandred_preset1": {
+      "maker": "Buckingham",
+      "class": "Aircraft"
+    },
+    "vehiclepreset_emerus_excon_cargo_preset1": {
+      "roadScore": 863
+    },
+    "vehiclepreset_emerus_unique_kellycounty_racecar_preset1": {
+      "roadScore": 863,
+      "tracker": "advanced",
+      "keyCloner": true
+    },
+    "vehiclepreset_sanchez_csc_drt_cnvy_preset1": {
+      "roadScore": 524,
+      "dirtScore": 715
+    },
+    "vehiclepreset_kamacho_cmp_polilla_safehouse_preset1": {
+      "dirtScore": 814,
+      "tracker": "none",
+      "keyCloner": false
+    },
+    "vehiclepreset_caracara4x4_cmp_kolt_docks_preset1": {
+      "dirtScore": 814
+    },
+    "vehiclepreset_caracara4x4_unique_portgellhorn_kolt_preset1": {
+      "dirtScore": 777
+    },
+    "vehiclepreset_sanchez_csc_stuntpromoter_preset1": {
+      "dirtScore": 774
+    },
+    "vehiclepreset_bison1800_police_excon_rarevehicles_preset1": {
+      "dirtScore": 771
+    },
+    "vehiclepreset_zorrusso_excon_rarevehicles_preset1": {
+      "tracker": "advanced",
+      "keyCloner": true
+    },
+    "vehiclepreset_windsor2_cmp_san4san_rec_studio_preset1": {
+      "tracker": "none",
+      "keyCloner": false
+    },
+    "vehiclepreset_toros_cmp_san4san_drug_house_preset1": {
+      "tracker": "none",
+      "keyCloner": false
+    },
+    "vehiclepreset_gauntlet4_cmp_finalchapter_carwash_preset1": {
+      "tracker": "none",
+      "keyCloner": false
+    },
+    "vehiclepreset_furia_unique_rialtoislands_leopard_preset1": {
+      "tracker": "advanced",
+      "keyCloner": true
+    },
+    "vehiclepreset_infernus2_excon_rarevehicles_preset1": {
+      "tracker": "advanced",
+      "keyCloner": true
+    },
+    "vehiclepreset_vitello_amb_exotic_cars_preset1": {
+      "tracker": "advanced",
+      "keyCloner": true
+    },
+    "vehiclepreset_vitello_excon_tackyhouse_preset1": {
+      "tracker": "advanced",
+      "keyCloner": true
+    },
+    "vehiclepreset_tempesta_amb_stolenbling_preset1": {
+      "tracker": "advanced",
+      "keyCloner": true
+    },
+    "vehiclepreset_tempesta_unique_tequesta_iridescentgreen_preset1": {
+      "tracker": "advanced",
+      "keyCloner": true
+    },
+    "vehiclepreset_alvinov1_unique_rialtoislands_polishedmetal_preset1": {
+      "roadScore": 804,
+      "dirtScore": 118,
+      "tracker": "none"
+    },
+    "vehiclepreset_double_unique_laperle_sound4sound_preset1": {
+      "roadScore": 744,
+      "dirtScore": 120,
+      "tracker": "none"
+    },
+    "vehiclepreset_lectro_amb_gasgarage_preset1": {
+      "roadScore": 774,
+      "dirtScore": 118,
+      "tracker": "none"
+    },
+    "vehiclepreset_sfb1000_mis_club_heli_preset1": {
+      "roadScore": 796,
+      "dirtScore": 121,
+      "tracker": "none"
+    },
+    "vehiclepreset_sanchez_excon_killerkaren_preset1": {
+      "roadScore": 548,
+      "dirtScore": 739,
+      "tracker": "none"
+    },
+    "vehiclepreset_manchez_unique_kellycounty_street_preset1": {
+      "roadScore": 616,
+      "dirtScore": 134,
+      "tracker": "none"
+    },
+    "vehiclepreset_sanchez_unique_grassrivers_supermoto_preset1": {
+      "roadScore": 603,
+      "dirtScore": 129,
+      "tracker": "none"
+    },
+    "vehiclepreset_sanchez_unique_grassrivers_supermoto_preset2": {
+      "roadScore": 603,
+      "dirtScore": 129
+    },
+    "vehiclepreset_carbonrs_excon_constructpuzzle_preset1": {
+      "roadScore": 768,
+      "dirtScore": 120
+    }
+  }
+}
