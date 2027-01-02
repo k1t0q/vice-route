@@ -606,3 +606,13 @@
 #vr-next .vn-bonus-links button{display:inline-flex;align-items:center;gap:4px;color:var(--gold);background:transparent!important;border:0;padding:4px 0;min-height:36px;font-size:12px;font-weight:650}
 #vr-next .vn-bonus-links button svg,#vr-next .vn-bonus-links button img{width:14px;height:14px;flex:none}
 #vr-next .vn-bonus-timeline+.vn-bonus-intro{margin-top:var(--vn-section)}
+
+/* A complete image on every reference card; identical layout at the map and in the catalogue. */
+#vr-next .vn-reference-gallery{width:100%;max-width:100%;min-width:0;scroll-padding-inline:0;overflow-x:auto}
+#vr-next .vn-reference-gallery .vn-reference-frame{flex:0 0 100%;min-width:0;max-width:100%;scroll-snap-align:start}
+#vr-next .vn-reference-gallery .vn-reference-frame .vn-photo-view img{object-fit:contain!important;object-position:center;background:#171922}
+#vr-next .vn-reference-gallery .vn-model-frame .vn-photo-view img{background:#d8d8e1}
+#vr-next .vn-detail-title h2,#vr-next .vn-info-grid b{overflow-wrap:anywhere;white-space:normal}
+#vr-next .vn-inline-actions .vn-primary span{min-width:0;white-space:normal;overflow-wrap:anywhere}
+#vr-next .vn-photo img{object-fit:contain!important;object-position:center}
+#vr-next .vn-point-facts{grid-template-columns:repeat(var(--fact-cols,3),minmax(0,1fr))}
