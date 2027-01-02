@@ -616,3 +616,7 @@
 #vr-next .vn-inline-actions .vn-primary span{min-width:0;white-space:normal;overflow-wrap:anywhere}
 #vr-next .vn-photo img{object-fit:contain!important;object-position:center}
 #vr-next .vn-point-facts{grid-template-columns:repeat(var(--fact-cols,3),minmax(0,1fr))}
+
+/* Found locations stay visible and translucent unless the filter hides them. */
+#vr-next .vn-native-map .atlas-pin.is-found,#vr-next .vn-native-map .maplibregl-marker.vn-native-preview.is-found,#vr-next .vn-native-map .maplibregl-marker.vn-native-selected.is-found{opacity:.42!important}
+#vr-next .vn-native-map .atlas-pin.is-found .atlas-pin-icon{opacity:1!important;filter:none!important}

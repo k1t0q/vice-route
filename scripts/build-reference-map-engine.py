@@ -85,4 +85,12 @@ s=edit(s,"ctx.drawImage(image,2+dx,1,44,44);","if(p.refSprite){const {x,y,size}=
 s=edit(s,"    const routeButton=document.createElement('button');","""    const atlas=opts.referenceMarkerAtlas;if(atlas){const sprite=await loadMarkerImage(atlas.url);for(const [i,name] of atlas.names.entries()){const button=document.createElement('button');const img=document.createElement('img');img.className='atlas-pin-image';img.src='assets/reference-icons/'+name+'.webp';button.append(img);const p={el:button,refSprite:sprite?{image:sprite,x:(i%atlas.columns)*atlas.size,y:Math.floor(i/atlas.columns)*atlas.size,size:atlas.size}:null};iconJobs.push(['ref-art-'+name,iconImage(p)],['ref-art-'+name+'-found',iconImage(p,true)])}}
     const routeButton=document.createElement('button');""")
 s=edit(s,"renderer:el.dataset.renderer,ready,referenceSatelliteShown,","renderer:el.dataset.renderer,ready,renderedIconKeys:ready&&map?.getLayer('places')?[...new Set(map.queryRenderedFeatures({layers:['places']}).map(f=>f.properties.icon))]:[],referenceSatelliteShown,")
+# Keep the texture fully rendered, and fade the entire marker (including the check
+# or cluster) in the GPU paint layer. Photo overlays use the same opacity and
+# update their class when progress changes without recreating the image.
+s=edit(s,"ctx.save();if(found){ctx.filter='grayscale(85%)';ctx.globalAlpha=.72}","ctx.save();")
+s=edit(s,"properties:{key:p.key,icon:iconKey(p),groupFrame:","properties:{key:p.key,icon:iconKey(p),found:!!p.refFound,groupFrame:")
+s=edit(s,"if(entry){entry.marker.setLngLat(pos);continue}","if(entry){entry.marker.setLngLat(pos);entry.marker.getElement().classList.toggle('is-found',!!p.refFound);continue}")
+s=edit(s,"map.addLayer({id:'places',type:'symbol',source:'places',layout:","map.addLayer({id:'places',type:'symbol',source:'places',paint:{'icon-opacity':['case',['boolean',['get','found'],false],.42,1]},layout:")
+s=edit(s,"renderedIconKeys:ready&&map?.getLayer('places')?[...new Set(map.queryRenderedFeatures({layers:['places']}).map(f=>f.properties.icon))]:[],","renderedIconKeys:ready&&map?.getLayer('places')?[...new Set(map.queryRenderedFeatures({layers:['places']}).map(f=>f.properties.icon))]:[],renderedFoundKeys:ready&&map?.getLayer('places')?map.queryRenderedFeatures({layers:['places']}).filter(f=>f.properties.found).map(f=>f.properties.key):[],foundOpacity:ready&&map?.getLayer('places')?map.getPaintProperty('places','icon-opacity'):null,")
 Path('assets/atlas-reference-basemap.js').write_text(s)
